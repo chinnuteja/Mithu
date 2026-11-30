@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { buildTimeline, clampTime, frameAt, turnStart } from "./timeline";
 import type { DemoCall, Turn } from "./types";
 import { isMuted, setVoiceDucking, subscribeMuted } from "./sounds";
@@ -67,34 +68,41 @@ export function callReducer(s: CallState, a: CallAction): CallState {
 }
 
 /** Real audio lengths for available files, seeded with the generator's measurements. */
-function useAudioDurations(turns: readonly Turn[]): Record<string, number> {
+function useAudioDurations(turns: readonly Turn[], preparedRef: RefObject<Map<string, HTMLAudioElement>>): Record<string, number> {
   const [durations, setDurations] = useState<Record<string, number>>(() =>
     Object.fromEntries(turns.flatMap((turn) => turn.audioSrc && turn.audioDurationMs ? [[turn.id, turn.audioDurationMs]] : [])),
   );
   useEffect(() => {
     const withAudio = turns.filter((t) => t.audioSrc);
-    const els = withAudio.map((t) => {
+    const audio = new Map<string, HTMLAudioElement>();
+    withAudio.forEach((t, index) => {
       const a = new Audio();
-      a.preload = "metadata";
+      a.preload = index < 3 ? "auto" : "metadata";
       a.onloadedmetadata = () => {
         if (Number.isFinite(a.duration) && a.duration > 0) {
           setDurations((d) => ({ ...d, [t.id]: Math.ceil(a.duration * 1000) + 150 }));
         }
       };
       a.src = t.audioSrc!;
-      return a;
+      audio.set(t.audioSrc!, a);
     });
-    return () => els.forEach((a) => {
-      a.onloadedmetadata = null;
-      a.removeAttribute("src");
-      a.load();
-    });
-  }, [turns]);
+    preparedRef.current = audio;
+    return () => {
+      for (const a of audio.values()) {
+        a.onplaying = a.onpause = a.onended = a.onwaiting = a.onloadedmetadata = null;
+        a.pause();
+        a.removeAttribute("src");
+        a.load();
+      }
+      audio.clear();
+    };
+  }, [preparedRef, turns]);
   return durations;
 }
 
 export function useCallTimeline(call: DemoCall) {
-  const audioDurations = useAudioDurations(call.turns);
+  const preparedRef = useRef(new Map<string, HTMLAudioElement>());
+  const audioDurations = useAudioDurations(call.turns, preparedRef);
   const timeline = useMemo(
     () => buildTimeline(call.turns, call.gapMs, audioDurations),
     [call.turns, call.gapMs, audioDurations],
@@ -121,7 +129,7 @@ export function useCallTimeline(call: DemoCall) {
   const frame = useMemo(() => frameAt(timeline, state.elapsed), [timeline, state.elapsed]);
   const ended = isEnded(state, total);
 
-  useTurnAudio(frame.turn, frame.speaking && state.playing && !ended, frame.turnElapsed, state.speed, state.seekVersion);
+  useTurnAudio(preparedRef, frame.turn, frame.speaking && state.playing && !ended, frame.turnElapsed, state.speed, state.seekVersion);
 
   const play = useCallback(() => dispatch({ type: "play", total }), [total]);
   const pause = useCallback(() => dispatch({ type: "pause" }), []);
@@ -161,7 +169,7 @@ export function useCallTimeline(call: DemoCall) {
 export type CallController = ReturnType<typeof useCallTimeline>;
 
 /** Plays a turn's recorded audio in sync with the clock. Does nothing for turns without audioSrc. */
-function useTurnAudio(turn: Turn, active: boolean, turnElapsed: number, speed: Speed, seekVersion: number) {
+function useTurnAudio(preparedRef: RefObject<Map<string, HTMLAudioElement>>, turn: Turn, active: boolean, turnElapsed: number, speed: Speed, seekVersion: number) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const elapsedRef = useRef(turnElapsed);
   useEffect(() => {
@@ -170,17 +178,18 @@ function useTurnAudio(turn: Turn, active: boolean, turnElapsed: number, speed: S
 
   useEffect(() => {
     const src = turn.audioSrc;
-    const a = audioRef.current;
-    if (!active || !src) {
-      a?.pause();
+    const previous = audioRef.current;
+    const el = active && src ? preparedRef.current.get(src) : undefined;
+    if (!el) {
+      previous?.pause();
       setVoiceDucking(false);
       return;
     }
-    const el = a ?? (audioRef.current = new Audio());
-    if (el.dataset.src !== src) {
-      el.src = src;
-      el.dataset.src = src;
+    if (previous && previous !== el) {
+      previous.onplaying = previous.onpause = previous.onended = previous.onwaiting = null;
+      previous.pause();
     }
+    audioRef.current = el;
     el.muted = isMuted();
     el.onplaying = () => setVoiceDucking(true);
     el.onpause = el.onended = el.onwaiting = () => setVoiceDucking(false);
@@ -191,7 +200,7 @@ function useTurnAudio(turn: Turn, active: boolean, turnElapsed: number, speed: S
       /* Missing file or autoplay block: the clock keeps the call going on durationMs. */
       setVoiceDucking(false);
     });
-  }, [turn, active, speed, seekVersion]);
+  }, [preparedRef, turn, active, speed, seekVersion]);
 
   useEffect(() => subscribeMuted(() => {
     if (audioRef.current) audioRef.current.muted = isMuted();

@@ -45,6 +45,16 @@ describe("provider reply validation", () => {
 });
 
 describe("live session", () => {
+  it("answers 'pata nahi' with encouragement and a question, without credit or a noise penalty", () => {
+    for (const hint of ["pata nahi", "पता नहीं।", "I don't know"]) {
+      expect(needsModel("audio", hint)).toBe(false);
+      const turn = transition(newSession(), "audio", hint);
+      expect(turn.response).toMatchObject({ audioQuality: "ok", isRote: false, ideaUpdates: [] });
+      expect(turn.response.caption).toMatch(/^Mujhe bhi nahi.+\?$/);
+      expect(turn.state.noisyCount).toBe(0);
+    }
+  });
+
   it("asks again after unclear audio, then moves on without awarding an idea", () => {
     const first = transition(newSession(), "audio", "");
     expect(first.response).toEqual(NOISE);

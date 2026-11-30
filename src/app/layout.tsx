@@ -49,11 +49,21 @@ const kannada = localFont({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: "Mithu · Your child teaches. Mithu learns.",
-  description:
-    "A 5-minute voice homework call. Mithu the parrot memorised the textbook but understands nothing, so your child has to explain it in their own words.",
-};
+export function generateMetadata(): Metadata {
+  const title = "Mithu: the parrot your child teaches";
+  const description = "A five-minute homework call in Hinglish. Teach Mithu the water cycle in your own words and watch your explanation become a notebook drawing.";
+  const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN?.trim();
+  return {
+    metadataBase: new URL(railwayDomain ? `https://${railwayDomain}` : process.env.RENDER_EXTERNAL_URL || "http://localhost:3000"),
+    title,
+    description,
+    openGraph: {
+      type: "website", title, description, siteName: "Mithu",
+      images: [{ url: "/mithu-notebook.jpg", width: 1200, height: 630, alt: "Mithu beside a hand-drawn water cycle labelled in the child’s own words" }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#C8935A" };
 

@@ -23,7 +23,7 @@ const TIMELINE = buildTimeline(demoCall.turns, demoCall.gapMs);
 const FINAL_SCENE = sceneAt(TIMELINE, TIMELINE.total);
 const BARS = [7, 13, 19, 12, 24, 16, 9, 21, 29, 18, 12, 25, 21, 14, 9, 20, 28, 14, 20, 11, 17, 7, 13, 9];
 
-function VoiceNote({ src, lang, transcript }: { src?: string; lang: Language; transcript: string }) {
+function VoiceNote({ src, lang, transcript }: { src?: string; lang: Language | "en"; transcript: string }) {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -60,7 +60,7 @@ function VoiceNote({ src, lang, transcript }: { src?: string; lang: Language; tr
         <div className="voice-wave" aria-hidden="true">
           {BARS.map((height, i) => <span key={i} style={{ "--bar-height": `${height}px` } as CSSProperties} data-passed={duration > 0 && i / BARS.length < position / duration} />)}
         </div>
-        <span className="ui text-xs font-bold">{duration ? formatClock((playing ? position : duration) * 1000) : "Voice note"}</span>
+        <span className="ui w-[54px] shrink-0 text-right text-xs font-bold tabular-nums">{duration ? formatClock((playing ? position : duration) * 1000) : "Voice note"}</span>
       </div>
       {!playable && <p className="ui mt-1 text-sm text-[#625950]">Audio unavailable · transcript below</p>}
       <p className={`voice-transcript ${lang === "kn" ? "kannada" : "ui"}`} lang={lang}>{transcript}</p>
@@ -168,17 +168,16 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
               <div className="language-tabs" role="group" aria-label="Voice note language">
                 <button type="button" aria-pressed={language === "hi"} lang="hi" onClick={() => setLanguage("hi")}>हिंदी</button>
                 <button type="button" aria-pressed={language === "kn"} lang="kn" className="kannada" onClick={() => setLanguage("kn")}>ಕನ್ನಡ</button>
-              <button type="button" aria-disabled="true" className="future-tab" title="Tamil, Telugu, Bengali, Marathi... (live mode)">+ 9 more</button>
+                <button type="button" aria-disabled="true" className="future-tab" title="Tamil, Telugu, Bengali, Marathi... (live mode)">+ 9 more</button>
               </div>
               {waiting ? <p role="status" className="chit hand py-4 text-center text-lg text-ink">Mithu is writing to Papa…</p> : (
-                <VoiceNote key={`${language}-${reportId ?? "demo"}`} lang={language}
+                <VoiceNote key={`${language}-${reportId ?? "demo"}`} lang={english ? "en" : language}
                   src={liveReport
                     ? (language === "hi" ? liveReport.hiAudio : liveReport.knAudio) && `data:audio/mpeg;base64,${language === "hi" ? liveReport.hiAudio : liveReport.knAudio}`
                     : fallback.recorded ? audio[language] : undefined}
-                  transcript={language === "hi" ? note.hindi : note.kannada} />
+                  transcript={english ? note.english : language === "hi" ? note.hindi : note.kannada} />
               )}
               <button type="button" className="translation-tab" aria-pressed={english} onClick={() => setEnglish(!english)}>English translation</button>
-              {english && <p className="english-note ui">{note.english}</p>}
             </div>
           </div>
         </article>
