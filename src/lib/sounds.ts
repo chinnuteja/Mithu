@@ -8,6 +8,7 @@
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let muted = false;
+let voiceDucking = false;
 const listeners = new Set<() => void>();
 
 let ringWanted = false;
@@ -26,7 +27,7 @@ export function unlockAudio(): void {
     if (!AC) return;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = muted ? 0 : 0.8;
+    master.gain.value = fxGain();
     master.connect(ctx.destination);
   }
   const resumed = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
@@ -41,9 +42,18 @@ export function unlockAudio(): void {
 export function isMuted(): boolean {
   return muted;
 }
+function fxGain(): number {
+  return muted ? 0 : voiceDucking ? 0.46 : 0.8;
+}
+
+export function setVoiceDucking(active: boolean): void {
+  voiceDucking = active;
+  if (ctx && master) master.gain.setTargetAtTime(fxGain(), ctx.currentTime, 0.035);
+}
+
 export function setMuted(value: boolean): void {
   muted = value;
-  if (ctx && master) master.gain.setTargetAtTime(value ? 0 : 0.8, ctx.currentTime, 0.02);
+  if (ctx && master) master.gain.setTargetAtTime(fxGain(), ctx.currentTime, 0.02);
   listeners.forEach((l) => l());
 }
 export function subscribeMuted(listener: () => void): () => void {

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { chapter, demoCall } from "@/lib/content";
+import { resultFromCall } from "@/lib/journey";
+import { markJourneySeen, saveCallResult } from "@/lib/journeyStore";
 import { focusPage, sceneAt, type SceneState } from "@/lib/scene";
 import { playConnect, playHangUp, playPageFlip, playPencilScratch, startRingtone, stopRingtone, unlockAudio } from "@/lib/sounds";
 import { summarize } from "@/lib/timeline";
@@ -14,7 +16,7 @@ import { CaptionChit } from "./CaptionChit";
 import { PhoneWidget, RingingPhone } from "./DeskPhone";
 import { CompassBox, Eraser, PencilShavings, Tiffin } from "./DeskObjects";
 import { DiagramPage } from "./DiagramPage";
-import { DoodleDefs, type FaceKind } from "./Doodles";
+import { DoodleDefs, Tape, type FaceKind } from "./Doodles";
 import { FACES, MithuPage } from "./MithuPage";
 import { Notebook, type BookState } from "./Notebook";
 import { JourneyChits, PickUpArrow, PitchNote } from "./Pitch";
@@ -58,16 +60,21 @@ interface Ctx {
   hangUp: () => void;
   skip: () => void;
   liveVoiceKeys: boolean;
+  durationLabel: string;
 }
 
-export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
+export function MithuDemo({ liveVoiceKeys, audioTurnIds }: { liveVoiceKeys: boolean; audioTurnIds: string[] }) {
   const [phase, setPhase] = useState<Phase>("ringing");
   const [coverLanded, setCoverLanded] = useState(false);
   const [drawing, setDrawing] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [rating, setRating] = useState<FaceKind | null>(null);
   const [showResults, setShowResults] = useState(false);
-  const call = useCallTimeline(demoCall);
+  const playableCall = useMemo(() => ({
+    ...demoCall,
+    turns: demoCall.turns.map((turn) => audioTurnIds.includes(turn.id) ? turn : { ...turn, audioSrc: undefined }),
+  }), [audioTurnIds]);
+  const call = useCallTimeline(playableCall);
   const { ended, toggle, restart, play, seekToTurn } = call;
   const callHangUp = call.hangUp;
   const scene = useMemo(() => sceneAt(call.timeline, call.elapsed), [call.timeline, call.elapsed]);
@@ -81,6 +88,11 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
   }
 
   useCallSounds(call, scene, chapter.ideas, inCall);
+
+  const { frame, timeline } = call;
+  useEffect(() => {
+    if (inCall && ended) saveCallResult(resultFromCall(timeline, frame));
+  }, [inCall, ended, timeline, frame]);
 
   // Browsers only allow audio after a user gesture: unlock on the first one.
   useEffect(() => {
@@ -156,6 +168,7 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
 
   const answer = useCallback(() => {
     unlockAudio();
+    markJourneySeen(2);
     playConnect();
     // Mithu draws himself as soon as his page appears (after the cover flip on the desk, at once on mobile).
     setDrawing(true);
@@ -193,6 +206,7 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
     hangUp,
     skip,
     liveVoiceKeys,
+    durationLabel: `${Math.round(call.timeline.total / 10000) * 10} sec`,
   };
 
   return (
@@ -253,11 +267,21 @@ function captions(ctx: Ctx, compact = false) {
   return (
     <CaptionChit
       frame={call.frame}
+      scene={ctx.scene}
       enabled={ctx.captionsOn}
       onToggle={() => ctx.setCaptionsOn((v) => !v)}
       ended={ended ? { summary: summarize(call.timeline, call.frame, chapter.ideas.length), hungUp: call.hungUp, rating: ratingLabel, onReplay: call.restart } : null}
       compact={compact}
     />
+  );
+}
+
+function VoiceDisclosure() {
+  return (
+    <div className="drop relative w-fit">
+      <p className="chit hand px-3 pb-1 pt-2 text-[15px] font-bold leading-tight text-[#574827]">Demo voices are AI-generated</p>
+      <Tape style={{ left: "36%", top: -7, width: 45, height: 12, transform: "rotate(-7deg)" }} />
+    </div>
   );
 }
 
@@ -304,6 +328,7 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
         <div className="absolute left-[1040px] top-[14px] z-30">
           <SoundSticker />
         </div>
+        {!ringing && <div className="absolute left-[340px] top-[20px] z-30 -rotate-2"><VoiceDisclosure /></div>}
 
         {/* The pitch, only while ringing */}
         <AnimatePresence>
@@ -316,7 +341,7 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
                 <JourneyChits />
               </div>
               <div className="absolute left-[566px] top-[592px] z-20">
-                <PickUpArrow />
+                <PickUpArrow durationLabel={ctx.durationLabel} />
               </div>
             </motion.div>
           )}
@@ -344,6 +369,7 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
           {ringing ? (
             <motion.div
               key="ringing-phone"
+              id="answer"
               className="absolute left-[1070px] top-[70px] z-30"
               initial={{ opacity: 0, rotate: 3 }}
               animate={{ opacity: 1, rotate: 3 }}
@@ -391,12 +417,13 @@ function MobileLayout({ ctx }: { ctx: Ctx }) {
           <SoundSticker />
         </div>
         <PitchNote compact />
-        <div className="relative mx-auto w-[min(62%,250px)]">
-          <p className="hand absolute -top-7 left-1/2 z-10 -translate-x-1/2 -rotate-3 whitespace-nowrap text-[22px] font-bold text-redpen">Pick up! (90 sec) ↓</p>
+        <div id="answer" className="relative mx-auto w-[min(62%,250px)]">
+          <p className="hand absolute -top-7 left-1/2 z-10 -translate-x-1/2 -rotate-3 whitespace-nowrap text-[22px] font-bold text-redpen">Pick up! ({ctx.durationLabel}) ↓</p>
           <ScaleBox w={330} h={660}>
             <RingingPhone declined={phase === "declined"} onAnswer={ctx.answer} onDecline={ctx.decline} />
           </ScaleBox>
         </div>
+        <JourneyChits compact />
       </div>
     );
   }
@@ -406,6 +433,7 @@ function MobileLayout({ ctx }: { ctx: Ctx }) {
       <div className="sticky top-2 z-30">
         <PhoneWidget slim time={call.frame.time} ended={ended} onHangUp={ctx.hangUp} />
       </div>
+      <div className="mx-auto mt-3 w-fit -rotate-2"><VoiceDisclosure /></div>
       <div className="relative mt-4" style={{ perspective: 1600 }}>
         <ScaleBox w={470} h={520} className="drop">
           <AnimatePresence initial={false} mode="popLayout">

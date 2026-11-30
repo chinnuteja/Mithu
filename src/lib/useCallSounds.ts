@@ -55,13 +55,13 @@ export function useCallSounds(call: CallController, scene: SceneState, ideas: re
         newIdeas.forEach((id, k) => playChime(ideas.findIndex((i) => i.id === id), 1.5 + k * 0.3));
       }
       for (const fx of firedNow) if (!p.fired.has(fx)) EFFECT_SOUNDS[fx]?.();
-      if (frame.turn.id !== p.turnId && frame.turn.effect === "mimic" && frame.speaking) playSquawk();
+      if (frame.turn.id !== p.turnId && frame.turn.effect === "mimic" && frame.speaking && !frame.turn.audioSrc) playSquawk();
       if (ended && !p.ended && !hungUp) playHangUp();
     }
     prev.current = { earned: frame.earned.length, turnId: frame.turn.id, ended, seekVersion, fired: firedNow };
   });
 
-  const noisy = active && playing && frame.speaking && frame.turn.effect === "noisy";
+  const noisy = active && playing && frame.speaking && frame.turn.effect === "noisy" && !frame.turn.audioSrc;
   useEffect(() => {
     if (noisy) startStatic();
     else stopStatic();

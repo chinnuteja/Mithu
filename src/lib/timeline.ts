@@ -100,6 +100,7 @@ export function mimicSplit(tl: Timeline, i: number): number {
   const turn = tl.turns[i];
   const prev = tl.turns[i - 1];
   if (turn.effect !== "mimic" || !prev) return 1;
+  if (turn.audioSrc && turn.mimicEndFraction !== undefined) return Math.min(1, Math.max(0, turn.mimicEndFraction));
   return turn.hinglish.startsWith(prev.hinglish) ? prev.hinglish.length / turn.hinglish.length : 1;
 }
 

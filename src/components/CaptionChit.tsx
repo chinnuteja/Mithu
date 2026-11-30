@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { formatClock, type CallSummary, type Frame } from "@/lib/timeline";
+import type { SceneState } from "@/lib/scene";
+import { ROTE_QUESTION, ROTE_TRANSLATION, stripIsGone } from "@/lib/rote";
 import { Tape } from "./Doodles";
 
 /** Auto-fit: the chit has a fixed height, so long lines get a smaller hand. */
@@ -15,6 +17,7 @@ function captionSize(chars: number, compact: boolean): number {
 
 interface Props {
   frame: Frame;
+  scene: SceneState;
   enabled: boolean;
   onToggle: () => void;
   /** Once the call is over, the chit shows the summary instead. */
@@ -22,12 +25,17 @@ interface Props {
   compact?: boolean;
 }
 
-export function CaptionChit({ frame, enabled, onToggle, ended, compact = false }: Props) {
+export function CaptionChit({ frame, scene, enabled, onToggle, ended, compact = false }: Props) {
   const { turn } = frame;
   const isMithu = turn.speaker === "mithu";
   const unclear = turn.effect === "noisy";
-  const words = turn.hinglish.split(/\s+/);
-  const spoken = frame.speaking ? Math.floor(frame.turnProgress * words.length) + 1 : words.length;
+  const recited = turn.sceneEffects?.some(({ type }) => type === "roteStrip");
+  const mimic = turn.effect === "mimic";
+  const asksWhy = mimic && stripIsGone(scene);
+  const line = recited ? "Meena reads a line from her textbook." : mimic ? (asksWhy ? ROTE_QUESTION : "Mithu parrots the textbook line.") : turn.hinglish;
+  const translation = asksWhy ? ROTE_TRANSLATION : recited || mimic ? line : turn.english;
+  const words = line.split(/\s+/);
+  const spoken = !recited && !mimic && frame.speaking ? Math.floor(frame.turnProgress * words.length) + 1 : words.length;
 
   return (
     <section className="drop relative" aria-label="Captions">
@@ -67,7 +75,7 @@ export function CaptionChit({ frame, enabled, onToggle, ended, compact = false }
           <div className="relative h-full" aria-live="polite">
             <AnimatePresence initial={false}>
               <motion.div
-                key={enabled ? turn.id : "off"}
+                key={enabled ? `${turn.id}-${asksWhy}` : "off"}
                 className="absolute inset-0 flex flex-col"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -81,7 +89,7 @@ export function CaptionChit({ frame, enabled, onToggle, ended, compact = false }
                     </p>
                     <p
                       className={`hand leading-[1.12] ${unclear ? "italic text-[#8a8a8a]" : "text-ink"}`}
-                      style={{ fontSize: captionSize(turn.hinglish.length, compact) }}
+                      style={{ fontSize: captionSize(line.length, compact) }}
                     >
                       {words.map((w, i) => (
                         <span key={i} style={{ opacity: i < spoken ? 1 : 0.28, transition: "opacity .15s" }}>
@@ -89,8 +97,8 @@ export function CaptionChit({ frame, enabled, onToggle, ended, compact = false }
                         </span>
                       ))}
                     </p>
-                    {turn.english !== turn.hinglish && (
-                      <p className={`ui mt-auto leading-snug text-[#6b7280] ${compact ? "text-[12.5px]" : "text-[15px]"}`}>{turn.english}</p>
+                    {translation !== line && (
+                      <p className={`ui mt-auto leading-snug text-[#6b7280] ${compact ? "text-[12.5px]" : "text-[15px]"}`}>{translation}</p>
                     )}
                   </>
                 ) : (

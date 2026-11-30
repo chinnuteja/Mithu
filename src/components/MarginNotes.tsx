@@ -21,7 +21,7 @@ const SPOTS: Record<NoteAnchor | "opening", { page: "left" | "right"; top: numbe
 
 const WRITE_MS = 900;
 
-function Note({ text, top, age, arrow, head, circle }: { text: string; top: number; age: number; arrow?: string; head?: string; circle?: string }) {
+function Note({ text, top, age, arrow, head, circle, faded = false }: { text: string; top: number; age: number; arrow?: string; head?: string; circle?: string; faded?: boolean }) {
   const p = Math.min(1, Math.max(0, age / WRITE_MS));
   const shown = Math.round(p * text.length);
   const arrowP = Math.min(1, Math.max(0, (age - WRITE_MS) / 400));
@@ -29,7 +29,7 @@ function Note({ text, top, age, arrow, head, circle }: { text: string; top: numb
     <>
       <p
         className="hand left-[5px] w-[70px] text-[14.5px] font-bold leading-[1.08] text-redpen"
-        style={{ top, transform: "rotate(-3deg)", transformOrigin: "left top" }}
+        style={{ top, transform: "rotate(-3deg)", transformOrigin: "left top", opacity: faded ? 0.4 : 1, transition: "opacity 250ms" }}
         aria-label={text}
       >
         <span aria-hidden>{text.slice(0, shown)}</span>
@@ -38,7 +38,7 @@ function Note({ text, top, age, arrow, head, circle }: { text: string; top: numb
         </span>
       </p>
       {arrow && (
-        <svg viewBox="0 0 470 520" className="pointer-events-none inset-0 h-full w-full" style={{ overflow: "visible" }} aria-hidden>
+        <svg viewBox="0 0 470 520" className="pointer-events-none inset-0 h-full w-full" style={{ overflow: "visible", opacity: faded ? 0.4 : 1, transition: "opacity 250ms" }} aria-hidden>
           <g fill="none" stroke="#D7263D" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <path d={arrow} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - arrowP} />
             {head && arrowP >= 1 && <path d={head} />}
@@ -50,14 +50,14 @@ function Note({ text, top, age, arrow, head, circle }: { text: string; top: numb
   );
 }
 
-export function MarginNotes({ page, notes, now, opening }: { page: "left" | "right"; notes: readonly JudgeNoteEntry[]; now: number; opening?: string }) {
+export function MarginNotes({ page, notes, now, opening, stripGone = false }: { page: "left" | "right"; notes: readonly JudgeNoteEntry[]; now: number; opening?: string; stripGone?: boolean }) {
   return (
     <>
       {opening && page === "left" && <Note text={opening} top={SPOTS.opening.top} age={now + WRITE_MS} />}
       {notes.map((n) => {
         const spot = n.anchor ? SPOTS[n.anchor] : undefined;
         if (!spot || spot.page !== page) return null;
-        return <Note key={n.turnId} text={n.text} top={spot.top} age={now - n.at} arrow={spot.arrow} head={spot.head} circle={spot.circle} />;
+        return <Note key={n.turnId} text={n.text} top={spot.top} age={now - n.at} arrow={spot.arrow} head={spot.head} circle={spot.circle} faded={stripGone && (n.anchor === "left-strip" || n.anchor === "left-stamp")} />;
       })}
     </>
   );

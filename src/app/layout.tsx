@@ -41,6 +41,14 @@ const courier = localFont({
   preload: false,
 });
 
+const kannada = localFont({
+  src: "./fonts/NotoSansKannada.woff2",
+  variable: "--font-kannada",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Mithu · Your child teaches. Mithu learns.",
   description:
@@ -56,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${kalam.variable} ${kalamDeva.variable} ${mukta.variable} ${courier.variable} h-full`}
+      className={`${kalam.variable} ${kalamDeva.variable} ${mukta.variable} ${courier.variable} ${kannada.variable} h-full`}
       suppressHydrationWarning
     >
       <head>

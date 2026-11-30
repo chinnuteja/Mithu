@@ -31,8 +31,10 @@
       "effect": "none",
       "featherUpdates": [],
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 6600
+      "audioSrc": "/demo/mithu_01.mp3",
+      "durationMs": 6600,
+      "ttsText": "Hello hello! मैं मिठू! आज school में water cycle पढ़ा ना? मुझे भी सिखाओ, मुझे कुछ नहीं पता।",
+      "audioDurationMs": 8330
     },
     {
       "id": "t2",
@@ -49,8 +51,10 @@
           "at": 0.04
         }
       ],
-      "audioSrc": "",
-      "durationMs": 6200
+      "audioSrc": "/demo/child_02.mp3",
+      "durationMs": 6200,
+      "ttsText": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth.",
+      "audioDurationMs": 6800
     },
     {
       "id": "t3",
@@ -64,15 +68,18 @@
       "sceneEffects": [
         {
           "type": "roteStamp",
-          "at": 0.47
+          "at": 0.5206677265500795
         },
         {
           "type": "roteRip",
-          "at": 0.97
+          "at": 0.604133545310016
         }
       ],
-      "audioSrc": "",
-      "durationMs": 11600
+      "audioSrc": "/demo/mithu_03.mp3",
+      "durationMs": 11600,
+      "ttsText": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth. पर इसका मतलब क्या है? अपने words में बताओ!",
+      "mimicEndFraction": 0.7154213036565977,
+      "audioDurationMs": 12650
     },
     {
       "id": "t4",
@@ -87,8 +94,10 @@
       "judgeNote": "Own words ✓ two ideas drawn",
       "noteAnchor": "right-ideas",
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 5700
+      "audioSrc": "/demo/child_04.mp3",
+      "durationMs": 5700,
+      "ttsText": "मतलब… सूरज पानी को गरम करता है, तो पानी vapour बन के ऊपर चला जाता है।",
+      "audioDurationMs": 6800
     },
     {
       "id": "t5",
@@ -98,8 +107,10 @@
       "effect": "confused",
       "featherUpdates": [],
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 5300
+      "audioSrc": "/demo/mithu_05.mp3",
+      "durationMs": 5300,
+      "ttsText": "ओह! पर ऊपर जाके vapour का क्या होता है? क्या वो उड़ता ही रहता है, मेरे जैसे?",
+      "audioDurationMs": 5690
     },
     {
       "id": "t6",
@@ -114,8 +125,11 @@
           "at": 0.08
         }
       ],
-      "audioSrc": "",
-      "durationMs": 2600
+      "audioSrc": "/demo/child_06.mp3",
+      "durationMs": 2600,
+      "ttsText": "ऊपर… ऊपर ठंडा होता है ना, तो बादल बनते हैं।",
+      "unheardIdea": "clouds",
+      "audioDurationMs": 5190
     },
     {
       "id": "t7",
@@ -132,8 +146,10 @@
           "at": 0.6
         }
       ],
-      "audioSrc": "",
-      "durationMs": 3000
+      "audioSrc": "/demo/mithu_07.mp3",
+      "durationMs": 3000,
+      "ttsText": "मेरे पंख में शोर आ गया, फिर से बोलो ना?",
+      "audioDurationMs": 4610
     },
     {
       "id": "t8",
@@ -145,8 +161,10 @@
         "clouds"
       ],
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 6400
+      "audioSrc": "/demo/child_08.mp3",
+      "durationMs": 6400,
+      "ttsText": "ऊपर ठंडा होता है ना, तो vapour ठंडा होके छोटे drops बन जाता है, और clouds बनते हैं।",
+      "audioDurationMs": 7930
     },
     {
       "id": "t9",
@@ -156,8 +174,10 @@
       "effect": "confused",
       "featherUpdates": [],
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 3800
+      "audioSrc": "/demo/mithu_09.mp3",
+      "durationMs": 3800,
+      "ttsText": "अच्छा! तो बारिश कैसे आती है? बादल रो देते हैं क्या?",
+      "audioDurationMs": 4610
     },
     {
       "id": "t10",
@@ -169,8 +189,10 @@
         "rain"
       ],
       "sceneEffects": [],
-      "audioSrc": "",
-      "durationMs": 6500
+      "audioSrc": "/demo/child_10.mp3",
+      "durationMs": 6500,
+      "ttsText": "हाहा नहीं! जब clouds में बहुत सारे drops हो जाते हैं, heavy हो जाते हैं, तो rain गिरती है।",
+      "audioDurationMs": 8600
     },
     {
       "id": "t11",
@@ -187,8 +209,10 @@
           "at": 0.62
         }
       ],
-      "audioSrc": "",
-      "durationMs": 3600
+      "audioSrc": "/demo/mithu_11.mp3",
+      "durationMs": 3600,
+      "ttsText": "वाह! एक सवाल: अगर सूरज न हो, तो बारिश होगी क्या?",
+      "audioDurationMs": 4900
     },
     {
       "id": "t12",
@@ -207,8 +231,10 @@
           "at": 1
         }
       ],
-      "audioSrc": "",
-      "durationMs": 5100
+      "audioSrc": "/demo/child_12.mp3",
+      "durationMs": 5100,
+      "ttsText": "नहीं होगी… सूरज नहीं होगा तो पानी गरम नहीं होगा, vapour ही नहीं बनेगा।",
+      "audioDurationMs": 7610
     },
     {
       "id": "t13",
@@ -223,8 +249,10 @@
           "at": 0.3
         }
       ],
-      "audioSrc": "",
-      "durationMs": 4000
+      "audioSrc": "/demo/mithu_13.mp3",
+      "durationMs": 4000,
+      "ttsText": "और गरम चाय से जो धुआँ निकलता है, वो भी यही है क्या?",
+      "audioDurationMs": 4010
     },
     {
       "id": "t14",
@@ -241,8 +269,10 @@
           "at": 0.45
         }
       ],
-      "audioSrc": "",
-      "durationMs": 2100
+      "audioSrc": "/demo/child_14.mp3",
+      "durationMs": 2100,
+      "ttsText": "हाँ! वो भी vapour है, steam!",
+      "audioDurationMs": 3490
     },
     {
       "id": "t15",
@@ -257,8 +287,10 @@
           "at": 0.55
         }
       ],
-      "audioSrc": "",
-      "durationMs": 6600
+      "audioSrc": "/demo/mithu_15.mp3",
+      "durationMs": 6600,
+      "ttsText": "तुमने तो मुझे सब सिखा दिया! आज चारों पंख रंग बिरंगे हो गए। कल फिर मिलते हैं, bye bye!",
+      "audioDurationMs": 7090
     }
   ]
 }

@@ -17,6 +17,14 @@ export interface Turn {
   noteAnchor?: NoteAnchor;
   /** Things that happen on the notebook page during this turn. */
   sceneEffects?: SceneEffect[];
+  /** This idea could not be heard until the child retried it successfully. */
+  unheardIdea?: IdeaId;
+  /** Reviewable text sent to the offline voice generator. */
+  ttsText?: string;
+  /** Measured length including the player’s short tail padding. */
+  audioDurationMs?: number;
+  /** For a recorded mimic, the point where Mithu stops parroting. */
+  mimicEndFraction?: number;
   /** Optional recorded audio. When present its real length replaces durationMs. */
   audioSrc?: string;
   durationMs: number;

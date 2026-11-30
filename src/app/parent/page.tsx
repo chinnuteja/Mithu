@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ComingSoon";
+import { connection } from "next/server";
+import { ParentDesk } from "@/components/ParentDesk";
+import report from "@/data/parentNote.json";
+import { hasDemoAudio } from "@/lib/demoMedia";
 
 export const metadata: Metadata = { title: "Papa's voice note · Mithu" };
 
-export default function ParentPage() {
-  return (
-    <ComingSoon
-      art="voice"
-      eyebrow="For parents"
-      title="Papa's voice note"
-      description="After every call, parents get a 30-second voice note in their own language: what their child explained, and one question to ask at dinner."
-      points={[
-        "In Hindi, Tamil, Telugu, Marathi, Bengali and more",
-        "Plays the child's own best explanation",
-        "No app to install, no dashboards to read",
-      ]}
-    />
-  );
+export default async function ParentPage() {
+  await connection();
+  return <ParentDesk audio={{
+    hi: hasDemoAudio(report.hindiAudio) ? report.hindiAudio : undefined,
+    kn: hasDemoAudio(report.kannadaAudio) ? report.kannadaAudio : undefined,
+  }} />;
 }

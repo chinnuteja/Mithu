@@ -67,8 +67,9 @@ describe("sceneAt at seek points", () => {
   it("tapes, stamps, rips and clears the rote strip", () => {
     expect(stripState(sceneAt(tl, at("t2", 0.5)))).toBe("taped");
     expect(stripState(sceneAt(tl, at("t3", 0.3)))).toBe("taped");
-    expect(stripState(sceneAt(tl, at("t3", 0.7)))).toBe("stamped");
-    const rip = at("t3", 0.97);
+    const stamp = effectTimes(tl).find((fx) => fx.type === "roteStamp")!.time;
+    const rip = effectTimes(tl).find((fx) => fx.type === "roteRip")!.time;
+    expect(stripState(sceneAt(tl, (stamp + rip) / 2))).toBe("stamped");
     expect(stripState(sceneAt(tl, rip + 10))).toBe("ripping");
     expect(stripState(sceneAt(tl, rip + RIP_MS + 10))).toBe("gone");
     expect(stripState(sceneAt(tl, turnStart(tl, "t2")))).toBe("none");

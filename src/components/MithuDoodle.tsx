@@ -159,10 +159,11 @@ interface MithuDoodleProps {
   drawing?: boolean;
   /** Show the branch he sits on. */
   perch?: boolean;
+  showQuestionMarks?: boolean;
   className?: string;
 }
 
-function MithuDoodleImpl({ mood, talking = false, drawing = false, perch = true, className }: MithuDoodleProps) {
+function MithuDoodleImpl({ mood, talking = false, drawing = false, perch = true, showQuestionMarks = true, className }: MithuDoodleProps) {
   return (
     <svg
       viewBox="0 0 260 300"
@@ -190,7 +191,7 @@ function MithuDoodleImpl({ mood, talking = false, drawing = false, perch = true,
           <PartPaths parts={PARTS.tail} />
           <PartPaths parts={PARTS.body} />
           <path d="M122 150 c 6 4, 12 4, 18 0 M118 168 c 6 4, 12 4, 18 0 M122 186 c 6 4, 12 4, 18 0" fill="none" stroke="#B7E6A9" strokeWidth={2} strokeLinecap="round" className="m-fill" />
-          <path className="m-outline" pathLength={1} d="M142 213 l -4 9 M147 214 l 0 9 M152 213 l 4 9" fill="none" stroke="#9a6a7a" strokeWidth={2.6} strokeLinecap="round" />
+          {perch && <path className="m-outline" pathLength={1} d="M138 214 Q132 216 134 221 Q137 224 140 221 M144 215 Q139 217 141 221 Q143 223 146 221 M154 212 Q149 215 151 219 Q153 222 157 219 M160 211 Q156 215 158 219 Q160 221 163 218" fill="none" stroke="#935d68" strokeWidth={2.6} strokeLinecap="round" />}
           {mood !== "ears" && (
             <g className="m-wing">
               <PartPaths parts={PARTS.wing} />
@@ -216,7 +217,7 @@ function MithuDoodleImpl({ mood, talking = false, drawing = false, perch = true,
             </g>
           </g>
         </g>
-        <Overlay mood={mood} />
+        {(mood !== "confused" || showQuestionMarks) && <Overlay mood={mood} />}
       </g>
     </svg>
   );

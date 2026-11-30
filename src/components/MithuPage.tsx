@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { inkOpacity, progress, RIP_MS, stripState, type SceneState } from "@/lib/scene";
+import { ROTE_QUESTION, stripIsGone } from "@/lib/rote";
 import type { Frame, JudgeNoteEntry, Timeline } from "@/lib/timeline";
 import { FaceDoodle, Stamp, Tape, type FaceKind } from "./Doodles";
 import { MarginNotes } from "./MarginNotes";
@@ -29,9 +30,8 @@ function bubbleSize(chars: number): number {
 }
 
 /** Mithu's handwritten speech bubble; words appear as he says them. */
-function Bubble({ text, parroted = "", reveal, sub }: { text: string; parroted?: string; reveal: number; sub?: string }) {
+function Bubble({ text, reveal, sub }: { text: string; reveal: number; sub?: string }) {
   const words = text.split(/\s+/);
-  const parrotCount = parroted ? parroted.split(/\s+/).length : 0;
   const shown = Math.ceil(reveal * words.length);
   return (
     <>
@@ -50,7 +50,6 @@ function Bubble({ text, parroted = "", reveal, sub }: { text: string; parroted?:
           {words.map((w, i) => (
             <span
               key={i}
-              className={i < parrotCount ? "typewriter text-[0.86em] text-[#3a3a3a]" : undefined}
               style={{ opacity: i < shown ? 1 : 0 }}
             >
               {w}{" "}
@@ -88,8 +87,8 @@ function RoteStrip({ scene, text }: { scene: SceneState; text: string }) {
           <p className="ui mb-0.5 text-[9px] uppercase tracking-[0.18em] text-[#8b8b8b]">EVS · Chapter 5 · Page 47</p>
           <p className="typewriter text-[14px] leading-[1.3] text-[#2b2b2b]">{text}</p>
           {state !== "taped" && (
-            <div className="absolute left-[96px] top-[6px]" style={{ transform: `scale(${2 - stampP})`, opacity: stampP, transformOrigin: "center" }}>
-              <Stamp rotate={-11} size={34}>
+            <div className="absolute left-[105px] top-[9px]" style={{ transform: `scale(${1 + (1 - stampP) * 0.36})`, opacity: stampP, transformOrigin: "center" }}>
+              <Stamp rotate={-8} size={29}>
                 रट्टा! (rote!)
               </Stamp>
             </div>
@@ -180,11 +179,12 @@ interface Props {
 
 export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rating, shake, style, className }: Props) {
   const { turn } = frame;
-  const prev = timeline.turns[frame.index - 1];
   const childSpeaking = frame.speaking && turn.speaker === "child";
   const noisy = childSpeaking && turn.effect === "noisy";
-  const mood: DoodleMood = rating ? (rating.chosen ? "happy" : "listening") : noisy ? "ears" : frame.mood;
-  const parroted = turn.effect === "mimic" && prev && turn.hinglish.startsWith(prev.hinglish) ? prev.hinglish : "";
+  const mimic = turn.effect === "mimic";
+  const showQuestion = stripIsGone(scene);
+  const callMood: DoodleMood = mimic ? (showQuestion ? "confused" : "mimic") : noisy ? "ears" : frame.mood;
+  const mood: DoodleMood = rating ? (rating.chosen ? "happy" : "listening") : callMood;
 
   return (
     <div className={`nb-page ${shake ? "page-shake" : ""} ${className ?? ""}`} style={style} aria-label="Notebook page: Mithu">
@@ -196,9 +196,8 @@ export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rat
       {!rating && turn.speaker === "mithu" && (
         <Bubble
           key={turn.id}
-          text={turn.hinglish}
-          parroted={parroted}
-          reveal={frame.speaking ? frame.turnProgress : 1}
+          text={mimic ? (showQuestion ? ROTE_QUESTION : "SQUAWK!") : turn.hinglish}
+          reveal={!mimic && frame.speaking ? frame.turnProgress : 1}
         />
       )}
       {rating && <Bubble text={QUESTION.hinglish} reveal={1} sub={QUESTION.english} />}
@@ -209,6 +208,7 @@ export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rat
         mood={mood}
         talking={!rating && frame.mithuTalking}
         drawing={drawing}
+        showQuestionMarks={!mimic || showQuestion}
         className={rating ? "left-[176px] top-[268px] h-[248px] w-[216px]" : "left-[150px] top-[190px] h-[323px] w-[280px]"}
       />
 
@@ -243,7 +243,7 @@ export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rat
         </div>
       )}
 
-      <MarginNotes page="left" notes={notes} now={frame.time} opening={opening} />
+      <MarginNotes page="left" notes={notes} now={frame.time} opening={opening} stripGone={showQuestion} />
       <div className="nb-spine-shadow-left" aria-hidden />
     </div>
   );
