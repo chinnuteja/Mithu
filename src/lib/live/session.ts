@@ -1,7 +1,7 @@
 import { IDEA_IDS } from "../scene";
 import type { IdeaId } from "../types";
 import { GREETING, GUESS, NOISE, ROTE_REPLY, MAX_TURNS, reply, type IdeaUpdate, type LiveReply } from "./protocol";
-import { isTextbookRote, literalChildLabel, words } from "./roteCheck";
+import { isTextbookRote, literalChildLabel, textbookOverlap, words } from "./roteCheck";
 
 export type SessionState = {
   revision: number;
@@ -44,6 +44,37 @@ const HINTS: Record<IdeaId, LiveReply> = {
   clouds: reply("Thandi bottle bahar se geeli kyun ho gayi?", "ठंडी बोतल बाहर से गीली क्यों हो गई?", "Why did a cold bottle get wet on the outside?"),
   rain: reply("Badal ki boondein badi ho jaayein, toh kya hoga?", "बादल की बूँदें बड़ी हो जाएँ, तो क्या होगा?", "What might happen if the drops in a cloud got bigger?"),
 };
+
+/** Minimum textbook-word overlap before the model's isRote flag is trusted. */
+export const MODEL_ROTE_MIN_OVERLAP = 0.3;
+
+const PRAISE = { caption: "Wah, ab samajh aaya!", say: "वाह, अब समझ आया!", english: "Wow, now I get it!" };
+
+const IDEA_WORDS: Record<IdeaId, RegExp> = {
+  sun: /\b(suraj|sun)\b|सूरज/iu,
+  vapour: /\b(vapou?r|bhaap|steam)\b|भाप/iu,
+  clouds: /\b(clouds?|baadal|badal)\b|बादल/iu,
+  rain: /\b(rain|baarish|barish)\b|बारिश/iu,
+};
+/** A label must contain a word that belongs to its idea, so a sun answer is never drawn as rain. */
+const IDEA_CUES: Record<IdeaId, RegExp> = {
+  sun: /\b(suraj|sun|garam|garmi|dhoop|heat\w*)\b|सूरज|गरम|गर्म|धूप/iu,
+  vapour: /\b(vapou?r|bhaap|steam|upar|evaporat\w*)\b|भाप|ऊपर|वाष्प/iu,
+  clouds: /\b(clouds?|baadal|badal|thand\w*|cool\w*|drops?|boond\w*)\b|बादल|ठंड|बूँद|बूंद/iu,
+  rain: /\b(rain\w*|baarish|barish|gir\w*|heavy|bhaari|fall\w*)\b|बारिश|गिर|भारी/iu,
+};
+const UNSAFE = /\b(text ?book|book|kitaa?b|ratt\w*|galat|wrong|cheat\w*|reading|recit\w*)\b|किताब|रट|गलत/iu;
+
+/**
+ * The model's own follow-up is kept only when it is safe for a child and asks
+ * about something not yet drawn; otherwise Mithu uses his scripted probe.
+ */
+function usableSuggestion(suggested: LiveReply | undefined, earned: readonly IdeaUpdate[]): suggested is LiveReply {
+  if (!suggested || suggested.phase !== "probe" || suggested.endCall) return false;
+  const text = `${suggested.caption} ${suggested.say} ${suggested.english}`;
+  if (UNSAFE.test(text)) return false;
+  return !earned.some(({ id }) => IDEA_WORDS[id].test(suggested.caption) || IDEA_WORDS[id].test(suggested.say));
+}
 
 function whatIf(idea: IdeaId): LiveReply {
   return { ...WHAT_IF[idea], phase: "whatif", whatIfIdea: idea, mood: "confused" };
@@ -91,7 +122,10 @@ export function transition(state: SessionState, intent: TurnIntent, transcript: 
   let erase: IdeaId | null = null;
   const noKnowledge = doesNotKnow(transcript);
   const unclear = intent === "audio" && !noKnowledge && (words(transcript).length < 3 || suggested?.audioQuality === "bad");
-  const rote = intent === "audio" && !unclear && (isTextbookRote(transcript) || suggested?.isRote);
+  // The model's rote flag only counts when the words really resemble a textbook line: in live tests it
+  // flagged a Hindi own-words explanation as rote right after a genuine recitation.
+  const rote = intent === "audio" && !unclear
+    && (isTextbookRote(transcript) || (suggested?.isRote === true && textbookOverlap(transcript) >= MODEL_ROTE_MIN_OVERLAP));
 
   if (intent === "finish") {
     erase = next.whatIf;
@@ -129,7 +163,7 @@ export function transition(state: SessionState, intent: TurnIntent, transcript: 
     const additions: IdeaUpdate[] = [];
     for (const update of suggested?.ideaUpdates ?? []) {
       const label = literalChildLabel(update.childLabel, transcript);
-      if (!label || ideas.some(({ id }) => id === update.id)) continue;
+      if (!label || !IDEA_CUES[update.id].test(label) || ideas.some(({ id }) => id === update.id)) continue;
       const awarded = { id: update.id, childLabel: label };
       ideas.push(awarded);
       additions.push(awarded);
@@ -156,8 +190,15 @@ export function transition(state: SessionState, intent: TurnIntent, transcript: 
       };
     } else {
       next.askedIdea = nextIdea(next);
-      // The provider's child-facing reply stays useful for key-word clarification and off-topic redirection.
-      response = suggested && suggested.phase === "probe" && !suggested.endCall ? suggested : PROBES[next.askedIdea];
+      const probe = PROBES[next.askedIdea];
+      if (additions.length) {
+        // Something was just drawn: praise it, then ask about the next idea still missing.
+        response = { ...probe, mood: "happy",
+          caption: `${PRAISE.caption} ${probe.caption}`, say: `${PRAISE.say} ${probe.say}`, english: `${PRAISE.english} ${probe.english}` };
+      } else {
+        // The model's reply stays useful for key-word clarification and off-topic redirection.
+        response = usableSuggestion(suggested, ideas) ? suggested : probe;
+      }
     }
     response = { ...response, ideaUpdates: additions, isRote: false };
   }

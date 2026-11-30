@@ -4,7 +4,7 @@ import { VoiceDetector } from "./capture";
 import { applyLiveTurn, emptyLiveEvents, liveScene } from "./liveScene";
 import { mockReply, mockTranscript } from "./mock";
 import { TEXTBOOK_LINES } from "./mithuPrompt";
-import { MAX_TURNS, NOISE, replySchema, type LiveTurn } from "./protocol";
+import { MAX_TURNS, NOISE, reply, replySchema, type LiveTurn } from "./protocol";
 import { validatedJson } from "./providers";
 import { isTextbookRote, literalChildLabel, overlap } from "./roteCheck";
 import { needsModel, newSession, transition } from "./session";
@@ -120,5 +120,59 @@ describe("mic turn encoding", () => {
     expect(durationOfWav(wav)).toBe(25);
     new DataView(wav).setUint32(24, 48_000, true);
     expect(durationOfWav(wav)).toBeNull();
+  });
+});
+
+describe("live model guards (from the real-provider test)", () => {
+  const ownWords = "मतलब सूरज पानी को गरम करता है। तो पानी vapor बनके ऊपर चला जाता है।";
+
+  it("ignores the model's rote flag when the words are not textbook-like", () => {
+    const afterRote = { ...newSession(), lastRote: true, turns: 2 };
+    const flagged = reply("Tumne book ki line boli na!", "तुमने book की line बोली ना!", "You said the book line!", { isRote: true });
+    const turn = transition(afterRote, "audio", ownWords, flagged);
+    expect(turn.response.isRote).toBe(false);
+    expect(turn.response.mood).not.toBe("mimic");
+    expect(turn.state.roteCount).toBe(0);
+  });
+
+  it("still trusts the model's rote flag for a partly recited textbook line", () => {
+    const words = TEXTBOOK_LINES[4].split(" ");
+    const partial = words.slice(0, Math.ceil(words.length * 0.45)).join(" ");
+    expect(isTextbookRote(partial)).toBe(false);
+    const turn = transition(newSession(), "audio", partial, reply("Hmm?", "हम्म?", "Hmm?", { isRote: true }));
+    expect(turn.response.isRote).toBe(true);
+  });
+
+  it("after drawing an idea, praises it and asks about the next missing idea, not the same one", () => {
+    const suggestion = reply("Wah! Yeh clouds kaise bante hain?", "वाह! ये clouds कैसे बनते हैं?", "How do clouds form?", {
+      ideaUpdates: [{ id: "clouds", childLabel: "clouds बनते हैं" }],
+    });
+    const turn = transition(newSession(), "audio", "ऊपर ठंडा होता है ना, तो vapor ठंडा होके छोटे drops बन जाता है और clouds बनते हैं।", suggestion);
+    expect(turn.response.ideaUpdates).toEqual([{ id: "clouds", childLabel: "clouds बनते हैं" }]);
+    expect(turn.response.caption).toMatch(/^Wah, ab samajh aaya! /);
+    expect(turn.response.caption).not.toMatch(/clouds/i);
+    expect(turn.state.askedIdea).toBe("sun");
+  });
+
+  it("never uses a model reply that mentions the book or asks about an idea already drawn", () => {
+    const unsafe = reply("Yeh toh textbook mein bhi hai!", "ये तो textbook में भी है!", "That's in the textbook too!");
+    const first = transition(newSession(), "audio", "पता है पानी गरम होता है", unsafe);
+    expect(first.response.caption).not.toMatch(/textbook/i);
+    const earned = { ...newSession(), ideas: [{ id: "clouds" as const, childLabel: "clouds बनते हैं" }] };
+    const repeat = reply("Ab batao clouds kaise bante hain?", "अब बताओ clouds कैसे बनते हैं?", "Now tell me how clouds form?");
+    const second = transition(earned, "audio", "हाँ, वो भी vapor है, steam।", repeat);
+    expect(second.response.caption).not.toMatch(/clouds/i);
+  });
+});
+
+describe("idea labels must match their idea", () => {
+  it("rejects a sun answer drawn as rain, but keeps real awards", () => {
+    const wrong = reply("Wah!", "वाह!", "Wow!", { ideaUpdates: [{ id: "rain", childLabel: "सूरज नहीं होगा" }] });
+    const transcript = "नहीं होगी। सूरज नहीं होगा तो पानी गरम नहीं होगा। vapor ही नहीं बनेगा।";
+    expect(transition(newSession(), "audio", transcript, wrong).response.ideaUpdates).toEqual([]);
+    const right = reply("Wah!", "वाह!", "Wow!", { ideaUpdates: [{ id: "sun", childLabel: "सूरज नहीं होगा" }] });
+    expect(transition(newSession(), "audio", transcript, right).response.ideaUpdates).toEqual([{ id: "sun", childLabel: "सूरज नहीं होगा" }]);
+    const clouds = reply("Wah!", "वाह!", "Wow!", { ideaUpdates: [{ id: "clouds", childLabel: "vapor ठंडा होके" }] });
+    expect(transition(newSession(), "audio", "तो vapor ठंडा होके छोटे drops बन जाता है", clouds).response.ideaUpdates).toHaveLength(1);
   });
 });

@@ -23,6 +23,11 @@ export function isTextbookRote(transcript: string): boolean {
   return TEXTBOOK_LINES.some((line) => overlap(transcript, line) >= 0.6);
 }
 
+/** How close the transcript comes to any textbook line (0..1). */
+export function textbookOverlap(transcript: string): number {
+  return Math.max(0, ...TEXTBOOK_LINES.map((line) => overlap(transcript, line)));
+}
+
 export function literalChildLabel(label: string, transcript: string): string | null {
   const phrase = words(label);
   if (phrase.length < 2 || phrase.length > 5 || label.length > 65) return null;

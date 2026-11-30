@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { IDEA_IDS } from "../scene";
 import { liveConfig, type LiveConfig } from "./config";
 import { mockReply, mockTranscript } from "./mock";
 import { MITHU_PROMPT } from "./mithuPrompt";
@@ -138,7 +139,8 @@ export async function handleTurn(request: Request) {
     const suggestion = needsModel(intent, transcript)
       ? config.mock ? mockReply(transcript) : await measured("llm", () => llm(config, MITHU_PROMPT, {
           transcript, earned: entry.state.ideas.map(({ id }) => id), currentIdea: entry.state.askedIdea,
-          activeWhatIf: entry.state.whatIf, askedWhatIf: entry.state.whatIfSeen, lastRote: entry.state.lastRote,
+          activeWhatIf: entry.state.whatIf, askedWhatIf: entry.state.whatIfSeen,
+          stillToCover: IDEA_IDS.filter((idea) => !entry.state.ideas.some(({ id }) => id === idea)),
         }, replySchema, signal))
       : undefined;
 
