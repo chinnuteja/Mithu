@@ -5,6 +5,7 @@ import Link from "next/link";
 import { demoCall } from "@/lib/content";
 import { parentNoteFor } from "@/lib/journey";
 import { markJourneySeen, useCallResult } from "@/lib/journeyStore";
+import type { LiveReport } from "@/lib/live/protocol";
 import { DRAW_TOTAL_MS, sceneAt } from "@/lib/scene";
 import { formatClock, buildTimeline } from "@/lib/timeline";
 import type { IdeaId } from "@/lib/types";
@@ -72,8 +73,14 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
   const [language, setLanguage] = useState<Language>("hi");
   const [english, setEnglish] = useState(false);
   const [enlarged, setEnlarged] = useState(false);
+  const [delivery, setDelivery] = useState<{ id: string; report: LiveReport | null } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const note = useMemo(() => parentNoteFor(result), [result]);
+  const fallback = useMemo(() => parentNoteFor(result), [result]);
+  const liveReport = delivery?.id === result.reportId ? delivery?.report : undefined;
+  const note = liveReport ?? fallback;
+  const waiting = Boolean(result.reportId && delivery?.id !== result.reportId);
+  const labels = result.live ? { sun: "", vapour: "", clouds: "", rain: "", ...result.labels } : LABELS;
+  const subject = result.live ? "Your" : "Meena's";
   const scene = useMemo(() => {
     const drawnSince = { ...FINAL_SCENE.drawnSince };
     for (const id of Object.keys(drawnSince) as IdeaId[]) {
@@ -88,10 +95,35 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
     } else if (result.explained.length < 4) {
       since.shabash = since.goldStarSun = since.chaiGlass = since.chaiSteam = null;
     }
-    return { since, drawnSince };
+    return { ...FINAL_SCENE, since, drawnSince };
   }, [result]);
 
   useEffect(() => { markJourneySeen(3); }, []);
+
+  const reportId = result.reportId;
+  useEffect(() => {
+    if (!reportId) return;
+    const stop = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const due = Date.now() + 17000;
+    async function check() {
+      try {
+        const response = await fetch("/api/turn", { headers: { Authorization: `Bearer ${reportId}` }, signal: stop.signal, cache: "no-store" });
+        if (response.status === 202 && Date.now() < due) {
+          timer = setTimeout(() => void check(), 850);
+          return;
+        }
+        if (response.ok && response.status !== 202) {
+          const data: { report: LiveReport } = await response.json();
+          if (!stop.signal.aborted) setDelivery({ id: reportId!, report: data.report });
+          return;
+        }
+      } catch { /* The local summary is still available. */ }
+      if (!stop.signal.aborted) setDelivery({ id: reportId!, report: null });
+    }
+    void check();
+    return () => { stop.abort(); clearTimeout(timer); };
+  }, [reportId]);
 
   function openNotebook() {
     dialog.current?.showModal();
@@ -99,7 +131,7 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
   }
 
   function diagram() {
-    return <ScaleBox w={470} h={520}><DiagramPage scene={scene} labels={LABELS} results={null} notes={[]} now={TIMELINE.total} /></ScaleBox>;
+    return <ScaleBox w={470} h={520}><DiagramPage scene={scene} labels={labels} results={null} notes={[]} now={TIMELINE.total} /></ScaleBox>;
   }
 
   return (
@@ -128,9 +160,9 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
               <div><h2 className="hand text-2xl font-bold leading-none text-ink">Mithu</h2><p className="ui leading-none text-[#625950]">To Papa</p></div>
             </header>
             <div className="parent-messages">
-              <button type="button" className="notebook-message" onClick={openNotebook} aria-label="Open Meena's notebook page">
+              <button type="button" className="notebook-message" onClick={openNotebook} aria-label={result.live ? "Open your notebook page" : "Open Meena's notebook page"}>
                 <span className="message-thumbnail" aria-hidden="true">{diagram()}</span>
-                <span className="hand text-left text-[19px] font-bold leading-snug text-ink">Meena&apos;s notebook <span className="block text-[14px] text-redpen">Open page ↗</span></span>
+                <span className="hand text-left text-[19px] font-bold leading-snug text-ink">{subject} notebook <span className="block text-[14px] text-redpen">Open page ↗</span></span>
               </button>
 
               <div className="language-tabs" role="group" aria-label="Voice note language">
@@ -138,7 +170,13 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
                 <button type="button" aria-pressed={language === "kn"} lang="kn" className="kannada" onClick={() => setLanguage("kn")}>ಕನ್ನಡ</button>
               <button type="button" aria-disabled="true" className="future-tab" title="Tamil, Telugu, Bengali, Marathi... (live mode)">+ 9 more</button>
               </div>
-              <VoiceNote key={language} lang={language} src={note.recorded ? audio[language] : undefined} transcript={language === "hi" ? note.hindi : note.kannada} />
+              {waiting ? <p role="status" className="chit hand py-4 text-center text-lg text-ink">Mithu is writing to Papa…</p> : (
+                <VoiceNote key={`${language}-${reportId ?? "demo"}`} lang={language}
+                  src={liveReport
+                    ? (language === "hi" ? liveReport.hiAudio : liveReport.knAudio) && `data:audio/mpeg;base64,${language === "hi" ? liveReport.hiAudio : liveReport.knAudio}`
+                    : fallback.recorded ? audio[language] : undefined}
+                  transcript={language === "hi" ? note.hindi : note.kannada} />
+              )}
               <button type="button" className="translation-tab" aria-pressed={english} onClick={() => setEnglish(!english)}>English translation</button>
               {english && <p className="english-note ui">{note.english}</p>}
             </div>
@@ -152,7 +190,7 @@ export function ParentDesk({ audio }: { audio: { hi?: string; kn?: string } }) {
         </aside>
       </div>
 
-      <dialog ref={dialog} className="notebook-dialog" onClose={() => setEnlarged(false)} aria-label="Meena's full notebook page">
+      <dialog ref={dialog} className="notebook-dialog" onClose={() => setEnlarged(false)} aria-label={result.live ? "Your full notebook page" : "Meena's full notebook page"}>
         <form method="dialog" className="flex justify-end pb-2"><button className="follow-chit hand">Close page ×</button></form>
         {enlarged && diagram()}
       </dialog>

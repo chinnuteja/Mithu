@@ -2,8 +2,6 @@
 
 import type { CSSProperties } from "react";
 import { inkOpacity, progress, RIP_MS, stripState, type SceneState } from "@/lib/scene";
-import { ROTE_QUESTION, stripIsGone } from "@/lib/rote";
-import type { Frame, JudgeNoteEntry, Timeline } from "@/lib/timeline";
 import { FaceDoodle, Stamp, Tape, type FaceKind } from "./Doodles";
 import { MarginNotes } from "./MarginNotes";
 import { MithuDoodle, type DoodleMood } from "./MithuDoodle";
@@ -15,12 +13,6 @@ export const FACES: { kind: FaceKind; label: string }[] = [
 ];
 
 const QUESTION = { hinglish: "Tumne mujhe kitna achha sikhaya?", english: "How well did you teach me?" };
-
-/** The textbook line the child recited: the turn just before Mithu parrots it. */
-function roteLine(tl: Timeline): string {
-  const i = tl.turns.findIndex((t) => t.effect === "mimic");
-  return i > 0 ? tl.turns[i - 1].hinglish : "";
-}
 
 function bubbleSize(chars: number): number {
   if (chars < 70) return 23;
@@ -163,11 +155,7 @@ function VoiceScribble({ noisy }: { noisy: boolean }) {
 }
 
 interface Props {
-  frame: Frame;
-  timeline: Timeline;
   scene: SceneState;
-  notes: JudgeNoteEntry[];
-  opening: string;
   /** Mithu draws himself onto the page (first moments of the call). */
   drawing: boolean;
   /** After the call: the self-rating. */
@@ -177,14 +165,10 @@ interface Props {
   className?: string;
 }
 
-export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rating, shake, style, className }: Props) {
-  const { turn } = frame;
-  const childSpeaking = frame.speaking && turn.speaker === "child";
-  const noisy = childSpeaking && turn.effect === "noisy";
-  const mimic = turn.effect === "mimic";
-  const showQuestion = stripIsGone(scene);
-  const callMood: DoodleMood = mimic ? (showQuestion ? "confused" : "mimic") : noisy ? "ears" : frame.mood;
-  const mood: DoodleMood = rating ? (rating.chosen ? "happy" : "listening") : callMood;
+export function MithuPage({ scene, drawing, rating, shake, style, className }: Props) {
+  const { bubble, childSpeaking, noisy } = scene;
+  const showQuestion = stripState(scene) === "gone";
+  const mood: DoodleMood = rating ? (rating.chosen ? "happy" : "listening") : scene.mood;
 
   return (
     <div className={`nb-page ${shake ? "page-shake" : ""} ${className ?? ""}`} style={style} aria-label="Notebook page: Mithu">
@@ -193,22 +177,16 @@ export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rat
         <span>Page No.</span>
       </div>
 
-      {!rating && turn.speaker === "mithu" && (
-        <Bubble
-          key={turn.id}
-          text={mimic ? (showQuestion ? ROTE_QUESTION : "SQUAWK!") : turn.hinglish}
-          reveal={!mimic && frame.speaking ? frame.turnProgress : 1}
-        />
-      )}
+      {!rating && bubble && <Bubble key={bubble.id} text={bubble.text} reveal={bubble.reveal} />}
       {rating && <Bubble text={QUESTION.hinglish} reveal={1} sub={QUESTION.english} />}
 
-      {!rating && <RoteStrip scene={scene} text={roteLine(timeline)} />}
+      {!rating && <RoteStrip scene={scene} text={scene.roteText} />}
 
       <MithuDoodle
         mood={mood}
-        talking={!rating && frame.mithuTalking}
+        talking={!rating && scene.mithuTalking}
         drawing={drawing}
-        showQuestionMarks={!mimic || showQuestion}
+        showQuestionMarks={showQuestion || scene.since.roteStrip === null}
         className={rating ? "left-[176px] top-[268px] h-[248px] w-[216px]" : "left-[150px] top-[190px] h-[323px] w-[280px]"}
       />
 
@@ -243,7 +221,7 @@ export function MithuPage({ frame, timeline, scene, notes, opening, drawing, rat
         </div>
       )}
 
-      <MarginNotes page="left" notes={notes} now={frame.time} opening={opening} stripGone={showQuestion} />
+      <MarginNotes page="left" notes={scene.notes} now={scene.time} opening={scene.openingNote} stripGone={showQuestion} />
       <div className="nb-spine-shadow-left" aria-hidden />
     </div>
   );

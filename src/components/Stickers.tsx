@@ -52,14 +52,13 @@ export function SoundSticker() {
   );
 }
 
-/** Disabled on purpose: the live voice pipeline lands in a later build. */
-export function LiveVoiceSticker({ keysPresent }: { keysPresent: boolean }) {
+export function LiveVoiceSticker() {
   return (
     <button
       type="button"
       disabled
       aria-disabled
-      title={keysPresent ? "Keys found. Live voice is wired up in a later build." : "Add SARVAM_API_KEY, LLM_PROVIDER and LLM_API_KEY to .env (see .env.example)"}
+      title="Add SARVAM_API_KEY and LLM_API_KEY to .env (see .env.example)"
       className="cursor-not-allowed"
     >
       <Sticker tilt={-1.5}>
@@ -70,7 +69,7 @@ export function LiveVoiceSticker({ keysPresent }: { keysPresent: boolean }) {
               <path d="M5 11 a 7 7 0 0 0 14 0 M12 18 v 3" />
             </g>
           </svg>
-          <span className="hand text-[16px] text-[#6a6a6a]">{keysPresent ? "Live voice: keys found, coming next" : "Live voice: add keys to enable"}</span>
+          <span className="hand text-[16px] text-[#6a6a6a]">Live voice: add keys to enable</span>
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
             <g fill="none" stroke="#6a6a6a" strokeWidth={2.2} strokeLinecap="round">
               <rect x="5" y="11" width="14" height="10" rx="2" />

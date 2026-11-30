@@ -116,8 +116,8 @@ interface Props {
   scene: SceneState;
   labels: Record<IdeaId, string>;
   /** After the self-rating: which ideas were explained. */
-  results: IdeaId[] | null;
-  notes: JudgeNoteEntry[];
+  results: readonly IdeaId[] | null;
+  notes: readonly JudgeNoteEntry[];
   now: number;
   shake?: boolean;
   style?: CSSProperties;
@@ -132,6 +132,9 @@ export function DiagramPage({ scene, labels, results, notes, now, shake, style, 
   const steamP = progress(scene.since.chaiSteam, 1100);
   const shabashP = progress(scene.since.shabash, 220);
   const starP = progress(scene.since.goldStarSun, 260);
+  const otherQuestion = scene.whatIf?.idea === "clouds" || scene.whatIf?.idea === "rain" || scene.whatIf?.idea === "vapour" ? scene.whatIf : null;
+  const otherErase = otherQuestion?.erasingSince;
+  const otherOpacity = !otherQuestion ? 0 : otherErase == null ? 1 : Math.max(0, 1 - otherErase / ERASE_MS);
 
   return (
     <div className={`nb-page ${shake ? "page-shake" : ""} ${className ?? ""}`} style={style} aria-label="Notebook page: water cycle diagram">
@@ -244,6 +247,22 @@ export function DiagramPage({ scene, labels, results, notes, now, shake, style, 
           </g>
         )}
         {cover === "erasing" && <Eraser p={eraseP} />}
+        {otherQuestion && otherOpacity > 0 && (
+          <g opacity={otherOpacity} filter="url(#graphite)" data-what-if={otherQuestion.idea}>
+            {otherQuestion.idea === "clouds" && (
+              <path d="M244 121h38l-5 48h-28z M249 151q12-7 28 0 M237 138q-7 8 0 13q7-5 0-13Z M285 153q-8 7 0 13q7-5 0-13Z" fill="none" stroke="#555" strokeWidth="2.8" />
+            )}
+            {otherQuestion.idea === "rain" && (
+              <path d="M349 188q47-10 86 0l-6 105q-48 10-84 0z M353 204l66 69m4-74-64 71" fill="none" stroke="#555" strokeWidth="3" strokeLinecap="round" strokeDasharray="3 4" />
+            )}
+            {otherQuestion.idea === "vapour" && otherErase != null && <path d={CHAI_GLASS + " " + STEAM} fill="none" stroke="#555" strokeWidth="2.8" />}
+          </g>
+        )}
+        {otherQuestion && otherErase != null && otherOpacity > 0 && (
+          <g transform={otherQuestion.idea === "vapour" ? "translate(270 245)" : otherQuestion.idea === "rain" ? "translate(230 50)" : "translate(130 -37)"}>
+            <Eraser p={1 - otherOpacity} />
+          </g>
+        )}
 
         {/* The child's own words, written letter by letter */}
         {(Object.keys(ART) as IdeaId[]).map((id) => {

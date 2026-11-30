@@ -1,13 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { chapter, demoCall } from "@/lib/content";
 import { resultFromCall } from "@/lib/journey";
 import { markJourneySeen, saveCallResult } from "@/lib/journeyStore";
 import { focusPage, sceneAt, type SceneState } from "@/lib/scene";
 import { playConnect, playHangUp, playPageFlip, playPencilScratch, startRingtone, stopRingtone, unlockAudio } from "@/lib/sounds";
-import { summarize } from "@/lib/timeline";
+import { summarize, type CallSummary } from "@/lib/timeline";
 import type { IdeaId } from "@/lib/types";
 import { useCallSounds } from "@/lib/useCallSounds";
 import { useCallTimeline, type CallController } from "@/lib/useCallTimeline";
@@ -32,8 +34,6 @@ const CALL_STARTS_MS = 1700;
 const MITHU_DRAWN_MS = 2700;
 const RESULTS_DELAY_MS = 750;
 
-const LABELS = Object.fromEntries(demoCall.ideas.map((i) => [i.id, i.childLabel])) as Record<IdeaId, string>;
-
 // ---------- layout switch (decided before first paint by the script in layout.tsx) ----------
 type LayoutKind = "desk" | "mobile" | "both";
 function subscribeLayout(cb: () => void) {
@@ -43,9 +43,13 @@ function subscribeLayout(cb: () => void) {
 const getLayout = (): LayoutKind => (document.documentElement.dataset.layout === "mobile" ? "mobile" : "desk");
 
 // ---------- shared state for both layouts ----------
-interface Ctx {
+export interface DeskContext {
   phase: Phase;
-  call: CallController;
+  call?: CallController;
+  ended: boolean;
+  summary: CallSummary | null;
+  hungUp: boolean;
+  earned: readonly IdeaId[];
   scene: SceneState;
   book: BookState;
   drawing: boolean;
@@ -61,7 +65,11 @@ interface Ctx {
   skip: () => void;
   liveVoiceKeys: boolean;
   durationLabel: string;
+  liveControls?: ReactNode;
+  overlay?: ReactNode;
+  onReplay: () => void;
 }
+type Ctx = DeskContext;
 
 export function MithuDemo({ liveVoiceKeys, audioTurnIds }: { liveVoiceKeys: boolean; audioTurnIds: string[] }) {
   const [phase, setPhase] = useState<Phase>("ringing");
@@ -77,9 +85,8 @@ export function MithuDemo({ liveVoiceKeys, audioTurnIds }: { liveVoiceKeys: bool
   const call = useCallTimeline(playableCall);
   const { ended, toggle, restart, play, seekToTurn } = call;
   const callHangUp = call.hangUp;
-  const scene = useMemo(() => sceneAt(call.timeline, call.elapsed), [call.timeline, call.elapsed]);
+  const scene = useMemo(() => sceneAt(call.timeline, call.elapsed, call.frame), [call.timeline, call.elapsed, call.frame]);
   const inCall = phase === "call";
-  const layout = useSyncExternalStore(subscribeLayout, getLayout, () => "both" as LayoutKind);
 
   // A fresh call (restart / seek back) forgets the previous self-rating.
   if (!ended && (rating || showResults)) {
@@ -192,7 +199,11 @@ export function MithuDemo({ liveVoiceKeys, audioTurnIds }: { liveVoiceKeys: bool
   const ctx: Ctx = {
     phase,
     call,
-    scene,
+    scene: { ...scene, phase: call.ended ? "ended" : phase },
+    ended: inCall && call.ended,
+    summary: inCall && call.ended ? summarize(call.timeline, call.frame, chapter.ideas.length) : null,
+    hungUp: call.hungUp,
+    earned: call.frame.earned,
     book,
     drawing,
     captionsOn,
@@ -207,42 +218,47 @@ export function MithuDemo({ liveVoiceKeys, audioTurnIds }: { liveVoiceKeys: bool
     skip,
     liveVoiceKeys,
     durationLabel: `${Math.round(call.timeline.total / 10000) * 10} sec`,
+    onReplay: restart,
   };
 
+  return <SharedDesk ctx={ctx} />;
+}
+
+export function SharedDesk({ ctx }: { ctx: DeskContext }) {
+  const layout = useSyncExternalStore(subscribeLayout, getLayout, () => "both" as LayoutKind);
   return (
     <MotionConfig reducedMotion="user">
       <DoodleDefs />
-      {layout !== "mobile" && <DeskLayout ctx={ctx} />}
-      {layout !== "desk" && <MobileLayout ctx={ctx} />}
-      <ChitToast message={phase === "declined" ? "Mithu will call back!" : null} />
+      <div inert={ctx.overlay ? true : undefined}>
+        {layout !== "mobile" && <DeskLayout ctx={ctx} />}
+        {layout !== "desk" && <MobileLayout ctx={ctx} />}
+      </div>
+      <ChitToast message={ctx.phase === "declined" ? "Mithu will call back!" : null} />
+      {ctx.overlay}
     </MotionConfig>
   );
 }
 
 // ---------- pieces shared by both layouts ----------
 function Pages({ ctx, only }: { ctx: Ctx; only: "left" | "right" }) {
-  const { call, scene } = ctx;
-  const ended = call.ended && ctx.phase === "call";
+  const { ended, scene } = ctx;
   const shake = scene.since.roteStamp !== null && scene.since.roteStamp < 320;
   if (only === "left") {
     return (
     <MithuPage
-      frame={call.frame}
-      timeline={call.timeline}
       scene={scene}
-      notes={call.frame.notes}
-      opening={demoCall.openingNote}
       drawing={ctx.drawing}
       shake={shake}
       rating={ended ? { chosen: ctx.rating, onRate: ctx.rate, allEarned: ctx.allEarned } : null}
     />
     );
   }
-  return <DiagramPage scene={scene} labels={LABELS} results={ctx.showResults ? call.frame.earned : null} notes={call.frame.notes} now={call.frame.time} />;
+  return <DiagramPage scene={scene} labels={scene.labels} results={ctx.showResults ? ctx.earned : null} notes={scene.notes} now={scene.time} />;
 }
 
 function controls(ctx: Ctx, compact = false) {
   const { call } = ctx;
+  if (!call) return ctx.liveControls;
   return (
     <RulerControls
       timeline={call.timeline}
@@ -261,16 +277,14 @@ function controls(ctx: Ctx, compact = false) {
 }
 
 function captions(ctx: Ctx, compact = false) {
-  const { call } = ctx;
-  const ended = call.ended && ctx.phase === "call";
   const ratingLabel = ctx.rating ? (FACES.find((f) => f.kind === ctx.rating)?.label ?? null) : null;
   return (
     <CaptionChit
-      frame={call.frame}
+      live={!ctx.call}
       scene={ctx.scene}
       enabled={ctx.captionsOn}
       onToggle={() => ctx.setCaptionsOn((v) => !v)}
-      ended={ended ? { summary: summarize(call.timeline, call.frame, chapter.ideas.length), hungUp: call.hungUp, rating: ratingLabel, onReplay: call.restart } : null}
+      ended={ctx.summary ? { summary: ctx.summary, hungUp: ctx.hungUp, rating: ratingLabel, onReplay: ctx.onReplay } : null}
       compact={compact}
     />
   );
@@ -285,6 +299,16 @@ function VoiceDisclosure() {
   );
 }
 
+function LiveEntry() {
+  return (
+    <Link href="/?mode=live" className="hand sticky-note drop relative inline-flex items-center gap-2 px-3 py-2 text-ink hover:text-redpen">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="7" y="2" width="6" height="12" rx="3" /><path d="M4 10v2a6 6 0 0 0 12 0v-2m-6 8v4m-3 0h6" /></svg>
+      Try it yourself: teach Mithu live
+      <Tape style={{ left: "34%", top: -6, width: 45, height: 12, transform: "rotate(-6deg)" }} />
+    </Link>
+  );
+}
+
 // ---------- Desk layout (≥ 768 px): a 1440×800 stage scaled to the window ----------
 /** Desk objects move out of the way when homework starts. */
 const OBJECTS = {
@@ -295,9 +319,8 @@ const OBJECTS = {
 };
 
 function DeskLayout({ ctx }: { ctx: Ctx }) {
-  const { phase, call } = ctx;
+  const { phase, ended, scene } = ctx;
   const ringing = phase === "ringing" || phase === "declined";
-  const ended = call.ended && phase === "call";
   const key = ringing ? "ringing" : "call";
   const objectTransition = { duration: 0.7, ease: [0.3, 0.7, 0.3, 1] as const };
 
@@ -323,12 +346,12 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
           <LogoSticker />
         </div>
         <div className="absolute left-[640px] top-[16px] z-30">
-          <LiveVoiceSticker keysPresent={ctx.liveVoiceKeys} />
+          {ctx.call && (ctx.liveVoiceKeys ? ringing && <LiveEntry /> : <LiveVoiceSticker />)}
         </div>
         <div className="absolute left-[1040px] top-[14px] z-30">
           <SoundSticker />
         </div>
-        {!ringing && <div className="absolute left-[340px] top-[20px] z-30 -rotate-2"><VoiceDisclosure /></div>}
+        {!ringing && ctx.call && <div className="absolute left-[340px] top-[20px] z-30 -rotate-2"><VoiceDisclosure /></div>}
 
         {/* The pitch, only while ringing */}
         <AnimatePresence>
@@ -386,7 +409,7 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
               animate={{ opacity: 1, scale: 1, rotate: 4 }}
               transition={{ delay: 0.35, duration: 0.4 }}
             >
-              <PhoneWidget time={call.frame.time} ended={ended} onHangUp={ctx.hangUp} />
+              <PhoneWidget time={scene.time} ended={ended} onHangUp={ctx.hangUp} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -404,9 +427,8 @@ function DeskLayout({ ctx }: { ctx: Ctx }) {
 
 // ---------- Single-page layout (< 768 px): the notebook page flips between Mithu and the diagram ----------
 function MobileLayout({ ctx }: { ctx: Ctx }) {
-  const { phase, call, scene } = ctx;
+  const { phase, ended, scene } = ctx;
   const ringing = phase === "ringing" || phase === "declined";
-  const ended = call.ended && phase === "call";
   const page: "mithu" | "diagram" = ended ? (ctx.showResults ? "diagram" : "mithu") : phase === "call" ? focusPage(scene) : "mithu";
 
   if (ringing) {
@@ -424,6 +446,7 @@ function MobileLayout({ ctx }: { ctx: Ctx }) {
           </ScaleBox>
         </div>
         <JourneyChits compact />
+        {ctx.liveVoiceKeys && <div className="mx-auto mt-2"><LiveEntry /></div>}
       </div>
     );
   }
@@ -431,9 +454,9 @@ function MobileLayout({ ctx }: { ctx: Ctx }) {
   return (
     <div className="only-mobile min-h-svh px-3 pb-[290px] pt-3">
       <div className="sticky top-2 z-30">
-        <PhoneWidget slim time={call.frame.time} ended={ended} onHangUp={ctx.hangUp} />
+        <PhoneWidget slim time={scene.time} ended={ended} onHangUp={ctx.hangUp} />
       </div>
-      <div className="mx-auto mt-3 w-fit -rotate-2"><VoiceDisclosure /></div>
+      {ctx.call && <div className="mx-auto mt-3 w-fit -rotate-2"><VoiceDisclosure /></div>}
       <div className="relative mt-4" style={{ perspective: 1600 }}>
         <ScaleBox w={470} h={520} className="drop">
           <AnimatePresence initial={false} mode="popLayout">

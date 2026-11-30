@@ -22,7 +22,7 @@ function RegisterRows({ rows, label }: { rows: readonly Student[]; label: string
       </tr></thead>
       <tbody>
         {rows.map((student) => (
-          <tr key={student.roll} className={student.name === "Meena" ? "meena-row" : undefined}>
+          <tr key={student.roll} className={student.name === "Meena" || student.name === "You (live)" ? "meena-row" : undefined}>
             <td>{String(student.roll).padStart(2, "0")}</td>
             <th scope="row">{student.name}</th>
             <td><span aria-label={student.ideas ? "Participated" : "No call"}>{student.ideas ? "✓" : "—"}</span></td>
@@ -130,7 +130,7 @@ export function TeacherDesk() {
                 <p className="ui text-[15px] leading-snug" lang={english ? "en" : "hi"}>{english ? tip.en : tip.hi}</p>
               </div>
             </div>
-            <RegisterRows rows={register.slice(15)} label="Class 4-B, roll numbers 16 to 30" />
+            <RegisterRows rows={register.slice(15)} label={`Class 4-B, roll numbers 16 to ${register.length}`} />
           </section>
         </div>
 

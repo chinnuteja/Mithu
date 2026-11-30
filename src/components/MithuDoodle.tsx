@@ -3,7 +3,7 @@
 import { memo, type ReactNode } from "react";
 import type { MithuMood } from "@/lib/timeline";
 
-export type DoodleMood = MithuMood | "ears";
+export type DoodleMood = MithuMood | "ears" | "thinking";
 
 const INK = "#1B3FA0";
 
@@ -89,6 +89,13 @@ function Eye({ mood }: { mood: DoodleMood }) {
 function Overlay({ mood }: { mood: DoodleMood }): ReactNode {
   const pencil = { fill: "none", stroke: "#5a5a5a", strokeWidth: 2.4, strokeLinecap: "round" as const };
   switch (mood) {
+    case "thinking":
+      return (
+        <g className="m-pop" transform="rotate(-32 137 81)" aria-hidden>
+          <path d="M132 26h8v73l-4 13-4-13Z" fill="#f4c430" stroke="#1B3FA0" strokeWidth="2" />
+          <path d="M136 34v58m-19-21-8-5m9 14-10 1" fill="none" stroke="#1B3FA0" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      );
     case "listening":
       return (
         <g>

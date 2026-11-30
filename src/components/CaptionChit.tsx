@@ -1,9 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { formatClock, type CallSummary, type Frame } from "@/lib/timeline";
+import { formatClock, type CallSummary } from "@/lib/timeline";
 import type { SceneState } from "@/lib/scene";
-import { ROTE_QUESTION, ROTE_TRANSLATION, stripIsGone } from "@/lib/rote";
 import { Tape } from "./Doodles";
 
 /** Auto-fit: the chit has a fixed height, so long lines get a smaller hand. */
@@ -16,8 +15,8 @@ function captionSize(chars: number, compact: boolean): number {
 }
 
 interface Props {
-  frame: Frame;
   scene: SceneState;
+  live?: boolean;
   enabled: boolean;
   onToggle: () => void;
   /** Once the call is over, the chit shows the summary instead. */
@@ -25,17 +24,10 @@ interface Props {
   compact?: boolean;
 }
 
-export function CaptionChit({ frame, scene, enabled, onToggle, ended, compact = false }: Props) {
-  const { turn } = frame;
-  const isMithu = turn.speaker === "mithu";
-  const unclear = turn.effect === "noisy";
-  const recited = turn.sceneEffects?.some(({ type }) => type === "roteStrip");
-  const mimic = turn.effect === "mimic";
-  const asksWhy = mimic && stripIsGone(scene);
-  const line = recited ? "Meena reads a line from her textbook." : mimic ? (asksWhy ? ROTE_QUESTION : "Mithu parrots the textbook line.") : turn.hinglish;
-  const translation = asksWhy ? ROTE_TRANSLATION : recited || mimic ? line : turn.english;
+export function CaptionChit({ scene, live = false, enabled, onToggle, ended, compact = false }: Props) {
+  const { id, speaker, text: line, english: translation, shown: spoken, noisy: unclear } = scene.caption;
+  const isMithu = speaker === "mithu";
   const words = line.split(/\s+/);
-  const spoken = !recited && !mimic && frame.speaking ? Math.floor(frame.turnProgress * words.length) + 1 : words.length;
 
   return (
     <section className="drop relative" aria-label="Captions">
@@ -58,24 +50,24 @@ export function CaptionChit({ frame, scene, enabled, onToggle, ended, compact = 
         {ended ? (
           <div className="flex h-full flex-col">
             <p className="ui text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8a7a5a]">
-              {ended.hungUp ? "Call ended early" : "Call complete"} · {formatClock(frame.time)}
+              {ended.hungUp ? "Call ended early" : "Call complete"} · {formatClock(scene.time)}
             </p>
             <p className={`hand mt-1 font-bold leading-tight text-redpen ${compact ? "text-[19px]" : "text-[25px]"}`}>
               {ended.summary.explained}/{ended.summary.totalIdeas} ideas in own words · {ended.summary.roteCaught} rote caught ·{" "}
               {ended.summary.noisyHandled} noisy moment handled fairly
             </p>
             <p className={`ui mt-1 text-[#5b6170] ${compact ? "text-[13px]" : "text-[15px]"}`}>
-              {ended.rating ? `Meena's self-rating: “${ended.rating}”. No scores, no ranking.` : "First, Meena rates the teaching. Tap a face on Mithu's page."}
+              {ended.rating ? `${live ? "Your" : "Meena's"} self-rating: “${ended.rating}”. No scores, no ranking.` : live ? "How did you do? Tap a face on Mithu's page." : "First, Meena rates the teaching. Tap a face on Mithu's page."}
             </p>
             <button type="button" onClick={ended.onReplay} className="hand mt-auto w-fit border-b-2 border-dashed border-ink text-[19px] font-bold text-ink hover:text-redpen">
-              Watch the call again
+              {live ? "Try another live call" : "Watch the call again"}
             </button>
           </div>
         ) : (
           <div className="relative h-full" aria-live="polite">
             <AnimatePresence initial={false}>
               <motion.div
-                key={enabled ? `${turn.id}-${asksWhy}` : "off"}
+                key={enabled ? id : "off"}
                 className="absolute inset-0 flex flex-col"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -84,12 +76,15 @@ export function CaptionChit({ frame, scene, enabled, onToggle, ended, compact = 
               >
                 {enabled ? (
                   <>
-                    <p className={`hand font-bold ${isMithu ? "text-[#2e8b4b]" : "text-redpen"} ${compact ? "text-[15px]" : "text-[18px]"}`}>
-                      {isMithu ? "Mithu:" : "Meena (child):"}
+                    {live && scene.recentTranscript && isMithu && (
+                      <p className="ui line-clamp-2 shrink-0 text-sm leading-tight text-[#65564d]" title={scene.recentTranscript}><strong>You:</strong> {scene.recentTranscript}</p>
+                    )}
+                    <p className={`hand font-bold ${isMithu ? "text-[#2e8b4b]" : "text-redpen"} ${compact || live ? "text-[15px]" : "text-[18px]"}`}>
+                      {isMithu ? "Mithu:" : live ? "You:" : "Meena (child):"}
                     </p>
                     <p
                       className={`hand leading-[1.12] ${unclear ? "italic text-[#8a8a8a]" : "text-ink"}`}
-                      style={{ fontSize: captionSize(line.length, compact) }}
+                      style={{ fontSize: captionSize(line.length, compact || live), overflowY: live ? "auto" : undefined }}
                     >
                       {words.map((w, i) => (
                         <span key={i} style={{ opacity: i < spoken ? 1 : 0.28, transition: "opacity .15s" }}>

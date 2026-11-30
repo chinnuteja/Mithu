@@ -14,7 +14,10 @@ export const REGISTER_IDEAS = [
 export type IdeaMark = "own" | "later" | "hear";
 const ILLUSTRATIONS = ["goldStarSun", "chaiGlass", "chaiSteam", "shabash"] as const;
 type Illustrations = Record<(typeof ILLUSTRATIONS)[number], boolean>;
-export type CallResult = { explained: IdeaId[]; unheard: IdeaId[]; rote: boolean; illustrations?: Illustrations };
+export type CallResult = {
+  explained: IdeaId[]; unheard: IdeaId[]; rote: boolean; illustrations?: Illustrations;
+  live?: boolean; reportId?: string; labels?: Partial<Record<IdeaId, string>>;
+};
 export type Student = {
   roll: number;
   name: string;
@@ -38,7 +41,7 @@ export function parseCallResult(raw: string): CallResult {
   try {
     const stored: Partial<CallResult> | null = JSON.parse(raw);
     if (!stored || !Array.isArray(stored.explained) || !Array.isArray(stored.unheard) || typeof stored.rote !== "boolean") return DEFAULT_RESULT;
-    const { explained, unheard, rote, illustrations } = stored;
+    const { explained, unheard, rote, illustrations, live, reportId, labels } = stored;
     return {
       explained: REGISTER_IDEAS.map(({ id }) => id).filter((id) => explained.includes(id)),
       unheard: REGISTER_IDEAS.map(({ id }) => id).filter((id) => unheard.includes(id) && !explained.includes(id)),
@@ -46,6 +49,12 @@ export function parseCallResult(raw: string): CallResult {
       illustrations: illustrations
         ? Object.fromEntries(ILLUSTRATIONS.map((id) => [id, illustrations[id] === true])) as Illustrations
         : undefined,
+      ...(live === true ? {
+        live: true,
+        reportId: typeof reportId === "string" && /^[0-9a-f-]{36}$/i.test(reportId) ? reportId : undefined,
+        labels: Object.fromEntries(REGISTER_IDEAS.flatMap(({ id }) =>
+          explained.includes(id) && typeof labels?.[id] === "string" ? [[id, labels[id].slice(0, 65)]] : [])),
+      } : {}),
     };
   } catch {
     return DEFAULT_RESULT;
@@ -53,9 +62,11 @@ export function parseCallResult(raw: string): CallResult {
 }
 
 export function registerFor(result: CallResult): Student[] {
+  const ideas = REGISTER_IDEAS.map<IdeaMark>(({ id }) => result.explained.includes(id) ? "own" : result.unheard.includes(id) ? "hear" : "later");
+  if (result.live) return [...STUDENTS, { roll: STUDENTS.length + 1, name: "You (live)", ideas }];
   return STUDENTS.map((student) => student.name === "Meena" ? {
     ...student,
-    ideas: REGISTER_IDEAS.map(({ id }) => result.explained.includes(id) ? "own" : result.unheard.includes(id) ? "hear" : "later"),
+    ideas,
   } : student);
 }
 
@@ -95,7 +106,7 @@ export function checkIns(register: readonly Student[]) {
 }
 
 export function parentNoteFor(result: CallResult) {
-  if (result.explained.length === REGISTER_IDEAS.length && result.rote) {
+  if (!result.live && result.explained.length === REGISTER_IDEAS.length && result.rote) {
     return { hindi: report.hindi, kannada: report.kannada, english: report.english, recorded: true };
   }
 
@@ -111,9 +122,9 @@ export function parentNoteFor(result: CallResult) {
   const noiseEn = result.unheard.length ? " Part of the call was hard to hear." : "";
 
   return {
-    hindi: `नमस्ते! आज मैंने मीना से water cycle पर बात की। ${ideasHi}${roteHi}${noiseHi} आज खाने पर उससे पूछिए: चाय की भाप और बादल में क्या रिश्ता है?`,
-    kannada: `ನಮಸ್ಕಾರ! ಇಂದು ನಾನು ಮೀನಾಳ ಜೊತೆ ಜಲಚಕ್ರದ ಬಗ್ಗೆ ಮಾತನಾಡಿದೆ. ${ideasKn}${roteKn}${noiseKn} ಇಂದು ಊಟದ ಸಮಯದಲ್ಲಿ ಅವಳನ್ನು ಕೇಳಿ: ಚಹಾದ ಹಬೆಗೂ ಮೋಡಕ್ಕೂ ಏನು ಸಂಬಂಧ?`,
-    english: `Hello! Meena and I talked about the water cycle today. ${ideasEn}${roteEn}${noiseEn} At dinner, ask her: what do steam from chai and clouds have in common?`,
+    hindi: `नमस्ते! आज मैंने ${result.live ? "आपके बच्चे" : "मीना"} से water cycle पर बात की। ${ideasHi}${roteHi}${noiseHi} आज खाने पर उससे पूछिए: चाय की भाप और बादल में क्या रिश्ता है?`,
+    kannada: `ನಮಸ್ಕಾರ! ಇಂದು ನಾನು ${result.live ? "ನಿಮ್ಮ ಮಗುವಿನ" : "ಮೀನಾಳ"} ಜೊತೆ ಜಲಚಕ್ರದ ಬಗ್ಗೆ ಮಾತನಾಡಿದೆ. ${ideasKn}${roteKn}${noiseKn} ಇಂದು ಊಟದ ಸಮಯದಲ್ಲಿ ಅವಳನ್ನು ಕೇಳಿ: ಚಹಾದ ಹಬೆಗೂ ಮೋಡಕ್ಕೂ ಏನು ಸಂಬಂಧ?`,
+    english: `Hello! ${result.live ? "Your child" : "Meena"} and I talked about the water cycle today. ${ideasEn}${roteEn}${noiseEn} At dinner, ask ${result.live ? "them" : "her"}: what do steam from chai and clouds have in common?`,
     recorded: false,
   };
 }

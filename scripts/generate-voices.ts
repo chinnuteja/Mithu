@@ -194,8 +194,8 @@ async function main() {
   if (!apiKey) throw new Error("Set SARVAM_API_KEY before running npm run voices.");
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const names = new Set([...call.turns.map(({ id }) => id), "hindi", "kannada"]);
-  if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, hindi, or kannada.");
+  const names = new Set([...call.turns.map(({ id }) => id), "hindi", "kannada", "busy"]);
+  if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, hindi, kannada, or busy.");
   const workspace = await mkdtemp(join(tmpdir(), "mithu-voices-"));
   const files: string[] = [];
   try {
@@ -228,6 +228,16 @@ async function main() {
       report[language === "hindi" ? "hindiAudio" : "kannadaAudio"] = `/demo/${name}`;
       files.push(name);
       console.log(`Mixed ${name} (${duration(join(workspace, name)).toFixed(1)} seconds)`);
+    }
+
+    if (!selected || selected.includes("busy")) {
+      const raw = join(workspace, "busy.wav");
+      const wet = join(workspace, "busy-mix.wav");
+      const name = "mithu_busy.mp3";
+      await tts("मिठू की line busy है, थोड़ी देर में try करो!", VOICES.mithu, raw);
+      renderVoice(raw, wet, VOICES.mithu.semitones);
+      normalise(wet, join(workspace, name));
+      files.push(name);
     }
 
     await mkdir(destination, { recursive: true });

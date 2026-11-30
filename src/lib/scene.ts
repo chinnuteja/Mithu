@@ -3,7 +3,9 @@
  * time, so seeking to any moment shows exactly what the page looks like then:
  * a half-drawn sun, a stamp that just landed, a strip already ripped off.
  */
-import { featherTime, type Timeline } from "./timeline";
+import { demoCall } from "./content";
+import { ROTE_QUESTION, ROTE_TRANSLATION } from "./rote";
+import { featherTime, frameAt, type Frame, type JudgeNoteEntry, type MithuMood, type Timeline } from "./timeline";
 import type { IdeaId, SceneEffectType } from "./types";
 
 export const SCENE_EFFECTS: readonly SceneEffectType[] = [
@@ -20,7 +22,7 @@ export const SCENE_EFFECTS: readonly SceneEffectType[] = [
   "shabash",
 ];
 
-const IDEAS: readonly IdeaId[] = ["sun", "vapour", "clouds", "rain"];
+export const IDEA_IDS = ["sun", "vapour", "clouds", "rain"] as const satisfies readonly IdeaId[];
 
 /** How long the drawing of one idea takes: outline, crayon fill, then the child's words. */
 export const DRAW_MS = { outline: 800, fill: 700, label: 1400 } as const;
@@ -37,7 +39,35 @@ export interface SceneState {
   since: Record<SceneEffectType, number | null>;
   /** ms since each idea was explained (and its drawing started), or null if not yet. */
   drawnSince: Record<IdeaId, number | null>;
+  time: number;
+  phase: "ringing" | "declined" | "opening" | "call" | "permission" | "listening" | "thinking" | "replying" | "ended" | "error";
+  mood: MithuMood | "ears" | "thinking";
+  bubble: { id: string; text: string; reveal: number } | null;
+  caption: { id: string; speaker: "mithu" | "child"; text: string; english: string; shown: number; noisy?: boolean };
+  childSpeaking: boolean;
+  mithuTalking: boolean;
+  noisy: boolean;
+  roteText: string;
+  labels: Record<IdeaId, string>;
+  notes: readonly JudgeNoteEntry[];
+  openingNote: string;
+  whatIf: { idea: IdeaId; erasingSince: number | null } | null;
+  recentTranscript?: string;
 }
+
+export function blankScene(): SceneState {
+  return {
+    since: Object.fromEntries(SCENE_EFFECTS.map((effect) => [effect, null])) as SceneState["since"],
+    drawnSince: { sun: null, vapour: null, clouds: null, rain: null },
+    time: 0, phase: "call", mood: "idle", bubble: null,
+    caption: { id: "opening", speaker: "mithu", text: "", english: "", shown: 0 },
+    childSpeaking: false, mithuTalking: false, noisy: false, roteText: "",
+    labels: { sun: "", vapour: "", clouds: "", rain: "" }, notes: [],
+    openingNote: demoCall.openingNote, whatIf: null,
+  };
+}
+
+const DEMO_LABELS = Object.fromEntries(demoCall.ideas.map(({ id, childLabel }) => [id, childLabel])) as Record<IdeaId, string>;
 
 export interface EffectTime {
   type: SceneEffectType;
@@ -57,19 +87,44 @@ export function effectTimes(tl: Timeline): EffectTime[] {
   return out.sort((a, b) => a.time - b.time);
 }
 
-export function sceneAt(tl: Timeline, rawTime: number): SceneState {
+export function sceneAt(tl: Timeline, rawTime: number, frame?: Frame): SceneState {
   const time = Number.isFinite(rawTime) ? Math.min(tl.total, Math.max(0, rawTime)) : 0;
-  const since = Object.fromEntries(SCENE_EFFECTS.map((e) => [e, null])) as SceneState["since"];
+  const scene = blankScene();
+  const { since, drawnSince } = scene;
   for (const fx of effectTimes(tl)) {
     if (fx.time <= time) since[fx.type] = time - fx.time;
   }
-  const drawnSince = Object.fromEntries(IDEAS.map((id) => [id, null])) as SceneState["drawnSince"];
   tl.turns.forEach((turn, i) => {
     const ft = featherTime(tl, i);
     if (ft > time) return;
     for (const id of turn.featherUpdates) if (drawnSince[id] === null) drawnSince[id] = time - ft;
   });
-  return { since, drawnSince };
+  const current = frame ?? frameAt(tl, time);
+  const { turn } = current;
+  const childSpeaking = current.speaking && turn.speaker === "child";
+  const noisy = childSpeaking && turn.effect === "noisy";
+  const mimic = turn.effect === "mimic";
+  const asksWhy = mimic && stripState(scene) === "gone";
+  const recited = turn.sceneEffects?.some(({ type }) => type === "roteStrip");
+  const text = recited ? "Meena reads a line from her textbook." : mimic ? (asksWhy ? ROTE_QUESTION : "Mithu parrots the textbook line.") : turn.hinglish;
+  const english = asksWhy ? ROTE_TRANSLATION : recited || mimic ? text : turn.english;
+  const wordCount = text.split(/\s+/).length;
+  const roster = tl.turns.findIndex(({ effect }) => effect === "mimic");
+  return {
+    ...scene, time, phase: current.finished ? "ended" : "call",
+    mood: mimic ? (asksWhy ? "confused" : "mimic") : noisy ? "ears" : current.mood,
+    bubble: turn.speaker === "mithu" ? {
+      id: turn.id, text: mimic ? (asksWhy ? ROTE_QUESTION : "SQUAWK!") : turn.hinglish,
+      reveal: !mimic && current.speaking ? current.turnProgress : 1,
+    } : null,
+    caption: {
+      id: `${turn.id}-${asksWhy}`, speaker: turn.speaker, text, english, noisy: turn.effect === "noisy",
+      shown: !recited && !mimic && current.speaking ? Math.floor(current.turnProgress * wordCount) + 1 : wordCount,
+    },
+    childSpeaking, noisy, mithuTalking: current.mithuTalking,
+    roteText: roster > 0 ? tl.turns[roster - 1].hinglish : "",
+    labels: DEMO_LABELS, notes: current.notes,
+  };
 }
 
 /** A fired effect, optionally only within `forMs` of firing. */
@@ -108,7 +163,8 @@ export function sunCover(s: SceneState): "none" | "scribbled" | "erasing" {
 /** Which page a single-page (mobile) layout should show right now. */
 export function focusPage(s: SceneState): "mithu" | "diagram" {
   const recent = (ms: number | null) => fired(ms, DIAGRAM_FOCUS_MS);
-  if (IDEAS.some((id) => recent(s.drawnSince[id]))) return "diagram";
+  if (IDEA_IDS.some((id) => recent(s.drawnSince[id]))) return "diagram";
+  if (s.whatIf && (s.whatIf.erasingSince === null || recent(s.whatIf.erasingSince))) return "diagram";
   if (sunCover(s) !== "none" || recent(s.since.sunErase) || recent(s.since.goldStarSun)) return "diagram";
   if (recent(s.since.chaiGlass) || fired(s.since.chaiSteam) || fired(s.since.shabash)) return "diagram";
   return "mithu";
