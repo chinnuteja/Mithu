@@ -10,3 +10,5 @@ docker-compose.yml
 .dockerignore
 *.tsbuildinfo
 coverage
+docs
+scripts

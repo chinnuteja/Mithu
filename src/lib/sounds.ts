@@ -183,6 +183,117 @@ export function playChirp(): void {
   tone(c, { freq: 2200, freqEnd: 1410, at: 0.11, dur: 0.14, gain: 0.052 });
 }
 
+// ---- paper and stationery sounds (filtered noise) ----
+let noiseBuffer: AudioBuffer | null = null;
+
+function noise(c: AudioContext): AudioBuffer {
+  if (!noiseBuffer || noiseBuffer.sampleRate !== c.sampleRate) {
+    noiseBuffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuffer;
+}
+
+interface NoiseOpts {
+  at?: number;
+  dur: number;
+  type: BiquadFilterType;
+  freq: number;
+  freqEnd?: number;
+  q?: number;
+  gain: number;
+  /** Amplitude flutter in Hz, for scratchy strokes. */
+  flutter?: number;
+}
+
+function noiseBurst(c: AudioContext, { at = 0, dur, type, freq, freqEnd, q = 1, gain, flutter }: NoiseOpts) {
+  const t0 = c.currentTime + at;
+  const src = c.createBufferSource();
+  src.buffer = noise(c);
+  src.loop = true;
+  const filter = c.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(freq, t0);
+  if (freqEnd) filter.frequency.exponentialRampToValueAtTime(freqEnd, t0 + dur);
+  filter.Q.value = q;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + Math.min(0.03, dur / 4));
+  g.gain.setValueAtTime(gain, t0 + dur * 0.75);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  let node: AudioNode = src.connect(filter).connect(g);
+  if (flutter) {
+    // Square-ish amplitude flutter makes the noise read as a pen moving in strokes.
+    const lfo = c.createOscillator();
+    const depth = c.createGain();
+    const am = c.createGain();
+    lfo.type = "square";
+    lfo.frequency.value = flutter;
+    depth.gain.value = 0.5;
+    am.gain.value = 0.5;
+    lfo.connect(depth).connect(am.gain);
+    node = node.connect(am);
+    lfo.start(t0);
+    lfo.stop(t0 + dur + 0.05);
+  }
+  node.connect(master!);
+  src.start(t0, Math.random());
+  src.stop(t0 + dur + 0.05);
+}
+
+/** Ballpoint tracing over the dotted outline (about 0.8 s). */
+export function playPencilScratch(delaySec = 0): void {
+  const c = live();
+  if (!c) return;
+  noiseBurst(c, { at: delaySec, dur: 0.8, type: "bandpass", freq: 3200, freqEnd: 4200, q: 1.4, gain: 0.05, flutter: 11 });
+}
+
+/** Crayon colouring in: lower, waxier strokes. */
+export function playCrayon(delaySec = 0): void {
+  const c = live();
+  if (!c) return;
+  noiseBurst(c, { at: delaySec, dur: 0.65, type: "bandpass", freq: 1500, freqEnd: 1200, q: 0.9, gain: 0.045, flutter: 7 });
+}
+
+/** A rubber stamp landing on paper. */
+export function playStamp(): void {
+  const c = live();
+  if (!c) return;
+  tone(c, { freq: 110, freqEnd: 48, dur: 0.22, gain: 0.32, attack: 0.002 });
+  noiseBurst(c, { dur: 0.08, type: "lowpass", freq: 1400, gain: 0.12 });
+}
+
+/** Tearing a taped strip off the page. */
+export function playRip(): void {
+  const c = live();
+  if (!c) return;
+  noiseBurst(c, { dur: 0.42, type: "highpass", freq: 900, freqEnd: 2600, q: 0.7, gain: 0.085, flutter: 34 });
+  noiseBurst(c, { at: 0.5, dur: 0.3, type: "bandpass", freq: 2000, q: 0.8, gain: 0.04, flutter: 18 });
+}
+
+/** A notebook page or cover turning. */
+export function playPageFlip(): void {
+  const c = live();
+  if (!c) return;
+  noiseBurst(c, { dur: 0.38, type: "bandpass", freq: 700, freqEnd: 2400, q: 0.8, gain: 0.07 });
+}
+
+/** An eraser rubbing out the scribble. */
+export function playEraser(): void {
+  const c = live();
+  if (!c) return;
+  noiseBurst(c, { dur: 0.85, type: "lowpass", freq: 900, q: 0.6, gain: 0.06, flutter: 9 });
+}
+
+/** A gold star sticker pressed onto the page. */
+export function playSticker(delaySec = 0): void {
+  const c = live();
+  if (!c) return;
+  pluck(c, NOTE.G6, delaySec, 0.08, 0.35);
+  pluck(c, NOTE.C7, delaySec + 0.07, 0.07, 0.45);
+}
+
 // ---- TV static for the noisy turn ----
 export function startStatic(): void {
   const c = live();

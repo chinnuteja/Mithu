@@ -3,7 +3,7 @@
  * earned feathers, judge notes) is derived from a single number: elapsed ms.
  * That is what makes seek / restart / hang-up always consistent.
  */
-import type { IdeaId, Turn } from "./types";
+import type { IdeaId, NoteAnchor, Turn } from "./types";
 
 /** How long Mithu stays "fluffed up" after a feather is earned. */
 export const HAPPY_PULSE_MS = 1600;
@@ -21,7 +21,7 @@ export type MithuMood = "idle" | "talking" | "listening" | "confused" | "mimic" 
 
 export interface JudgeNoteEntry {
   turnId: string;
-  icon: string;
+  anchor?: NoteAnchor;
   text: string;
   at: number;
 }
@@ -81,8 +81,8 @@ export function turnStart(tl: Timeline, turnId: string): number {
   return i < 0 ? 0 : tl.starts[i];
 }
 
-/** When a turn's feathers fill: the moment the child finishes the sentence. */
-function featherTime(tl: Timeline, i: number): number {
+/** When a turn's ideas are earned (drawn): the moment the child finishes the sentence. */
+export function featherTime(tl: Timeline, i: number): number {
   return tl.starts[i] + tl.durations[i];
 }
 
@@ -125,7 +125,7 @@ export function frameAt(tl: Timeline, rawTime: number): Frame {
     }
     const nt = noteTime(tl, i);
     if (t.judgeNote && nt <= time) {
-      notes.push({ turnId: t.id, icon: t.judgeIcon ?? "📝", text: t.judgeNote, at: nt });
+      notes.push({ turnId: t.id, anchor: t.noteAnchor, text: t.judgeNote, at: nt });
     }
   }
 

@@ -3,6 +3,25 @@
   "chapterId": "water-cycle",
   "gapMs": 450,
   "skipToTurnId": "t2",
+  "openingNote": "Watch: the child teaches Mithu, not the other way round.",
+  "ideas": [
+    {
+      "id": "sun",
+      "childLabel": "suraj paani garam karta hai"
+    },
+    {
+      "id": "vapour",
+      "childLabel": "vapour ban ke upar"
+    },
+    {
+      "id": "clouds",
+      "childLabel": "thanda hoke clouds"
+    },
+    {
+      "id": "rain",
+      "childLabel": "heavy ho jaate, toh rain"
+    }
+  ],
   "turns": [
     {
       "id": "t1",
@@ -11,6 +30,7 @@
       "english": "Hi! I'm Mithu! You learned the water cycle today, right? Teach me, I know nothing.",
       "effect": "none",
       "featherUpdates": [],
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 6600
     },
@@ -21,8 +41,14 @@
       "english": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth.",
       "effect": "none",
       "featherUpdates": [],
-      "judgeNote": "Textbook line, recited from memory",
-      "judgeIcon": "📖",
+      "judgeNote": "Recited from the textbook",
+      "noteAnchor": "left-strip",
+      "sceneEffects": [
+        {
+          "type": "roteStrip",
+          "at": 0.04
+        }
+      ],
       "audioSrc": "",
       "durationMs": 6200
     },
@@ -33,8 +59,18 @@
       "english": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth. Hehe, I can say that too! But what does it mean? Tell me in your own words.",
       "effect": "mimic",
       "featherUpdates": [],
-      "judgeNote": "Rote answer caught. Mithu parrots it back.",
-      "judgeIcon": "🦜",
+      "judgeNote": "Rote caught! Parroted back.",
+      "noteAnchor": "left-stamp",
+      "sceneEffects": [
+        {
+          "type": "roteStamp",
+          "at": 0.47
+        },
+        {
+          "type": "roteRip",
+          "at": 0.97
+        }
+      ],
       "audioSrc": "",
       "durationMs": 11600
     },
@@ -48,8 +84,9 @@
         "sun",
         "vapour"
       ],
-      "judgeNote": "Own words, in Hinglish. Two feathers earned.",
-      "judgeIcon": "🪶",
+      "judgeNote": "Own words ✓ two ideas drawn",
+      "noteAnchor": "right-ideas",
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 5700
     },
@@ -60,6 +97,7 @@
       "english": "Ooh! But what happens to vapour up there? Does it keep flying, like me?",
       "effect": "confused",
       "featherUpdates": [],
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 5300
     },
@@ -70,6 +108,12 @@
       "english": "[unclear, TV in background]",
       "effect": "noisy",
       "featherUpdates": [],
+      "sceneEffects": [
+        {
+          "type": "inkBlot",
+          "at": 0.08
+        }
+      ],
       "audioSrc": "",
       "durationMs": 2600
     },
@@ -80,8 +124,14 @@
       "english": "Too much noise in my feathers, say that again?",
       "effect": "none",
       "featherUpdates": [],
-      "judgeNote": "Noisy home? Mithu asks again. Never marks it wrong.",
-      "judgeIcon": "📺",
+      "judgeNote": "Noisy home? Asked again, fairly.",
+      "noteAnchor": "left-noise",
+      "sceneEffects": [
+        {
+          "type": "inkFade",
+          "at": 0.6
+        }
+      ],
       "audioSrc": "",
       "durationMs": 3000
     },
@@ -94,6 +144,7 @@
       "featherUpdates": [
         "clouds"
       ],
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 6400
     },
@@ -104,6 +155,7 @@
       "english": "Okay! So how does rain come? Do clouds cry?",
       "effect": "confused",
       "featherUpdates": [],
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 3800
     },
@@ -116,6 +168,7 @@
       "featherUpdates": [
         "rain"
       ],
+      "sceneEffects": [],
       "audioSrc": "",
       "durationMs": 6500
     },
@@ -126,8 +179,14 @@
       "english": "Wow! One question: if there's no sun, will it still rain?",
       "effect": "none",
       "featherUpdates": [],
-      "judgeNote": "What-if question. Can't be memorised.",
-      "judgeIcon": "💡",
+      "judgeNote": "What-if: can't memorise this",
+      "noteAnchor": "right-whatif",
+      "sceneEffects": [
+        {
+          "type": "sunScribble",
+          "at": 0.62
+        }
+      ],
       "audioSrc": "",
       "durationMs": 3600
     },
@@ -138,6 +197,16 @@
       "english": "No... without the sun, water won't heat up, so no vapour.",
       "effect": "none",
       "featherUpdates": [],
+      "sceneEffects": [
+        {
+          "type": "sunErase",
+          "at": 0.72
+        },
+        {
+          "type": "goldStarSun",
+          "at": 1
+        }
+      ],
       "audioSrc": "",
       "durationMs": 5100
     },
@@ -148,6 +217,12 @@
       "english": "And the steam from hot chai, is that the same thing?",
       "effect": "none",
       "featherUpdates": [],
+      "sceneEffects": [
+        {
+          "type": "chaiGlass",
+          "at": 0.3
+        }
+      ],
       "audioSrc": "",
       "durationMs": 4000
     },
@@ -158,8 +233,14 @@
       "english": "Yes! That's vapour too, steam!",
       "effect": "none",
       "featherUpdates": [],
-      "judgeNote": "Child applies the idea to real life = real understanding.",
-      "judgeIcon": "☕",
+      "judgeNote": "Real-life link = real understanding",
+      "noteAnchor": "right-chai",
+      "sceneEffects": [
+        {
+          "type": "chaiSteam",
+          "at": 0.45
+        }
+      ],
       "audioSrc": "",
       "durationMs": 2100
     },
@@ -170,6 +251,12 @@
       "english": "You taught me everything! All four feathers are colourful today. See you tomorrow, bye!",
       "effect": "happy",
       "featherUpdates": [],
+      "sceneEffects": [
+        {
+          "type": "shabash",
+          "at": 0.55
+        }
+      ],
       "audioSrc": "",
       "durationMs": 6600
     }

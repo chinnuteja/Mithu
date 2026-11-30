@@ -2,59 +2,83 @@
   "id": "water-cycle",
   "subject": "EVS / Science",
   "grade": "Class 4",
-  "title": { "en": "The Water Cycle", "hi": "जल चक्र" },
+  "title": {
+    "en": "The Water Cycle",
+    "hi": "जल चक्र"
+  },
   "ideas": [
     {
       "id": "sun",
-      "icon": "☀️",
-      "color": "#FFA41B",
-      "label": { "hi": "सूरज पानी गरम करता है", "en": "Sun heats water" },
+      "icon": "sun",
+      "color": "#F4C430",
+      "label": {
+        "hi": "सूरज पानी गरम करता है",
+        "en": "Sun heats water"
+      },
       "textbookLine": "The sun heats the water in rivers, lakes and oceans."
     },
     {
       "id": "vapour",
-      "icon": "💨",
-      "color": "#14B8A6",
-      "label": { "hi": "भाप ऊपर उठती है", "en": "Vapour rises" },
+      "icon": "vapour",
+      "color": "#13A89E",
+      "label": {
+        "hi": "भाप ऊपर उठती है",
+        "en": "Vapour rises"
+      },
       "textbookLine": "The heated water changes into water vapour and rises into the air. This is called evaporation."
     },
     {
       "id": "clouds",
-      "icon": "☁️",
-      "color": "#A855F7",
-      "label": { "hi": "बादल बनते हैं", "en": "Clouds form" },
+      "icon": "cloud",
+      "color": "#8E8CB8",
+      "label": {
+        "hi": "बादल बनते हैं",
+        "en": "Clouds form"
+      },
       "textbookLine": "As water vapour rises it cools and condenses into tiny droplets that form clouds. This is called condensation."
     },
     {
       "id": "rain",
-      "icon": "🌧️",
-      "color": "#3B82F6",
-      "label": { "hi": "बारिश होती है", "en": "Rain falls" },
+      "icon": "rain",
+      "color": "#3A86FF",
+      "label": {
+        "hi": "बारिश होती है",
+        "en": "Rain falls"
+      },
       "textbookLine": "When the droplets become heavy, they fall back to the earth as rain. This is called precipitation."
     }
   ],
   "whatIfQuestions": [
     {
       "id": "no-sun",
-      "ideaIds": ["sun", "vapour"],
+      "ideaIds": [
+        "sun",
+        "vapour"
+      ],
       "hinglish": "Agar suraj na ho, toh baarish hogi kya?",
       "english": "If there's no sun, will it still rain?"
     },
     {
       "id": "chai-steam",
-      "ideaIds": ["vapour"],
+      "ideaIds": [
+        "vapour"
+      ],
       "hinglish": "Garam chai se jo dhuaan nikalta hai, woh bhi vapour hai kya?",
       "english": "Is the steam from hot chai also vapour?"
     },
     {
       "id": "cold-glass",
-      "ideaIds": ["clouds"],
+      "ideaIds": [
+        "clouds"
+      ],
       "hinglish": "Thande paani ke glass ke bahar boondein kyun aa jaati hain?",
       "english": "Why do drops appear outside a glass of cold water?"
     },
     {
       "id": "light-clouds",
-      "ideaIds": ["rain"],
+      "ideaIds": [
+        "rain"
+      ],
       "hinglish": "Agar badal mein bahut kam drops hon, toh kya baarish hogi?",
       "english": "If a cloud has very few drops, will it rain?"
     }

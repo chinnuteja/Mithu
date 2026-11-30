@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import chapterJson from "../data/chapter.json";
 import demoCallJson from "../data/demoCall.json";
 import { buildTimeline, frameAt, summarize, turnStart, formatClock } from "./timeline";
+import { SCENE_EFFECTS } from "./scene";
 import { callReducer, initialCallState, isEnded, type CallState } from "./useCallTimeline";
 import type { Chapter, DemoCall } from "./types";
 
@@ -18,7 +19,15 @@ describe("demo data", () => {
       expect(["none", "mimic", "noisy", "confused", "happy"]).toContain(t.effect);
       expect(t.durationMs).toBeGreaterThanOrEqual(1800);
       t.featherUpdates.forEach((id) => expect(ideaIds.has(id)).toBe(true));
-      if (t.judgeNote) expect(t.judgeNote.split(/\s+/).length).toBeLessThan(12);
+      if (t.judgeNote) {
+        expect(t.judgeNote.split(/\s+/).length).toBeLessThan(8);
+        expect(t.noteAnchor).toBeTruthy();
+      }
+      for (const fx of t.sceneEffects ?? []) {
+        expect(SCENE_EFFECTS).toContain(fx.type);
+        expect(fx.at).toBeGreaterThanOrEqual(0);
+        expect(fx.at).toBeLessThanOrEqual(1);
+      }
     }
     expect(call.turns.some((t) => t.id === call.skipToTurnId)).toBe(true);
     expect(chapter.whatIfQuestions).toHaveLength(4);

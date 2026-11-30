@@ -1,45 +1,52 @@
 import Link from "next/link";
-import { DuskScene } from "./DuskScene";
-import { FolkIcon } from "./FolkArt";
-import { Rangoli } from "./Rangoli";
-import { ArrowLeftIcon } from "./icons";
-import { Logo } from "./TopBar";
+import { DoodleDefs, DoodleIcon, Stamp, Tape } from "./Doodles";
+import { LogoSticker } from "./Stickers";
 
-export function ComingSoon({ art, eyebrow, title, description, points }: {
+interface ComingSoonProps {
   art: "voice" | "teacher";
   eyebrow: string;
   title: string;
   description: string;
   points: string[];
-}) {
+}
+
+/** Placeholder for the parent and teacher views: a notebook page on the same desk. */
+export function ComingSoon({ art, eyebrow, title, description, points }: ComingSoonProps) {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="site-header">
-        <Link href="/" aria-label="Mithu home"><Logo /></Link>
+      <DoodleDefs boil={false} />
+      <header className="px-5 pt-4">
+        <Link href="/" aria-label="Mithu home" className="inline-block">
+          <LogoSticker />
+        </Link>
       </header>
       <main className="flex flex-1 items-center justify-center px-4 py-8">
-        <article className="next-page">
-          <div className="next-page-art">
-            <DuskScene />
-            <Rangoli className="next-rangoli" />
-            <div className="next-icon"><FolkIcon kind={art} className="size-[65%]" /></div>
-          </div>
-          <div className="next-page-copy">
-            <p className="eyebrow text-coral-deep">{eyebrow}</p>
-            <h1 className="mt-2 font-display text-[clamp(2rem,5vw,3.75rem)] leading-none">{title}</h1>
-            <p className="mt-4 text-lg leading-snug text-ink-soft">{description}</p>
-            <ul className="mt-5 grid gap-2 text-[1.02rem] font-semibold">
-              {points.map((point) => (
-                <li key={point} className="flex items-baseline gap-3 border-b border-ink/12 pb-2">
-                  <span className="size-1.5 shrink-0 rotate-45 bg-coral" aria-hidden="true" />{point}
+        <article className="nb-shadow relative w-full max-w-[640px] -rotate-1">
+          <div className="nb-sheet px-6 pb-10 pt-16 sm:pl-[104px] sm:pr-10">
+            <DoodleIcon kind={art} className="absolute right-8 top-12 h-24 w-24 rotate-6 sm:h-28 sm:w-28" />
+            <p className="ui text-[13px] font-semibold uppercase tracking-[0.2em] text-[#8aa6d6]">{eyebrow}</p>
+            <h1 className="hand mt-1 max-w-[16ch] text-[42px] font-bold leading-[1.05] text-ink sm:text-[52px]">{title}</h1>
+            <p className="hand mt-4 max-w-[46ch] text-[20px] leading-[1.4] text-[#2a3a78]">{description}</p>
+            <ul className="mt-5 flex flex-col gap-1">
+              {points.map((p) => (
+                <li key={p} className="hand flex gap-3 text-[20px] leading-[1.4] text-ink">
+                  <span className="font-bold text-redpen" aria-hidden>
+                    ✓
+                  </span>
+                  {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 font-bold text-teal">Coming in the next build</p>
-            <Link href="/" className="mt-3 inline-flex min-h-11 items-center gap-2 bg-coral-deep px-4 font-bold text-cream hover:bg-ink">
-              <ArrowLeftIcon className="size-5" /> Back to Mithu&apos;s call
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-8">
+              <Stamp rotate={-7} size={26}>
+                Coming in the next build
+              </Stamp>
+              <Link href="/" className="drop relative inline-block rotate-2 transition hover:-translate-y-0.5">
+                <span className="chit hand block px-6 py-3 text-[22px] font-bold text-ink">← Back to Mithu&apos;s call</span>
+              </Link>
+            </div>
           </div>
+          <Tape style={{ left: "44%", top: -12, transform: "rotate(-3deg)" }} />
         </article>
       </main>
     </div>

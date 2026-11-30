@@ -13,10 +13,34 @@ export interface Turn {
   /** Ideas the child explained in this turn. A feather fills when the turn ends. */
   featherUpdates: IdeaId[];
   judgeNote?: string;
-  judgeIcon?: string;
+  /** Where the teacher's red-pen note sits on the notebook (see MarginNotes). */
+  noteAnchor?: NoteAnchor;
+  /** Things that happen on the notebook page during this turn. */
+  sceneEffects?: SceneEffect[];
   /** Optional recorded audio. When present its real length replaces durationMs. */
   audioSrc?: string;
   durationMs: number;
+}
+
+export type NoteAnchor = "left-strip" | "left-stamp" | "left-noise" | "right-ideas" | "right-whatif" | "right-chai";
+
+export type SceneEffectType =
+  | "roteStrip"
+  | "roteStamp"
+  | "roteRip"
+  | "inkBlot"
+  | "inkFade"
+  | "sunScribble"
+  | "sunErase"
+  | "goldStarSun"
+  | "chaiGlass"
+  | "chaiSteam"
+  | "shabash";
+
+export interface SceneEffect {
+  type: SceneEffectType;
+  /** When it fires, as a fraction (0..1) of the turn's spoken duration. */
+  at: number;
 }
 
 export interface DemoCall {
@@ -25,6 +49,10 @@ export interface DemoCall {
   gapMs: number;
   /** "Skip to the clever bit" target: the rote answer. */
   skipToTurnId: string;
+  /** The teacher's first red-pen note, shown from t=0. */
+  openingNote: string;
+  /** The child's own words that label each idea on the diagram. */
+  ideas: { id: IdeaId; childLabel: string }[];
   turns: Turn[];
 }
 
