@@ -113,35 +113,27 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
 
         <LayoutGroup>
           <main
-            style={{ ["--phone-reserve" as string]: inCall ? "80px" : "250px" }}
-            className={`mx-auto grid w-full max-w-[1320px] flex-1 items-center gap-x-10 gap-y-5 px-4 pb-6 md:px-8 md:pb-4 ${
-              inCall
-                ? "grid-cols-1 [grid-template-areas:'phone'_'side'_'notes'] md:grid-cols-[auto_minmax(0,1fr)] md:[grid-template-areas:'phone_side'_'phone_notes'] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.1fr)] lg:[grid-template-areas:'notes_phone_side'] xl:gap-x-14"
-                : "grid-cols-1 [grid-template-areas:'hero'_'phone'] md:grid-cols-[minmax(0,1fr)_auto] md:[grid-template-areas:'hero_phone'] md:gap-x-12 xl:gap-x-24"
-            }`}
+            style={{ ["--phone-reserve" as string]: inCall ? "76px" : "228px" }}
+            className={`demo-main ${inCall ? "demo-main--call" : "demo-main--ringing"}`}
           >
             {!inCall && (
-              <div className="[grid-area:hero] md:py-6">
+              <div className="[grid-area:hero]">
                 <Hero />
               </div>
             )}
 
             {inCall && (
-              <motion.div
-                className="flex min-h-0 flex-col self-center [grid-area:notes] lg:max-h-[calc(100svh-6rem)]"
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.15 }}
-              >
-                <p className="mb-4 hidden text-xs font-extrabold uppercase tracking-wider text-leaf-deep lg:block">
-                  Live demo · {chapter.grade} {chapter.subject} · {chapter.title.en}
+              <div className="flex min-h-0 flex-col [grid-area:notes] lg:max-h-[calc(100svh-6rem)]">
+                <p className="eyebrow mb-3 text-coral-deep">
+                  {chapter.grade} · {chapter.title.en}
                 </p>
                 <JudgeNotes notes={call.frame.notes} summary={summary} now={call.frame.time} selfRating={selfRating} />
-              </motion.div>
+              </div>
             )}
 
-            <motion.div layout="position" className="flex justify-center [grid-area:phone]" transition={{ type: "spring", stiffness: 120, damping: 20 }}>
-              <PhoneFrame tone={screen === "ringing" ? "light" : "dark"}>
+            <motion.div layout="position" className="demo-phone-stage" transition={{ type: "spring", stiffness: 142, damping: 22 }}>
+              {!inCall && <PhoneDecoration />}
+              <PhoneFrame>
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={screen}
@@ -161,10 +153,10 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
 
             {inCall && (
               <motion.div
-                className="flex flex-col gap-4 self-center [grid-area:side]"
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.25 }}
+                className="flex flex-col gap-3.5 [grid-area:side]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2 }}
               >
                 {ended ? (
                   <CallEndedCard time={call.frame.time} hungUp={call.hungUp} selfRating={selfRating} onReplay={restart} />
@@ -191,5 +183,24 @@ export function MithuDemo({ liveVoiceKeys }: { liveVoiceKeys: boolean }) {
         <Toast message={phase === "declined" ? "Mithu will call back later!" : null} />
       </div>
     </MotionConfig>
+  );
+}
+
+function PhoneDecoration() {
+  return (
+    <svg viewBox="0 0 560 640" className="phone-decoration" aria-hidden="true">
+      <path d="M59 591V291C59 163 154 56 280 21c128 36 221 145 221 270v300Z" fill="#ECC894" fillOpacity=".35" stroke="#BF8168" strokeOpacity=".36" />
+      <path d="M72 578V292C72 172 159 69 280 34c120 35 208 138 208 258v286Z" fill="none" stroke="#AA5D52" strokeOpacity=".55" strokeWidth="2" strokeDasharray=".1 5.8" strokeLinecap="round" />
+      <path d="M43 606h474m-493 9h512" stroke="#B8735B" strokeOpacity=".35" />
+      <g fill="#B56757">
+        <path d="M42 276q10 16 0 24-10-8 0-24Zm-12 12q16-10 24 0-8 10-24 0ZM521 318q10 16 0 24-10-8 0-24Zm-12 12q16-10 24 0-8 10-24 0Z" opacity=".6" />
+        <circle cx="42" cy="266" r="2.4" opacity=".6" /><circle cx="42" cy="310" r="2.4" opacity=".6" />
+        <circle cx="521" cy="309" r="2.4" opacity=".6" /><circle cx="521" cy="351" r="2.4" opacity=".6" />
+      </g>
+      <g fill="none" stroke="#B67760" strokeWidth="1.4">
+        <path d="M32 583q11-60 52-95m-43 67q-22-4-30-32 25 9 30 32Zm9-19q26-5 35-37-29 12-35 37Zm9-16q-10-24 1-37 11 22-1 37Z" />
+        <path d="M525 584q-9-54-45-91m42 68q20-4 27-30-21 8-27 30Zm-11-20q-21-5-29-32 25 10 29 32Zm-9-16q8-20-1-32-10 20 1 32Z" />
+      </g>
+    </svg>
   );
 }

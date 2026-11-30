@@ -1,54 +1,46 @@
 import Link from "next/link";
+import { DuskScene } from "./DuskScene";
+import { FolkIcon } from "./FolkArt";
+import { Rangoli } from "./Rangoli";
 import { ArrowLeftIcon } from "./icons";
 import { Logo } from "./TopBar";
 
-interface ComingSoonProps {
-  emoji: string;
+export function ComingSoon({ art, eyebrow, title, description, points }: {
+  art: "voice" | "teacher";
   eyebrow: string;
   title: string;
   description: string;
   points: string[];
-}
-
-/** Placeholder for the parent and teacher views, styled like the real product. */
-export function ComingSoon({ emoji, eyebrow, title, description, points }: ComingSoonProps) {
+}) {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="mx-auto flex h-14 w-full max-w-[1320px] items-center px-4 md:px-8">
-        <Link href="/" aria-label="Mithu home">
-          <Logo />
-        </Link>
+      <header className="site-header">
+        <Link href="/" aria-label="Mithu home"><Logo /></Link>
       </header>
-      <main className="flex flex-1 items-center justify-center px-4 pb-10">
-        <div className="w-full max-w-xl rounded-[2rem] bg-white/85 p-8 text-center shadow-lift ring-1 ring-ink/5 md:p-10">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-leaf-soft text-5xl" aria-hidden>
-            {emoji}
+      <main className="flex flex-1 items-center justify-center px-4 py-8">
+        <article className="next-page">
+          <div className="next-page-art">
+            <DuskScene />
+            <Rangoli className="next-rangoli" />
+            <div className="next-icon"><FolkIcon kind={art} className="size-[65%]" /></div>
           </div>
-          <p className="mt-6 text-xs font-extrabold uppercase tracking-wider text-leaf-deep">{eyebrow}</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">{title}</h1>
-          <p className="mt-3 text-base font-semibold leading-relaxed text-ink-soft">{description}</p>
-          <ul className="mx-auto mt-6 flex max-w-md flex-col gap-2 text-left">
-            {points.map((p) => (
-              <li key={p} className="flex items-start gap-2.5 rounded-2xl bg-cream px-4 py-3 text-[0.95rem] font-bold">
-                <span className="mt-0.5 text-leaf" aria-hidden>
-                  ✦
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-          <span className="mt-6 inline-block rounded-full bg-mango-soft px-4 py-1.5 text-sm font-extrabold text-[#9a5b00] ring-1 ring-mango/40">
-            Coming in the next build
-          </span>
-          <div className="mt-8">
-            <Link
-              href="/"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-leaf px-6 text-base font-extrabold text-white shadow-lg shadow-leaf/25 transition hover:bg-leaf-deep"
-            >
+          <div className="next-page-copy">
+            <p className="eyebrow text-coral-deep">{eyebrow}</p>
+            <h1 className="mt-2 font-display text-[clamp(2rem,5vw,3.75rem)] leading-none">{title}</h1>
+            <p className="mt-4 text-lg leading-snug text-ink-soft">{description}</p>
+            <ul className="mt-5 grid gap-2 text-[1.02rem] font-semibold">
+              {points.map((point) => (
+                <li key={point} className="flex items-baseline gap-3 border-b border-ink/12 pb-2">
+                  <span className="size-1.5 shrink-0 rotate-45 bg-coral" aria-hidden="true" />{point}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-bold text-teal">Coming in the next build</p>
+            <Link href="/" className="mt-3 inline-flex min-h-11 items-center gap-2 bg-coral-deep px-4 font-bold text-cream hover:bg-ink">
               <ArrowLeftIcon className="size-5" /> Back to Mithu&apos;s call
             </Link>
           </div>
-        </div>
+        </article>
       </main>
     </div>
   );

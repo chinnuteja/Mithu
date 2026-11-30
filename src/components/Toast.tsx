@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { ParrotPortrait } from "./Parrot";
 
 export function Toast({ message }: { message: string | null }) {
   return (
@@ -13,11 +14,9 @@ export function Toast({ message }: { message: string | null }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 420, damping: 26 }}
-            className="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-base font-extrabold text-white shadow-lift"
+            className="flex items-center gap-2 border border-mango/50 bg-ink px-4 py-2 text-lg font-bold text-cream shadow-lift"
           >
-            <span className="text-xl" aria-hidden>
-              🦜
-            </span>
+            <ParrotPortrait className="h-7 w-9" />
             {message}
           </motion.div>
         )}

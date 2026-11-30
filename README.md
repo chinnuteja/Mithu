@@ -36,4 +36,6 @@ npm run build
 - `src/lib/timeline.ts` is a pure function from *elapsed time* to everything on screen (current line, Mithu's mood, feathers, judge notes), so seek, restart and hang-up are always consistent. `src/lib/useCallTimeline.ts` wraps it with a pure reducer and a `requestAnimationFrame` clock.
 - `.env.example` lists the keys for the upcoming live-voice build (`SARVAM_API_KEY`, `LLM_PROVIDER`, `LLM_API_KEY`). Nothing uses them yet except the "Live voice" chip.
 
-Font: Nunito, © The Nunito Project Authors, SIL Open Font License 1.1 (`src/app/fonts/OFL.txt`).
+Visual patterns inspired by the Gond art tradition of central India.
+
+Yatra One and Mukta are self-hosted under the SIL Open Font License 1.1. See [Yatra One’s license](src/app/fonts/YatraOne-OFL.txt) and [Mukta’s license](src/app/fonts/Mukta-OFL.txt).

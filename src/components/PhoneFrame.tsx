@@ -1,29 +1,27 @@
 import type { ReactNode } from "react";
+import { DuskScene } from "./DuskScene";
 
 interface PhoneFrameProps {
   children: ReactNode;
-  /** Status bar colour, to stay readable on dark (ringing) and light (in-call) screens. */
-  tone?: "light" | "dark";
-  className?: string;
 }
 
 /** A modern phone drawn entirely in CSS: bezel, side buttons, island, status bar. */
-export function PhoneFrame({ children, tone = "dark", className }: PhoneFrameProps) {
-  const fg = tone === "light" ? "text-white" : "text-ink";
+export function PhoneFrame({ children }: PhoneFrameProps) {
   return (
-    <div className={`phone-size relative ${className ?? ""}`}>
+    <div className="phone-size relative">
       {/* Side buttons */}
       <span className="absolute -left-[3px] top-[18%] h-[6%] w-[4px] rounded-l bg-[#2a2e33]" aria-hidden />
       <span className="absolute -left-[3px] top-[27%] h-[9%] w-[4px] rounded-l bg-[#2a2e33]" aria-hidden />
       <span className="absolute -right-[3px] top-[24%] h-[12%] w-[4px] rounded-r bg-[#2a2e33]" aria-hidden />
 
-      <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-b from-[#3a3f45] via-[#1b1e22] to-[#2b2f34] p-[11px] shadow-[0_40px_80px_-30px_rgb(20_60_35/0.55),0_12px_24px_-12px_rgb(0_0_0/0.35)] ring-1 ring-black/40">
-        <div className="phone-screen relative h-full w-full overflow-hidden rounded-[2.35rem] bg-cream">
+      <div className="phone-bezel absolute inset-0 rounded-[2.7rem] p-[9px] ring-1 ring-[#402940]/50">
+        <div className="phone-screen relative h-full w-full overflow-hidden rounded-[2.22rem]">
+          <DuskScene />
           {children}
 
           {/* Status bar + dynamic island float above the screen content */}
           <div
-            className={`pointer-events-none absolute inset-x-0 top-0 z-30 flex h-[6.5cqh] items-center justify-between px-[7cqw] text-[3.6cqw] font-bold ${fg}`}
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 flex h-[6.5cqh] items-center justify-between px-[7cqw] text-[3.6cqw] font-bold text-[#FFF0CF]"
             aria-hidden
           >
             <span>9:41</span>

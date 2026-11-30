@@ -1,354 +1,149 @@
-"use client";
-
-import { memo, useId } from "react";
-import { AnimatePresence, motion, useReducedMotion, type Transition } from "framer-motion";
+import { memo } from "react";
 import type { MithuMood } from "@/lib/timeline";
+import type { IdeaId } from "@/lib/types";
+import { Feather } from "./Feather";
 
-const C = {
-  green: "#46C172",
-  greenLight: "#7EDB9C",
-  greenDark: "#2E9E5B",
-  greenDeep: "#1F7A43",
-  belly: "#CDF3D6",
-  beak: "#FFC83D",
-  beakDark: "#EE9E16",
-  ink: "#1B2430",
-  blush: "#FF8F7A",
-  feet: "#F5A524",
-  greyTail: "#A9BDB0",
-  mango: "#E8930C",
-  berry: "#E5484D",
-};
+type Pose = MithuMood | "ringing";
+const TAILS = [
+  { id: "sun", x: 123, y: 193, tilt: 35 },
+  { id: "vapour", x: 138, y: 196, tilt: 13 },
+  { id: "clouds", x: 154, y: 196, tilt: -12 },
+  { id: "rain", x: 169, y: 193, tilt: -36 },
+] as const satisfies readonly { id: IdeaId; x: number; y: number; tilt: number }[];
 
-interface ParrotProps {
-  mood: MithuMood;
-  /** Beak opens and closes. */
-  talking?: boolean;
-  /** Gentle bounce, used while the phone rings. */
-  bounce?: boolean;
-  /** One colour (or null for grey) per tail feather; mirrors the earned big feathers. */
-  tailColors?: readonly (string | null)[];
-  className?: string;
-}
-
-const LEAF = "M0 0 C -9 14, -9 36, 0 52 C 9 36, 9 14, 0 0 Z";
-const CREST = "M0 0 C -7 -10, -7 -26, 0 -36 C 7 -26, 7 -10, 0 0 Z";
-const stepEase = (p: number) => Math.round(p * 4) / 4;
-// Exits need their own finite transition, or looping overlays would never leave.
-const EXIT: Transition = { duration: 0.2, repeat: 0, delay: 0 };
-
-function bodyAnimation(mood: MithuMood): { animate: Record<string, number | number[]>; transition: Transition } {
-  const spring: Transition = { type: "spring", stiffness: 140, damping: 14 };
-  switch (mood) {
-    case "talking":
-      return {
-        animate: { y: [0, -4, 0, -2, 0], rotate: [0, -2, 0, 2, 0], x: 0, scale: 1 },
-        transition: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
-      };
-    case "listening":
-      return {
-        animate: { rotate: -9, y: [0, -2, 0], x: 0, scale: 1 },
-        transition: { rotate: spring, y: { duration: 2.2, repeat: Infinity, ease: "easeInOut" } },
-      };
-    case "confused":
-      return {
-        animate: { rotate: 10, y: [0, -3, 0], x: 0, scale: 1 },
-        transition: { rotate: spring, y: { duration: 1.6, repeat: Infinity, ease: "easeInOut" } },
-      };
-    case "mimic":
-      return {
-        animate: { x: [0, -5, 5, -5, 5, 0], rotate: [0, -3, 3, -3, 3, 0], y: 0, scale: 1 },
-        transition: { duration: 0.5, repeat: Infinity, ease: stepEase },
-      };
-    case "happy":
-      return {
-        animate: { y: [0, -18, 0, -6, 0], scale: [1, 1.08, 1, 1.04, 1], rotate: 0, x: 0 },
-        transition: { duration: 1.1, repeat: Infinity, repeatDelay: 0.15, ease: "easeOut" },
-      };
-    default:
-      return {
-        animate: { y: [0, -3, 0], rotate: 0, x: 0, scale: 1 },
-        transition: { y: { duration: 2.6, repeat: Infinity, ease: "easeInOut" }, default: spring },
-      };
-  }
-}
-
-const PUPIL_LOOK: Record<MithuMood, { x: number; y: number }> = {
-  idle: { x: 0, y: 0 },
-  talking: { x: 0, y: 1 },
-  listening: { x: -2, y: 4 },
-  confused: { x: 4, y: -5 },
-  mimic: { x: 0, y: 0 },
-  happy: { x: 0, y: 0 },
-};
-
-function Eye({ cx, cy, mood, reduce }: { cx: number; cy: number; mood: MithuMood; reduce: boolean }) {
-  if (mood === "happy") {
-    return (
-      <path
-        d={`M${cx - 14} ${cy + 5} Q ${cx} ${cy - 13} ${cx + 14} ${cy + 5}`}
-        fill="none"
-        stroke={C.ink}
-        strokeWidth={6}
-        strokeLinecap="round"
-      />
-    );
-  }
-  if (mood === "mimic") {
-    return (
-      <g>
-        <ellipse cx={cx} cy={cy} rx={21} ry={23} fill="white" stroke={C.greenDeep} strokeWidth={1.5} />
-        <motion.path
-          d={`M${cx} ${cy} m0 -2 a2 2 0 1 1 -2 2 a5 5 0 1 1 5 5 a9 9 0 1 1 -9 -9 a13 13 0 1 1 13 13`}
-          fill="none"
-          stroke={C.ink}
-          strokeWidth={2.6}
-          strokeLinecap="round"
-          style={{ originX: "50%", originY: "50%" }}
-          animate={reduce ? { rotate: 0 } : { rotate: 360 }}
-          transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-        />
-      </g>
-    );
-  }
-  const look = PUPIL_LOOK[mood];
+function Head({ mood }: { mood: Pose }) {
   return (
-    <motion.g
-      style={{ originX: "50%", originY: "50%" }}
-      animate={reduce ? { scaleY: 1 } : { scaleY: [1, 1, 0.08, 1] }}
-      transition={{ duration: 4.2, times: [0, 0.93, 0.965, 1], repeat: Infinity }}
-    >
-      <ellipse cx={cx} cy={cy} rx={21} ry={23} fill="white" stroke={C.greenDeep} strokeWidth={1.5} />
-      <motion.g animate={look} transition={{ type: "spring", stiffness: 180, damping: 16 }}>
-        <circle cx={cx} cy={cy + 2} r={12} fill={C.ink} />
-        <circle cx={cx + 4.5} cy={cy - 3} r={4.2} fill="white" />
-        <circle cx={cx - 4} cy={cy + 6} r={1.8} fill="white" opacity={0.8} />
-      </motion.g>
-    </motion.g>
+    <>
+      <path d="M128 126c3-12 7-23 9-37 2-17 14-31 32-34 17-3 32 5 38 18 4 10 2 20-4 26-5 6-10 7-17 13l-14 23Z" fill="#263454" opacity=".35" transform="translate(1 3)" />
+      <path d="M128 126c3-12 7-23 9-37 2-17 14-31 32-34 17-3 32 5 38 18 4 10 2 20-4 26-5 6-10 7-17 13l-14 23Z" fill="#66BB60" stroke="#263454" strokeWidth="1.9" />
+      <path d="M140 87c6-29 36-33 51-24 6 3 10 9 11 16-11-13-37-10-54 10Z" fill="#A8CF72" />
+      <path d="M145 90c6 9 20 17 36 15l-9 25-38-8Z" fill="#3BA55C" />
+      <path d="M138 104c7 9 23 17 39 17l-4 8c-18-2-32-10-39-17Z" fill="#E9868C" />
+      <path d="M135 110c10 10 22 16 39 18l-3 6c-17-3-31-10-38-18Z" fill="#23243F" />
+      <path d="M150 74q10-10 22-10M148 80q10-8 18-8" fill="none" stroke="#F1E496" strokeWidth="1.7" strokeLinecap="round" strokeDasharray=".1 3.7" />
+      <g className="puppet-eye">
+        {mood === "mimic" ? (
+          <><circle cx="185" cy="80" r="13" fill="#FFF0CC" stroke="#283453" strokeWidth="1.7" /><path d="M190 80c0-6-9-7-11-1-2 6 5 10 11 6 7-5 2-14-5-14" fill="none" stroke="#283453" strokeWidth="1.9" strokeLinecap="round" /></>
+        ) : mood === "happy" ? (
+          <path d="M171 82q11-14 24-5-9 0-15 8Z" fill="#FFE5A6" stroke="#263454" strokeWidth="1.65" strokeLinejoin="round" />
+        ) : (
+          <>
+            <path d="M166 80q16-14 31-2c-5 12-19 16-31 2Z" fill="#FCEDC8" stroke="#263454" strokeWidth="1.7" strokeLinejoin="round" />
+            <g className="puppet-pupil">
+              <ellipse cx={mood === "confused" ? 181 : 184} cy="79.5" rx="6.2" ry="7.1" fill="#273253" />
+              <circle cx={mood === "confused" ? 183 : 186} cy="77.2" r="2.1" fill="#FFF8ED" />
+            </g>
+          </>
+        )}
+      </g>
+      <path className="puppet-brow" d={mood === "confused" ? "M168 70q9-10 19-7" : "M171 70q10-6 20-2"} fill="none" stroke="#294052" strokeWidth="1.8" strokeLinecap="round" />
+      <g className="lower-beak">
+        <path d="M199 88q12-2 22 5c-3 11-14 15-26 7Z" fill="#AC403E" stroke="#2D2D47" strokeWidth="1.5" />
+        <path d="M201 96q8 4 14 1" fill="none" stroke="#FFBC83" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+      <g className="upper-beak">
+        <path d="M197 81c5-8 18-8 28-2 9 5 10 14 5 24-1 2-3 3-5 4 2-9-2-13-8-13-11 2-17 0-22-5Z" fill="#E4572E" stroke="#2D2D47" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M203 81q13-5 21 3" fill="none" stroke="#FEA66A" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="203" cy="85.5" r="1.45" fill="#682F41" />
+      </g>
+    </>
   );
 }
 
-function ParrotImpl({ mood, talking = false, bounce = false, tailColors = [], className }: ParrotProps) {
-  const reduce = !!useReducedMotion();
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const bodyGrad = `body-${uid}`;
-  const beakGrad = `beak-${uid}`;
-  const body = bodyAnimation(mood);
-  const still = { x: 0, y: 0, rotate: mood === "listening" ? -9 : mood === "confused" ? 10 : 0, scale: 1 };
-  const flap = mood === "happy" && !reduce;
-
+export function ParrotPortrait({ mood = "idle", className }: { mood?: MithuMood; className?: string }) {
   return (
-    <svg viewBox="0 0 300 300" className={className} role="img" aria-label={`Mithu the parrot (${mood})`}>
-      <defs>
-        <radialGradient id={bodyGrad} cx="38%" cy="30%" r="75%">
-          <stop offset="0%" stopColor={C.greenLight} />
-          <stop offset="55%" stopColor={C.green} />
-          <stop offset="100%" stopColor={C.greenDark} />
-        </radialGradient>
-        <linearGradient id={beakGrad} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFDA6B" />
-          <stop offset="100%" stopColor={C.beak} />
-        </linearGradient>
-      </defs>
-
-      <motion.g
-        animate={bounce && !reduce ? { y: [0, -12, 0] } : { y: 0 }}
-        transition={{ duration: 1.1, repeat: bounce ? Infinity : 0, ease: "easeInOut" }}
-      >
-        <motion.g
-          style={{ originX: "50%", originY: "88%" }}
-          animate={reduce ? still : body.animate}
-          transition={reduce ? { duration: 0.2 } : body.transition}
-        >
-          <g transform="translate(30,40)">
-            {/* Tail: four feathers that take on the colours the child earns */}
-            {[34, 12, -12, -34].map((angle, i) => (
-              <motion.path
-                key={angle}
-                d={LEAF}
-                transform={`translate(120,188) rotate(${angle})`}
-                initial={false}
-                animate={{ fill: tailColors[i] ?? C.greyTail }}
-                transition={{ duration: 0.8 }}
-                stroke="white"
-                strokeOpacity={0.5}
-                strokeWidth={1.5}
-              />
-            ))}
-
-            {/* Crest */}
-            <motion.g
-              style={{ originX: "50%", originY: "100%" }}
-              animate={mood === "happy" && !reduce ? { rotate: [0, -6, 6, 0] } : { rotate: 0 }}
-              transition={{ duration: 0.6, repeat: mood === "happy" ? Infinity : 0 }}
-            >
-              <path d={CREST} transform="translate(110,58) rotate(-26)" fill={C.greenDark} />
-              <path d={CREST} transform="translate(120,54) rotate(0)" fill={C.green} />
-              <path d={CREST} transform="translate(130,58) rotate(26)" fill={C.greenDark} />
-            </motion.g>
-
-            {/* Wings */}
-            <motion.path
-              d="M60 98 C 26 112, 24 172, 50 196 C 62 180, 72 140, 60 98 Z"
-              fill={C.greenDark}
-              style={{ originX: "90%", originY: "10%" }}
-              animate={flap ? { rotate: [0, 16, 0] } : { rotate: 0 }}
-              transition={{ duration: 0.55, repeat: flap ? Infinity : 0 }}
-            />
-            <motion.path
-              d="M180 98 C 214 112, 216 172, 190 196 C 178 180, 168 140, 180 98 Z"
-              fill={C.greenDark}
-              style={{ originX: "10%", originY: "10%" }}
-              animate={flap ? { rotate: [0, -16, 0] } : { rotate: 0 }}
-              transition={{ duration: 0.55, repeat: flap ? Infinity : 0 }}
-            />
-
-            {/* Body */}
-            <circle cx={120} cy={128} r={80} fill={`url(#${bodyGrad})`} />
-            <ellipse cx={120} cy={168} rx={52} ry={38} fill={C.belly} />
-            <path
-              d="M96 160 q 6 6 12 0 M112 160 q 6 6 12 0 M128 160 q 6 6 12 0 M104 176 q 6 6 12 0 M120 176 q 6 6 12 0"
-              fill="none"
-              stroke={C.green}
-              strokeOpacity={0.45}
-              strokeWidth={2.2}
-              strokeLinecap="round"
-            />
-            <ellipse cx={86} cy={74} rx={22} ry={12} fill="white" opacity={0.22} transform="rotate(-28 86 74)" />
-
-            {/* Feet */}
-            <g fill={C.feet}>
-              <ellipse cx={102} cy={206} rx={11} ry={6} />
-              <ellipse cx={138} cy={206} rx={11} ry={6} />
-            </g>
-
-            {/* Cheeks */}
-            <circle cx={68} cy={130} r={12} fill={C.blush} opacity={0.5} />
-            <circle cx={172} cy={130} r={12} fill={C.blush} opacity={0.5} />
-
-            {/* Eyes */}
-            <Eye cx={90} cy={104} mood={mood} reduce={reduce} />
-            <Eye cx={150} cy={104} mood={mood} reduce={reduce} />
-
-            {/* Confused eyebrow */}
-            <AnimatePresence>
-              {mood === "confused" && (
-                <motion.path
-                  key="brow"
-                  d="M134 72 Q 150 62 166 72"
-                  fill="none"
-                  stroke={C.greenDeep}
-                  strokeWidth={5}
-                  strokeLinecap="round"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, transition: EXIT }}
-                />
-              )}
-            </AnimatePresence>
-
-            {/* Beak: mouth, lower beak (moves when talking), upper hooked beak */}
-            <ellipse cx={120} cy={142} rx={11} ry={8} fill="#7A2B2B" />
-            <motion.path
-              d="M107 136 C 110 152, 130 152, 133 136 C 126 141, 114 141, 107 136 Z"
-              fill={C.beakDark}
-              animate={talking && !reduce ? { y: [0, 8, 2, 9, 1, 7, 0] } : { y: 0 }}
-              transition={talking ? { duration: 0.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0.15 }}
-            />
-            <path
-              d="M100 121 C 105 109, 135 109, 140 121 C 142 133, 133 147, 122 155 C 118 158, 115 154, 116 149 C 108 142, 99 133, 100 121 Z"
-              fill={`url(#${beakGrad})`}
-              stroke={C.beakDark}
-              strokeWidth={1.5}
-            />
-            <ellipse cx={113} cy={119} rx={6} ry={3} fill="white" opacity={0.55} />
-          </g>
-        </motion.g>
-
-        {/* --- Mood overlays (outside the body so they don't shake) --- */}
-        <AnimatePresence>
-          {mood === "listening" && (
-            <motion.g key="listen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: EXIT }}>
-              {[12, 22, 32].map((r, i) => (
-                <motion.path
-                  key={r}
-                  d={`M${250 + r * 0.2} ${135 - r} A ${r} ${r} 0 0 1 ${250 + r * 0.2} ${135 + r}`}
-                  fill="none"
-                  stroke={C.greenDark}
-                  strokeWidth={5}
-                  strokeLinecap="round"
-                  animate={reduce ? { opacity: 0.6 } : { opacity: [0.1, 0.9, 0.1] }}
-                  transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
-                />
-              ))}
-            </motion.g>
-          )}
-
-          {mood === "confused" &&
-            [
-              { x: 236, size: 40, delay: 0 },
-              { x: 262, size: 28, delay: 0.5 },
-              { x: 210, size: 24, delay: 1 },
-            ].map((q) => (
-              <motion.text
-                key={`q-${q.x}`}
-                x={q.x}
-                y={78}
-                fontSize={q.size}
-                fontWeight={900}
-                fill={C.mango}
-                stroke="white"
-                strokeWidth={4}
-                paintOrder="stroke"
-                textAnchor="middle"
-                initial={{ opacity: 0, y: 10 }}
-                animate={reduce ? { opacity: 1, y: 0 } : { opacity: [0, 1, 1, 0], y: [12, 0, -14, -30] }}
-                exit={{ opacity: 0, transition: EXIT }}
-                transition={{ duration: 1.8, repeat: Infinity, delay: q.delay, ease: "easeOut" }}
-              >
-                ?
-              </motion.text>
-            ))}
-
-          {mood === "mimic" && (
-            <motion.g
-              key="squawk"
-              style={{ originX: "10%", originY: "100%" }}
-              initial={{ scale: 0, rotate: -12, opacity: 0 }}
-              animate={{ scale: 1, rotate: reduce ? 0 : [0, -4, 4, 0], opacity: 1 }}
-              exit={{ scale: 0, opacity: 0, transition: EXIT }}
-              transition={{ scale: { type: "spring", stiffness: 380, damping: 14 }, rotate: { duration: 0.4, repeat: Infinity } }}
-            >
-              <path d="M196 62 L 186 86 L 214 64 Z" fill="white" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
-              <rect x={170} y={14} width={122} height={50} rx={18} fill="white" stroke={C.ink} strokeWidth={3} />
-              <rect x={194} y={60} width={20} height={6} fill="white" />
-              <text x={231} y={48} textAnchor="middle" fontSize={23} fontWeight={900} fill={C.berry} letterSpacing={0.5}>
-                SQUAWK!
-              </text>
-            </motion.g>
-          )}
-
-          {mood === "happy" &&
-            [
-              { x: 40, y: 90, s: 1, d: 0 },
-              { x: 262, y: 70, s: 1.3, d: 0.35 },
-              { x: 268, y: 200, s: 0.8, d: 0.7 },
-              { x: 30, y: 210, s: 0.9, d: 0.2 },
-            ].map((p) => (
-              <motion.path
-                key={`spark-${p.x}`}
-                d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"
-                fill="#FFC83D"
-                initial={{ opacity: 0, scale: 0, x: p.x, y: p.y }}
-                animate={reduce ? { opacity: 1, scale: p.s, x: p.x, y: p.y } : { opacity: [0, 1, 0], scale: [0, p.s, 0], x: p.x, y: p.y, rotate: [0, 90] }}
-                exit={{ opacity: 0, transition: EXIT }}
-                transition={{ duration: 1.2, repeat: Infinity, delay: p.d }}
-              />
-            ))}
-        </AnimatePresence>
-      </motion.g>
+    <svg viewBox="117 48 123 95" className={className} aria-hidden="true">
+      <g data-pose={mood}><g className="puppet-head"><Head mood={mood} /></g></g>
     </svg>
   );
 }
 
-export const Parrot = memo(ParrotImpl);
+const LEAVES = [
+  { x: 19, y: 19, angle: -25, ink: "#498D60" },
+  { x: 46, y: 27, angle: 30, ink: "#72AA65" },
+  { x: 78, y: 32, angle: 51, ink: "#3BA55C" },
+  { x: 238, y: 34, angle: -41, ink: "#64AC65" },
+  { x: 268, y: 33, angle: 17, ink: "#3BA55C" },
+  { x: 292, y: 15, angle: -48, ink: "#6EAD66" },
+];
+
+const MangoBranch = (
+  <g>
+    <path d="M-13 15C65 23 112 18 159 22 230 30 265 23 333 0l-1 15c-46 20-104 27-167 23-55-3-120 2-178-5Z" fill="#623D42" opacity=".35" transform="translate(0 3)" />
+    <path d="M-13 15C65 23 112 18 159 22 230 30 265 23 333 0l-1 15c-46 20-104 27-167 23-55-3-120 2-178-5Z" fill="#AA6B52" stroke="#432E47" strokeWidth="1.9" />
+    <path d="M2 23c77 9 121 0 178 7 46 5 98-5 133-15M117 29q29-5 52 4M214 31l31-3" fill="none" stroke="#D79A67" strokeWidth="1.2" strokeLinecap="round" />
+    {LEAVES.map(({ x, y, angle, ink }) => (
+      <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
+        <path d="M0 0C-12 10-10 25 3 38c10-16 8-29-3-38Z" fill={ink} stroke="#2C4345" strokeWidth="1.1" />
+        <path d="M0 4Q1 17 3 33m-2-16 5-6m-5 11-5-5" fill="none" stroke="#C2DA8A" strokeWidth=".9" />
+      </g>
+    ))}
+  </g>
+);
+
+export const Parrot = memo(function Parrot({
+  mood, talking = false, earned = "", flap = false, className,
+}: {
+  mood: Pose;
+  talking?: boolean;
+  earned?: string;
+  flap?: boolean;
+  className?: string;
+}) {
+  const portraitMood = mood === "ringing" && flap ? "happy" : mood;
+  const filled = earned.split(",");
+  return (
+    <svg viewBox="0 0 320 347" className={className} role="img" aria-label={`Mithu the rose-ringed parakeet (${mood})`} data-pose={portraitMood} data-talking={talking}>
+      <g className="swing-pivot">
+        <g fill="none" strokeLinecap="round">
+          <path d="M91 28 99 207M229 29l-9 178" stroke="#533949" strokeWidth="6.5" />
+          <path d="M91 28 99 207M229 29l-9 178" stroke="#F5CF97" strokeWidth="3.3" />
+          <path d="M91 29 99 208M229 30l-9 178" stroke="#9A6752" strokeWidth="1" strokeDasharray="1.8 3.2" />
+        </g>
+        <g className="puppet-tail">
+          {TAILS.map(({ id, x, y, tilt }) => (
+            <g key={id} transform={`translate(${x} ${y}) rotate(${tilt})`}><Feather idea={id} filled={filled.includes(id)} /></g>
+          ))}
+        </g>
+        <g className="puppet-body">
+          <path d="M107 190c8-19 13-46 27-65 5-8 13-12 23-11 18 2 28 10 28 25 0 20-15 46-40 61-12 8-27 9-43 1Z" fill="#233951" opacity=".42" transform="translate(2 4)" />
+          <path d="M107 190c8-19 13-46 27-65 5-8 13-12 23-11 18 2 28 10 28 25 0 20-15 46-40 61-12 8-27 9-43 1Z" fill="#3BA55C" stroke="#263454" strokeWidth="1.9" />
+          <path d="M159 123c16 10 9 42-17 62-9 8-23 12-36 12 15 9 28 6 39-1 25-15 36-36 37-54 1-9-8-18-23-19Z" fill="#94C86B" />
+          <path d="M173 141c-4 19-20 38-34 48m31-36q-2 12-17 26" fill="none" stroke="#F0E397" strokeWidth="1.9" strokeDasharray=".1 4.5" strokeLinecap="round" />
+          <g className="puppet-wing">
+            <path d="M151 132c-24-6-40 8-57 37-9 15-13 25-20 34 23 0 53-13 75-40 8-10 11-23 2-31Z" fill="#203B42" opacity=".48" transform="translate(2 3)" />
+            <path d="M151 132c-24-6-40 8-57 37-9 15-13 25-20 34 23 0 53-13 75-40 8-10 11-23 2-31Z" fill="#277554" stroke="#25414A" strokeWidth="1.7" />
+            <path d="M151 135c-21-6-37 7-50 27 14-3 27-11 37-22q0 11-17 29c15-6 30-16 34-23q2-7-4-11Z" fill="#57AC63" />
+            <path d="M96 193c19-7 37-22 47-37m-51 31c15-5 29-16 36-26m-30 18c9-4 18-11 22-16" fill="none" stroke="#D6DB86" strokeWidth="1.25" strokeDasharray="2.8 2.7" strokeLinecap="round" />
+            <circle cx="143" cy="142" r="2.3" fill="#E8D489" stroke="#38564F" strokeWidth=".8" />
+          </g>
+          <g className="puppet-head"><Head mood={mood} /></g>
+        </g>
+        <g className="swing-seat">
+          <path d="m78 204 153 1 10 6-8 10-152-1-7-8Z" fill="#784650" stroke="#3F2D49" strokeWidth="1.6" />
+          <path d="m78 204 153 1 10 6-11 3-149-1-7-3Z" fill="#DC9961" stroke="#4E354A" strokeWidth="1.3" />
+          <path d="m86 207 49 1m13 0 69 1m-123 8 116 1" fill="none" stroke="#F2BD80" strokeWidth="1" strokeLinecap="round" />
+        </g>
+        <path d="M144 199q9 1 8 10m-9-5 9 5m11-15q10 2 7 14m-8-5 8 5" stroke="#F4C278" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+      </g>
+      {MangoBranch}
+      {mood === "listening" && (
+        <g className="thought-marks" stroke="#F8DC9B" strokeWidth="2.1" strokeLinecap="round" strokeDasharray=".1 4.3" fill="none">
+          <path d="M222 60q20 16 15 45m-6-55q28 17 28 49m-19-55q30 13 37 44" />
+        </g>
+      )}
+      {mood === "confused" && (
+        <g className="thought-marks" stroke="#FADE9C" strokeWidth="2.6" strokeLinecap="round" fill="none">
+          <path d="M234 74c-2-8 11-12 14-6 4 7-8 7-6 14m2 6h.1M256 60c0-4 6-6 8-3 2 4-3 5-3 8m1 4h.1" />
+        </g>
+      )}
+      {mood === "mimic" && (
+        <g className="squawk-mark" transform="translate(193 110)">
+          <path d="M5 2 110 4l5 31-16 9-50-1-20 14 4-15-29-5Z" fill="#3B2A4A" opacity=".35" transform="translate(3 3)" />
+          <path d="M5 2 110 4l5 31-16 9-50-1-20 14 4-15-29-5Z" fill="#FCE7AF" stroke="#54314B" strokeWidth="1.8" />
+          <text x="60" y="28" fill="#A63321" textAnchor="middle" fontSize="18" className="font-display">SQUAWK!</text>
+        </g>
+      )}
+    </svg>
+  );
+});

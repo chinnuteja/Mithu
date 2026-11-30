@@ -175,6 +175,14 @@ export function playTap(): void {
   pluck(c, NOTE.E6, 0, 0.09, 0.18);
 }
 
+/** A small two-note chirp for the ringing puppet. */
+export function playChirp(): void {
+  const c = live();
+  if (!c) return;
+  tone(c, { freq: 1580, freqEnd: 2310, dur: 0.095, gain: 0.055 });
+  tone(c, { freq: 2200, freqEnd: 1410, at: 0.11, dur: 0.14, gain: 0.052 });
+}
+
 // ---- TV static for the noisy turn ----
 export function startStatic(): void {
   const c = live();

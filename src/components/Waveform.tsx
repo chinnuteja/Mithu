@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { FolkIcon } from "./FolkArt";
 
 export type WaveMode = "off" | "voice" | "noisy";
 
@@ -21,18 +22,18 @@ function WaveformImpl({ mode }: { mode: WaveMode }) {
   if (mode === "off") {
     return (
       <div className="flex h-full items-center justify-center" aria-hidden>
-        <div className="h-[0.6cqw] w-[30cqw] rounded-full bg-ink/10" />
+        <div className="h-px w-[27cqw] bg-[#60374D]/40" />
       </div>
     );
   }
   if (mode === "noisy") {
     return (
       <div className="relative flex h-full items-center justify-center" aria-hidden>
-        <svg viewBox="0 0 160 40" preserveAspectRatio="none" className="static-jitter h-[70%] w-[78%]">
-          <path d={JAGGED} fill="none" stroke="#8C958F" strokeWidth={2.4} strokeLinejoin="bevel" />
-          <path d={JAGGED} fill="none" stroke="#B9C0BB" strokeWidth={1.2} transform="translate(4 3)" opacity={0.8} />
+        <svg viewBox="0 0 160 40" preserveAspectRatio="none" className="static-jitter h-[70%] w-[59%]">
+          <path d={JAGGED} fill="none" stroke="#534B63" strokeWidth={2.4} strokeLinejoin="bevel" />
+          <path d={JAGGED} fill="none" stroke="#F9E2B7" strokeWidth={1.2} transform="translate(4 3)" opacity={0.8} />
         </svg>
-        <span className="absolute right-[4cqw] top-1/2 -translate-y-1/2 text-[5cqw] opacity-70 grayscale">📺</span>
+        <FolkIcon kind="tv" className="absolute right-[5cqw] top-1/2 size-[8cqw] -translate-y-1/2 rotate-8 text-[#503756]" />
       </div>
     );
   }
@@ -41,7 +42,7 @@ function WaveformImpl({ mode }: { mode: WaveMode }) {
       {BAR_STYLE.map((s, i) => (
         <span
           key={i}
-          className="wave-bar w-[1.3cqw] rounded-full bg-gradient-to-t from-mango-deep to-mango"
+          className="wave-bar w-[1.3cqw] bg-gradient-to-t from-[#683B5F] to-[#F8DB9D]"
           style={{ height: s.height, ["--d" as string]: s.d, ["--delay" as string]: s.delay }}
         />
       ))}

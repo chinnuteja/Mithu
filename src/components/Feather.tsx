@@ -1,138 +1,58 @@
-"use client";
+import { memo, useId } from "react";
+import type { IdeaId } from "@/lib/types";
+import { FolkIcon, FolkMark, IDEA_INK } from "./FolkArt";
 
-import { memo, useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import type { Idea } from "@/lib/types";
+const VANE = "M0 0C-20 15-24 64-13 105c4 14 9 26 13 34 6-9 12-25 16-42C25 57 17 12 0 0Z";
+const INK_ROWS = [21, 32, 43, 54, 65, 76, 87, 98];
+const BURST = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
 
-const VANE = "M30 4 C 50 22, 56 62, 47 98 C 43 114, 37 124, 30 130 C 23 124, 17 114, 13 98 C 4 62, 10 22, 30 4 Z";
-const BARBS = "M30 34 L 45 24 M30 54 L 49 42 M30 74 L 49 62 M30 94 L 45 84 M30 34 L 15 24 M30 54 L 11 42 M30 74 L 11 62 M30 94 L 15 84";
-const GREY = "#CBD3CD";
-
-interface FeatherProps {
-  idea: Idea;
-  filled: boolean;
-  /** Degrees; feathers lean outward around Mithu. */
-  tilt?: number;
-  /** Width of the feather drawing; the label below may be wider. */
-  vaneClassName?: string;
-  className?: string;
-}
-
-const SPARKS = Array.from({ length: 10 }, (_, i) => {
-  const a = (i / 10) * Math.PI * 2;
-  return { x: Math.cos(a), y: Math.sin(a), big: i % 2 === 0 };
-});
-
-function FeatherImpl({ idea, filled, tilt = 0, vaneClassName = "w-full", className }: FeatherProps) {
-  const reduce = useReducedMotion();
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const clip = `vane-${uid}`;
-  const grad = `fill-${uid}`;
-
-  // Count fill events to retrigger the sparkle burst (React's "adjust state on prop change" pattern).
-  const [prevFilled, setPrevFilled] = useState(filled);
-  const [burst, setBurst] = useState(0);
-  if (filled !== prevFilled) {
-    setPrevFilled(filled);
-    if (filled) setBurst((b) => b + 1);
-  }
+export const Feather = memo(function Feather({ idea, filled }: { idea: IdeaId; filled: boolean }) {
+  const clip = useId();
+  const ink = IDEA_INK[idea];
 
   return (
-    <div className={`relative flex flex-col items-center ${className ?? ""}`}>
-      <motion.div
-        className={`relative ${vaneClassName}`}
-        style={{ rotate: tilt }}
-        animate={filled && !reduce ? { scale: [1, 1.18, 1] } : { scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.5 }}
-      >
-        <svg
-          viewBox="0 0 60 140"
-          className="block w-full overflow-visible transition-[filter] duration-700"
-          style={{ filter: filled ? `drop-shadow(0 4px 8px ${idea.color}66)` : "drop-shadow(0 2px 3px rgb(0 0 0 / 0.08))" }}
-          aria-hidden
-        >
-          <defs>
-            <clipPath id={clip}>
-              <path d={VANE} />
-            </clipPath>
-            <linearGradient id={grad} x1="0" y1="1" x2="0.4" y2="0">
-              <stop offset="0%" stopColor={idea.color} />
-              <stop offset="100%" stopColor={idea.color} stopOpacity={0.65} />
-            </linearGradient>
-          </defs>
-          <g clipPath={`url(#${clip})`}>
-            <rect width="60" height="140" fill={GREY} />
-            <motion.rect
-              width="60"
-              height="140"
-              fill={`url(#${grad})`}
-              initial={false}
-              animate={{ y: filled ? 0 : 140 }}
-              transition={{ duration: reduce ? 0 : 1, ease: [0.3, 0.7, 0.2, 1] }}
-            />
-            {filled && !reduce && (
-              <motion.rect
-                key={`shine-${burst}`}
-                width="18"
-                height="200"
-                fill="white"
-                opacity={0.45}
-                initial={{ x: -40, y: -30, rotate: 25 }}
-                animate={{ x: 90 }}
-                transition={{ duration: 0.7, delay: 0.9, ease: "easeInOut" }}
-              />
-            )}
-          </g>
-          <path d={BARBS} stroke="white" strokeOpacity={0.55} strokeWidth={1.6} strokeLinecap="round" />
-          <path
-            d="M30 12 L30 138"
-            stroke={filled ? idea.color : "#AAB5AE"}
-            strokeWidth={2.6}
-            strokeLinecap="round"
-            style={{ filter: filled ? "brightness(0.75)" : undefined, transition: "stroke 0.8s" }}
-          />
-        </svg>
-
-        {burst > 0 && !reduce && (
-          <div key={burst} className="pointer-events-none absolute inset-0" aria-hidden>
-            {SPARKS.map((s, i) => (
-              <motion.span
-                key={i}
-                className="absolute left-1/2 top-1/2 block rounded-full"
-                style={{
-                  width: s.big ? 9 : 6,
-                  height: s.big ? 9 : 6,
-                  marginLeft: s.big ? -4.5 : -3,
-                  marginTop: s.big ? -4.5 : -3,
-                  background: s.big ? idea.color : "#FFC83D",
-                  boxShadow: `0 0 8px ${idea.color}`,
-                }}
-                initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
-                animate={{ x: s.x * 52, y: s.y * 64, opacity: [0, 1, 0], scale: [0.4, 1.2, 0.6] }}
-                transition={{ duration: 0.9, delay: 0.55, ease: "easeOut" }}
-              />
+    <g className="tail-feather" data-feather={idea} data-earned={filled} aria-hidden="true">
+      <defs><clipPath id={clip}><path d={VANE} /></clipPath></defs>
+      <path d={VANE} transform="translate(2 3)" fill="#1F2A5A" opacity=".33" />
+      <path d={VANE} fill="#F1DEB7" stroke="#503C55" strokeWidth="1.4" />
+      <g clipPath={`url(#${clip})`}>
+        <g className="feather-reveal">
+          <rect x="-29" y="0" width="58" height="140" fill={ink} />
+          <path d="M0 0C-20 15-24 64-13 105L0 139Z" fill="#241F4C" opacity=".18" />
+          {INK_ROWS.map((y, i) => (
+            <g key={y} transform={`translate(0 ${y})`} fill="none" stroke="#FFF1CB" strokeLinecap="round">
+              <path d="M-20 0Q-9 0 0 8Q9 0 20 0" strokeWidth={i % 2 === 0 ? "1.9" : ".9"} strokeDasharray={i % 2 === 0 ? ".1 3.8" : "2.3 2.1"} opacity=".9" />
+              <path d="M-18-3Q-7-3 0 4Q7-3 18-3" strokeWidth=".7" opacity=".62" />
+            </g>
+          ))}
+        </g>
+      </g>
+      <path d="M0 2Q-3 58 0 131" fill="none" stroke={filled ? "#FAE9C1" : "#A98F77"} strokeWidth="1.1" />
+      <circle cy="102" r="12.8" fill="#F9E8C2" stroke={filled ? ink : "#AA8D79"} strokeWidth="1.3" />
+      <g transform="translate(-11 91) scale(.6875)" color={filled ? "#26315E" : "#685B6C"} fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+        <FolkMark kind={idea} />
+      </g>
+      {filled && (
+        <g transform="translate(0 103)">
+          <g className="feather-burst">
+            {BURST.map((angle, i) => (
+              <g key={angle} transform={`rotate(${angle})`}>
+                <circle cy="-30" r={i % 2 === 0 ? 3 : 1.8} fill={i % 2 === 0 ? ink : "#F9E8C2"} />
+                <circle cy="-23" r="1.65" fill="#F9E8C2" />
+              </g>
             ))}
-          </div>
-        )}
-      </motion.div>
+          </g>
+        </g>
+      )}
+    </g>
+  );
+});
 
-      <div
-        className={`-mt-[3.5cqw] flex size-[8.5cqw] items-center justify-center rounded-full border-2 bg-white text-[4.6cqw] leading-none shadow-sm transition-all duration-700 ${
-          filled ? "" : "grayscale opacity-70"
-        }`}
-        style={{ borderColor: filled ? idea.color : "#E3E8E4" }}
-      >
-        {idea.icon}
-      </div>
-      <span
-        className={`mt-[0.8cqw] whitespace-nowrap text-[3.9cqw] font-extrabold leading-tight transition-colors duration-700 ${
-          filled ? "text-ink" : "text-ink/45"
-        }`}
-      >
-        {idea.label.en}
-      </span>
-    </div>
+export function IdeaMedallion({ idea }: { idea: IdeaId }) {
+  const ink = IDEA_INK[idea];
+  return (
+    <span className="idea-medallion" style={{ borderColor: ink, backgroundColor: `${ink}30` }} aria-hidden="true">
+      <FolkIcon kind={idea} className="size-full" />
+    </span>
   );
 }
-
-export const Feather = memo(FeatherImpl);

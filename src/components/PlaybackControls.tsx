@@ -36,10 +36,10 @@ export function PlaybackControls(p: PlaybackControlsProps) {
   };
 
   return (
-    <section className="rounded-3xl bg-white/85 p-4 shadow-soft ring-1 ring-ink/5 backdrop-blur" aria-label="Playback controls">
+    <section className="paper-panel" aria-label="Playback controls">
       {/* Progress: one segment per turn, coloured by speaker */}
       <div
-        className="group relative h-3 cursor-pointer rounded-full bg-ink/8 py-1"
+        className="group relative h-2.5 cursor-pointer bg-ink/8 py-1"
         onClick={scrub}
         onKeyDown={nudge}
         role="slider"
@@ -50,22 +50,22 @@ export function PlaybackControls(p: PlaybackControlsProps) {
         aria-valuetext={formatClock(elapsed)}
         tabIndex={0}
       >
-        <div className="absolute inset-0 flex overflow-hidden rounded-full">
+        <div className="absolute inset-0 flex overflow-hidden">
           {timeline.turns.map((t, i) => (
             <span
               key={t.id}
-              className={`h-full border-r border-white/80 ${t.speaker === "mithu" ? "bg-leaf/20" : "bg-mango/30"}`}
+              className={`h-full border-r border-cream/80 ${t.speaker === "mithu" ? "bg-teal/24" : "bg-mango/36"}`}
               style={{ width: `${(((timeline.starts[i + 1] ?? timeline.total) - timeline.starts[i]) / timeline.total) * 100}%` }}
             />
           ))}
         </div>
-        <div className="absolute inset-y-0 left-0 rounded-full bg-leaf/80" style={{ width: `${pct}%` }} />
+        <div className="absolute inset-y-0 left-0 bg-teal" style={{ width: `${pct}%` }} />
         <div
-          className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-leaf shadow transition-transform group-hover:scale-125"
+          className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-cream bg-teal shadow transition-transform group-hover:scale-125"
           style={{ left: `${pct}%` }}
         />
       </div>
-      <div className="mt-1.5 flex justify-between text-xs font-bold tabular-nums text-ink/45">
+      <div className="mt-1.5 flex justify-between text-xs font-bold tabular-nums text-ink-soft">
         <span>{formatClock(elapsed)}</span>
         <span>{formatClock(timeline.total)}</span>
       </div>
@@ -74,23 +74,23 @@ export function PlaybackControls(p: PlaybackControlsProps) {
         <button
           type="button"
           onClick={p.onToggle}
-          className="flex h-11 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-extrabold text-white transition hover:bg-ink/85"
+          className="flex h-11 items-center gap-2 bg-ink px-3 text-sm font-bold text-cream transition hover:bg-ink/85"
           aria-label={p.playing ? "Pause" : "Play"}
         >
           {p.playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
           {p.playing ? "Pause" : p.ended ? "Replay" : "Play"}
-          <kbd className="rounded-md bg-white/15 px-1.5 py-px font-sans text-[0.65rem] font-bold">Space</kbd>
+          <kbd className="border border-cream/40 px-1.5 py-px font-sans text-[0.7rem] font-bold">Space</kbd>
         </button>
 
-        <div className="flex h-11 rounded-xl bg-ink/6 p-1" role="group" aria-label="Playback speed">
+        <div className="flex h-11 border border-ink/15 bg-cream-deep/60 p-1" role="group" aria-label="Playback speed">
           {SPEEDS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => p.onSpeed(s)}
               aria-pressed={p.speed === s}
-              className={`rounded-lg px-3 text-sm font-extrabold transition ${
-                p.speed === s ? "bg-white text-ink shadow-sm" : "text-ink/50 hover:text-ink"
+              className={`px-3 text-sm font-bold transition ${
+                p.speed === s ? "bg-cream text-ink shadow-sm" : "text-ink-soft hover:text-ink"
               }`}
             >
               {s}x
@@ -101,7 +101,7 @@ export function PlaybackControls(p: PlaybackControlsProps) {
         <button
           type="button"
           onClick={p.onRestart}
-          className="flex size-11 items-center justify-center rounded-xl bg-ink/6 text-ink transition hover:bg-ink/10"
+          className="flex size-11 items-center justify-center border border-ink/20 bg-cream-deep/60 text-ink transition hover:bg-cream-deep"
           aria-label="Restart call"
           title="Restart"
         >
@@ -111,7 +111,7 @@ export function PlaybackControls(p: PlaybackControlsProps) {
         <button
           type="button"
           onClick={p.onSkip}
-          className="flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-mango px-3 text-sm font-extrabold text-ink shadow-sm shadow-mango/40 transition hover:bg-[#ffc04a]"
+          className="flex h-11 w-full items-center justify-center gap-1.5 bg-coral-deep px-3 text-base font-bold text-cream transition hover:bg-[#8F3224]"
         >
           <BoltIcon className="size-4" />
           Skip to the clever bit
