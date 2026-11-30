@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+
+  --color-cream: #fff8ec;
+  --color-cream-deep: #fbeed6;
+  --color-ink: #1f2a24;
+  --color-ink-soft: #55625a;
+  --color-leaf: #2e9e5b;
+  --color-leaf-deep: #1f7a43;
+  --color-leaf-soft: #dcf3e4;
+  --color-mango: #ffb627;
+  --color-mango-deep: #e8930c;
+  --color-mango-soft: #fff0cc;
+  --color-berry: #e5484d;
+
+  --shadow-soft: 0 1px 2px rgb(31 42 36 / 0.04), 0 8px 24px -8px rgb(31 42 36 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(31 42 36 / 0.05), 0 18px 40px -12px rgb(31 42 36 / 0.22);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft paper texture: two warm glows on cream. */
+.app-bg {
+  background:
+    radial-gradient(60rem 40rem at 85% 10%, rgb(255 182 39 / 0.14), transparent 60%),
+    radial-gradient(50rem 40rem at 0% 100%, rgb(46 158 91 / 0.12), transparent 60%),
+    var(--color-cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mango);
+  outline-offset: 2px;
+}
+
+/* ---------- Phone sizing ---------- */
+/* Desktop: height-driven so the whole page fits a 1366x768 laptop without scrolling. */
+.phone-size {
+  aspect-ratio: 9 / 18.6;
+  height: min(700px, calc(100svh - 88px));
+  min-height: 460px;
+}
+@media (max-width: 767px) {
+  /* Mobile: the phone fills the screen width. */
+  .phone-size {
+    height: auto;
+    min-height: 0;
+    /* Fill the width, but keep the whole phone (and its Answer button) on screen.
+       --phone-reserve is the vertical space taken by the header above it. */
+    width: min(100%, 420px, max(260px, calc((100svh - var(--phone-reserve, 80px)) * 0.4839)));
+  }
+}
+
+.phone-screen {
+  container-type: size;
+}
+
+/* ---------- Waveform ---------- */
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  transform-origin: center;
+  animation: wave-bar var(--d, 0.9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes static-jitter {
+  0% { transform: translateX(0) scaleY(1); }
+  20% { transform: translateX(-6%) scaleY(0.7); }
+  40% { transform: translateX(3%) scaleY(1.2); }
+  60% { transform: translateX(-2%) scaleY(0.6); }
+  80% { transform: translateX(5%) scaleY(1.1); }
+  100% { transform: translateX(0) scaleY(1); }
+}
+.static-jitter {
+  animation: static-jitter 0.32s steps(5) infinite;
+}
+
+/* ---------- Ringing pulse ---------- */
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.ring-pulse {
+  animation: ring-pulse 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  65% { transform: rotate(-14deg); }
+  72% { transform: rotate(12deg); }
+  79% { transform: rotate(-10deg); }
+  86% { transform: rotate(8deg); }
+}
+.wiggle {
+  animation: wiggle 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar,
+  .static-jitter,
+  .ring-pulse,
+  .wiggle {
+    animation: none !important;
+  }
+  .wave-bar {
+    transform: scaleY(0.6);
+  }
+}

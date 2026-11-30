@@ -1,0 +1,177 @@
+{
+  "id": "water-cycle-demo",
+  "chapterId": "water-cycle",
+  "gapMs": 450,
+  "skipToTurnId": "t2",
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "mithu",
+      "hinglish": "Hello hello! Main Mithu! Aaj school mein water cycle padha na? Mujhe bhi sikhao, mujhe kuch nahi pata.",
+      "english": "Hi! I'm Mithu! You learned the water cycle today, right? Teach me, I know nothing.",
+      "effect": "none",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 6600
+    },
+    {
+      "id": "t2",
+      "speaker": "child",
+      "hinglish": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth.",
+      "english": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth.",
+      "effect": "none",
+      "featherUpdates": [],
+      "judgeNote": "Textbook line, recited from memory",
+      "judgeIcon": "📖",
+      "audioSrc": "",
+      "durationMs": 6200
+    },
+    {
+      "id": "t3",
+      "speaker": "mithu",
+      "hinglish": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth. Hehe, main bhi bol sakta hoon! Par iska matlab kya hai? Apne words mein batao na.",
+      "english": "Water cycle is the continuous movement of water from the earth to the sky and back to the earth. Hehe, I can say that too! But what does it mean? Tell me in your own words.",
+      "effect": "mimic",
+      "featherUpdates": [],
+      "judgeNote": "Rote answer caught. Mithu parrots it back.",
+      "judgeIcon": "🦜",
+      "audioSrc": "",
+      "durationMs": 11600
+    },
+    {
+      "id": "t4",
+      "speaker": "child",
+      "hinglish": "Matlab... suraj paani ko garam karta hai, toh paani vapour ban ke upar chala jaata hai.",
+      "english": "Like... the sun heats the water, so it becomes vapour and goes up.",
+      "effect": "none",
+      "featherUpdates": [
+        "sun",
+        "vapour"
+      ],
+      "judgeNote": "Own words, in Hinglish. Two feathers earned.",
+      "judgeIcon": "🪶",
+      "audioSrc": "",
+      "durationMs": 5700
+    },
+    {
+      "id": "t5",
+      "speaker": "mithu",
+      "hinglish": "Ooh! Par upar jaake vapour ka kya hota hai? Kya woh udta hi rehta hai, mere jaise?",
+      "english": "Ooh! But what happens to vapour up there? Does it keep flying, like me?",
+      "effect": "confused",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 5300
+    },
+    {
+      "id": "t6",
+      "speaker": "child",
+      "hinglish": "[unclear, TV in background]",
+      "english": "[unclear, TV in background]",
+      "effect": "noisy",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 2600
+    },
+    {
+      "id": "t7",
+      "speaker": "mithu",
+      "hinglish": "Mere pankh mein shor aa gaya, phir se bolo na?",
+      "english": "Too much noise in my feathers, say that again?",
+      "effect": "none",
+      "featherUpdates": [],
+      "judgeNote": "Noisy home? Mithu asks again. Never marks it wrong.",
+      "judgeIcon": "📺",
+      "audioSrc": "",
+      "durationMs": 3000
+    },
+    {
+      "id": "t8",
+      "speaker": "child",
+      "hinglish": "Upar thanda hota hai na, toh vapour thanda hoke chhote drops ban jaata hai, aur clouds bante hain.",
+      "english": "It's cold up there, so vapour cools into tiny drops and makes clouds.",
+      "effect": "none",
+      "featherUpdates": [
+        "clouds"
+      ],
+      "audioSrc": "",
+      "durationMs": 6400
+    },
+    {
+      "id": "t9",
+      "speaker": "mithu",
+      "hinglish": "Achha! Toh baarish kaise aati hai? Badal ro dete hain kya?",
+      "english": "Okay! So how does rain come? Do clouds cry?",
+      "effect": "confused",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 3800
+    },
+    {
+      "id": "t10",
+      "speaker": "child",
+      "hinglish": "Haha nahi! Jab clouds mein bahut saare drops ho jaate hain, heavy ho jaate hain, toh rain girti hai.",
+      "english": "Haha no! When clouds get lots of drops they get heavy and rain falls.",
+      "effect": "none",
+      "featherUpdates": [
+        "rain"
+      ],
+      "audioSrc": "",
+      "durationMs": 6500
+    },
+    {
+      "id": "t11",
+      "speaker": "mithu",
+      "hinglish": "Wah! Ek sawaal: agar suraj na ho, toh baarish hogi kya?",
+      "english": "Wow! One question: if there's no sun, will it still rain?",
+      "effect": "none",
+      "featherUpdates": [],
+      "judgeNote": "What-if question. Can't be memorised.",
+      "judgeIcon": "💡",
+      "audioSrc": "",
+      "durationMs": 3600
+    },
+    {
+      "id": "t12",
+      "speaker": "child",
+      "hinglish": "Nahi hogi... suraj nahi hoga toh paani garam nahi hoga, vapour hi nahi banega.",
+      "english": "No... without the sun, water won't heat up, so no vapour.",
+      "effect": "none",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 5100
+    },
+    {
+      "id": "t13",
+      "speaker": "mithu",
+      "hinglish": "Aur garam chai se jo dhuaan nikalta hai, woh bhi yahi hai kya?",
+      "english": "And the steam from hot chai, is that the same thing?",
+      "effect": "none",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 4000
+    },
+    {
+      "id": "t14",
+      "speaker": "child",
+      "hinglish": "Haan! Woh bhi vapour hai, steam!",
+      "english": "Yes! That's vapour too, steam!",
+      "effect": "none",
+      "featherUpdates": [],
+      "judgeNote": "Child applies the idea to real life = real understanding.",
+      "judgeIcon": "☕",
+      "audioSrc": "",
+      "durationMs": 2100
+    },
+    {
+      "id": "t15",
+      "speaker": "mithu",
+      "hinglish": "Tumne toh mujhe sab sikha diya! Aaj chaaron pankh rang-birange ho gaye. Kal phir milte hain, bye bye!",
+      "english": "You taught me everything! All four feathers are colourful today. See you tomorrow, bye!",
+      "effect": "happy",
+      "featherUpdates": [],
+      "audioSrc": "",
+      "durationMs": 6600
+    }
+  ]
+}

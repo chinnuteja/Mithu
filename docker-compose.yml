@@ -1,0 +1,11 @@
+services:
+  mithu:
+    build: .
+    image: mithu:latest
+    ports:
+      - "3000:3000"
+    # Optional: keys for the future live-voice build. Works fine without a .env file.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
