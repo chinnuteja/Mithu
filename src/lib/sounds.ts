@@ -343,3 +343,15 @@ export function stopStatic(): void {
   src.stop(t + 0.25);
   lfo.stop(t + 0.25);
 }
+
+export function dabba(sound: "bell"|"creak"|"thunder"|1|2|5) {
+  if (!ctx || !master || muted) return;
+  if (typeof sound === "number") {
+    const hz = {1:1220,2:950,5:730}[sound];
+    tone(ctx,{freq:hz,dur:0.09,gain:0.13});
+    tone(ctx,{freq:hz*1.7,at:0.025,dur:0.12,gain:0.07});
+  } else if (sound === "bell") {
+    tone(ctx,{freq:810,dur:0.24,gain:0.12});
+    tone(ctx,{freq:1205,dur:0.19,gain:0.06});
+  } else tone(ctx,{freq:sound==="creak"?220:105,freqEnd:58,dur:0.19,gain:0.06,type:"triangle"});
+}

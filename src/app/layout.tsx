@@ -50,8 +50,8 @@ const kannada = localFont({
 });
 
 export function generateMetadata(): Metadata {
-  const title = "Mithu: the parrot your child teaches";
-  const description = "A five-minute homework call in Hinglish. Teach Mithu the water cycle in your own words and watch your explanation become a notebook drawing.";
+  const title = "Mithu’s Paper Theatre";
+  const description = "Direct a guava shop or a cold-spoon experiment with Mithu, Tilli and Dabba.";
   const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN?.trim();
   return {
     metadataBase: new URL(railwayDomain ? `https://${railwayDomain}` : process.env.RENDER_EXTERNAL_URL || "http://localhost:3000"),

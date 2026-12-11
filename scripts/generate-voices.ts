@@ -11,6 +11,7 @@ const RATE = 24000;
 const RIP_SECONDS = 1.4;
 const URL = "https://api.sarvam.ai";
 const VOICES = {
+  tilli: { speaker: "roopa_hi_companion", language: "hi-IN", pace: 1.02, temperature: 0.43, semitones: 1 },
   mithu: { speaker: "advait_hi_character", language: "hi-IN", pace: 1.09, temperature: 0.7, semitones: 2 },
   child: { speaker: "chhavi_hi_kids", language: "hi-IN", pace: 0.97, temperature: 0.55, semitones: 4 },
   robot: { speaker: "advait_hi_character", language: "hi-IN", pace: 0.96, temperature: 0.12, semitones: 0 },
@@ -23,6 +24,7 @@ const FOLLOW_UP = "Par iska matlab kya hai? Apne words mein batao!";
 const NOISY_ATTEMPT = "Upar... upar thanda hota hai na, toh baadal bante hain.";
 const KANNADA_SOURCE = "नमस्ते! आज मीना ने मुझे जल चक्र सिखाया। उसने सूरज, जलवाष्प, बादल और बारिश के बारे में मुझे अपने शब्दों में समझाया। उसने पहले किताब की पंक्ति रटकर सुनाई। फिर उसने उसका मतलब खुद समझाया। आज रात घर पर खाने के वक्त मीना से पूछिए। चाय से उठने वाली भाप और आसमान के बादलों में क्या समानता है?";
 const require = createRequire(import.meta.url);
+if (!process.env.SARVAM_API_KEY) { try { process.loadEnvFile(".env"); } catch { /* Environment-only builds */ } }
 const apiKey = process.env.SARVAM_API_KEY?.trim();
 const callPath = "src/data/demoCall.json";
 const reportPath = "src/data/parentNote.json";
@@ -194,11 +196,53 @@ async function main() {
   if (!apiKey) throw new Error("Set SARVAM_API_KEY before running npm run voices.");
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const names = new Set([...call.turns.map(({ id }) => id), "hindi", "kannada", "busy"]);
+  const names = new Set([...call.turns.map(({ id }) => id), "hindi", "kannada", "busy", "theatre", "counts", "keywords", "variants"]);
   if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, hindi, kannada, or busy.");
   const workspace = await mkdtemp(join(tmpdir(), "mithu-voices-"));
   const files: string[] = [];
   try {
+    if (!selected || selected.includes("keywords") || selected.includes("theatre")) {
+      const { KeywordEar } = await import("../src/lib/" + "keywordEar.ts");
+      const templates: {word:string; frames:number[][]}[] = [];
+      for (const voice of [VOICES.child, VOICES.mithu, VOICES.tilli]) {
+        for (const [word, phrase] of [["stop","बस"],["stop","स्टॉप"],["open","खोल दो"]]) {
+          const raw = join(workspace,"keyword.wav"), pcm = join(workspace,"keyword.pcm");
+          await tts(phrase,voice,raw);
+          ffmpeg(["-i",raw,"-ar","16000","-ac","1","-f","f32le",pcm]);
+          const bytes = await readFile(pcm);
+          const samples = new Float32Array(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
+          const ear = new KeywordEar();
+          const parts:number[][][] = [];
+          const collect = (frames:number[][])=>parts.push(frames);
+          ear.push(samples,collect);ear.push(new Float32Array(3200),collect);
+          const frames = parts.sort((a,b)=>b.length-a.length)[0];
+          if(!frames)throw new Error("Missing keyword template for "+word);
+          templates.push({word,frames});
+        }
+      }
+      await writeFile("src/data/keywordTemplates.json", JSON.stringify(templates));
+      if(selected?.length===1 && selected.includes("keywords"))return;
+    }
+    if (!selected || (selected.includes("theatre") || selected.includes("counts") || selected.includes("variants"))) {
+      const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string}[];
+      const lengths: Record<string,number> = JSON.parse(await readFile("src/data/theatreDurations.json","utf8"));
+      const out = "public/theatre";
+      await mkdir(out, { recursive: true });
+      for (const line of lines) {
+        if (selected?.includes("variants") && !line.id.endsWith("setup")) continue;
+        if (selected?.includes("counts") && !line.id.startsWith("number-") && !line.id.startsWith("hand-") && !line.id.endsWith("-watched-hi")) continue;
+        const voice = VOICES[line.voice];
+        const file = join(out, line.id + ".mp3");
+        const raw = join(workspace, "raw.wav"), wet = join(workspace, "wet.wav");
+        await tts(line.say, voice, raw);
+        renderVoice(raw, wet, voice.semitones);
+        normalise(wet, file);
+        lengths[line.id] = Math.ceil(duration(file) * 1000) + 150;
+        console.log("Mixed theatre/" + line.id);
+      }
+      await writeFile("src/data/theatreDurations.json", JSON.stringify(lengths, null, 2) + "\n");
+      if (selected?.length === 1) return;
+    }
     for (const [i, turn] of call.turns.entries()) {
       if (selected && !selected.includes(turn.id)) continue;
       const name = `${turn.speaker}_${String(i + 1).padStart(2, "0")}.mp3`;

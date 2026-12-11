@@ -26,13 +26,13 @@ function sarvamOptions(config: LiveConfig, body: FormData | object, signal: Abor
     : { method: "POST", body: JSON.stringify(body), signal, headers: { ...headers, "Content-Type": "application/json" } };
 }
 
-export async function transcribe(config: LiveConfig, wav: Blob, signal: AbortSignal): Promise<string> {
+export async function transcribe(config: LiveConfig, wav: Blob, signal: AbortSignal, keyterms = ["water cycle", "vapour", "evaporation", "clouds", "condensation", "rain", "steam"]): Promise<string> {
   const body = new FormData();
   body.set("file", wav, "turn.wav");
   body.set("model", STT_MODEL);
   body.set("mode", "codemix");
   body.set("language_code", "unknown");
-  body.set("keyterms", JSON.stringify(["water cycle", "vapour", "evaporation", "clouds", "condensation", "rain", "steam"]));
+  body.set("keyterms", JSON.stringify(keyterms));
   const raw = await request(SARVAM + "/speech-to-text", sarvamOptions(config, body, signal), "sarvam-stt");
   return z.object({ transcript: z.string() }).parse(raw).transcript.trim().slice(0, 1600);
 }

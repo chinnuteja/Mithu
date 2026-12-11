@@ -33,7 +33,7 @@ function available(config: LiveConfig) {
   return config.mock || config.configured && config.provider !== null;
 }
 
-function admit(request: Request, start: boolean, config: LiveConfig, now: number) {
+export function admit(request: Request, start: boolean, config: LiveConfig, now: number) {
   for (const [id, entry] of memory.sessions) if (now - entry.started > RETAIN_MS) memory.sessions.delete(id);
   for (const [ip, bucket] of memory.ips) if (bucket.until <= now) memory.ips.delete(ip);
   const day = Math.floor(now / 86_400_000);
@@ -55,7 +55,7 @@ const fields = z.object({
   revision: z.coerce.number().int().nonnegative().max(26).optional(),
 });
 
-async function boundedForm(request: Request): Promise<FormData | null> {
+export async function boundedForm(request: Request): Promise<FormData | null> {
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_BODY_BYTES || !request.body) return null;
   const reader = request.body.getReader();
