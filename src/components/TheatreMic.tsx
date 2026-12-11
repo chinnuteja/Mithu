@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useLayoutEffect,useRef,useState} from "react";
+import {memo,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {openMic,VoiceDetector,type Mic} from "@/lib/live/capture";
 import {KeywordEar,matchKeyword,type Template} from "@/lib/keywordEar";
 import templates from "@/data/keywordTemplates.json";
@@ -19,7 +19,7 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-export function TheatreMic({scene,live,onCue,onMiss}:{scene:Scene;live:boolean;onCue:(c:Cue)=>void;onMiss:()=>void}){
+function TheatreMicButton({scene,live,onCue,onMiss}:{scene:Scene;live:boolean;onCue:(c:Cue)=>void;onMiss:()=>void}){
   const [status,setStatus]=useState<Status>("off");
   const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
   const latest=useRef({onCue,onMiss});
@@ -83,3 +83,5 @@ export function TheatreMic({scene,live,onCue,onMiss}:{scene:Scene;live:boolean;o
     <span className="mic-text"><b>{label}</b><small role={status==="unavailable"||status==="busy"?"status":undefined}>{hint}</small></span>
   </button>;
 }
+/** Memoised so the per-frame timeline clock in the Show never re-renders the mic. */
+export const TheatreMic=memo(TheatreMicButton);

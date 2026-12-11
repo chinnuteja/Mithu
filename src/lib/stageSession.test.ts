@@ -53,6 +53,12 @@ describe("stage cleanup",()=>{
     stage.endStage("bow");fakeMic(stage);
     expect(token.live()).toBe(false);expect(stage.claim().live()).toBe(true);
   });
+  it("tells each cleanup why the stage ended (the visit recorder uses this)",()=>{
+    const stage=createStage();const seen:string[]=[];
+    stage.onEnd(reason=>seen.push(reason));stage.endStage("navigate");
+    stage.onEnd(reason=>seen.push(reason));stage.endStage("unmount");
+    expect(seen).toEqual(["navigate","unmount"]);
+  });
   it("a finished clip unregisters itself",()=>{
     const stage=createStage();const clip=fakeClip();stage.clip(clip as unknown as HTMLAudioElement);
     expect(stage.pending).toBe(1);clip.end();expect(stage.pending).toBe(0);

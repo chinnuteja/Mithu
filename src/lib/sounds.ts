@@ -355,3 +355,23 @@ export function tinku(sound: "bell"|"creak"|"thunder"|1|2|5) {
     tone(ctx,{freq:1205,dur:0.19,gain:0.06});
   } else tone(ctx,{freq:sound==="creak"?220:105,freqEnd:58,dur:0.19,gain:0.06,type:"triangle"});
 }
+
+/** Theatre opening, all synthesised (0 KB): card on wood, thread through paper, one tin "ting" from Tinku. */
+export function theatreOpening(): void {
+  if (!ctx || !master || muted) return;
+  const c = ctx;
+  noiseBurst(c, { at: 0, dur: 0.09, type: "lowpass", freq: 700, q: 0.7, gain: 0.32 });
+  tone(c, { freq: 120, freqEnd: 70, dur: 0.12, gain: 0.16, type: "triangle" });
+  noiseBurst(c, { at: 0.42, dur: 0.34, type: "bandpass", freq: 2400, freqEnd: 5200, q: 2.2, gain: 0.1, flutter: 34 });
+  tone(c, { freq: 2637, at: 0.8, dur: 0.6, gain: 0.08 });
+  tone(c, { freq: 3956, at: 0.8, dur: 0.35, gain: 0.035 });
+  tone(c, { freq: 1318, at: 0.8, dur: 0.5, gain: 0.03 });
+}
+/** Small paper sounds for the gag: a pop and a ruler flick. */
+export function theatreGag(): void {
+  if (!ctx || !master || muted) return;
+  const c = ctx;
+  tone(c, { freq: 520, freqEnd: 900, at: 0.02, dur: 0.12, gain: 0.07, type: "triangle" });
+  noiseBurst(c, { at: 0.62, dur: 0.06, type: "highpass", freq: 1800, q: 0.8, gain: 0.14 });
+  tone(c, { freq: 700, freqEnd: 1400, at: 0.66, dur: 0.14, gain: 0.05 });
+}

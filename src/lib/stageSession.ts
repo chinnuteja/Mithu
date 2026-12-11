@@ -7,14 +7,14 @@
  * After it runs, late callbacks and late server replies from that stage do nothing.
  */
 export type StageEndReason = "stop" | "spoken-stop" | "timer" | "bow" | "show-cards" | "navigate" | "hidden" | "unmount";
-type Cleanup = () => void;
+type Cleanup = (reason: StageEndReason) => void;
 
 export function createStage() {
   const cleanups = new Set<Cleanup>();
   let generation = 0;
   let lastReason: StageEndReason | undefined;
 
-  /** Run `fn` when the stage ends. Returns a function that unregisters it. */
+  /** Run `fn` (with the exit reason) when the stage ends. Returns a function that unregisters it. */
   function onEnd(fn: Cleanup) {
     cleanups.add(fn);
     return () => { cleanups.delete(fn); };
@@ -65,7 +65,7 @@ export function createStage() {
     const pending = [...cleanups];
     cleanups.clear();
     for (const fn of pending) {
-      try { fn(); } catch { /* One failing cleanup must not keep the mic open. */ }
+      try { fn(reason); } catch { /* One failing cleanup must not keep the mic open. */ }
     }
   }
 
