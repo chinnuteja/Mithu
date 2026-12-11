@@ -1,22 +1,34 @@
 import { liveConfig } from "@/lib/live/config";
-import {admit,boundedForm} from "@/lib/live/server";
+import {admit,boundedForm,startTheatreScene,theatreSceneOpen} from "@/lib/live/server";
 import {transcribe,llm} from "@/lib/live/providers";
 import {durationOfWav} from "@/lib/live/wav";
 import {intentSchema,localCue,spokenAmount} from "@/lib/theatreIntent";
 const reply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
+/**
+ * `action=start` opens a live scene and counts toward MAX_SESSIONS_PER_DAY.
+ * Turns must carry that scene's token. Audio is transcribed and dropped; nothing is stored.
+ */
 export async function POST(request:Request) {
   const config=liveConfig();
   if(!config.configured && !config.mock) return reply({error:"unavailable"},503);
   const origin=request.headers.get("origin");
   if(request.headers.get("sec-fetch-site")==="cross-site" || origin && URL.parse(origin)?.host!==(request.headers.get("host") || new URL(request.url).host)) return reply({error:"origin"},403);
   const data=await boundedForm(request);
-  const scene=data?.get("scene"), wav=data?.get("file");
-  if(!["water","stall","home"].includes(String(scene)) || !(wav instanceof Blob) || !durationOfWav(await wav.arrayBuffer())) return reply({error:"audio"},400);
-  if(!admit(request,false,config,Date.now())) return reply({error:"busy"},429);
+  const scene=data?.get("scene");
+  if(!["water","stall"].includes(String(scene))) return reply({error:"scene"},400);
+  const now=Date.now();
+  if(data?.get("action")==="start"){
+    const token=startTheatreScene(request,config,now);
+    return token?reply({token}):reply({error:"limit"},429);
+  }
+  if(!theatreSceneOpen(data?.get("token"),now)) return reply({error:"ended"},410);
+  const wav=data?.get("file");
+  if(!(wav instanceof Blob) || !durationOfWav(await wav.arrayBuffer())) return reply({error:"audio"},400);
+  if(!admit(request,false,config,now)) return reply({error:"busy"},429);
   try {
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(12000)]);
-    const words=config.mock ? ({water:"put out a cold spoon",stall:"give five",home:"khol do"}[String(scene)] ?? "") :
-      await transcribe(config,wav,signal,["Mithu","Tilli","Dabba","bas","khol do","amrood","spoon","chammach","rupaye","give","take","wapas"]);
+    const words=config.mock ? ({water:"put out a cold spoon",stall:"give five"}[String(scene)] ?? "") :
+      await transcribe(config,wav,signal,["Mithu","Chikki","Tinku","bas","amrood","guava","spoon","chammach","rupaye","give","take","wapas"]);
     const direct=localCue(words,String(scene));
     if(direct) return reply({cue:direct});
     const amount=spokenAmount(words);
@@ -27,4 +39,3 @@ export async function POST(request:Request) {
     return reply({cue:null});
   } catch {return reply({error:"unheard"},503);}
 }
-

@@ -344,7 +344,7 @@ export function stopStatic(): void {
   lfo.stop(t + 0.25);
 }
 
-export function dabba(sound: "bell"|"creak"|"thunder"|1|2|5) {
+export function tinku(sound: "bell"|"creak"|"thunder"|1|2|5) {
   if (!ctx || !master || muted) return;
   if (typeof sound === "number") {
     const hz = {1:1220,2:950,5:730}[sound];

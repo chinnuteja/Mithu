@@ -18,7 +18,7 @@ export function localCue(text:string, scene:string): Cue | undefined {
   if(isStop(t)) return {action:"stop"};
   const controls = [
     ["open",/khol|खोल|open/],["undo",/undo|पूर्ववत|pehle jaisa/],["why",/why|kyu|क्यों/],["watch",/watch|dekho|देखना|देखूँ/],
-    ["direct",/direct|मेरी बारी/],["play",/^play$|खेल/],["finish",/curtain|finish|पर्दा बंद/],["help",/help|samajh|मदद|समझ नहीं/],["again",/again|फिर से|dobara/]
+    ["direct",/direct|मेरी बारी/],["play",/^play$|खेल/],["finish",/bow time|curtain|finish|पर्दा बंद/],["help",/help|samajh|मदद|समझ नहीं/],["again",/again|फिर से|dobara/]
   ] as const;
   for(const [action,p] of controls) if(p.test(t)) return {action};
   if(scene==="water") {

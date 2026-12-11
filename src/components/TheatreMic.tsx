@@ -4,48 +4,82 @@ import {openMic,VoiceDetector,type Mic} from "@/lib/live/capture";
 import {KeywordEar,matchKeyword,type Template} from "@/lib/keywordEar";
 import templates from "@/data/keywordTemplates.json";
 import {type Cue} from "@/lib/theatreIntent";
+import {stage} from "@/lib/stageSession";
+import type {Scene} from "@/lib/propBox";
 
-/** One opt-in stream. Opening and stop run locally, even during narration or an in-flight provider turn. */
-export function TheatreMic({scene,live,onCue,onMiss}:{scene:string;live:boolean;onCue:(c:Cue)=>void;onMiss:()=>void}){
-  const [status,setStatus]=useState("off");
-  const clean=useRef<(()=>void)|null>(null), reset=useRef<(()=>void)|null>(null);
-  const latest=useRef({scene,onCue,onMiss});
-  useLayoutEffect(()=>{latest.current={scene,onCue,onMiss}},[scene,onCue,onMiss]);
-
-
-  useEffect(()=>()=>clean.current?.(),[]);
-  useEffect(()=>{reset.current?.()},[scene]);
-  async function enable(){
-    if(clean.current){clean.current();setStatus("off");return;}
-    let open=true,mic:Mic|undefined,context:AudioContext|undefined,pending:AbortController|undefined;
-    let detector:VoiceDetector|undefined, ear=new KeywordEar();
-    const restart=()=>{pending?.abort();pending=undefined;detector?.reset();ear=new KeywordEar();};
-    function close(){open=false;restart();mic?.close();if(context&&context.state!=="closed")void context.close().catch(()=>{});clean.current=reset.current=null;}
-    clean.current=close;reset.current=restart;setStatus("opening");
-    try{
-      context=new AudioContext({sampleRate:16000});await context.resume();if(!open)return;
-      detector=new VoiceDetector(context.sampleRate);
-      mic=await openMic(context,chunk=>{
-        if(!open)return;
-        let local=false;
-        ear.push(chunk,frames=>{
-          const word=matchKeyword(frames,templates as Template[],latest.current.scene==="home"?["open","stop"]:["stop"]);
-          if(!word)return;local=true;restart();if(word==="stop"){close();setStatus("off");}latest.current.onCue({action:word});
-        });
-        if(local || !open || !live || pending || !detector)return;
-        const destination=latest.current.scene;if(!["home","stall","water"].includes(destination))return;
-        const turn=detector.push(chunk,false);if(!turn.wav)return;
-        const controller=new AbortController();pending=controller;
-        const data=new FormData();data.set("scene",destination);data.set("file",new Blob([turn.wav],{type:"audio/wav"}),"turn.wav");
-        void fetch("/api/theatre",{method:"POST",body:data,signal:controller.signal}).then(async r=>r.ok?(await r.json()).cue:undefined).then((c?:Cue)=>{
-          if(controller.signal.aborted || !open || latest.current.scene!==destination)return;
-          if(c){if(c.action==="stop"){close();setStatus("off");}latest.current.onCue(c);}else latest.current.onMiss();
-        }).catch(()=>{if(open&&!controller.signal.aborted)latest.current.onMiss()}).finally(()=>{if(pending===controller)pending=undefined;});
-      });
-      if(!open){mic.close();return;}setStatus("on");
-    }catch{if(open){close();setStatus("unavailable");latest.current.onMiss();}}
-  }
-  useEffect(()=>{const off=()=>{clean.current?.();setStatus("off")};window.addEventListener("theatre-mic-off",off);return()=>window.removeEventListener("theatre-mic-off",off)},[]);
-  return <div className="voice-control"><button onClick={enable} aria-pressed={status==="on"}>{status==="on"?"● Mic on · turn off":status==="opening"?"Opening mic…":live?"♩ Enable voice directions":"♩ Enable ‘khol do’ / ‘bas’"}</button>{status==="unavailable"&&<small role="status">Mic unavailable. Tap to direct.</small>}</div>;
+type Status="off"|"opening"|"on"|"unavailable"|"busy";
+type Reply={status:number;cue?:Cue|null;token?:string};
+async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
+  const data=new FormData();for(const [k,v] of Object.entries(form))data.set(k,v);
+  const r=await fetch("/api/theatre",{method:"POST",body:data,signal});
+  return {status:r.status,...(r.ok?await r.json() as object:{})};
 }
 
+/**
+ * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
+ * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
+ */
+export function TheatreMic({scene,live,onCue,onMiss}:{scene:Scene;live:boolean;onCue:(c:Cue)=>void;onMiss:()=>void}){
+  const [status,setStatus]=useState<Status>("off");
+  const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
+  const latest=useRef({onCue,onMiss});
+  useLayoutEffect(()=>{latest.current={onCue,onMiss}},[onCue,onMiss]);
+  useEffect(()=>()=>shut.current?.(),[]);
+
+  /** Each live scene asks once, so it counts toward MAX_SESSIONS_PER_DAY like a legacy call. */
+  async function startLiveScene(isOpen:()=>boolean){
+    if(token.current)return true;
+    const r=await stage.request(signal=>post({action:"start",scene},signal));
+    if(!isOpen())return false;
+    if(r.ok&&r.value.token){token.current=r.value.token;return true;}
+    setStatus(r.ok&&r.value.status===429?"busy":"unavailable");return false;
+  }
+
+  async function toggle(){
+    if(shut.current){shut.current();return;}
+    let open=true,mic:Mic|undefined,context:AudioContext|undefined,turn:AbortController|undefined;
+    let detector:VoiceDetector|undefined, ear=new KeywordEar();
+    const offStage=stage.onEnd(()=>close());
+    const listenAgain=()=>{turn?.abort();turn=undefined;detector?.reset();ear=new KeywordEar();};
+    function close(next:Status="off"){
+      if(!open)return;open=false;offStage();listenAgain();
+      mic?.close();mic=undefined;
+      if(context&&context.state!=="closed")void context.close().catch(()=>{});
+      if(shut.current===close)shut.current=null;
+      setStatus(next);
+    }
+    shut.current=close;setStatus("opening");
+    try{
+      if(live&&!(await startLiveScene(()=>open))){if(open){open=false;offStage();shut.current=null;}return;}
+      context=new AudioContext({sampleRate:16000});await context.resume();if(!open)return;
+      detector=new VoiceDetector(context.sampleRate);
+      const opened=await openMic(context,chunk=>{
+        if(!open)return;
+        let heard=false;
+        ear.push(chunk,frames=>{
+          if(matchKeyword(frames,templates as Template[],["stop"])!=="stop")return;
+          heard=true;close();latest.current.onCue({action:"stop"});
+        });
+        if(heard||!open||!live||turn||!detector||!token.current)return;
+        const wav=detector.push(chunk,false).wav;if(!wav)return;
+        const mine=new AbortController();turn=mine;
+        void stage.request(signal=>post({scene,token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
+          if(turn===mine)turn=undefined;
+          // A reply that arrives after the mic closed or the stage ended does nothing.
+          if(!open||mine.signal.aborted||(!r.ok&&r.stale))return;
+          const cue=r.ok?r.value.cue:undefined;
+          if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}else latest.current.onMiss();
+        });
+      });
+      if(!open){opened.close();return;}
+      mic=opened;setStatus("on");
+    }catch{if(open){close("unavailable");latest.current.onMiss();}}
+  }
+
+  const label={off:"Mic",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Mic resting"}[status];
+  const hint=status==="on"?(live?"Talk, or say “Bas”":"Say “Bas” to stop"):status==="unavailable"?"Tap the props":status==="busy"?"Try again tomorrow":"Tap to talk";
+  return <button type="button" className={"mic-button "+status} onClick={toggle} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
+    <span className="mic-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill={status==="on"?"currentColor":"none"}/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>{status!=="on"&&status!=="opening"&&<path d="M4 4l16 16" opacity={status==="off"?0:1}/>}</svg></span>
+    <span className="mic-text"><b>{label}</b><small role={status==="unavailable"||status==="busy"?"status":undefined}>{hint}</small></span>
+  </button>;
+}

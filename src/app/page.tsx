@@ -5,6 +5,6 @@ export default async function Home({searchParams}:PageProps<"/">){
   await connection();
   const {mode}=await searchParams;
   const cfg=liveConfig(), available=Boolean(cfg.provider&&cfg.configured)||cfg.mock;
-  return <PaperTheatre available={available} live={mode==="live"&&available}/>;
+  return <PaperTheatre key={mode==="live"&&available?"live":"demo"} available={available} live={mode==="live"&&available}/>;
 }
 

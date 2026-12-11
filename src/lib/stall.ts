@@ -1,6 +1,6 @@
 export const coins = [1, 2, 5] as const;
 export type Coin = typeof coins[number];
-export type Role = "Mithu" | "Tilli" | "You";
+export type Role = "Mithu" | "Chikki" | "You";
 export type Deal = "ordinary" | "small" | "fifty";
 type Position = { till: Record<Coin, number>; purse: Coin[]; seller: Role };
 export type Stall = Position & { deal: Deal; price: number; paid: number; history: Position[] };
@@ -18,7 +18,7 @@ export function move(s: Stall, m: Move): Stall {
     return previous ? {...s, ...previous, history:s.history.slice(0,-1)} : s;
   }
   const history = [...s.history, {seller:s.seller, till:s.till, purse:s.purse}];
-  if (m.action === "swap") return {...s, seller:s.seller === "Tilli" ? "Mithu" : "Tilli", history};
+  if (m.action === "swap") return {...s, seller:s.seller === "Chikki" ? "Mithu" : "Chikki", history};
   if (!("amount" in m) || !coins.includes(m.amount)) return s;
   const c = m.amount;
   if (m.action === "give") {

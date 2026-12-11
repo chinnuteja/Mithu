@@ -12,11 +12,15 @@ import { needsModel, newSession, transition, type SessionState, type TurnIntent 
 import { durationOfWav, MAX_WAV_BYTES } from "./wav";
 
 const RETAIN_MS = 30 * 60_000;
+/** Longest family time limit (5 min) plus slack for Bow Time. */
+const SCENE_MS = 10 * 60_000;
 const MAX_BODY_BYTES = MAX_WAV_BYTES + 20_000;
 type Entry = { id: string; started: number; state: SessionState; busy: boolean; report?: LiveReport | "pending" | "failed" };
 type Memory = {
   sessions: Map<string, Entry>;
   ips: Map<string, { until: number; turns: number; starts: number }>;
+  /** Live theatre scenes: token → expiry. Each one was admitted as a start. */
+  scenes?: Map<string, number>;
   day: number;
   daily: number;
 };
@@ -36,6 +40,7 @@ function available(config: LiveConfig) {
 export function admit(request: Request, start: boolean, config: LiveConfig, now: number) {
   for (const [id, entry] of memory.sessions) if (now - entry.started > RETAIN_MS) memory.sessions.delete(id);
   for (const [ip, bucket] of memory.ips) if (bucket.until <= now) memory.ips.delete(ip);
+  for (const [token, until] of memory.scenes ??= new Map()) if (until <= now) memory.scenes.delete(token);
   const day = Math.floor(now / 86_400_000);
   if (day !== memory.day) { memory.day = day; memory.daily = 0; }
   // Use the closest forwarded hop. In production the trusted proxy must
@@ -47,6 +52,24 @@ export function admit(request: Request, start: boolean, config: LiveConfig, now:
   if (start) { bucket.starts++; memory.daily++; }
   memory.ips.set(ip, bucket);
   return true;
+}
+
+/** A theatre scene start counts toward MAX_SESSIONS_PER_DAY, the same as a legacy call start. */
+export function startTheatreScene(request: Request, config: LiveConfig, now: number): string | null {
+  if (!admit(request, true, config, now)) return null;
+  const token = randomUUID();
+  (memory.scenes ??= new Map()).set(token, now + SCENE_MS);
+  return token;
+}
+
+export function theatreSceneOpen(token: unknown, now: number) {
+  const until = typeof token === "string" ? memory.scenes?.get(token) : undefined;
+  return until !== undefined && until > now;
+}
+
+/** Test helper: forget all admissions. */
+export function resetLiveMemory() {
+  memory.sessions.clear(); memory.ips.clear(); memory.scenes?.clear(); memory.day = 0; memory.daily = 0;
 }
 
 const fields = z.object({

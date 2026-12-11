@@ -1,0 +1,28 @@
+"use client";
+import Link from "next/link";
+import {useEffect,useRef,useState} from "react";
+import {showCards} from "@/lib/theatre";
+import {stage} from "@/lib/stageSession";
+
+/** Everything adult-facing sits behind one small corner button, away from the child's screen. */
+export function GrownUps({live,available,limit,onLimit,onOpen}:{live:boolean;available:boolean;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
+  const [open,setOpen]=useState(false);
+  const button=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{if(!open)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);button.current?.focus();}};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[open]);
+  const leave=()=>stage.endStage("navigate");
+  return <>
+    <button ref={button} className="grownups-button" aria-haspopup="dialog" aria-expanded={open} onClick={()=>{onOpen?.();setOpen(true);}}>Grown-ups</button>
+    {open&&<div className="sheet-backdrop" onClick={()=>setOpen(false)}><div className="grownups-panel" role="dialog" aria-modal="true" aria-labelledby="grownups-title" onClick={e=>e.stopPropagation()}>
+      <div className="sheet-head"><h2 id="grownups-title">For grown-ups</h2><button autoFocus aria-label="Close" onClick={()=>{setOpen(false);button.current?.focus();}}>✕</button></div>
+      <nav className="grownups-links">
+        <Link href="/parent" onClick={leave}>Parent voice note</Link>
+        <Link href="/teacher" onClick={leave}>Teacher register</Link>
+        {available&&<Link href={live?"/":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
+      </nav>
+      {limit!==undefined&&onLimit&&<label className="grownups-limit">Family time limit <select value={limit} onChange={e=>onLimit(Number(e.target.value))}>{[2,3,5].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>}
+      <h3>Chapter sources (NCERT)</h3>
+      <ul>{(["stall","water"] as const).map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">{showCards[s].book} ↗</a></li>)}</ul>
+      <p className="grownups-privacy">The mic is only on during a show, when the mic button says “Mic on”. Mithu never saves your child’s voice. With live voice on, speech goes to Sarvam to be understood and is not kept by Mithu.</p>
+    </div></div>}
+  </>;
+}

@@ -1,87 +1,74 @@
 <img src="src/app/icon.svg" width="72" height="72" alt="Mithu the parrot doodle">
 
-# Mithu
+# Mithu’s Paper Theatre
 
-**The parrot your child teaches. If they only memorised it, Mithu catches it.**
+A small paper theatre on a phone where a child plays out this week’s school chapter with three friends: **Mithu** the parrot, **Chikki** the mouse and **Tinku** the tin (Tinku never talks, he only makes sounds). The child can just watch the show, run it themselves by tapping props or speaking, play freely, or ask for help. Mithu has memorised the textbook but understands nothing, so if the child only says the book line he parrots it back and asks them to show it on stage. Afterwards a parent gets a short voice note in Hindi or Kannada, and a teacher sees what the child did.
 
-![Mithu’s open notebook with a completed water-cycle diagram labelled in the child’s words](public/mithu-notebook.jpg)
+## The two shows
 
-## Run it in 1 command
+| Show | Chapter (NCERT) | What the child does |
+| --- | --- | --- |
+| **Guava Shop** | Class 3 Maths · *Maths Mela – Give and Take* | A guava costs ₹13 and Chikki pays with ₹20. The child gives back the right change with ₹1, ₹2 and ₹5 coins, then undoes moves or swaps who runs the shop. |
+| **Magic Spoon** | Class 5 EVS · *Water: The Essence of Life* | Put a warm spoon and a cold spoon in the same air. Drops form only on the cold one. The child explains why in their own words. |
+
+Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child picks a prop for their **Prop Box**.
+
+## How voice works
+
+- **Without keys (default):** the shows use bundled voice clips. The mic is optional. When it is on, it only listens for the word “bas” or “stop”, and this check runs in the browser.
+- **With keys (live voice):** grown-ups can turn on live voice in the **Grown-ups** panel. Each mic turn goes to Sarvam speech-to-text. Simple directions such as “give five”, “cold spoon” or “bas” are understood with local rules. An LLM is only used to confirm a spoken coin direction.
+
+## Privacy
+
+- The mic opens only during a show, after the child taps the mic button, and only while that button shows **Mic on**. The mic turns off when the child taps Stop or says “bas”, at Bow Time, when the family time limit runs out, when going back to Show Cards, when changing page, and when the app goes into the background.
+- Child audio is never stored. In live mode each turn is sent to Sarvam to be transcribed, then discarded. Transcripts are not logged.
+- The browser’s local storage keeps only the Prop Box, the next shopkeeper and a summary of the last show (which scene, which mode, and whether coins were moved). There are no accounts.
+
+## Run it
+
+Neither option needs a `.env` file or any keys.
 
 ```sh
 docker compose up --build
 ```
 
-Open [localhost:3000](http://localhost:3000) and click **Answer**. The voiced demo, Papa’s voice note, and the teacher’s register run without accounts, keys, or an `.env` file.
-
-### What to watch for
-
-- **0:23 · रट्टा!** Mithu parrots the textbook line and asks what it means.
-- **0:33 · The words draw the page.** Meena explains sun and vapour. Her own words label the drawing.
-- **0:43 · A noisy home gets a fair retry.** Mithu asks Meena to say it again.
-- **1:19–1:29 · The what-if and the eraser.** Mithu crosses out the sun, then rubs out the scribble when Meena answers.
-- **1:45 · Follow the notebook.** Rate the call, hear Papa’s note in Hindi or Kannada, then see what the teacher learns from the register.
-
-### The problem
-
-- A child can recite a textbook definition without understanding it.
-- First-generation parents may struggle to check English-medium homework.
-- A teacher with 40 students has little time to hear each child explain what they learned.
-
-## How it works
-
-```mermaid
-flowchart LR
-    Mic["Browser mic + voice activity detection"] --> STT["Sarvam Saaras STT · Hindi–English code-mix"]
-    STT --> LLM["LLM · strict JSON"]
-    LLM --> TTS["Sarvam Bulbul TTS"]
-    TTS --> Playback["Browser playback"]
-    LLM --> Events["Live session events"]
-    Events --> Scene["Shared SceneState"]
-    Demo["Scripted demo timeline + bundled MP3s"] --> Scene
-    Scene --> Notebook["Notebook, captions, and drawings"]
+```sh
+npm install
+npm run dev        # or: npm run build && npm start
 ```
 
-### Built for India
+Open [localhost:3000](http://localhost:3000), tap the book, and pick a show. Parent and teacher views are under **Grown-ups**.
 
-Children can switch between Hindi and English in the same sentence. Mithu uses the familiar form of a phone call. A child can teach by speaking and a parent can hear the note in Hindi or Kannada without reading the screen.
+## Environment variables (optional)
 
-### Privacy
+Copy `.env.example` to `.env` to turn on live voice.
 
-The app sends each mic turn to Sarvam for transcription and uses the resulting text to form Mithu’s reply. Raw audio is never stored. Mithu’s parrot echo uses the recording in browser memory for that turn. The browser keeps the explained or not-yet result and short notebook labels for the handoff. Full transcripts stay out of storage and logs.
+| Variable | Purpose |
+| --- | --- |
+| `SARVAM_API_KEY` | Speech-to-text (and `npm run voices`). |
+| `LLM_API_KEY`, `LLM_PROVIDER` | `gemini` (default), `anthropic` or `openai`. `LLM_MODEL` overrides the default model. |
+| `MAX_SESSIONS_PER_DAY` | Number of live starts allowed per day across the server process (default 50). Every live theatre scene start counts. |
+| `MOCK_LIVE=1` | Canned live replies for local testing without keys. |
 
-### Built by voice with Wispr Flow
-
-This was a spec-driven build. The product brief, notebook interactions, and follow-up instructions were dictated to the coding agent with Wispr Flow, then tested one phase at a time.
-
-### Limitations
-
-The demo voices are AI-generated. The water cycle is the one available chapter. Recognition of real children’s speech, especially across accents and noisy rooms, is still being validated.
-
-## Live mode
-
-Copy `.env.example` to `.env` and set `SARVAM_API_KEY`, `LLM_API_KEY`, and `LLM_PROVIDER` (`gemini`, `anthropic`, or `openai`). Restart the app, then click **Try it yourself**. Real microphone access requires HTTPS or localhost. Use **Hold to talk** in noisy rooms.
-
-- `LLM_MODEL` overrides the selected provider’s fast default. `MOCK_LIVE=1` enables a scripted local test with captions and sound effects.
-- Live calls have a five-minute or 25-turn limit. Per-IP limits are automatic. `MAX_SESSIONS_PER_DAY` caps starts across the server process (default 50). For a public deployment, set it to 40 and run one replica so the in-memory limit applies to everyone. The reverse proxy should replace incoming forwarded IP headers.
-- `/api/health` checks the app process. `/api/status` reports whether both live keys are set. The demo is still the default with keys configured.
-- Live parent reports are held in server memory for up to 30 minutes. Restarting a process resets its limits and clears the reports it was holding.
+Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica.
 
 ## Development
 
 ```sh
-npm install
-npm run dev
-npm run lint
-npm run typecheck
-npm test
-npm run build
+npm run lint && npm run typecheck && npm test && npm run build
+node scripts/screenshots.mjs http://localhost:3000 docs/screens/phase1   # Playwright phone checks
+npm run voices -- --only=five,leak,market                               # regenerate a few clips (needs SARVAM_API_KEY)
 ```
 
-Run `npm run voices` with `SARVAM_API_KEY` to regenerate the bundled voices using Sarvam and FFmpeg. Use `npm run voices -- --only=t3` for a single turn, or specify `hindi`, `kannada`, or `busy`. Voice generation runs separately from Docker and production builds.
+## Known limitations
+
+- There are two shows and two chapters. The parent note covers Hindi and Kannada.
+- The teacher view does not assess spoken explanations yet. For example, “Explain condensation” shows **Not checked yet**.
+- The on-device “bas” detector compares sounds against a few recorded samples. It can miss real children’s voices, so the Stop button is always on screen. With live voice on, “bas” also goes through speech-to-text.
+- The scene art is wide, so on phones the stage has empty backdrop above it. The art will be redrawn in a later phase.
+- The voices are AI-generated (Sarvam Bulbul). Recognition of real children’s speech in noisy homes is still being validated.
+- The earlier water-cycle call is no longer linked from the app. Its samples remain at `/parent?sample=1` and `/teacher?sample=1`.
 
 ## Credits
 
-All illustrations are hand-built in SVG for Mithu. The current art direction uses notebook doodles, crayon, and pen.
-
-Fonts are self-hosted under the SIL Open Font License 1.1. [Kalam](src/app/fonts/Kalam-OFL.txt) by Indian Type Foundry · [Mukta](src/app/fonts/Mukta-OFL.txt) · [Courier Prime](src/app/fonts/CourierPrime-OFL.txt) · [Noto Sans Kannada](src/app/fonts/NotoSansKannada-OFL.txt).
+All illustrations are hand-built SVG. Fonts are self-hosted under the SIL Open Font License 1.1: [Kalam](src/app/fonts/Kalam-OFL.txt) by Indian Type Foundry · [Mukta](src/app/fonts/Mukta-OFL.txt) · [Courier Prime](src/app/fonts/CourierPrime-OFL.txt) · [Noto Sans Kannada](src/app/fonts/NotoSansKannada-OFL.txt).

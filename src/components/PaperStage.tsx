@@ -21,8 +21,8 @@ function Guava({x,y}:{x:number;y:number}){
   return <g transform={`translate(${x} ${y})`}><path d="M0 -8 q-18 -11 -21 7 q-2 18 15 20 q18 1 22 -13 q2 -14 -10 -14Z" fill="#abb75b"/><path d="M-1 -8 q-2 -12 11 -13 q0 9 -9 12" fill="#558755"/><path d="M-14 -1 l-1 7 m6 -6 -1 9" stroke="#728648"/></g>;
 }
 export function ShopArt({shop,note,leave}:{shop:Stall;note?:boolean;leave?:boolean}){
-  const swapped=shop.seller==="Tilli";
-  return <svg className="scene-art" viewBox="0 0 700 275" role="img" aria-label={`Guava stall. Price ₹${shop.price}, paid ₹${shop.paid}, ₹${amountGiven(shop)} in change. Seller: ${shop.seller}.`}>
+  const swapped=shop.seller==="Chikki";
+  return <svg className="scene-art" viewBox="0 0 700 275" role="img" aria-label={`Guava Shop. Price ₹${shop.price}, paid ₹${shop.paid}, ₹${amountGiven(shop)} in change. Seller: ${shop.seller}.`}>
     <g {...ink}><path d="M14 249 Q341 244 682 250" fill="none" stroke="#ad9676"/>
     <path d="M77 45 L82 224 M306 41 L309 217" stroke="#9e754d" strokeWidth="8"/>
     <path d="M62 24 L301 20 331 54 46 59Z" fill="#d56f52"/>
@@ -40,7 +40,7 @@ export function ShopArt({shop,note,leave}:{shop:Stall;note?:boolean;leave?:boole
       const x=inHand?351+(pos%9)*14:92+category*48, y=inHand?217-Math.floor(pos/9)*12:207-i*1.2;
       return <g key={c+"-"+i} className="moving-coin" style={{transform:`translate(${x}px,${y}px)`}}><circle r="13" fill={["#dfb875","#c1c8bc","#e7c45c"][category]}/><circle r="10" fill="none" strokeDasharray="2 3" strokeWidth="1"/><text className="coin-digit" textAnchor="middle" y="5">{c}</text></g>;
     }))}
-    <text x="512" y="242" className="svg-small">{swapped?"Mithu":"Tilli"} · customer</text><text x="112" y="266" className="svg-small">{shop.seller} · till</text></g></svg>;
+    <text x="512" y="242" className="svg-small">{swapped?"Mithu":"Chikki"} · customer</text><text x="112" y="266" className="svg-small">{shop.seller} · till</text></g></svg>;
 }
 export function WaterArt({cold,warm,labels}:{cold:boolean;warm:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>}){
   return <svg className="scene-art" viewBox="0 0 700 275" aria-label={`Cold spoon ${cold?"has droplets":"off stage"}, warm spoon ${warm?"is dry":"off stage"}`} role="img"><g {...ink}>

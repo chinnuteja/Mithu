@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import {startStall,move,amountGiven,balanced,changeOwed,coins} from "./stall";
 import {intentSchema,isStop,localCue,spokenAmount} from "./theatreIntent";
-import {pinToShelf,loadShelf,saveShelf,type Shelf} from "./backstage";
+import {addToPropBox,loadPropBox,savePropBox,PROP_BOX_KEY,type PropBox} from "./propBox";
 import {shopFrame,calls} from "./theatre";
 import {matchKeyword,type Template} from "./keywordEar";
 import templates from "@/data/keywordTemplates.json";
@@ -17,7 +17,7 @@ describe("paper till",()=>{
  });
  it("keeps sale and role reversible",()=>{
   const s=move(startStall(),{action:"give",amount:5});const swap=move(s,{action:"swap"});
-  expect(swap.seller).toBe("Tilli");expect(amountGiven(swap)).toBe(5);expect(move(swap,{action:"undo"})).toEqual(s);
+  expect(swap.seller).toBe("Chikki");expect(amountGiven(swap)).toBe(5);expect(move(swap,{action:"undo"})).toEqual(s);
   expect(balanced(move(swap,{action:"give",amount:2}))).toBe(true);
   expect(changeOwed(startStall("small"))).toBe(2);expect(changeOwed(startStall("fifty"))).toBe(37);
   expect(move(startStall(),{action:"undo"}).history).toEqual([]);
@@ -36,12 +36,20 @@ describe("directions",()=>{
  it("distinguishes a short stop word from another word",()=>expect(isStop("basket")).toBe(false));
  it("recognizes the shipping on-device references",()=>{for(const t of templates as Template[])expect(matchKeyword(t.frames,templates as Template[],["open","stop"])).toBe(t.word)});
 });
-describe("backstage",()=>{
+describe("prop box",()=>{
  it("persists props and role, deduplicates pins and discards extra data",()=>{
    let value="";const db={setItem:(_:string,v:string)=>{value=v},getItem:()=>value};
-   let s:Shelf={pins:[],role:"Tilli"};s=pinToShelf(pinToShelf(s,"fifty"),"fifty");
-   saveShelf(db,{...s,transcript:"private"} as Shelf);expect(loadShelf(db)).toEqual({pins:["fifty"],role:"Tilli"});expect(value).not.toContain("private");
-   value="damaged";expect(loadShelf(db)).toEqual({pins:[]});
+   let s:PropBox={pins:[],role:"Chikki"};s=addToPropBox(addToPropBox(s,"fifty"),"fifty");
+   savePropBox(db,{...s,transcript:"private"} as PropBox);expect(loadPropBox(db)).toEqual({pins:["fifty"],role:"Chikki"});expect(value).not.toContain("private");
+   value="damaged";expect(loadPropBox(db)).toEqual({pins:[]});
+ });
+ it("migrates a v1 shelf once, drops an old shopkeeper name, and ignores broken old data",()=>{
+   const store=new Map<string,string>([["mithu.paper-theatre.v1",JSON.stringify({pins:["spoon"],role:"OldMouseName",visit:{scene:"water",mode:"watched",coins:false,change:false,comparison:false}})]]);
+   const db={getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>{store.set(k,v)},removeItem:(k:string)=>{store.delete(k)}};
+   expect(loadPropBox(db)).toEqual({pins:["spoon"],visit:{scene:"water",mode:"watched",coins:false,change:false,comparison:false}});
+   expect(store.has("mithu.paper-theatre.v1")).toBe(false);expect(store.get(PROP_BOX_KEY)).toContain("spoon");expect(store.get(PROP_BOX_KEY)).not.toContain("OldMouseName");
+   store.clear();store.set("mithu.paper-theatre.v1",'{"pins":["sword"],"role":"You"}');
+   expect(loadPropBox(db)).toEqual({pins:[]});expect(store.size).toBe(0);
+   const broken={getItem:()=>{throw new Error("blocked")}};expect(loadPropBox(broken)).toEqual({pins:[]});
  });
 });
-

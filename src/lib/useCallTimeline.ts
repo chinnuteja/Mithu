@@ -145,6 +145,8 @@ export function useCallTimeline(call: DemoCall) {
   const restart = useCallback(() => dispatch({ type: "restart" }), []);
   const setSpeed = useCallback((speed: Speed) => dispatch({ type: "speed", speed }), []);
   const hangUp = useCallback(() => dispatch({ type: "hangUp" }), []);
+  /** Pause every prepared clip right now, without waiting for a render. */
+  const silence = useCallback(() => { for (const a of preparedRef.current.values()) a.pause(); setVoiceDucking(false); }, []);
 
   return {
     timeline,
@@ -163,6 +165,7 @@ export function useCallTimeline(call: DemoCall) {
     restart,
     setSpeed,
     hangUp,
+    silence,
   };
 }
 

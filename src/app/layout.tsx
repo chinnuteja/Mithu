@@ -51,7 +51,7 @@ const kannada = localFont({
 
 export function generateMetadata(): Metadata {
   const title = "Mithu’s Paper Theatre";
-  const description = "Direct a guava shop or a cold-spoon experiment with Mithu, Tilli and Dabba.";
+  const description = "Run the Guava Shop or try the Magic Spoon with Mithu, Chikki and Tinku.";
   const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN?.trim();
   return {
     metadataBase: new URL(railwayDomain ? `https://${railwayDomain}` : process.env.RENDER_EXTERNAL_URL || "http://localhost:3000"),

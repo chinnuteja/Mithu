@@ -3,14 +3,14 @@
     "id": "market",
     "scene": "stall",
     "voice": "mithu",
-    "hi": "Parda uthao! Aaj amrood ki dukaan meri. Arey, meri moochh seedhi hai?",
-    "en": "Curtain up! My guava shop is open. Is my moustache straight?",
-    "say": "पर्दा उठाओ! आज अमरूद की दुकान मेरी। अरे, मेरी मूँछ सीधी है?"
+    "hi": "Parda uthao! Aaj meri Guava Shop khuli hai. Arey, meri moochh seedhi hai?",
+    "en": "Curtain up! My Guava Shop is open. Is my moustache straight?",
+    "say": "पर्दा उठाओ! आज मेरी Guava Shop खुली है। अरे, मेरी मूँछ सीधी है?"
   },
   {
     "id": "price",
     "scene": "stall",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Ek amrood teraah ka. Yeh lo, bees rupaye.",
     "en": "One guava costs thirteen. Here is my twenty-rupee note.",
     "say": "एक अमरूद तेरह का। ये लो, बीस रुपये।"
@@ -27,7 +27,7 @@
   {
     "id": "halt",
     "scene": "stall",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Ek minute. Phir amrood ke paise dukaan mein kaise rahenge?",
     "en": "Hang on. How will the shop keep the price of the guava?",
     "say": "एक मिनट। फिर अमरूद के पैसे दुकान में कैसे रहेंगे?"
@@ -36,15 +36,15 @@
     "id": "five",
     "scene": "stall",
     "voice": "child",
-    "hi": "Note rakho. Tilli ke haath mein paanch ka sikka rakho.",
-    "en": "Keep the note. Slide a five into Tilli’s hand.",
-    "say": "नोट रखो। तिल्ली के हाथ में पाँच का सिक्का रखो।",
+    "hi": "Note rakho. Chikki ke haath mein paanch ka sikka rakho.",
+    "en": "Keep the note. Slide a five into Chikki’s hand.",
+    "say": "नोट रखो। चिक्की के हाथ में पाँच का सिक्का रखो।",
     "beat": "give5"
   },
   {
     "id": "count5",
     "scene": "stall",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Haath mein paanch. Dono chhote sikke bhi aa rahe hain?",
     "en": "Five in my hand. Are both little coins coming too?",
     "say": "हाथ में पाँच। दोनों छोटे सिक्के भी आ रहे हैं?"
@@ -61,7 +61,7 @@
   {
     "id": "count9",
     "scene": "stall",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Ye toh nau hain, mujhe saat chahiye. Ek chaal waapas lein?",
     "en": "That’s nine. My change is seven. Shall we undo a move?",
     "say": "ये तो नौ हैं, मुझे सात चाहिए। एक चाल वापस लें?"
@@ -78,7 +78,7 @@
   {
     "id": "seven",
     "scene": "stall",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Paanch aur do, saat! Teraah dukaan ke, saat mere. Amrood le chali!",
     "en": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!",
     "say": "पाँच और दो, सात! तेरह दुकान के, सात मेरे। अमरूद ले चली!",
@@ -95,7 +95,7 @@
   {
     "id": "sign",
     "scene": "water",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Mera rangmanch ka board! Thandi bottle ke paas kona geela hai.",
     "en": "My theatre sign! The corner beside the cold bottle is wet.",
     "say": "मेरा रंगमंच का बोर्ड! ठंडी बोतल के पास कोना गीला है।"
@@ -104,9 +104,9 @@
     "id": "leak",
     "scene": "water",
     "voice": "mithu",
-    "hi": "Bottle tapak rahi hai! Dabba, chhatri lao!",
-    "en": "The bottle is leaking! Dabba, fetch an umbrella!",
-    "say": "बोतल टपक रही है! डब्बा, छतरी लाओ!"
+    "hi": "Bottle tapak rahi hai! Tinku, chhatri lao!",
+    "en": "The bottle is leaking! Tinku, fetch an umbrella!",
+    "say": "बोतल टपक रही है! टिंकू, छतरी लाओ!"
   },
   {
     "id": "test",
@@ -119,7 +119,7 @@
   {
     "id": "warm",
     "scene": "water",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Wahi hawa, utni hi der. Garam chammach ab bhi sookha.",
     "en": "Same air, same time. The warm spoon stays dry.",
     "say": "वही हवा, उतनी ही देर। गरम चम्मच अब भी सूखा।",
@@ -172,7 +172,7 @@
   {
     "id": "dry",
     "scene": "water",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Board yahaan sookha rahega. Parda!",
     "en": "The sign can stay dry here. Curtain!",
     "say": "बोर्ड यहाँ सूखा रहेगा। पर्दा!"
@@ -180,7 +180,7 @@
   {
     "id": "mini",
     "scene": "extra",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Chhoti dukaan kholein? Daam aath, note das ka. Dekho ya sikka chalao.",
     "en": "Try the little shop. Price eight, note ten. Watch or slide a coin.",
     "say": "छोटी दुकान खोलें? दाम आठ, नोट दस का। देखो या सिक्का चलाओ।"
@@ -188,7 +188,7 @@
   {
     "id": "smallwin",
     "scene": "extra",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Do rupaye. Aath aur do, das! Badi dukaan phir kholein?",
     "en": "Two back. Eight plus two makes ten. Open the big shop again?",
     "say": "दो रुपये। आठ और दो, दस! बड़ी दुकान फिर खोलें?"
@@ -196,7 +196,7 @@
   {
     "id": "whyshop",
     "scene": "extra",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Note ke do hisse karo. Ek amrood ke liye, baaki haath mein.",
     "en": "Split the note in two. The shop keeps the price. The rest goes in the hand.",
     "say": "नोट के दो हिस्से करो। एक अमरूद के लिए, बाकी हाथ में।"
@@ -204,7 +204,7 @@
   {
     "id": "whywater",
     "scene": "extra",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Bottle se door bhi boondein? Dono chammach ek hi hawa mein rakho.",
     "en": "Drops away from the bottle? Try both spoons in the same air.",
     "say": "बोतल से दूर भी बूँदें? दोनों चम्मच एक ही हवा में रखो।"
@@ -220,7 +220,7 @@
   {
     "id": "thanks",
     "scene": "extra",
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Parda gira. Aaj ke khel mein saath dene ke liye shukriya!",
     "en": "Curtain down. Thank you for joining the show!",
     "say": "पर्दा गिरा। आज के खेल में साथ देने के लिए शुक्रिया!"
@@ -357,7 +357,7 @@
     "id": "number-0",
     "hi": "zero",
     "en": "zero",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "zero"
   },
@@ -365,7 +365,7 @@
     "id": "number-1",
     "hi": "one",
     "en": "one",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "one"
   },
@@ -373,7 +373,7 @@
     "id": "number-2",
     "hi": "two",
     "en": "two",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "two"
   },
@@ -381,7 +381,7 @@
     "id": "number-3",
     "hi": "three",
     "en": "three",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "three"
   },
@@ -389,7 +389,7 @@
     "id": "number-4",
     "hi": "four",
     "en": "four",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "four"
   },
@@ -397,7 +397,7 @@
     "id": "number-5",
     "hi": "five",
     "en": "five",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "five"
   },
@@ -405,7 +405,7 @@
     "id": "number-6",
     "hi": "six",
     "en": "six",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "six"
   },
@@ -413,7 +413,7 @@
     "id": "number-7",
     "hi": "seven",
     "en": "seven",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "seven"
   },
@@ -421,7 +421,7 @@
     "id": "number-8",
     "hi": "eight",
     "en": "eight",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "eight"
   },
@@ -429,7 +429,7 @@
     "id": "number-9",
     "hi": "nine",
     "en": "nine",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "nine"
   },
@@ -437,7 +437,7 @@
     "id": "number-10",
     "hi": "ten",
     "en": "ten",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "ten"
   },
@@ -445,7 +445,7 @@
     "id": "number-11",
     "hi": "eleven",
     "en": "eleven",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "eleven"
   },
@@ -453,7 +453,7 @@
     "id": "number-12",
     "hi": "twelve",
     "en": "twelve",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "twelve"
   },
@@ -461,7 +461,7 @@
     "id": "number-13",
     "hi": "thirteen",
     "en": "thirteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "thirteen"
   },
@@ -469,7 +469,7 @@
     "id": "number-14",
     "hi": "fourteen",
     "en": "fourteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "fourteen"
   },
@@ -477,7 +477,7 @@
     "id": "number-15",
     "hi": "fifteen",
     "en": "fifteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "fifteen"
   },
@@ -485,7 +485,7 @@
     "id": "number-16",
     "hi": "sixteen",
     "en": "sixteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "sixteen"
   },
@@ -493,7 +493,7 @@
     "id": "number-17",
     "hi": "seventeen",
     "en": "seventeen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "seventeen"
   },
@@ -501,7 +501,7 @@
     "id": "number-18",
     "hi": "eighteen",
     "en": "eighteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "eighteen"
   },
@@ -509,7 +509,7 @@
     "id": "number-19",
     "hi": "nineteen",
     "en": "nineteen",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "nineteen"
   },
@@ -517,7 +517,7 @@
     "id": "number-20",
     "hi": "twenty",
     "en": "twenty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "twenty"
   },
@@ -525,7 +525,7 @@
     "id": "number-30",
     "hi": "thirty",
     "en": "thirty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "thirty"
   },
@@ -533,7 +533,7 @@
     "id": "number-40",
     "hi": "forty",
     "en": "forty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "forty"
   },
@@ -541,7 +541,7 @@
     "id": "number-50",
     "hi": "fifty",
     "en": "fifty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "fifty"
   },
@@ -549,7 +549,7 @@
     "id": "number-60",
     "hi": "sixty",
     "en": "sixty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "sixty"
   },
@@ -557,7 +557,7 @@
     "id": "number-70",
     "hi": "seventy",
     "en": "seventy",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "seventy"
   },
@@ -565,7 +565,7 @@
     "id": "number-80",
     "hi": "eighty",
     "en": "eighty",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "eighty"
   },
@@ -573,7 +573,7 @@
     "id": "hand-count",
     "hi": "Haath mein",
     "en": "In the hand",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "हाथ में रुपये।"
   },
@@ -581,12 +581,12 @@
     "id": "hand-due",
     "hi": "Chahiye",
     "en": "Change due",
-    "voice": "tilli",
+    "voice": "chikki",
     "scene": "extra",
     "say": "छुट्टे चाहिए।"
   },
   {
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Amrood teraah ka. Aaj graahak ke paas pachaas ka note hai!",
     "say": "अमरूद तेरह का। आज ग्राहक के पास पचास का नोट है!",
     "en": "A thirteen-rupee guava. Today the customer has a fifty!",
@@ -594,7 +594,7 @@
     "id": "fiftysetup"
   },
   {
-    "voice": "tilli",
+    "voice": "chikki",
     "hi": "Naya dukandaar! Daam teraah, note bees ka.",
     "say": "नया दुकानदार! दाम तेरह, नोट बीस का।",
     "en": "A new shopkeeper! The price is thirteen, the note is twenty.",

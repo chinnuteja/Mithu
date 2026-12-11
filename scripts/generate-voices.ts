@@ -11,7 +11,7 @@ const RATE = 24000;
 const RIP_SECONDS = 1.4;
 const URL = "https://api.sarvam.ai";
 const VOICES = {
-  tilli: { speaker: "roopa_hi_companion", language: "hi-IN", pace: 1.02, temperature: 0.43, semitones: 1 },
+  chikki: { speaker: "roopa_hi_companion", language: "hi-IN", pace: 1.02, temperature: 0.43, semitones: 1 },
   mithu: { speaker: "advait_hi_character", language: "hi-IN", pace: 1.09, temperature: 0.7, semitones: 2 },
   child: { speaker: "chhavi_hi_kids", language: "hi-IN", pace: 0.97, temperature: 0.55, semitones: 4 },
   robot: { speaker: "advait_hi_character", language: "hi-IN", pace: 0.96, temperature: 0.12, semitones: 0 },
@@ -196,15 +196,19 @@ async function main() {
   if (!apiKey) throw new Error("Set SARVAM_API_KEY before running npm run voices.");
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const names = new Set([...call.turns.map(({ id }) => id), "hindi", "kannada", "busy", "theatre", "counts", "keywords", "variants"]);
-  if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, hindi, kannada, or busy.");
+  const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string}[];
+  const lineIds = new Set(lines.map(({ id }) => id));
+  const names = new Set([...call.turns.map(({ id }) => id), ...lineIds, "hindi", "kannada", "busy", "theatre", "counts", "keywords", "variants"]);
+  if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, theatre line IDs, hindi, kannada, or busy.");
+  // `--only=five,leak` regenerates just those theatre clips and their measured lengths.
+  const pickedLines = selected?.filter((name) => lineIds.has(name)) ?? [];
   const workspace = await mkdtemp(join(tmpdir(), "mithu-voices-"));
   const files: string[] = [];
   try {
     if (!selected || selected.includes("keywords") || selected.includes("theatre")) {
       const { KeywordEar } = await import("../src/lib/" + "keywordEar.ts");
       const templates: {word:string; frames:number[][]}[] = [];
-      for (const voice of [VOICES.child, VOICES.mithu, VOICES.tilli]) {
+      for (const voice of [VOICES.child, VOICES.mithu, VOICES.chikki]) {
         for (const [word, phrase] of [["stop","बस"],["stop","स्टॉप"],["open","खोल दो"]]) {
           const raw = join(workspace,"keyword.wav"), pcm = join(workspace,"keyword.pcm");
           await tts(phrase,voice,raw);
@@ -223,12 +227,12 @@ async function main() {
       await writeFile("src/data/keywordTemplates.json", JSON.stringify(templates));
       if(selected?.length===1 && selected.includes("keywords"))return;
     }
-    if (!selected || (selected.includes("theatre") || selected.includes("counts") || selected.includes("variants"))) {
-      const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string}[];
+    if (!selected || pickedLines.length || (selected.includes("theatre") || selected.includes("counts") || selected.includes("variants"))) {
       const lengths: Record<string,number> = JSON.parse(await readFile("src/data/theatreDurations.json","utf8"));
       const out = "public/theatre";
       await mkdir(out, { recursive: true });
       for (const line of lines) {
+        if (pickedLines.length && !pickedLines.includes(line.id) && !selected?.includes("theatre")) continue;
         if (selected?.includes("variants") && !line.id.endsWith("setup")) continue;
         if (selected?.includes("counts") && !line.id.startsWith("number-") && !line.id.startsWith("hand-") && !line.id.endsWith("-watched-hi")) continue;
         const voice = VOICES[line.voice];
@@ -241,7 +245,10 @@ async function main() {
         console.log("Mixed theatre/" + line.id);
       }
       await writeFile("src/data/theatreDurations.json", JSON.stringify(lengths, null, 2) + "\n");
-      if (selected?.length === 1) return;
+      if (selected?.length === 1 || selected?.every((name) => lineIds.has(name))) {
+        console.log(`Generated ${selected.length} theatre clips from ${characters} TTS characters (${MODEL}).`);
+        return;
+      }
     }
     for (const [i, turn] of call.turns.entries()) {
       if (selected && !selected.includes(turn.id)) continue;
