@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mithu pitch deck</title>
+<style>
+  @font-face { font-family: "Kalam"; src: url("../../src/app/fonts/Kalam-Latin-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Kalam"; src: url("../../src/app/fonts/Kalam-Latin-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "KalamDeva"; src: url("../../src/app/fonts/Kalam-Deva-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Mukta"; src: url("../../src/app/fonts/Mukta-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Mukta"; src: url("../../src/app/fonts/Mukta-SemiBold.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Mukta"; src: url("../../src/app/fonts/Mukta-Bold.woff2") format("woff2"); font-weight: 700; }
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #1B3FA0; --red: #D7263D; --pencil: #555; --paper: #FFFDF6; --rule: #D6E3F5; --wood: #C8935A;
+    --hand: "Kalam", "KalamDeva", cursive; --ui: "Mukta", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--wood); }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 96px, #e6879a 96px, #e6879a 98px, transparent 98px),
+      repeating-linear-gradient(180deg, transparent 0 35px, var(--rule) 35px 36px);
+    background-position: 0 0, 0 92px;
+    background-repeat: no-repeat, no-repeat;
+    padding: 46px 70px 40px 130px;
+    font-family: var(--ui); color: #22263a;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .tag { font: 600 15px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: #8aa6d6; }
+  h1 { font: 700 54px/1.05 var(--hand); color: var(--ink); margin: 10px 0 18px; }
+  h1 .red { color: var(--red); }
+  h2 { font: 700 26px/1.15 var(--hand); color: var(--ink); margin: 0 0 8px; }
+  p, li { font-size: 19px; line-height: 1.42; margin: 0; }
+  ul { margin: 0; padding-left: 22px; display: grid; gap: 7px; }
+  li::marker { color: var(--red); }
+  .cols { display: grid; gap: 30px; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: #fffaf0; border: 1.5px solid #e4d9c2; border-radius: 6px; padding: 16px 18px; box-shadow: 0 3px 0 #ece3cf; }
+  .card p, .card li { font-size: 17.5px; }
+  .note { position: absolute; left: 14px; width: 92px; font: 700 15px/1.12 var(--hand); color: var(--red); transform: rotate(-4deg); }
+  .stamp { display: inline-block; font: 700 22px/1.1 var(--hand); color: var(--red); border: 3px solid var(--red); border-radius: 8px; padding: 2px 12px; transform: rotate(-6deg); }
+  .big { font: 700 44px/1 var(--hand); color: var(--ink); }
+  .muted { color: #5f6577; }
+  .src { position: absolute; bottom: 18px; left: 130px; right: 70px; font-size: 12.5px; color: #7b8194; }
+  .step { font: 700 30px/1 var(--hand); color: var(--red); }
+  code { font-family: Consolas, monospace; font-size: 17px; background: #f0eadb; padding: 2px 7px; border-radius: 4px; }
+  .pill { display: inline-block; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: #e5f2ea; color: #1f6b3f; margin: 2px 4px 2px 0; }
+  .warn { background: #fde8ea; color: #9b1c2c; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  td, th { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e4d9c2; vertical-align: top; }
+  th { font-family: var(--ui); font-weight: 700; color: var(--ink); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="tag">India Runs on Voice · Education · Hackathon prototype</div>
+  <h1 style="font-size:96px;margin-top:40px">Mithu</h1>
+  <p style="font:700 36px/1.25 var(--hand);color:var(--ink);max-width:900px">The parrot your child teaches.<br><span style="color:var(--red)">If they only memorised it, Mithu catches it.</span></p>
+  <p style="margin-top:28px;max-width:880px;font-size:22px">A 5-minute voice homework call in Hindi, English or both. Mithu memorised the textbook but understands nothing, so the child has to explain it in their own words. Every idea they truly explain gets drawn in their notebook, labelled with their own words.</p>
+  <p style="margin-top:34px;font-size:19px">Code: <b>github.com/chinnuteja/Mithu</b> · Run: <code>docker compose up --build</code> → open localhost:3000 → click <b>Answer</b></p>
+  <div class="note" style="top:250px">No keys needed to try it</div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="tag">The problem</div>
+  <h1>Homework checks memory, <span class="red">not understanding</span></h1>
+  <div class="cols c3" style="margin-top:8px">
+    <div class="card">
+      <h2>The child</h2>
+      <ul>
+        <li>Learns to recite textbook lines, for example "the water cycle is the continuous movement of water", without knowing what they mean.</li>
+        <li>Written homework rewards copying the right sentence.</li>
+        <li>Only about 1 in 4 Class 3 children in rural government schools can read a Class 2 text (ASER 2024), so reading-based checks miss many children.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>The parent</h2>
+      <ul>
+        <li>Many are first-generation learners, or did not study in English.</li>
+        <li>They cannot check an English-medium science notebook, so "homework ho gaya?" is all they can ask.</li>
+        <li>They want to help, but have no simple signal of what their child actually understood.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>The teacher</h2>
+      <ul>
+        <li>30 to 40 or more children per class.</li>
+        <li>No time to hear every child explain a concept out loud.</li>
+        <li>Notebooks show copied answers, so gaps in understanding surface only at exam time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Source: ASER 2024 (Rural), national findings, Class 3 reading in government schools, asercentre.org.</div>
+</section>
+
+<!-- 3. Solution -->
+<section class="slide">
+  <div class="tag">The solution</div>
+  <h1>The child teaches. <span class="red">Mithu learns.</span></h1>
+  <div class="cols c2" style="gap:36px">
+    <div>
+      <p style="font-size:20px">After school, Mithu the parrot calls. He memorised the textbook but understands nothing, so the child must teach him, by voice, in Hindi, English or a mix.</p>
+      <ul style="margin-top:14px">
+        <li><b>Recites the textbook?</b> Mithu parrots it straight back, a <span style="font-family:var(--hand);color:var(--red);font-weight:700">रट्टा! (rote!)</span> stamp lands, and he asks "par iska matlab kya hai?" (but what does it mean?).</li>
+        <li><b>Explains in own words?</b> That part of the water-cycle diagram is drawn in the child's notebook, labelled with the child's exact words.</li>
+        <li><b>Noisy home?</b> Mithu asks again. It is never marked wrong.</li>
+        <li><b>What-if questions</b> ("if there is no sun, will it still rain?") cannot be memorised.</li>
+        <li><b>Mithu never gives the answer.</b> The child does the thinking.</li>
+      </ul>
+    </div>
+    <div class="card" style="align-self:start">
+      <h2>Why voice works here</h2>
+      <ul>
+        <li>Explaining out loud is the best test of understanding, and it is how Indian children already talk at home: Hinglish.</li>
+        <li>A phone call needs no reading, no typing and no new habit.</li>
+        <li>Five minutes per chapter, once.</li>
+        <li>No scores and no ranking. The child rates their own teaching first, then sees which ideas they explained.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The full loop -->
+<section class="slide">
+  <div class="tag">How it works · one loop, four people</div>
+  <h1>From one call to the whole classroom</h1>
+  <div class="cols c4">
+    <div class="card"><div class="step">1</div><h2>Teacher picks the chapter</h2><p>Once a week, in about 2 minutes. Mithu takes the chapter's key ideas and what-if questions from it.</p></div>
+    <div class="card"><div class="step">2</div><h2>Child teaches Mithu</h2><p>A 5-minute voice call. Rote is caught, own words draw the diagram, noisy turns get a fair retry.</p></div>
+    <div class="card"><div class="step">3</div><h2>Parent gets a voice note</h2><p>About 20 seconds, in their language (Hindi and Kannada today), with a photo of the child's page and one question to ask at dinner. No app, no reading.</p></div>
+    <div class="card"><div class="step">4</div><h2>Teacher sees who understood</h2><p>Next morning, a class register: per child and per idea, "own words", "not yet" or "couldn't hear". The weakest idea becomes tomorrow's teaching tip, plus up to 5 children to check in with.</p></div>
+  </div>
+  <p style="margin-top:24px;font-size:19px">Children whose audio was unclear are never listed as weak. The teacher reads the whole class in about a minute instead of checking 40 notebooks.</p>
+</section>
+
+<!-- 5. What is built -->
+<section class="slide">
+  <div class="tag">Prototype status</div>
+  <h1>What works today</h1>
+  <div class="cols c2" style="gap:36px">
+    <div>
+      <ul>
+        <li><b>Voiced demo call</b> (Class 4 EVS, Water Cycle): 1 minute 44 seconds, runs with one command and no API keys.</li>
+        <li><b>Live mode</b> when keys are set: a real child or judge talks to Mithu through the browser mic, and the same notebook reacts to what they actually say.</li>
+        <li><b>Parent voice note</b> in Hindi and Kannada, and the <b>teacher's register</b> for a 30-child class.</li>
+        <li><b>Tested:</b> 45 automated tests; real end-to-end live calls with Sarvam and Gemini (rote caught, own words drawn with the child's words, noise and "pata nahi" handled, Mithu never answered for the child).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Measured live-turn speed</h2>
+      <table>
+        <tr><th>Stage</th><th>Median</th></tr>
+        <tr><td>Speech to text (Sarvam Saaras)</td><td>0.27 s</td></tr>
+        <tr><td>Judging the answer (LLM)</td><td>1.25 s</td></tr>
+        <tr><td>Mithu's voice (Sarvam Bulbul)</td><td>0.98 s</td></tr>
+        <tr><td><b>Whole turn, with LLM</b></td><td><b>2.6 s</b> (max 2.9 s)</td></tr>
+        <tr><td>Rote, noise or "pata nahi" turns</td><td>1.3 s (no LLM)</td></tr>
+      </table>
+      <p class="muted" style="margin-top:10px;font-size:15px">Measured on 2 full live calls, 16 turns, using AI-generated test voices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Who it is for -->
+<section class="slide">
+  <div class="tag">Who it is for</div>
+  <h1>Users and how many of them</h1>
+  <div class="cols c2" style="gap:36px">
+    <div>
+      <h2>Users</h2>
+      <ul>
+        <li><b>Children, Class 3 to 8</b> (ages about 8 to 14): the ones who teach Mithu. First segment: Hindi and Hinglish speakers.</li>
+        <li><b>Parents</b>, especially first-generation learners and parents who did not study in English: they get the voice note.</li>
+        <li><b>Teachers</b> in government and low-fee private schools: they pick the chapter and read the register.</li>
+        <li><b>Buyers:</b> schools, education NGOs and state programmes, and CSR-funded learning projects.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="big">24.7 crore</div>
+        <p>school students in India (247 million)</p>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="big">1 crore</div>
+        <p>school teachers (10.1 million)</p>
+      </div>
+      <p style="font-size:17px">Our first segment, Class 3 to 8 in Hindi-speaking states, is a slice of tens of millions of children. Every new language and chapter widens it.</p>
+    </div>
+  </div>
+  <div class="src">Source: UDISE+ 2024–25, Ministry of Education (total enrolment about 24.69 crore; teachers about 1.01 crore).</div>
+</section>
+
+<!-- 7. Dependencies and risk -->
+<section class="slide">
+  <div class="tag">What it depends on</div>
+  <h1>Voice tools, AI models, and our plan B</h1>
+  <div class="cols c2" style="gap:30px">
+    <div>
+      <table>
+        <tr><th>Service</th><th>Used for</th></tr>
+        <tr><td>Sarvam Saaras v4</td><td>Speech to text in Hindi–English code-mix mode (English science words stay English)</td></tr>
+        <tr><td>Sarvam Bulbul v4</td><td>Mithu's voice and the parent voice notes</td></tr>
+        <tr><td>Sarvam Translate v1</td><td>Kannada parent note</td></tr>
+        <tr><td>LLM (Gemini 3.5 Flash-Lite by default)</td><td>Judging explanations, as strict JSON. Claude or OpenAI work with one setting change.</td></tr>
+        <tr><td>Next.js in one Docker container</td><td>App, scene engine, server API</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>If they get costly or stop working</h2>
+      <ul>
+        <li><b>The demo needs no service at all:</b> voices are pre-generated and shipped with the app.</li>
+        <li><b>The LLM is swappable</b> by one setting, and its output is checked against a strict schema.</li>
+        <li><b>Fewer paid calls:</b> rote, noise and "I don't know" turns are decided on our own server, with no LLM call. Calls are capped at 5 minutes.</li>
+        <li><b>No bill shocks:</b> daily session cap and per-person rate limits.</li>
+        <li><b>Graceful failure:</b> if a provider fails mid-call, Mithu says the line is busy and the demo stays available.</li>
+        <li><b>Plan B:</b> self-host open Indian speech models (for example AI4Bharat's) and pre-record Mithu's fixed lines.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Launch plan -->
+<section class="slide">
+  <div class="tag">Launch plan</div>
+  <h1>Reach the first users, then grow</h1>
+  <div class="cols c3">
+    <div class="card">
+      <h2>First 3 months: pilot</h2>
+      <ul>
+        <li>5 to 10 teachers in 2 to 3 schools (government and low-fee private) in one Hindi-speaking district.</li>
+        <li>One Class 4–5 EVS or Science chapter per week.</li>
+        <li>Measure: share of children explaining in their own words, voice notes played by parents, teacher time saved.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How we reach users</h2>
+      <ul>
+        <li><b>Teachers are the channel:</b> one teacher brings 30 to 40 families.</li>
+        <li><b>Parents spread it:</b> the voice note in their language is shareable and talked about.</li>
+        <li><b>Partners:</b> education NGOs, state teacher-training networks, CSR learning programmes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How we grow</h2>
+      <ul>
+        <li>A chapter library aligned to NCERT Science and EVS, then Social Science.</li>
+        <li>More languages: Kannada today; then Tamil, Telugu, Bengali, Marathi and others.</li>
+        <li>A plain phone-line version for families without smartphones.</li>
+        <li>Free for families; schools, NGOs or CSR sponsors pay per class per year.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Trust and try it -->
+<section class="slide">
+  <div class="tag">Trust · limits · try it</div>
+  <h1>Built for children's privacy</h1>
+  <div class="cols c2" style="gap:36px">
+    <div>
+      <h2>Privacy</h2>
+      <ul>
+        <li>No audio is stored. The parrot echo uses the recording in browser memory, for that turn only.</li>
+        <li>Only "explained / not yet" results and short notebook labels are kept. Full transcripts stay out of storage and logs.</li>
+        <li>API keys stay on the server, never in the browser.</li>
+      </ul>
+      <h2 style="margin-top:20px">Honest limitations</h2>
+      <ul>
+        <li>Demo voices are AI-generated (no child was recorded).</li>
+        <li>One chapter so far: the Water Cycle.</li>
+        <li>Recognition of real children's speech across accents and noisy rooms is still being validated.</li>
+      </ul>
+    </div>
+    <div class="card" style="align-self:start">
+      <h2>Try it in one command</h2>
+      <p><code>git clone https://github.com/chinnuteja/Mithu</code></p>
+      <p style="margin-top:8px"><code>docker compose up --build</code></p>
+      <p style="margin-top:8px">Open <b>localhost:3000</b> and click <b>Answer</b>. No keys needed.</p>
+      <p style="margin-top:14px">Watch for: the <span style="font-family:var(--hand);color:var(--red);font-weight:700">रट्टा!</span> stamp, words drawing the diagram, the noisy-home retry, the what-if eraser, Papa's voice note, and the teacher's register.</p>
+      <p style="margin-top:14px">Live mode: add <code>SARVAM_API_KEY</code> and <code>LLM_API_KEY</code> to <code>.env</code>.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
