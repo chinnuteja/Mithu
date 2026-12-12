@@ -36,6 +36,12 @@
 .voice-repair strong{flex-basis:100%;font:700 17px var(--hand);text-align:center}
 .voice-repair button{display:flex;gap:5px;align-items:center;min-height:48px;padding:5px 12px;background:#FFFBEB;border:1.5px solid var(--pencil);border-radius:6px}
 
+.voice-journal{margin-top:12px;border-top:1px solid #C9AF85;padding:9px 0;font-size:14px}
+.voice-journal summary{font-weight:700;cursor:pointer}
+.voice-journal ol{padding:0;list-style:none;display:grid;gap:6px}
+.voice-journal li{display:grid;gap:3px;background:#FFFAED;border:1px solid #D9C4A0;border-radius:5px;padding:6px 8px}
+.voice-journal small{color:#584735}
+
 /* The stage box. Height comes from the SVG's viewBox; overlays use % of that box. */
 .tt-stage{position:relative;width:min(100%,calc((100svh - 312px) * .6923));margin:0 auto;border-radius:4px 6px 3px 5px;box-shadow:3px 5px 0 #4a2f1b66}
 .cards-stage,.op-wall .tt-stage{width:min(100%,calc((100svh - 130px) * .6923))}

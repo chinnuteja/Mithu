@@ -6,6 +6,7 @@ import {durationOfWav} from "@/lib/live/wav";
 import {packs} from "@/lib/theatre";
 import {isSpokenLanguage} from "@/lib/voice/languages";
 import {understand} from "@/lib/voice/understand";
+import {safeTranscript} from "@/lib/voice/journal";
 
 const reply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 const position=z.strictObject({
@@ -43,10 +44,13 @@ export async function POST(request:Request) {
     ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
   try {
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(12000)]);
+    const speechStart=performance.now();
     const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me"}[scene]:
       await transcribe(config,wav,signal,keyterms);
+    const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
     const decision=await understand(words,{scope:scene,language:isSpokenLanguage(language)?language:undefined,
       hints,state:readPosition(form?.get("position"))},config,signal);
-    return reply(form?.get("voiceProtocol")==="4"?{cue:decision.cue??null,decision}:{cue:decision.cue??null});
+    const trace={transcript:safeTranscript(words,decision),sttMs,understandingMs:Math.round(performance.now()-routingStart)};
+    return reply(form?.get("voiceProtocol")==="4"?{cue:decision.cue??null,decision,trace}:{cue:decision.cue??null});
   } catch {return reply({error:"unheard"},503);}
 }

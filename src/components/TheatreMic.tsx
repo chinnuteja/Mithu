@@ -7,6 +7,7 @@ import type {VoiceScope} from "@/lib/voice/commands";
 import {routeLocal,type Decision,type Repair,type TurnCue,type VoiceContext} from "@/lib/voice/router";
 import {createMoveIds} from "@/lib/voice/turns";
 import {packs} from "@/lib/theatre";
+import {safeTranscript,type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/voice/journal";
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
@@ -14,7 +15,7 @@ import {stage} from "@/lib/stageSession";
 
 const END_SILENCE_MS=560, TURN_DEADLINE_MS=4_000;
 type Status="off"|"opening"|"on"|"unavailable"|"busy";
-type Reply={status:number;cue?:TurnCue|null;decision?:Decision;token?:string};
+type Reply={status:number;cue?:TurnCue|null;decision?:Decision;trace?:RecognitionTrace;token?:string};
 async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
   const data=new FormData();for(const [k,v] of Object.entries(form))data.set(k,v);
   const r=await fetch("/api/theatre",{method:"POST",body:data,signal});
@@ -25,9 +26,10 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,language="en",autoOpen=false}:{
-  scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>void;onMiss:()=>void;onRepair?:(repair:Repair)=>void;
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false}:{
+  scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:()=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
+  journal?:VoiceJournal;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
 }){
   const [status,setStatus]=useState<Status>("off");
@@ -41,8 +43,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
   useEffect(()=>{
     const hidden=()=>{if(document.visibilityState==="hidden")shut.current?.();};
     const leave=()=>shut.current?.();
-    document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",leave);
-    return()=>{document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",leave);shut.current?.();};
+    document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",leave);window.addEventListener("mithu-pause-voice",leave);
+    return()=>{document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",leave);window.removeEventListener("mithu-pause-voice",leave);shut.current?.();};
   },[]);
   const openOnce=useEffectEvent(()=>{if(!shut.current&&!document.hidden)void toggle();});
   useEffect(()=>{if(!autoOpen)return;const timer=setTimeout(openOnce,0);return()=>clearTimeout(timer);},[autoOpen]);
@@ -71,6 +73,25 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
       if(shut.current===close)shut.current=null;
       setStatus(next);
     }
+    function deliver(decision:Decision,trace:RecognitionTrace|undefined,requestAt:number,speechTail:number){
+      const dispatched=performance.now();
+      const {cue,repair}=decision;
+      let outcome:TurnOutcome|void=undefined;
+      if(cue){
+        if(cue.action==="stop")close();
+        outcome=latest.current.onCue(cue);
+      }else if(repair)latest.current.onRepair?.(repair);
+      else latest.current.onMiss();
+      if(cue?.action==="stop")return;
+      const now=performance.now();
+      journal?.add({
+        transcript:trace?.transcript??"—",layer:outcome?.layer??decision.layer,intent:decision.intent,
+        action:cue?("amount" in cue?cue.action+" ₹"+cue.amount:cue.action):repair?"offer two choices":"retry",
+        change:outcome?.change??(repair?"Offered two choices.":cue?"Dispatched "+cue.action+".":"Show stayed where it was."),
+        timing:{speechEndToRequestMs:speechTail,sttMs:trace?.sttMs??0,understandingMs:trace?.understandingMs??0,
+          stageMs:Math.round(now-dispatched),totalMs:Math.round(now-requestAt+speechTail)},
+      });
+    }
     shut.current=close;setStatus("opening");
     try{
       if(live&&!(await startLiveScene(()=>open))){if(open){open=false;offStage();shut.current=null;}return;}
@@ -87,10 +108,11 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         const wav=detector.push(chunk,false).wav;if(!wav)return;
         turn?.abort();const move=ids.next();
         const mine=new AbortController();turn=mine;
+        const requestAt=performance.now();
         setThinking(true);latest.current.onThinking?.(true);
         const deadline=setTimeout(()=>{
           if(!open||!move.valid()||turn!==mine)return;
-          cancel();latest.current.onMiss();
+          cancel();deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS);
         },TURN_DEADLINE_MS-END_SILENCE_MS);
         const unsubscribe=move.onCancel(cancel);
         function finish(){
@@ -102,10 +124,9 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
           finish();
           // A reply that arrives after the mic closed or the stage ended does nothing.
           if(!open||!move.valid()||mine.signal.aborted||(!r.ok&&r.stale))return;
-          const cue=r.ok?r.value.cue:undefined;
-          if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}
-          else if(r.ok&&r.value.decision?.repair)latest.current.onRepair?.(r.value.decision.repair);
-          else latest.current.onMiss();
+          const response=r.ok?r.value:undefined;
+          const decision=response?.decision??(response?.cue?{intent:"action" as const,layer:"local" as const,cue:response.cue}:{intent:"unclear" as const,layer:"repair" as const});
+          deliver(decision,response?.trace,requestAt,END_SILENCE_MS);
         });
       });
       if(!open){opened.close();return;}
@@ -114,9 +135,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         if(!open)return;
         ids.next();
         const hints=scene==="water"||scene==="stall"?packs[scene].voiceHints:undefined;
-        const {cue,repair}=routeLocal(words,{scope:scene,language,hints});
-        if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}
-        else if(repair)latest.current.onRepair?.(repair);else latest.current.onMiss();
+        const start=performance.now(),decision=routeLocal(words,{scope:scene,language,hints});
+        deliver(decision,{transcript:safeTranscript(words,decision),sttMs:0,understandingMs:Math.round(performance.now()-start)},start,0);
       }).then(abort=>{
         if(!open){abort?.();return;}
         abortLocal=abort;setLocalWords(Boolean(abort));

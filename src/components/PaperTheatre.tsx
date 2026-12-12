@@ -5,6 +5,7 @@ import {Show} from "./Show";
 import {TheatreMic} from "./TheatreMic";
 import {VoiceRepair} from "./VoiceRepair";
 import type {Repair,TurnCue} from "@/lib/voice/router";
+import {createVoiceJournal} from "@/lib/voice/journal";
 import {createMoveIds} from "@/lib/voice/turns";
 import {LanguageChoices} from "./LanguageChoices";
 import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
@@ -31,6 +32,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   const [frontRepair,setFrontRepair]=useState<Repair|null>(null);
   const handoff=useRef(false);
   const moveIds=useRef(createMoveIds()).current;
+  const journal=useRef(createVoiceJournal()).current;
   const prompted=useRef(false);
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [showLanguage,setShowLanguage]=useState(false);
@@ -57,12 +59,12 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   },[page,showLanguage,language]);
   useEffect(()=>{
     if(page!=="cards"&&page!=="bow")return;
-    const exit=()=>{stage.endStage("hidden");setResumeMic(false);setPage("closed");};
+    const exit=()=>{stage.endStage("hidden");journal.clear();setResumeMic(false);setPage("closed");};
     const hidden=()=>{if(document.hidden)exit();};
     document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",exit);
-    const cancel=stage.later(()=>{stage.endStage("timer");setResumeMic(false);setPage("closed");},limit*60000);
+    const cancel=stage.later(()=>{stage.endStage("timer");journal.clear();setResumeMic(false);setPage("closed");},limit*60000);
     return ()=>{cancel();document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",exit);};
-  },[page,limit]);
+  },[page,limit,journal]);
   function save(s:Box){setBox(s);storage(db=>savePropBox(db,s),undefined);}
   function readLimit(){const n=storage(db=>Number(db.getItem(LIMIT_KEY)),0);if([2,3,5].includes(n))setLimit(n);}
   function chooseLimit(n:number){setLimit(n);storage(db=>db.setItem(LIMIT_KEY,String(n)),undefined);}
@@ -87,12 +89,12 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   function end(v:Visit,how:StageEndReason){
     const latest=storage(db=>loadPropBox(db),box);
     save({...latest,visit:v});
-    if(how==="unmount"||how==="navigate")return;
-    if(how!=="bow"){setResumeMic(false);setPage("closed");return;}
+    if(how==="unmount"||how==="navigate"){journal.clear();return;}
+    if(how!=="bow"){if(how!=="show-cards")journal.clear();setResumeMic(false);setPage("closed");return;}
     setResumeMic(handoff.current);handoff.current=false;setFrontMiss(false);setPage("bow");tinku("bell");
     const src=lineAudio("thanks",language);if(src)void stage.clip(new Audio(src)).play().catch(()=>{});
   }
-  function stop(){stage.endStage("stop");setResumeMic(false);setPage("closed");}
+  function stop(){stage.endStage("stop");journal.clear();setResumeMic(false);setPage("closed");}
   function backToCards(fromVoice=false){stage.endStage("show-cards");setResumeMic(fromVoice);setFrontMiss(false);setPage("cards");}
   function keep(p:Pin){
     if(pinned||!((scene==="stall"&&p!=="spoon")||(scene==="water"&&p==="spoon")))return;
@@ -121,7 +123,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   const nextRole=box.role??"Mithu";
   const theatreOpen=page==="opening"||page==="cards";
   return <main className={"theatre-desk page-"+page} onClickCapture={()=>moveIds.invalidate()}><div className="theatre-wrap">
-    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={readLimit} language={language} onLanguage={chooseLanguage}/></header>
+    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">
         {theatreOpen&&<div className="op-wall"><CardsStage pins={box.pins} onPick={s=>start(s)} onPlay={p=>start(p==="spoon"?"water":"stall",p)} curtainDown={page==="opening"}/></div>}
@@ -134,10 +136,10 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     </div>}
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
     {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”.</p><div className="under-stage voice-front">
-      <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
+      <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
       <button className="link-button" onClick={stop}>Close the book</button>
     </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
-    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>
@@ -147,7 +149,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
         <PropBox pins={box.pins} opening empty="Pick a prop to put in!"/>
         {showChoice?<div className="next-time"><h3>Next time, who runs the Guava Shop?</h3><div>{([["You","Me"],["Chikki","Chikki"]] as const).map(([role,label],i)=><button key={role} type="button" className={"paper-tag t"+i} onClick={()=>nextShopkeeper(role)}>{label}</button>)}</div></div>
           :<p className="next-time">Next shopkeeper: {box.role==="You"?"you!":box.role}</p>}
-        <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
+        <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
         <VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>
         {frontMiss&&<p className="voice-stage-tag" role="status">Try a prop name or tap a choice.</p>}
         <div className="book-foot"><button className="link-button" onClick={()=>backToCards()}>Back to Show Cards</button><button className="bar-button stop" onClick={stop}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button></div>
