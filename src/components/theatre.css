@@ -26,6 +26,9 @@
 .language-choices button[aria-pressed=true]{background:var(--green);color:var(--cream)}
 .language-bubble{font-size:22px;line-height:1}
 .language-slip+ .under-stage{padding-top:5px}
+.voice-stage-tag{font:700 15px var(--hand);text-align:center;background:var(--cream);color:var(--pencil);width:max-content;max-width:100%;margin:8px auto 0;padding:4px 9px;border-radius:4px}
+.voice-front{gap:12px;align-items:center}
+.voice-front .mic-button,.bow-panel .mic-button{min-width:150px;min-height:52px;align-self:center}
 
 /* The stage box. Height comes from the SVG's viewBox; overlays use % of that box. */
 .tt-stage{position:relative;width:min(100%,calc((100svh - 312px) * .6923));margin:0 auto;border-radius:4px 6px 3px 5px;box-shadow:3px 5px 0 #4a2f1b66}

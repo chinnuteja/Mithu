@@ -4,6 +4,7 @@ import {transcribe,llm} from "@/lib/live/providers";
 import {durationOfWav} from "@/lib/live/wav";
 import {intentSchema,localCue,spokenAmount} from "@/lib/theatreIntent";
 import {packs} from "@/lib/theatre";
+import {navigationCue} from "@/lib/voice/commands";
 const reply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 /**
  * `action=start` opens a live scene and counts toward MAX_SESSIONS_PER_DAY.
@@ -16,10 +17,10 @@ export async function POST(request:Request) {
   if(request.headers.get("sec-fetch-site")==="cross-site" || origin && URL.parse(origin)?.host!==(request.headers.get("host") || new URL(request.url).host)) return reply({error:"origin"},403);
   const data=await boundedForm(request);
   const scene=data?.get("scene");
-  if(scene!=="water" && scene!=="stall") return reply({error:"scene"},400);
-  const now=Date.now(), hints=packs[scene].voiceHints;
+  if(scene!=="water" && scene!=="stall" && scene!=="cards" && scene!=="bow") return reply({error:"scene"},400);
+  const now=Date.now(), hints=scene==="stall"||scene==="water"?packs[scene].voiceHints:undefined;
   const keyterms=[...new Set(["Mithu","Chikki","Tinku","bas","amrood","guava","spoon","chammach","rupaye","give","take","wapas",
-    ...Object.values(hints.en).flat(),...Object.values(hints.hi).flat(),...Object.values(hints.kn).flat()])];
+    ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
   if(data?.get("action")==="start"){
     const token=startTheatreScene(request,config,now);
     return token?reply({token}):reply({error:"limit"},429);
@@ -30,9 +31,9 @@ export async function POST(request:Request) {
   if(!admit(request,false,config,now)) return reply({error:"busy"},429);
   try {
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(12000)]);
-    const words=config.mock ? ({water:"put out a cold spoon",stall:"give five"}[String(scene)] ?? "") :
+    const words=config.mock ? ({water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me"}[String(scene)] ?? "") :
       await transcribe(config,wav,signal,keyterms);
-    const direct=localCue(words,String(scene));
+    const direct=navigationCue(words,scene)??(scene==="stall"||scene==="water"?localCue(words,scene):undefined);
     if(direct) return reply({cue:direct});
     const amount=spokenAmount(words);
     if(scene==="stall" && amount && !config.mock) {

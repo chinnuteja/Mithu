@@ -6,6 +6,6 @@ export default async function Home({searchParams}:PageProps<"/">){
   const {mode,variant}=await searchParams;
   const seed=typeof variant==="string"&&/^\d{1,9}$/.test(variant)?Number(variant):undefined;
   const cfg=liveConfig(), available=Boolean(cfg.provider&&cfg.configured)||cfg.mock;
-  return <PaperTheatre key={mode==="live"&&available?"live":"demo"} available={available} variantSeed={seed} live={mode==="live"&&available}/>;
+  return <PaperTheatre key={mode==="live"&&available?"live":mode==="offline"?"offline":"demo"} available={available} offline={mode==="offline"} variantSeed={seed} live={mode==="live"&&available}/>;
 }
 

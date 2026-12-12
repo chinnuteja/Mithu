@@ -10,6 +10,7 @@ import {tinku} from "@/lib/sounds";
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import type {Cue} from "@/lib/theatreIntent";
+import type {VoiceCue} from "@/lib/voice/commands";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
 import {TheatreMic} from "./TheatreMic";
@@ -36,7 +37,7 @@ const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
   return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language}:{scene:Scene;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow}:{scene:Scene;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
   const call=useMemo(()=>callFor(scene,language),[scene,language]);
   const player=useCallTimeline(call);
@@ -154,6 +155,12 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const missRef=useRef(()=>{});
   useLayoutEffect(()=>{missRef.current=()=>{setUnheard(true);if(mode!=="watch")setManual({who:"chikki",hi:"Suna nahi. Sikka ya chammach chhoo kar dekho.",en:"I didn’t hear that. Say it again or tap a prop."});};});
   const onMiss=useCallback(()=>missRef.current(),[]);
+  function heard(direction:VoiceCue){
+    if(direction.action==="back"){onBack();return;}
+    if(direction.action==="show"||direction.action==="pin"||direction.action==="language"||direction.action==="role"){onMiss();return;}
+    if(direction.action==="finish")onSpokenBow();
+    act(direction);
+  }
   const doSmall=useEffectEvent(()=>{setMiniWatch(false);let small=defaultShop(pack,"small",role);for(const a of pack.help.moves)small=shopRecipe.apply(small,recipeSchemas.shop.action.parse(a)).state;setShop(small);if(pack.help.answerLine)say(pack.help.answerLine);});
   useEffect(()=>{if(miniWatch)return stage.later(doSmall,4300);},[miniWatch]);
   useEffect(()=>{if(!sheet)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape")setSheet(false);};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[sheet]);
@@ -194,7 +201,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     <CaptionChit cap={cap}/>
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
-      <TheatreMic scene={scene} live={live} onCue={act} onMiss={onMiss}/>
+      <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} onCue={heard} onMiss={onMiss}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
     {sheet&&<div className="sheet-backdrop" onClick={()=>setSheet(false)}><div className="mode-sheet" role="dialog" aria-modal="true" aria-label="Modes" onClick={e=>e.stopPropagation()}>

@@ -66,7 +66,7 @@ export class VoiceDetector {
   }
 }
 
-export type Mic = { context: AudioContext; close: () => void };
+export type Mic = { context: AudioContext; track?:MediaStreamTrack; close: () => void };
 
 export async function openMic(context: AudioContext, onChunk: (chunk: Float32Array) => void): Promise<Mic> {
   const stream = await navigator.mediaDevices.getUserMedia({
@@ -80,7 +80,7 @@ export async function openMic(context: AudioContext, onChunk: (chunk: Float32Arr
     gain.gain.value = 0;
     node.port.onmessage = (evt: MessageEvent<Float32Array>) => onChunk(evt.data);
     source.connect(node).connect(gain).connect(context.destination);
-    return { context, close() {
+    return { context, track:stream.getAudioTracks()[0], close() {
       node.port.onmessage = null;
       stream.getTracks().forEach((track) => track.stop());
       source.disconnect();
