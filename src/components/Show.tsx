@@ -16,7 +16,9 @@ import {VoiceRepair} from "./VoiceRepair";
 import {HelpSteps,type HelpStep} from "./HelpSteps";
 import {TeachPrompt} from "./TeachPrompt";
 import {combineExplanation,couldNotJudge,focusIdea,type Explanation,type IdeaId} from "@/lib/explainRubric";
-import type {Estimate} from "@/lib/explainVisits";
+type Estimate={idea:IdeaId;label:Explanation["label"];misconception:Explanation["misconception"]};
+import {observedShopMove,strongerAction,type ActionEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
+import {misconceptions,rubricFor} from "@/lib/explainRubric";
 import type {TurnOutcome,VoiceJournal} from "@/lib/voice/journal";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
@@ -47,16 +49,19 @@ const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
   return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal}:{scene:Scene;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason,estimates:Estimate[])=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal,adaptation}:{scene:Scene;adaptation?:Adaptation;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason,rows:IdeaEvidence[])=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
   const call=useMemo(()=>callFor(scene,language),[scene,language]);
   const player=useCallTimeline(call);
   const intro=pack.presentation.byVariant?.[deal==="fifty"?"fifty":role!=="Mithu"?"role":""]??pack.presentation.intro;
   const [mode,setMode]=useState<Mode>(watchFirst?"watch":"direct");
   const [sheet,setSheet]=useState(false);
-  const [shop,setShop]=useState(()=>defaultShop(pack,deal,role,variantSeed));
-  const [experiment,setExperiment]=useState(()=>defaultExperiment(pack,variantSeed));
-  const variedShop=isShop&&variantSeed!==undefined&&deal==="ordinary";
+  const seed=variantSeed??adaptation?.seed;
+  const difficulty=adaptation?.reason==="practice"?"intro":"challenge";
+  const [shop,setShop]=useState(()=>defaultShop(pack,deal,role,seed,difficulty));
+  const [experiment,setExperiment]=useState(()=>defaultExperiment(pack,seed,difficulty));
+  const variedShop=isShop&&(seed!==undefined||deal==="fifty");
+  const [actOut,setActOut]=useState(Boolean(adaptation?.misconception));
   const previewCaption:Caption={who:"chikki",...shopCaption(language,{
     hi:`दाम ₹${shop.price}। खरीदार के पास ₹${shop.paid} हैं।`,
     kn:`ಬೆಲೆ ₹${shop.price}. ಕೊಳ್ಳುವವರ ಬಳಿ ₹${shop.paid} ಇದೆ.`,
@@ -77,6 +82,16 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const loop=useRef(createLoopBreaker());
   const [teach,setTeach]=useState<{idea:IdeaId;previous?:Explanation;result?:Explanation}|null>(null);
   const estimates=useRef(new Map<IdeaId,Estimate>());
+  const actions=useRef(new Map<IdeaId,ActionEvidence>());
+  function record(ideas:IdeaId[],method:ActionEvidence){
+    for(const idea of ideas)actions.current.set(idea,strongerAction(actions.current.get(idea),method));
+  }
+  function results():IdeaEvidence[]{
+    return [...new Set([...actions.current.keys(),...estimates.current.keys()])].map(idea=>{
+      const estimate=estimates.current.get(idea);
+      return {idea,action:actions.current.get(idea),explanation:estimate?.label,misconception:estimate?.misconception??undefined};
+    });
+  }
   const [help,setHelp]=useState<HelpStep|null>(null);
   const blocked=useRef({idea:"",count:0});
   const [cause,setCause]=useState<{kind:"palm"|"cold"|"warm";n:number}|null>(null);
@@ -100,11 +115,11 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   // The one recorder. However the stage ends (Stop, spoken stop, timer, Bow Time, a hidden page,
   // navigation or unmount), endStage runs this, so the visit so far is always saved.
   const hangUp=()=>{player.silence();player.hangUp();};
-  const latest=useRef({visit,onClose,silence,hangUp});
-  useLayoutEffect(()=>{latest.current={visit,onClose,silence,hangUp};});
+  const latest=useRef({visit,onClose,silence,hangUp,results});
+  useLayoutEffect(()=>{latest.current={visit,onClose,silence,hangUp,results};});
   useEffect(()=>{
     ended.current=false;
-    const off=stage.onEnd(how=>{if(ended.current)return;ended.current=true;const l=latest.current;l.silence();l.hangUp();if(typeof speechSynthesis!=="undefined")speechSynthesis.cancel();l.onClose(l.visit(),how,[...estimates.current.values()]);});
+    const off=stage.onEnd(how=>{if(ended.current)return;ended.current=true;const l=latest.current;l.silence();l.hangUp();if(typeof speechSynthesis!=="undefined")speechSynthesis.cancel();l.onClose(l.visit(),how,l.results());});
     return()=>{if(!ended.current)stage.endStage("unmount");off();};
   },[]);
   function close(how:StageEndReason){if(!ended.current)stage.endStage(how);}
@@ -127,6 +142,18 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const shownExperiment=watching&&!isShop?experimentFrame(index):experiment;
   const shownWet={warm:!!shownExperiment.setups.warm,cold:!!shownExperiment.setups.cold};
   const shownLabels=shownExperiment.labels;
+  const actionMode:ActionEvidence=help==="alone"?"alone":assisted||mode==="play"?"with help":"alone";
+  useEffect(()=>{
+    if(!watching)return;
+    const observed:IdeaId[]=isShop?(frameShop.purse.length?["move-coin"]:[]):shownWet.warm&&shownWet.cold?["change-temperature","notice-droplets"]:[];
+    if(isShop&&balanced(frameShop))observed.push("exact-change");
+    if(!isShop&&experimentRecipe.goal(shownExperiment))observed.push("fair-comparison");
+    record(observed,"watched");
+  },[watching,isShop,frameShop,shownWet.warm,shownWet.cold,shownExperiment]);
+  const story=adaptation?.misconception?misconceptions[adaptation.idea][adaptation.misconception]:undefined;
+  const demonstration=actOut&&adaptation?.misconception==="return-whole-note"?frameShop.paid:
+    actOut&&adaptation?.misconception==="add-price"?frameShop.paid+frameShop.price:0;
+  const shownShop=demonstration?(planTransfer(frameShop,"give",demonstration)??[]).reduce((state,action)=>shopRecipe.apply(state,action).state,frameShop):frameShop;
   useEffect(()=>{if(watching&&entry.effect?.sound)tinku(entry.effect.sound);},[entry,watching]);
   // While watching, reactions follow the scripted line rather than stored state.
   const scripted=entry.effect?.focus;
@@ -138,6 +165,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   }
   function cue(c:TurnCue):TurnOutcome|void{
     if(ended.current)return;
+    if(c.action==="teach"){if(canTeach)beginTeaching();return;}
     if(c.action==="stop"){close("spoken-stop");return;}
     if(c.action==="finish"){close("bow");return;}
     if(c.action==="watch"){
@@ -145,7 +173,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       setHelp(null);setMode("watch");player.restart();return;
     }
     if(c.action==="direct"||c.action==="play"){manualMode(c.action);if(c.action==="play"){setAssisted(true);say("voice-directions");}return;}
-    manualMode(mode==="play"?"play":"direct");
+    setActOut(false);manualMode(mode==="play"?"play":"direct");
     if(c.action==="chat"||c.action==="redirect"){say(c.action==="chat"?"voice-chat":"voice-redirect");return;}
     if(c.action==="ask"){
       setAssisted(true);
@@ -162,22 +190,23 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     }
     if(c.action==="why"){setAssisted(true);say(pack.why.line);return;}
     if(c.action==="help"){beginHelp();return;}
-    if(c.action==="again"){setHelp(null);setShop(defaultShop(pack,deal,role,variantSeed));setExperiment(defaultExperiment(pack,variantSeed));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
+    if(c.action==="again"){setHelp(null);setShop(defaultShop(pack,deal,role,seed,difficulty));setExperiment(defaultExperiment(pack,seed,difficulty));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
     if(!isShop){
       if(c.action==="undo"){const result=experimentRecipe.apply(shownExperiment,{action:"undo"});if(result.ok){setExperiment(result.state);say("voice-spoon-back");return {change:"Returned the last spoon to its previous position."};}
         say("voice-miss");offerAfterBlock("fair-comparison");return {layer:"rule-blocked",change:result.reason};}
-      if(c.action==="warm"||c.action==="cold"){setTouched(true);const next=placeForShow(shownExperiment,c.action);setExperiment(next);if(help==="together"&&experimentRecipe.goal(next)){setExperiment(defaultExperiment(pack));setHelp("alone");}const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
+      if(c.action==="warm"||c.action==="cold"){setTouched(true);const next=placeForShow(shownExperiment,c.action);setExperiment(next);if(experimentRecipe.goal(next))record(["change-temperature","fair-comparison"],actionMode);if(help==="together"&&experimentRecipe.goal(next)){setExperiment(defaultExperiment(pack));setHelp("alone");}const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
       if(c.action==="label"){setExperiment(experimentRecipe.apply(shownExperiment,{...c,idea:c.idea as Idea}).state);setTouched(true);setManual({hi:c.words,en:"Your words are on the wall!",who:"director"});}
       if(c.action==="rote"){setStamp(true);const lineId=pack.presentation.actionLines?.rote;if(lineId)say(lineId);}return;
     }
     if(c.action==="give"||c.action==="take"||c.action==="undo"||c.action==="swap"){
       const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){if("amount" in c)markBlocked(c.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
       const next=result.state;
-      presentCoins(next,"amount" in c?c:{action:c.action});
+      presentCoins(next,"amount" in c?c:{action:c.action},observedShopMove(frameShop,next,c,result.evidence.map(e=>e.ideaId)));
       return {change:c.action==="swap"?next.seller+" runs the shop.":"₹"+amountGiven(next)+" now in the hand."};
     }
   }
-  function presentCoins(next:Stall,c:Move,brief=false){
+  function presentCoins(next:Stall,c:Move,earned:IdeaId[],brief=false){
+      record(earned,actionMode);
       if(help==="together"&&balanced(next)){setShop(defaultShop(pack,"small",role));setHelp("alone");say(pack.help.answerLine??pack.help.fromZero[0]);return;}
       setShop(next);setTouched(true);
       if("amount" in c){tinku(c.amount);setMoved(true);poke("tilt");notice("palm");}
@@ -200,15 +229,16 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   function transfer(moves:Move[]|undefined):TurnOutcome{
     if(!moves?.length){say("voice-missing-coin");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:"Available coins cannot make that transfer."};}
     let next=frameShop;
-    const steps:{state:Stall;move:Move}[]=[];
+    const steps:{state:Stall;move:Move;earned:IdeaId[]}[]=[];
     for(const move of moves){
       const result=shopRecipe.apply(next,move);
       if(!result.ok){if("amount" in move)markBlocked(move.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
-      next=result.state;steps.push({state:next,move});
+      const earned=observedShopMove(next,result.state,move,result.evidence.map(e=>e.ideaId));
+      next=result.state;steps.push({state:next,move,earned});
     }
     const lease=moveIds.next();
-    steps.forEach(({state,move},i)=>{
-      const perform=()=>{if(lease.valid()&&!ended.current)presentCoins(state,move,i<steps.length-1);};
+    steps.forEach(({state,move,earned},i)=>{
+      const perform=()=>{if(lease.valid()&&!ended.current)presentCoins(state,move,earned,i<steps.length-1);};
       if(i===0)perform();else stage.later(perform,850*i);
     });
     return {change:"₹"+amountGiven(steps[0].state)+" in the hand. "+(steps.length-1)+" remaining coin moves scheduled."};
@@ -301,18 +331,23 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   }, [speaker]);
   const current=modes.find(m=>m.id===mode)!;
   const canTeach=touched&&(isShop?balanced(shop):experimentRecipe.goal(experiment));
+  function beginTeaching(){
+    window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach({idea:adaptation?.idea??focusIdea[scene]});
+  }
   return <section className="show-sheet" onClickCapture={()=>moveIds.invalidate()} aria-label={showCards[scene].title}>
+    {adaptation&&<section className="notebook-picker" aria-label="Next visit"><h2>{adaptation.reason==="review"?"An idea to revisit":"A new try"}</h2>
+      <p>{rubricFor(scene,adaptation.idea)?.statement}</p>
+      {actOut&&story&&<><p><strong>Mithu tries an idea:</strong> {story} Can you show me what happens?</p><button type="button" className="link-button" onClick={()=>setActOut(false)}>Let’s test it</button></>}
+    </section>}
     <div className="scene-frame" ref={stageArt}><h1 className="marquee-title">{showCards[scene].title}</h1>
     {isShop
-      ?<ShopSet shop={frameShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} blockedCoin={blockedCoin} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
-      :<SpoonSet revealDelayMs={Math.max(0,shownExperiment.config.observeMs-600)} warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={!!cap.id&&cap.id===pack.presentation.theoryLine} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
+      ?<ShopSet shop={shownShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} blockedCoin={blockedCoin} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
+      :<SpoonSet revealDelayMs={Math.max(0,shownExperiment.config.observeMs-600)} warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={actOut&&adaptation?.misconception==="leaky-spoon"||!!cap.id&&cap.id===pack.presentation.theoryLine} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
     <CaptionChit cap={cap}/>
     {teach?<TeachPrompt idea={teach.idea} language={language} previous={teach.previous} result={teach.result} onClose={()=>setTeach(null)} onSkip={()=>{
       if(!teach.previous)estimates.current.set(teach.idea,{idea:teach.idea,label:couldNotJudge.label,misconception:null});
       window.dispatchEvent(new Event("mithu-pause-voice"));setTeach(null);
-    }}/>:canTeach&&<button type="button" className="bar-button" onClick={()=>{
-      window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach({idea:focusIdea[scene]});
-    }}>Teach Mithu</button>}
+    }}/>:canTeach&&<button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button>}
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}

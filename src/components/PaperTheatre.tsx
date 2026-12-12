@@ -3,7 +3,7 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
 import {NotebookPicker} from "./NotebookPicker";
-import {recordExplanationVisits,type Estimate} from "@/lib/explainVisits";
+import {nextAdaptation,readEvidence,saveEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
 import {addNotebook,notebookStorage,readNotebooks,saveNotebooks,type NotebookIndex} from "@/lib/profiles";
 import {TheatreMic} from "./TheatreMic";
 import {VoiceRepair} from "./VoiceRepair";
@@ -47,6 +47,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [showLanguage,setShowLanguage]=useState(false);
   const [run,setRun]=useState(0);
+  const [adaptation,setAdaptation]=useState<Adaptation>();
   const [scene,setScene]=useState<Scene>("stall"),[pin,setPin]=useState<Pin|null>(null);
   const [box,setBox]=useState<Box>({pins:[]}),[pinned,setPinned]=useState(false);
   const [limit,setLimit]=useState(5),[showChoice,setShowChoice]=useState(true);
@@ -94,10 +95,10 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     profile(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
 
   }
-  function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setPin(p);setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
+  function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
-  function end(v:Visit,how:StageEndReason,estimates:Estimate[]){
-    profile(db=>recordExplanationVisits(db,v.scene,new Date().toISOString().slice(0,10),estimates),undefined);
+  function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[]){
+    profile(db=>saveEvidence(db,{id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows}),undefined);
     const latest=profile(db=>loadPropBox(db),box);
     save({...latest,visit:v});
     if(how==="unmount"||how==="navigate"){journal.clear();return;}
@@ -151,7 +152,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
       <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
       <button className="link-button" onClick={stop}>Close the book</button>
     </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
-    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>

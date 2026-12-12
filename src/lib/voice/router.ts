@@ -9,7 +9,7 @@ export type TurnCue=VoiceCue
  | {action:"compound";moves:Move[]}
  | {action:"goal";direction:"give"|"take";amount:number}
  | {action:"ask";topic:"why"|"change"|"given"}
- | {action:"chat"|"redirect"}
+ | {action:"chat"|"redirect"|"teach"}
  | {action:"choose-repair";index:0|1};
 export type Repair={choices:[TurnCue,TurnCue]};
 export type Decision={intent:"action"|"mode"|"navigate"|"question"|"explain"|"chat"|"unclear";layer:"local"|"AI"|"repair";cue?:TurnCue;repair?:Repair};
@@ -86,6 +86,7 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
     return decision("chat",{action:"chat"});
   if(ctx.scope==="stall"&&question.test(t)&&/change|money|given|hand|rup|paisa|chhut|छुट्ट|रुप|सिक्क|ಚಿಲ್ಲರೆ|ಹಣ|ರೂಪಾಯಿ/u.test(t))
     return decision("question",{action:"ask",topic:/gave|given|in (?:her|his|the) hand|दिया|ಕೊಟ್ಟ/u.test(t)?"given":"change"});
+  if((ctx.scope==="water"||ctx.scope==="stall")&&/^(teach mithu|explain to mithu|मिठू को समझाऊँ|ಮಿಥುವಿಗೆ ಹೇಳುತ್ತೇನೆ)$/u.test(t))return decision("mode",{action:"teach"});
   if((ctx.scope==="water"||ctx.scope==="stall")&&question.test(t)){
     if(/^(why|kyun?|क्यों|ಯಾಕೆ|ಏಕೆ)$/u.test(t)||/spoon|water|drops?|wet|cold|stays? dry| vapou?r|change|price|paisa|chammach|पानी|गीला|बूंद|चम्मच|ನೀರು|ಹನಿ|ಚಮಚ|ತಣ್ಣ/u.test(t))
       return decision("question",{action:"ask",topic:"why"});

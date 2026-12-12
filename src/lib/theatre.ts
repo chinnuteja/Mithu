@@ -45,16 +45,16 @@ function makeCall(scene:Scene):DemoCall {
 export const calls={stall:makeCall("stall"),water:makeCall("water")};
 export const scripts={stall:salesPack.watch.steps.map(s=>({...s,id:s.line})),water:spoonsPack.watch.steps.map(s=>({...s,id:s.line}))};
 
-export function defaultShop(pack:ChapterPack,deal:Deal,role:Role,seed?:number):Stall {
+export function defaultShop(pack:ChapterPack,deal:Deal,role:Role,seed?:number,level:"intro"|"practice"|"challenge"="challenge"):Stall {
   if(pack.recipe.id!=="shop")return startShop({deal:"ordinary",seller:role,price:13,paid:20,stock:10});
   const base={...pack.recipe.config,seller:role};
   if(deal==="small")return startShop({...recipeSchemas.shop.config.parse(pack.help.config),seller:role});
   if(deal==="fifty")return startShop({...base,deal,paid:50});
-  return startShop(seed===undefined?base:shopRecipe.variants(base,seed,"challenge"));
+  return startShop(seed===undefined?base:shopRecipe.variants(base,seed,level));
 }
-export function defaultExperiment(pack:ChapterPack,seed?:number){
+export function defaultExperiment(pack:ChapterPack,seed?:number,level:"intro"|"practice"|"challenge"="challenge"){
   const config=pack.recipe.id==="experiment"?pack.recipe.config:{air:"humid room",wetSetup:"cold" as const,observeMs:600};
-  return experimentRecipe.start(seed===undefined?config:experimentRecipe.variants(config,seed,"challenge"));
+  return experimentRecipe.start(seed===undefined?config:experimentRecipe.variants(config,seed,level));
 }
 /** In the original show, the animated reveal is the observation interval. */
 export function placeForShow(state:ExperimentState,setup:Setup){

@@ -1,0 +1,66 @@
+import {z} from "zod";
+import {ideaIdSchema,ideaIds,ideaOwners,misconceptionSchema,misconceptions,type IdeaId,type Misconception} from "./explainRubric.ts";
+import type {Scene} from "./propBox.ts";
+import type {Stall,Move} from "../engine/shop.ts";
+import {amountGiven,changeOwed} from "../engine/shop.ts";
+
+export const actionEvidenceSchema=z.enum(["alone","with help","watched"]);
+export type ActionEvidence=z.infer<typeof actionEvidenceSchema>;
+export const evidenceSchema=z.strictObject({
+  idea:ideaIdSchema,
+  action:actionEvidenceSchema.optional(),
+  explanation:z.enum(["said","not yet","couldn't judge"]).optional(),
+  misconception:misconceptionSchema.optional(),
+}).refine(row=>Boolean(row.action||row.explanation),"Missing idea evidence")
+  .refine(row=>!row.misconception||row.explanation==="not yet"&&Object.hasOwn(misconceptions[row.idea],row.misconception),"Misconception must belong to this idea");
+export type IdeaEvidence=z.infer<typeof evidenceSchema>;
+export const evidenceVisitSchema=z.strictObject({
+  id:z.uuid(), date:z.iso.datetime(), scene:z.enum(["stall","water"]),
+  rows:z.array(evidenceSchema).max(3),
+}).refine(visit=>visit.rows.every(row=>ideaOwners[row.idea]===visit.scene)&&new Set(visit.rows.map(row=>row.idea)).size===visit.rows.length,
+  "Visit must contain unique ideas from its show");
+export type EvidenceVisit=z.infer<typeof evidenceVisitSchema>;
+const key="idea-evidence.v1";
+
+export function readEvidence(db:Pick<Storage,"getItem">):EvidenceVisit[] {
+  try{return z.array(evidenceVisitSchema).parse(JSON.parse(db.getItem(key)??"[]"));}catch{return [];}
+}
+
+export function saveEvidence(db:Pick<Storage,"getItem"|"setItem">,visit:EvidenceVisit) {
+  const previous=readEvidence(db);
+  if(!previous.some(row=>row.id===visit.id))db.setItem(key,JSON.stringify([...previous,evidenceVisitSchema.parse(visit)]));
+}
+
+const level:Record<ActionEvidence,number>={watched:0,"with help":1,alone:2};
+export function strongerAction(before:ActionEvidence|undefined,next:ActionEvidence) {
+  return before&&level[before]>level[next]?before:next;
+}
+
+export function observedShopMove(before:Stall,after:Stall,move:Move,engineIdeas:string[]):IdeaId[] {
+  const ideas:IdeaId[]=engineIdeas.includes("move-coin")?["move-coin"]:[];
+  if(engineIdeas.includes("exact-change"))ideas.push("exact-change");
+  if(move.action==="take"&&amountGiven(before)>changeOwed(before)&&amountGiven(after)<amountGiven(before))ideas.push("notice-excess");
+  return ideas;
+}
+
+export type Adaptation={idea:IdeaId;reason:"practice"|"review";seed:number;misconception?:Misconception};
+export const REVIEW_GAP_DAYS=7;
+export function nextAdaptation(visits:EvidenceVisit[],scene:Scene,at:string):Adaptation|undefined {
+  const work=visits.filter(visit=>visit.scene===scene).sort((a,b)=>a.date.localeCompare(b.date));
+  const candidates=ideaIds.filter(idea=>ideaOwners[idea]===scene).flatMap(idea=>{
+    const history=work.flatMap(visit=>visit.rows.filter(r=>r.idea===idea).map(row=>({row,date:visit.date})));
+    const lastAction=history.findLast(e=>e.row.action);
+    const lastExplanation=history.findLast(e=>e.row.explanation&&e.row.explanation!=="couldn't judge");
+    const observedExplanations=history.filter(e=>e.row.explanation==="said");
+    const seed=work.length+ideaIds.indexOf(idea);
+    if(lastExplanation?.row.explanation==="not yet"||lastAction?.row.action==="with help")
+      return [{idea,reason:"practice" as const,seed,misconception:lastExplanation?.row.misconception,priority:lastExplanation?.row.misconception?0:1}];
+    if(lastAction?.row.action==="alone"&&observedExplanations.length>=2&&lastExplanation?.row.explanation==="said"){
+      const lastDate=[lastAction.date,lastExplanation.date].sort().at(-1)!;
+      if(Date.parse(at)-Date.parse(lastDate)>=REVIEW_GAP_DAYS*86400_000)
+        return [{idea,reason:"review" as const,seed,priority:2}];
+    }
+    return [];
+  });
+  return candidates.sort((a,b)=>a.priority-b.priority)[0];
+}
