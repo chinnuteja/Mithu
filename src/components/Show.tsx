@@ -13,6 +13,7 @@ import type {Cue} from "@/lib/theatreIntent";
 import type {Repair,TurnCue} from "@/lib/voice/router";
 import {createLoopBreaker,createMoveIds} from "@/lib/voice/turns";
 import {VoiceRepair} from "./VoiceRepair";
+import {HelpSteps,type HelpStep} from "./HelpSteps";
 import type {TurnOutcome,VoiceJournal} from "@/lib/voice/journal";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
@@ -71,7 +72,8 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [thinking,setThinking]=useState(false);
   const [blockedCoin,setBlockedCoin]=useState<Coin|null>(null);
   const loop=useRef(createLoopBreaker());
-  const [miniWatch,setMiniWatch]=useState(false);
+  const [help,setHelp]=useState<HelpStep|null>(null);
+  const blocked=useRef({idea:"",count:0});
   const [cause,setCause]=useState<{kind:"palm"|"cold"|"warm";n:number}|null>(null);
   const [beat,setBeat]=useState<Beat>({kind:"none",n:0});
   const stageArt = useRef<HTMLDivElement>(null);
@@ -127,7 +129,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const seenBeat:Beat=watching?{kind:entry.effect?.tin??"none",n:entry.effect?.tin?1000+index:beat.n}:beat;
   function manualMode(next:Mode){
     if(watching){player.pause();if(isShop)setShop(frameShop);else setExperiment(shownExperiment);setManual(caption(entry.id,language));}
-    silence();setMiniWatch(false);setMode(next);
+    silence();setMode(next);
   }
   function cue(c:TurnCue):TurnOutcome|void{
     if(ended.current)return;
@@ -135,8 +137,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(c.action==="finish"){close("bow");return;}
     if(c.action==="watch"){
       setAssisted(true);silence();
-      if(shop.deal==="small"&&isShop&&!watching){setMiniWatch(true);say(pack.help.fromZero[0]);return;}
-      setMode("watch");player.restart();return;
+      setHelp(null);setMode("watch");player.restart();return;
     }
     if(c.action==="direct"||c.action==="play"){manualMode(c.action);if(c.action==="play"){setAssisted(true);say("voice-directions");}return;}
     manualMode(mode==="play"?"play":"direct");
@@ -155,23 +156,24 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       return;
     }
     if(c.action==="why"){setAssisted(true);say(pack.why.line);return;}
-    if(c.action==="help"){setAssisted(true);if(isShop&&pack.help.config){setShop(defaultShop(pack,"small",role));setTake(false);setMiniWatch(true);}say(pack.help.fromZero[0]);return;}
-    if(c.action==="again"){setShop(defaultShop(pack,deal,role,variantSeed));setExperiment(defaultExperiment(pack,variantSeed));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
+    if(c.action==="help"){beginHelp();return;}
+    if(c.action==="again"){setHelp(null);setShop(defaultShop(pack,deal,role,variantSeed));setExperiment(defaultExperiment(pack,variantSeed));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
     if(!isShop){
       if(c.action==="undo"){const result=experimentRecipe.apply(shownExperiment,{action:"undo"});if(result.ok){setExperiment(result.state);say("voice-spoon-back");return {change:"Returned the last spoon to its previous position."};}
-        say("voice-miss");return {layer:"rule-blocked",change:result.reason};}
-      if(c.action==="warm"||c.action==="cold"){setTouched(true);setExperiment(placeForShow(shownExperiment,c.action));const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
+        say("voice-miss");offerAfterBlock("fair-comparison");return {layer:"rule-blocked",change:result.reason};}
+      if(c.action==="warm"||c.action==="cold"){setTouched(true);const next=placeForShow(shownExperiment,c.action);setExperiment(next);if(help==="together"&&experimentRecipe.goal(next)){setExperiment(defaultExperiment(pack));setHelp("alone");}const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
       if(c.action==="label"){setExperiment(experimentRecipe.apply(shownExperiment,{...c,idea:c.idea as Idea}).state);setTouched(true);setManual({hi:c.words,en:"Your words are on the wall!",who:"director"});}
       if(c.action==="rote"){setStamp(true);const lineId=pack.presentation.actionLines?.rote;if(lineId)say(lineId);}return;
     }
     if(c.action==="give"||c.action==="take"||c.action==="undo"||c.action==="swap"){
-      const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){if("amount" in c)markBlocked(c.amount);else say("voice-dry-till");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
+      const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){if("amount" in c)markBlocked(c.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
       const next=result.state;
       presentCoins(next,"amount" in c?c:{action:c.action});
       return {change:c.action==="swap"?next.seller+" runs the shop.":"₹"+amountGiven(next)+" now in the hand."};
     }
   }
   function presentCoins(next:Stall,c:Move,brief=false){
+      if(help==="together"&&balanced(next)){setShop(defaultShop(pack,"small",role));setHelp("alone");say(pack.help.answerLine??pack.help.fromZero[0]);return;}
       setShop(next);setTouched(true);
       if("amount" in c){tinku(c.amount);setMoved(true);poke("tilt");notice("palm");}
       if(repeatPosition(next))return;
@@ -191,12 +193,12 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       else speak(["hand-count",...numberClips(n),"hand-due",...numberClips(due)]);
   }
   function transfer(moves:Move[]|undefined):TurnOutcome{
-    if(!moves?.length){say("voice-missing-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:"Available coins cannot make that transfer."};}
+    if(!moves?.length){say("voice-missing-coin");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:"Available coins cannot make that transfer."};}
     let next=frameShop;
     const steps:{state:Stall;move:Move}[]=[];
     for(const move of moves){
       const result=shopRecipe.apply(next,move);
-      if(!result.ok){if("amount" in move)markBlocked(move.amount);else say("voice-dry-till");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
+      if(!result.ok){if("amount" in move)markBlocked(move.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
       next=result.state;steps.push({state:next,move});
     }
     const lease=moveIds.next();
@@ -211,7 +213,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   }
   function repeatPosition(s:Stall){
     if(!loop.current.record(JSON.stringify([s.seller,s.purse])))return false;
-    setMisses(2);say("voice-loop");return true;
+    setMisses(2);say("voice-loop");setHelp(current=>current??"offer");return true;
   }
   // Stable handles for the memoised sets, so they never re-render just because the clock ticked.
   const cueRef=useRef(cue);useLayoutEffect(()=>{cueRef.current=cue;});
@@ -232,8 +234,30 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(direction.action==="finish")onSpokenBow();
     return cueRef.current(direction);
   }
-  const doSmall=useEffectEvent(()=>{setMiniWatch(false);let small=defaultShop(pack,"small",role);for(const a of pack.help.moves)small=shopRecipe.apply(small,recipeSchemas.shop.action.parse(a)).state;setShop(small);if(pack.help.answerLine)say(pack.help.answerLine);});
-  useEffect(()=>{if(miniWatch)return stage.later(doSmall,4300);},[miniWatch]);
+  function offerAfterBlock(idea:string){
+    blocked.current={idea,count:blocked.current.idea===idea?blocked.current.count+1:1};
+    if(blocked.current.count>=2)setHelp(current=>current??"offer");
+  }
+  function beginHelp(){
+    manualMode("direct");setAssisted(true);setTake(false);setHelp("show");
+    blocked.current={idea:"",count:0};
+    if(isShop){
+      let example=defaultShop(pack,"small",role);
+      for(const action of pack.help.moves)example=shopRecipe.apply(example,recipeSchemas.shop.action.parse(action)).state;
+      setShop(example);
+    }else{
+      const example=defaultExperiment(pack);
+      setExperiment(placeForShow(placeForShow(example,"warm"),"cold"));
+    }
+    say(pack.help.fromZero[0]);
+  }
+  function advanceHelp(){
+    if(help==="offer"){beginHelp();return;}
+    if(help!=="show")return;
+    if(isShop)setShop(defaultShop(pack,"small",role));
+    else setExperiment(placeForShow(defaultExperiment(pack),"warm"));
+    setHelp("together");
+  }
   useEffect(()=>{if(!sheet)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape")setSheet(false);};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[sheet]);
   const entryId=entry.id;
   const cap=useMemo(()=>watching?caption(entryId,language):manual,[watching,entryId,manual,language]);
@@ -277,6 +301,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
         onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
+    {help&&<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>}
     <VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})}/>
     {sheet&&<div className="sheet-backdrop" onClick={()=>setSheet(false)}><div className="mode-sheet" role="dialog" aria-modal="true" aria-label="Modes" onClick={e=>e.stopPropagation()}>
       <div className="sheet-head"><h2>How do you want to play?</h2><button autoFocus aria-label="Close" onClick={()=>setSheet(false)}>✕</button></div>
