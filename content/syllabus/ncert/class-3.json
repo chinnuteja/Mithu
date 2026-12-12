@@ -1,0 +1,874 @@
+{
+  "board": "NCERT",
+  "class": 3,
+  "edition": "NCERT publisher PDFs from a 2025 snapshot",
+  "verifiedOn": "2026-12-12",
+  "sourceNote": "Chapter titles follow the table of contents checked against its companion chapter PDFs. The copy URLs are mirrors of NCERT publications. Direct retrieval from the official host failed in this environment. Later reprints may change titles and pagination.",
+  "editorialNote": "Ideas, misconceptions and stage concepts are Mithu’s original design notes. Recipe suggestions may need new art or extensions to the headless engines.",
+  "books": [
+    {
+      "code": "cemm1",
+      "subject": "Maths",
+      "title": "Maths Mela",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/cemm1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class3/cemm1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "What’s in a Name?",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "One-to-one matching",
+            "grouping to track a count",
+            "mapping objects to counters"
+          ],
+          "misconceptions": [
+            "A group of counters can be matched to the wrong group twice"
+          ],
+          "recipes": [
+            "builder",
+            "sorter"
+          ],
+          "swapTest": "Missing counters leave animals unmatched",
+          "voiceFit": "“Pair one with each animal”",
+          "showConcept": "Pip's herd comes home one gate at a time."
+        },
+        {
+          "number": 2,
+          "title": "Toy Joy",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify common solids",
+            "distinguish faces and curved surfaces",
+            "test rolling and stacking"
+          ],
+          "misconceptions": [
+            "All round-looking solids roll the same way on every face"
+          ],
+          "recipes": [
+            "builder",
+            "experiment"
+          ],
+          "swapTest": "A cylinder can roll or stand depending on how it sits",
+          "voiceFit": "“Turn the cylinder onto its side”",
+          "showConcept": "Load a toy cart with pieces that stay put on a slope."
+        },
+        {
+          "number": 3,
+          "title": "Double Century",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Estimate before counting",
+            "bundle in tens and hundreds",
+            "read and compare numbers beyond one hundred"
+          ],
+          "misconceptions": [
+            "The digits matter regardless of their places"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "Different bundles change the displayed total",
+          "voiceFit": "“Trade ten tens for a hundred”",
+          "showConcept": "Count festival stock by packing bundles before a delivery."
+        },
+        {
+          "number": 4,
+          "title": "Vacation with My Nani Maa",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Measure with repeated units",
+            "compare lengths",
+            "reason about gaps and endpoints"
+          ],
+          "misconceptions": [
+            "An object measured with more units must be longer"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "Gaps or different units change the reported length",
+          "voiceFit": "“Put the next unit against the end”",
+          "showConcept": "Fit a paper runner to Nani's doorway."
+        },
+        {
+          "number": 5,
+          "title": "Fun with Shapes",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise features of flat shapes",
+            "copy patterns on dots",
+            "combine and turn pieces"
+          ],
+          "misconceptions": [
+            "Turning a piece changes which shape it is"
+          ],
+          "recipes": [
+            "builder",
+            "sorter"
+          ],
+          "swapTest": "Only correctly oriented pieces fit the motif",
+          "voiceFit": "“Turn the triangle and fit it”",
+          "showConcept": "Repair a torn paper rangoli by filling the missing spaces."
+        },
+        {
+          "number": 6,
+          "title": "House of Hundreds - I",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compose three-digit numbers",
+            "group tens into hundreds",
+            "place numbers in sequence"
+          ],
+          "misconceptions": [
+            "A zero can be removed without changing any other place"
+          ],
+          "recipes": [
+            "builder",
+            "journey"
+          ],
+          "swapTest": "One wrong place value delivers the wrong quantity",
+          "voiceFit": "“Two hundreds, zero tens, four ones”",
+          "showConcept": "Load a counter with exactly the number of torans ordered."
+        },
+        {
+          "number": 7,
+          "title": "Raksha Bandhan",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Count equal groups",
+            "represent repeated addition",
+            "connect arrays to multiplication"
+          ],
+          "misconceptions": [
+            "Three groups of four and four groups of three look identical"
+          ],
+          "recipes": [
+            "builder",
+            "sorter"
+          ],
+          "swapTest": "The same number of beads can make different rows",
+          "voiceFit": "“Lay three rows of four”",
+          "showConcept": "Pack bead bracelets to match two different display cards."
+        },
+        {
+          "number": 8,
+          "title": "Fair Share",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Cut a whole into equal parts",
+            "recognise halves and quarters",
+            "compare fair and unfair shares"
+          ],
+          "misconceptions": [
+            "Two pieces are automatically halves"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "Unequal cuts leave two visibly unequal portions",
+          "voiceFit": "“Split it into four equal parts”",
+          "showConcept": "Divide a paper paratha among guests who all want the same share."
+        },
+        {
+          "number": 9,
+          "title": "House of Hundreds - II",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Count scattered objects in bundles",
+            "represent hundreds, tens and ones",
+            "locate and compare larger numbers"
+          ],
+          "misconceptions": [
+            "Five tens are five units"
+          ],
+          "recipes": [
+            "builder",
+            "journey"
+          ],
+          "swapTest": "A count written in the wrong place misses its address",
+          "voiceFit": "“Put the tens in the middle column”",
+          "showConcept": "A messenger files counts into three labelled pockets."
+        },
+        {
+          "number": 10,
+          "title": "Fun at Class Party!",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Estimate lengths around the classroom",
+            "iterate a measuring unit",
+            "choose appropriate ways to measure objects"
+          ],
+          "misconceptions": [
+            "Any convenient starting point gives the right reading"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "A ribbon cut to the wrong measurement falls short",
+          "voiceFit": "“Start at zero and measure the door”",
+          "showConcept": "Cut decorations to fit the class furniture."
+        },
+        {
+          "number": 11,
+          "title": "Filling and Lifting",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm111.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm111.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare container capacity",
+            "use a repeated measure",
+            "compare weight using a balance"
+          ],
+          "misconceptions": [
+            "A taller container always holds more or weighs more"
+          ],
+          "recipes": [
+            "experiment",
+            "judge"
+          ],
+          "swapTest": "The same cup or balance can contradict an appearance-based guess",
+          "voiceFit": "“Use the same cup for both”",
+          "showConcept": "Help two puppets settle a disagreement at a juice counter."
+        },
+        {
+          "number": 12,
+          "title": "Give and Take",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm112.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm112.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Add and subtract three-digit quantities",
+            "form equivalent amounts from notes and coins",
+            "find change by subtracting price from payment"
+          ],
+          "misconceptions": [
+            "Returning the entire note is the same as making change"
+          ],
+          "recipes": [
+            "shop",
+            "judge"
+          ],
+          "swapTest": "Extra coins change the buyer’s total and the till",
+          "voiceFit": "“Give five, then two”",
+          "showConcept": "Direct the existing Guava Shop and recover an overpayment.",
+          "alignmentEvidence": "Printed pp. 156–159 cover currency and equivalent payments; p. 162 directly requests change from ₹500 after a ₹209 purchase. Guava Shop uses smaller amounts for the same operation."
+        },
+        {
+          "number": 13,
+          "title": "Time Goes On",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm113.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm113.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Use a calendar",
+            "order months and dates",
+            "read and compare everyday times"
+          ],
+          "misconceptions": [
+            "Every month has the same number of days"
+          ],
+          "recipes": [
+            "clock",
+            "journey"
+          ],
+          "swapTest": "A wrong date or time misses the planned visit",
+          "voiceFit": "“Set the clock to half past four”",
+          "showConcept": "Schedule a puppet outing with a calendar and a clock."
+        },
+        {
+          "number": 14,
+          "title": "The Surajkund Fair",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cemm114.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cemm114.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise symmetry in objects",
+            "spot repeating patterns",
+            "use mathematical features in a fair scene"
+          ],
+          "misconceptions": [
+            "Two sides are symmetrical whenever they have the same number of shapes"
+          ],
+          "recipes": [
+            "builder",
+            "sorter"
+          ],
+          "swapTest": "Moving one piece breaks a fold match",
+          "voiceFit": "“Put the matching piece across the fold”",
+          "showConcept": "Restore symmetrical decorations at a fair stall."
+        }
+      ]
+    },
+    {
+      "code": "cesa1",
+      "subject": "English",
+      "title": "Santoor",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/cesa1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class3/cesa1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Colours",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Name and recognise colours",
+            "distinguish a colour word from its appearance",
+            "arrange words alphabetically"
+          ],
+          "misconceptions": [
+            "Read the printed word even when asked for the ink colour"
+          ],
+          "recipes": [
+            "sorter",
+            "story"
+          ],
+          "swapTest": "The spoken colour selects which cloth is hung",
+          "voiceFit": "“Hang the blue cloth”",
+          "showConcept": "Direct a prop painter through conflicting colour labels."
+        },
+        {
+          "number": 2,
+          "title": "Badal and Moti",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Retell events in order",
+            "infer friendship from actions",
+            "notice past forms ending in ed"
+          ],
+          "misconceptions": [
+            "A sequence can be retold in any order with the same meaning"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Changing the order changes who can help whom",
+          "voiceFit": "“Tell what happened first”",
+          "showConcept": "Direct a reunion scene using cause-and-effect cue cards."
+        },
+        {
+          "number": 3,
+          "title": "Best Friends",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare shape characters",
+            "connect cooperation to what they make",
+            "select a or an using sound"
+          ],
+          "misconceptions": [
+            "The first written letter always determines a or an"
+          ],
+          "recipes": [
+            "builder",
+            "story"
+          ],
+          "swapTest": "Each spoken shape fills a different place in the combined picture",
+          "voiceFit": "“Bring a circle and an oval label”",
+          "showConcept": "Build a picture that needs several arguing shapes to cooperate."
+        },
+        {
+          "number": 4,
+          "title": "Out in the Garden",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Read action in pictures",
+            "use movement words",
+            "speak or enact a short description"
+          ],
+          "misconceptions": [
+            "Two similar movement words always describe the same action"
+          ],
+          "recipes": [
+            "story",
+            "journey"
+          ],
+          "swapTest": "A chosen verb changes the puppet’s route or motion",
+          "voiceFit": "“Hop over the stone”",
+          "showConcept": "Cast a garden tour in which every movement word has a distinct action."
+        },
+        {
+          "number": 5,
+          "title": "Talking Toys",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Match speakers to lines",
+            "distinguish voices or character roles",
+            "sequence talk during a shared event"
+          ],
+          "misconceptions": [
+            "All lines can be assigned to any toy"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "A wrong speaker can reveal a secret at the wrong time",
+          "voiceFit": "“Let the drum answer next”",
+          "showConcept": "Direct an overnight rehearsal where toys take turns speaking."
+        },
+        {
+          "number": 6,
+          "title": "Paper Boats",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Connect actions and events in order",
+            "describe setting and movement",
+            "retell from a character’s viewpoint"
+          ],
+          "misconceptions": [
+            "Changing the order of the launches has no effect"
+          ],
+          "recipes": [
+            "story",
+            "journey"
+          ],
+          "swapTest": "The chosen route or launch cue changes where the boat goes",
+          "voiceFit": "“Send it under the bridge”",
+          "showConcept": "Narrate and steer a paper boat through an original stream scene."
+        },
+        {
+          "number": 7,
+          "title": "The Big Laddoo",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Hear rhyme and rhythm",
+            "understand playful exaggeration",
+            "use descriptive quantities and measures"
+          ],
+          "misconceptions": [
+            "Every exaggerated detail is meant literally"
+          ],
+          "recipes": [
+            "story",
+            "builder"
+          ],
+          "swapTest": "Speaking a new descriptor changes the size of the prop",
+          "voiceFit": "“Make it enormous”",
+          "showConcept": "Stage a cook’s exaggerated poem with a puppet-sized food prop."
+        },
+        {
+          "number": 8,
+          "title": "Thank God!",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Follow a tale’s chain of events",
+            "name fruits and actions",
+            "explain why a decision matters in the story"
+          ],
+          "misconceptions": [
+            "A good outcome always proves the character planned it"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "The chosen fruit changes what happens in the next scene",
+          "voiceFit": "“Say which fruit he carried and why”",
+          "showConcept": "Direct an original farmer’s delivery with two possible baskets."
+        },
+        {
+          "number": 9,
+          "title": "Madhu’s Wish",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Sequence problem and result",
+            "describe actions and consequences",
+            "link related sentences"
+          ],
+          "misconceptions": [
+            "A wish fixes each new problem without a trade-off"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Each wish changes what the character can do afterward",
+          "voiceFit": "“Choose a wish and tell the result”",
+          "showConcept": "Give a puppet a limited wish and narrate the consequence."
+        },
+        {
+          "number": 10,
+          "title": "Night",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise words and images describing night",
+            "hear rhythm",
+            "compare nighttime and daytime events"
+          ],
+          "misconceptions": [
+            "A poem can only describe things directly visible in daylight"
+          ],
+          "recipes": [
+            "story",
+            "sorter"
+          ],
+          "swapTest": "Time cues change which props or animals appear",
+          "voiceFit": "“Lower the sun and bring in the owl”",
+          "showConcept": "Call the cues in a day-to-night puppet scene."
+        },
+        {
+          "number": 11,
+          "title": "Chanda Mama Counts the Stars",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa111.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa111.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Retell a playful premise",
+            "notice descriptions of the Moon’s shape",
+            "use number and action words in speech"
+          ],
+          "misconceptions": [
+            "A story’s playful explanation is automatically a science explanation"
+          ],
+          "recipes": [
+            "story",
+            "sorter"
+          ],
+          "swapTest": "Counting and ordering instructions change positions of the star props",
+          "voiceFit": "“Move three stars into the next row”",
+          "showConcept": "Stage an imaginary star-counting rehearsal."
+        },
+        {
+          "number": 12,
+          "title": "Chandrayaan",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/cesa112.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/cesa112.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Retell a curious character’s questions",
+            "distinguish questions and factual answers",
+            "describe a sequence of mission events"
+          ],
+          "misconceptions": [
+            "A question about the Moon is already a claim about it"
+          ],
+          "recipes": [
+            "story",
+            "journey"
+          ],
+          "swapTest": "The route follows the mission cues in order",
+          "voiceFit": "“Ask what happened after launch”",
+          "showConcept": "Direct a puppet interview and give the model spacecraft sequential cues."
+        }
+      ]
+    },
+    {
+      "code": "ceev1",
+      "subject": "EVS",
+      "title": "Our Wondrous World",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/ceev1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class3/ceev1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Family and Friends",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare different family arrangements",
+            "notice how people care for one another",
+            "identify cooperation in familiar settings"
+          ],
+          "misconceptions": [
+            "Every family has the same members and routines"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Assigning care tasks changes who gets help",
+          "voiceFit": "“Ask the neighbour to help carry it”",
+          "showConcept": "Coordinate a make-believe family’s busy morning."
+        },
+        {
+          "number": 2,
+          "title": "Going to the Mela",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Notice kinds of stalls and activities",
+            "follow safe choices in a busy place",
+            "read how people cooperate in a shared event"
+          ],
+          "misconceptions": [
+            "Taking the shortest path is always the safest choice"
+          ],
+          "recipes": [
+            "journey",
+            "story"
+          ],
+          "swapTest": "Different routes change which landmarks the group reaches",
+          "voiceFit": "“Turn by the puppet stall”",
+          "showConcept": "Guide a small group to a meeting point before the fair closes."
+        },
+        {
+          "number": 3,
+          "title": "Celebrating Festivals",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Describe different ways people celebrate",
+            "identify shared activities",
+            "consider respectful participation"
+          ],
+          "misconceptions": [
+            "Everyone celebrates a named festival the same way"
+          ],
+          "recipes": [
+            "story",
+            "sorter"
+          ],
+          "swapTest": "The chosen preparation changes the celebration’s set and roles",
+          "voiceFit": "“Put this dish on the shared table”",
+          "showConcept": "Prepare two different festival scenes with people choosing how to join."
+        },
+        {
+          "number": 4,
+          "title": "Getting to Know Plants",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Notice similarities and differences among plants",
+            "identify visible plant parts",
+            "compare growing places and habits"
+          ],
+          "misconceptions": [
+            "Every green plant has the same visible parts and shape"
+          ],
+          "recipes": [
+            "sorter",
+            "experiment"
+          ],
+          "swapTest": "Plant features determine which observation group is filled",
+          "voiceFit": "“Put plants with woody stems together”",
+          "showConcept": "Help the cast arrange a garden walk by observed features."
+        },
+        {
+          "number": 5,
+          "title": "Plants and Animals Live Together",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Observe animals near plants",
+            "link plants to food and shelter",
+            "reason about effects when a habitat changes"
+          ],
+          "misconceptions": [
+            "Animals use plants only as food"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "Removing a plant can remove a hiding or nesting place",
+          "voiceFit": "“Leave a branch for the nest”",
+          "showConcept": "Design a safe corner for several small garden animals."
+        },
+        {
+          "number": 6,
+          "title": "Living in Harmony",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise differing needs in a shared place",
+            "consider effects of actions on other living things",
+            "propose kinder responses"
+          ],
+          "misconceptions": [
+            "An action that suits people always suits animals"
+          ],
+          "recipes": [
+            "judge",
+            "story"
+          ],
+          "swapTest": "A different choice affects which creatures can use a space",
+          "voiceFit": "“Choose where to leave some quiet space”",
+          "showConcept": "Settle a disagreement about a crowded shared courtyard."
+        },
+        {
+          "number": 7,
+          "title": "Water— A Precious Gift",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise uses and sources of water",
+            "compare ways to collect or store it",
+            "spot opportunities to avoid waste"
+          ],
+          "misconceptions": [
+            "Water always comes from a tap and cannot run short"
+          ],
+          "recipes": [
+            "experiment",
+            "judge"
+          ],
+          "swapTest": "An open leak drains a shared reservoir faster",
+          "voiceFit": "“Close the leak before filling the cup”",
+          "showConcept": "Share a limited paper tank among three households."
+        },
+        {
+          "number": 8,
+          "title": "Food We Eat",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Notice variety in foods",
+            "connect foods to ingredients and sources",
+            "describe different meals respectfully"
+          ],
+          "misconceptions": [
+            "All families eat the same food at the same times"
+          ],
+          "recipes": [
+            "sorter",
+            "story"
+          ],
+          "swapTest": "Ingredient choices change what the pretend kitchen can serve",
+          "voiceFit": "“Sort the ingredients by where they come from”",
+          "showConcept": "Plan a meal from the ingredients already on a family’s shelf."
+        },
+        {
+          "number": 9,
+          "title": "Staying Healthy and Happy",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Connect daily habits to well-being",
+            "include rest and movement",
+            "recognise everyday hygiene"
+          ],
+          "misconceptions": [
+            "One healthy action makes all other habits unnecessary"
+          ],
+          "recipes": [
+            "clock",
+            "sorter"
+          ],
+          "swapTest": "Overfilling a schedule squeezes out sleep or rest",
+          "voiceFit": "“Put a rest after playtime”",
+          "showConcept": "Build a balanced day for a tired puppet."
+        },
+        {
+          "number": 10,
+          "title": "This World of Things",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Observe what objects are made of",
+            "distinguish materials from objects",
+            "compare properties for a use"
+          ],
+          "misconceptions": [
+            "Every object of a kind must be made from one material"
+          ],
+          "recipes": [
+            "sorter",
+            "judge"
+          ],
+          "swapTest": "A material choice changes whether the prop can hold water or bend",
+          "voiceFit": "“Choose a material that can bend”",
+          "showConcept": "Pick materials for objects in a small travelling theatre."
+        },
+        {
+          "number": 11,
+          "title": "Making Things",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev111.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev111.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Sequence steps of making an object",
+            "connect tools to materials",
+            "recognise skilled work"
+          ],
+          "misconceptions": [
+            "The same tools and steps work for every material"
+          ],
+          "recipes": [
+            "story",
+            "builder"
+          ],
+          "swapTest": "Swapping the making steps can spoil an unfinished object",
+          "voiceFit": "“Shape the clay before drying”",
+          "showConcept": "Direct a potter’s workshop one step at a time."
+        },
+        {
+          "number": 12,
+          "title": "Taking Charge of Waste",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/ceev112.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class3/ceev112.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise kinds of waste",
+            "separate waste at the source",
+            "consider reducing and reusing before disposal"
+          ],
+          "misconceptions": [
+            "All waste should go into one bin"
+          ],
+          "recipes": [
+            "sorter",
+            "judge"
+          ],
+          "swapTest": "Putting a material in the wrong stream changes what can be recovered",
+          "voiceFit": "“Keep food scraps apart from dry paper”",
+          "showConcept": "Sort backstage waste after a show has finished."
+        }
+      ]
+    }
+  ]
+}

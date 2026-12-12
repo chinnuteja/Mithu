@@ -60,6 +60,17 @@ node scripts/screenshots.mjs http://localhost:3000 docs/screens/phase1   # Playw
 npm run voices -- --only=five,leak,market                               # regenerate a few clips (needs SARVAM_API_KEY)
 ```
 
+## Chapter packs
+
+Guava Shop and Magic Spoon load their scripted moves, voice references and report text from `content/packs`. The headless recipes also run in the pack validator and simulator.
+
+```sh
+npm run packs:validate
+npm run packs:simulate
+```
+
+See the [engine and authoring guide](docs/engine.md) and the [NCERT chapter shortlist](docs/chapter-shortlist.md).
+
 ## Known limitations
 
 - There are two shows and two chapters. The parent note covers Hindi and Kannada.

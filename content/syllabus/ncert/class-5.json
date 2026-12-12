@@ -1,0 +1,807 @@
+{
+  "board": "NCERT",
+  "class": 5,
+  "edition": "NCERT publisher PDFs from a 2025 snapshot",
+  "verifiedOn": "2026-12-12",
+  "sourceNote": "Chapter titles follow the table of contents checked against its companion chapter PDFs. The copy URLs are mirrors of NCERT publications. Direct retrieval from the official host failed in this environment. Later reprints may change titles and pagination.",
+  "editorialNote": "Ideas, misconceptions and stage concepts are Mithu’s original design notes. Recipe suggestions may need new art or extensions to the headless engines.",
+  "books": [
+    {
+      "code": "eemm1",
+      "subject": "Maths",
+      "title": "Maths Mela",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/eemm1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class5/eemm1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "We the Travellers — I",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare journeys by duration and distance",
+            "read larger values in travel contexts",
+            "estimate before calculating"
+          ],
+          "misconceptions": [
+            "A longer time always means a longer distance"
+          ],
+          "recipes": [
+            "journey",
+            "clock"
+          ],
+          "swapTest": "Changing route or elapsed time changes the arrival",
+          "voiceFit": "“Take the shorter route and check the time”",
+          "showConcept": "Plan a travelling theatre’s first stop with two routes."
+        },
+        {
+          "number": 2,
+          "title": "Fractions",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Treat the whole as part of the comparison",
+            "recognise equivalent fractions",
+            "compare fractions of the same or different wholes"
+          ],
+          "misconceptions": [
+            "One half must be larger than one third even when the wholes differ"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "A different whole changes which physical piece is larger",
+          "voiceFit": "“Show one third of the large strip beside half of the small one”",
+          "showConcept": "Settle which puppet got the larger piece of stage ribbon."
+        },
+        {
+          "number": 3,
+          "title": "Angles as Turns",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Name whole, half and quarter turns",
+            "compare turns using a reference",
+            "distinguish clockwise and anticlockwise movement"
+          ],
+          "misconceptions": [
+            "An angle depends on the length of its arms"
+          ],
+          "recipes": [
+            "journey",
+            "builder"
+          ],
+          "swapTest": "A wrong turn sends an actor to a different stage door",
+          "voiceFit": "“Turn one quarter clockwise”",
+          "showConcept": "Point a stage lantern at the correct entrance."
+        },
+        {
+          "number": 4,
+          "title": "We the Travellers — II",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare and rebalance sums",
+            "reason about changes when values move between groups",
+            "use addition and subtraction in travel problems"
+          ],
+          "misconceptions": [
+            "Swapping numbers leaves both group totals unchanged"
+          ],
+          "recipes": [
+            "builder",
+            "journey"
+          ],
+          "swapTest": "Repacking the loads can balance or unbalance the two carts",
+          "voiceFit": "“Swap these tokens and compare the totals”",
+          "showConcept": "Balance supply loads for the next two legs of a tour."
+        },
+        {
+          "number": 5,
+          "title": "Far and Near",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Choose useful length units",
+            "relate units of different sizes",
+            "estimate and compare lengths or routes"
+          ],
+          "misconceptions": [
+            "A larger numeral always means a longer distance"
+          ],
+          "recipes": [
+            "journey",
+            "judge"
+          ],
+          "swapTest": "Changing the unit changes how far a command moves the actor",
+          "voiceFit": "“Convert both distances to the same unit”",
+          "showConcept": "Lay out travel signs for a short lane and a long road."
+        },
+        {
+          "number": 6,
+          "title": "The Dairy Farm",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Interpret equal groups and arrays",
+            "calculate totals in bundles",
+            "use multiplication and division facts to recover missing quantities"
+          ],
+          "misconceptions": [
+            "A different arrangement always changes the total"
+          ],
+          "recipes": [
+            "builder",
+            "shop"
+          ],
+          "swapTest": "A packing instruction changes the number of pouches in each bundle",
+          "voiceFit": "“Make six packs of four”",
+          "showConcept": "Pack an order for a dairy delivery without changing its total."
+        },
+        {
+          "number": 7,
+          "title": "Shapes and Patterns",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Detect repeating units",
+            "extend a pattern by a rule",
+            "observe arrangements in weaving and designs"
+          ],
+          "misconceptions": [
+            "Any sequence with the same colours follows the same pattern"
+          ],
+          "recipes": [
+            "builder",
+            "sorter"
+          ],
+          "swapTest": "A misplaced strip breaks the repeated pattern",
+          "voiceFit": "“Repeat the last four strips”",
+          "showConcept": "Repair a paper mat where a strip was left out."
+        },
+        {
+          "number": 8,
+          "title": "Weight and Capacity",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Choose grams or kilograms and millilitres or litres",
+            "compare quantities in common units",
+            "judge whether a recorded measure is plausible"
+          ],
+          "misconceptions": [
+            "Grams and millilitres measure the same property"
+          ],
+          "recipes": [
+            "experiment",
+            "judge"
+          ],
+          "swapTest": "The balance or fill line exposes an unsuitable unit",
+          "voiceFit": "“Use millilitres to compare the two cups”",
+          "showConcept": "Investigate incorrect labels at a travelling kitchen."
+        },
+        {
+          "number": 9,
+          "title": "Coconut Farm",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Read arrays as multiplication",
+            "describe grouping and sharing division",
+            "connect quotient and remainder to the context"
+          ],
+          "misconceptions": [
+            "Any remainder can be ignored in a packing problem"
+          ],
+          "recipes": [
+            "builder",
+            "shop"
+          ],
+          "swapTest": "A remainder leaves visible coconuts outside the baskets",
+          "voiceFit": "“Make seven groups and count what remains”",
+          "showConcept": "Pack a coconut order into crates of fixed capacity."
+        },
+        {
+          "number": 10,
+          "title": "Symmetrical Designs",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Locate lines of reflection",
+            "complete reflected designs",
+            "use folding to test a proposed match"
+          ],
+          "misconceptions": [
+            "A repeated shape is a reflected shape even without reversal"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "An incorrect reflection does not match when folded",
+          "voiceFit": "“Place the mirror image across the fold”",
+          "showConcept": "Complete a stencil for the theatre curtain."
+        },
+        {
+          "number": 11,
+          "title": "Grandmother’s Quilt",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm111.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm111.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Find a border length",
+            "compare area using equal square units",
+            "distinguish area from perimeter"
+          ],
+          "misconceptions": [
+            "Shapes with equal area always need the same amount of edging"
+          ],
+          "recipes": [
+            "builder",
+            "judge"
+          ],
+          "swapTest": "Two quilts can use equal cloth but different lengths of lace",
+          "voiceFit": "“Keep the area and change the border”",
+          "showConcept": "Choose cloth and edging for an original quilt prop."
+        },
+        {
+          "number": 12,
+          "title": "Racing Seconds",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm112.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm112.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Measure short events in seconds",
+            "compare durations",
+            "relate seconds and minutes"
+          ],
+          "misconceptions": [
+            "The event that begins first must take the longest"
+          ],
+          "recipes": [
+            "clock",
+            "experiment"
+          ],
+          "swapTest": "Changing the timing changes which puppet finishes first or works longest",
+          "voiceFit": "“Start both clocks at the same cue”",
+          "showConcept": "Time two backstage jobs and compare how long they actually take."
+        },
+        {
+          "number": 13,
+          "title": "Animal Jumps",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm113.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm113.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Infer a multiplication rule",
+            "relate equal jumps to multiples",
+            "find missing inputs or outputs"
+          ],
+          "misconceptions": [
+            "A step rule and a fixed addition rule give the same outputs"
+          ],
+          "recipes": [
+            "journey",
+            "sorter"
+          ],
+          "swapTest": "Changing the jump rule sends an animal to a different marker",
+          "voiceFit": "“Take four jumps of three”",
+          "showConcept": "Call an animal’s jumps to land on a selected paper marker."
+        },
+        {
+          "number": 14,
+          "title": "Maps and Locations",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm114.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm114.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Use compass directions",
+            "interpret symbols and route maps",
+            "compare grid routes by distance"
+          ],
+          "misconceptions": [
+            "Right always means east, even when the traveller faces another way"
+          ],
+          "recipes": [
+            "journey"
+          ],
+          "swapTest": "Directions and step sizes determine the actual grid cell",
+          "voiceFit": "“Go two east and one north”",
+          "showConcept": "Navigate an original stage map to find a missing prop.",
+          "verificationNote": "The contents and chapter pp. 171–177 were readable. Text extraction failed on the last PDF page; the route, map-key and direction ideas were confirmed in the readable pages."
+        },
+        {
+          "number": 15,
+          "title": "Data Through Pictures",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eemm115.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eemm115.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Collect and group responses",
+            "read a picture key",
+            "compare counts from pictographs"
+          ],
+          "misconceptions": [
+            "Each symbol always represents one response"
+          ],
+          "recipes": [
+            "sorter",
+            "judge"
+          ],
+          "swapTest": "A different key changes the count represented by the display",
+          "voiceFit": "“Make each picture stand for two votes”",
+          "showConcept": "Turn cast votes into a chart that determines the next act."
+        }
+      ]
+    },
+    {
+      "code": "eesa1",
+      "subject": "English",
+      "title": "Santoor",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/eesa1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class5/eesa1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Papa’s Spectacles",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Follow search clues",
+            "infer humour from the ending",
+            "use location words in speech"
+          ],
+          "misconceptions": [
+            "The last place someone searches must be where the item was lost"
+          ],
+          "recipes": [
+            "story",
+            "journey"
+          ],
+          "swapTest": "The instruction determines which place the puppet searches",
+          "voiceFit": "“Look beside the chair”",
+          "showConcept": "Direct a short original comedy about a missing prop."
+        },
+        {
+          "number": 2,
+          "title": "Gone with the Scooter",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Sequence a narrative",
+            "infer from sound or visible clues",
+            "retell a character’s actions"
+          ],
+          "misconceptions": [
+            "A character's first guess is as certain as something they have seen"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Changing the investigation changes what evidence appears",
+          "voiceFit": "“Check what made that sound first”",
+          "showConcept": "Stage a mystery about a moving object heard from offstage."
+        },
+        {
+          "number": 3,
+          "title": "The Rainbow",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify descriptive imagery",
+            "compare things moving across water and sky",
+            "hear sound patterns in verse"
+          ],
+          "misconceptions": [
+            "A poetic comparison means two things are literally the same"
+          ],
+          "recipes": [
+            "story",
+            "sorter"
+          ],
+          "swapTest": "A phrase makes a different paper layer cross the stage",
+          "voiceFit": "“Send the clouds above the boats”",
+          "showConcept": "Provide action cues for an original weather recitation."
+        },
+        {
+          "number": 4,
+          "title": "The Wise Parrot",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Infer motives from actions",
+            "separate a character’s words from intentions",
+            "track consequences of decisions"
+          ],
+          "misconceptions": [
+            "A comfortable cage is the same as freedom"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Choice over a door or message changes the outcome",
+          "voiceFit": "“Explain what the bird wanted before you open the latch”",
+          "showConcept": "Direct an original decision scene about a puppet choosing whether to leave."
+        },
+        {
+          "number": 5,
+          "title": "The Frog",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Describe life stages",
+            "retell changes in order",
+            "use descriptive words from a poem"
+          ],
+          "misconceptions": [
+            "A tadpole is just a smaller adult frog"
+          ],
+          "recipes": [
+            "story",
+            "sorter"
+          ],
+          "swapTest": "Putting stages in order changes how the frog moves on stage",
+          "voiceFit": "“First swim as a tadpole, then hop”",
+          "showConcept": "Call the cues for an original frog-life-cycle performance."
+        },
+        {
+          "number": 6,
+          "title": "What a Tank!",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify purpose and supporting details in informational prose",
+            "describe water storage",
+            "ask how a structure serves a community"
+          ],
+          "misconceptions": [
+            "Storage and conservation are interchangeable in every situation"
+          ],
+          "recipes": [
+            "experiment",
+            "story"
+          ],
+          "swapTest": "A change to available storage affects the village model",
+          "voiceFit": "“Explain why the tank needs a cover”",
+          "showConcept": "Interview a puppet caretaker while testing a model rain tank."
+        },
+        {
+          "number": 7,
+          "title": "Gilli Danda",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Sequence game instructions",
+            "use movement verbs",
+            "describe turn-taking and rules"
+          ],
+          "misconceptions": [
+            "The order of actions in a game instruction is optional"
+          ],
+          "recipes": [
+            "story",
+            "journey"
+          ],
+          "swapTest": "The called action changes the distance and next turn",
+          "voiceFit": "“Tap the small piece, then take your turn”",
+          "showConcept": "Direct a paper-yard game using clear procedural language."
+        },
+        {
+          "number": 8,
+          "title": "The Decision of the Panchayat",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify claims and reasons",
+            "listen to different accounts",
+            "give a fair decision using relevant information"
+          ],
+          "misconceptions": [
+            "A louder or more familiar speaker has the stronger claim"
+          ],
+          "recipes": [
+            "judge",
+            "story"
+          ],
+          "swapTest": "Only a justified choice settles the dispute",
+          "voiceFit": "“Hear both sides and tell which clue matters”",
+          "showConcept": "Run an original community hearing about use of a shared space."
+        },
+        {
+          "number": 9,
+          "title": "Vocation",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Connect speakers and occupations",
+            "interpret contrasts in a poem",
+            "describe what the child admires about other work"
+          ],
+          "misconceptions": [
+            "Someone who looks free has no constraints or duties"
+          ],
+          "recipes": [
+            "story",
+            "judge"
+          ],
+          "swapTest": "Switching roles changes the work the puppet can perform",
+          "voiceFit": "“Let the gardener describe their day”",
+          "showConcept": "Invite three puppets to compare their work in a street scene."
+        },
+        {
+          "number": 10,
+          "title": "Glass Bangles",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eesa110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eesa110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Sequence steps and roles in making glass bangles",
+            "use material and process vocabulary",
+            "value skilled work from a factual account"
+          ],
+          "misconceptions": [
+            "Finished goods are made by one step or one person"
+          ],
+          "recipes": [
+            "story",
+            "builder"
+          ],
+          "swapTest": "Moving a process cue out of order stops the workshop",
+          "voiceFit": "“Choose the next workshop step and explain it”",
+          "showConcept": "Direct a paper-only craft demonstration that shows who does each step."
+        }
+      ]
+    },
+    {
+      "code": "eeev1",
+      "subject": "EVS",
+      "title": "Our Wondrous World",
+      "officialContents": "https://ncert.nic.in/textbook/pdf/eeev1ps.pdf",
+      "sourceContents": "https://files.supercop.in/ncert-books/2025/class5/eeev1ps.pdf",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Water — The Essence of Life",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev101.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev101.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify states of water",
+            "relate evaporation and cooling to changes of state",
+            "compare condensation conditions"
+          ],
+          "misconceptions": [
+            "Drops on a cold object must have leaked from inside it"
+          ],
+          "recipes": [
+            "experiment"
+          ],
+          "swapTest": "Changing one spoon's temperature changes the observation",
+          "voiceFit": "“Use the warm spoon as a comparison”",
+          "showConcept": "Run the existing Magic Spoon cold-surface comparison.",
+          "alignmentEvidence": "The chapter asks learners to observe water droplets on a cold surface and connects cooling of water vapour to droplet formation. The warm spoon is the app’s comparison."
+        },
+        {
+          "number": 2,
+          "title": "Journey of a River",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev102.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev102.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Follow a river from source through different landscapes",
+            "connect tributaries to river flow",
+            "consider human activities along the river"
+          ],
+          "misconceptions": [
+            "A river starts at the sea or flows uphill toward its source"
+          ],
+          "recipes": [
+            "journey",
+            "judge"
+          ],
+          "swapTest": "Changing where water joins or gets blocked changes the downstream route",
+          "voiceFit": "“Join this stream to the river before the village”",
+          "showConcept": "Guide water through an original paper valley."
+        },
+        {
+          "number": 3,
+          "title": "The Mystery of Food",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev103.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev103.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Compare what different foods provide",
+            "reason about a varied meal",
+            "use food and health observations without relying on one ingredient"
+          ],
+          "misconceptions": [
+            "A single favourite food provides everything needed"
+          ],
+          "recipes": [
+            "sorter",
+            "judge"
+          ],
+          "swapTest": "Removing a food type changes the range of the meal",
+          "voiceFit": "“Add something from a missing food group”",
+          "showConcept": "Plan meals from a constrained stage pantry."
+        },
+        {
+          "number": 4,
+          "title": "Our School — A Happy Place",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev104.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev104.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Identify features of a welcoming school",
+            "recognise ways students share responsibility",
+            "judge actions that make participation easier"
+          ],
+          "misconceptions": [
+            "A happy school depends only on buildings or facilities"
+          ],
+          "recipes": [
+            "judge",
+            "story"
+          ],
+          "swapTest": "Different choices let more or fewer students join the activity",
+          "voiceFit": "“Make a space everyone can reach”",
+          "showConcept": "Direct a school fair that has to work for several children."
+        },
+        {
+          "number": 5,
+          "title": "Our Vibrant Country",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev105.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev105.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise diversity of language, place and tradition",
+            "connect local practices to their settings",
+            "compare without ranking"
+          ],
+          "misconceptions": [
+            "One language or custom represents everyone in India"
+          ],
+          "recipes": [
+            "journey",
+            "story"
+          ],
+          "swapTest": "Different routes or places call for different locally grounded props",
+          "voiceFit": "“Stop here and ask what people make”",
+          "showConcept": "Curate an original travelling exhibition with regional voices."
+        },
+        {
+          "number": 6,
+          "title": "Some Unique Places",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev106.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev106.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Connect notable places to the landscape and people",
+            "read travel clues",
+            "compare features using a map or account"
+          ],
+          "misconceptions": [
+            "Places are defined by a single famous landmark"
+          ],
+          "recipes": [
+            "journey",
+            "judge"
+          ],
+          "swapTest": "The chosen directions determine which place the cast visits",
+          "voiceFit": "“Show which clue identifies that place”",
+          "showConcept": "Guide a puppet traveller using a map and three descriptions."
+        },
+        {
+          "number": 7,
+          "title": "Energy — How Things Work",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev107.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev107.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Recognise energy sources in everyday life",
+            "match a source to an observable effect",
+            "consider how energy is used and saved"
+          ],
+          "misconceptions": [
+            "Energy is only present when there is electricity"
+          ],
+          "recipes": [
+            "builder",
+            "experiment"
+          ],
+          "swapTest": "Changing the energy input changes whether a prop can move or light",
+          "voiceFit": "“Try the same wheel with a different input”",
+          "showConcept": "Help a stagehand choose what can drive a model wheel."
+        },
+        {
+          "number": 8,
+          "title": "Clothes — How Things are Made",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev108.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev108.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Trace fibres into yarn and fabric",
+            "notice weaving patterns",
+            "link material properties to clothing uses"
+          ],
+          "misconceptions": [
+            "A plant fibre becomes finished cloth in a single step"
+          ],
+          "recipes": [
+            "builder",
+            "story"
+          ],
+          "swapTest": "A changed thread pattern changes the weave visible on stage",
+          "voiceFit": "“Pass the next strip under, then over”",
+          "showConcept": "Direct the cast as they weave a two-colour paper cloth."
+        },
+        {
+          "number": 9,
+          "title": "Rhythms of Nature",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev109.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev109.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Read repeating observations in nature",
+            "link seasonal changes to living things and activities",
+            "recognise patterns across time"
+          ],
+          "misconceptions": [
+            "Every place has identical seasonal changes at identical times"
+          ],
+          "recipes": [
+            "clock",
+            "sorter"
+          ],
+          "swapTest": "Changing seasonal conditions changes the cast’s available cues",
+          "voiceFit": "“Move this observation to the season it fits”",
+          "showConcept": "Build a paper yearwheel for a local garden."
+        },
+        {
+          "number": 10,
+          "title": "Earth — Our Shared Home",
+          "officialLink": "https://ncert.nic.in/textbook/pdf/eeev110.pdf",
+          "sourcePdf": "https://files.supercop.in/ncert-books/2025/class5/eeev110.pdf",
+          "verification": "verified-publisher-copy",
+          "ideas": [
+            "Describe Earth as a shared living place",
+            "connect human choices to the environment",
+            "consider cooperation over resources"
+          ],
+          "misconceptions": [
+            "An environmental action only affects the person doing it"
+          ],
+          "recipes": [
+            "judge",
+            "journey"
+          ],
+          "swapTest": "An upstream choice affects communities on the same model landscape",
+          "voiceFit": "“Hear who is affected downstream”",
+          "showConcept": "Run a council for puppets sharing land and water."
+        }
+      ]
+    }
+  ]
+}
