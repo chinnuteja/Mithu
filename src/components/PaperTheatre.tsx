@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
 import {NotebookPicker} from "./NotebookPicker";
+import {recordExplanationVisits,type Estimate} from "@/lib/explainVisits";
 import {addNotebook,notebookStorage,readNotebooks,saveNotebooks,type NotebookIndex} from "@/lib/profiles";
 import {TheatreMic} from "./TheatreMic";
 import {VoiceRepair} from "./VoiceRepair";
@@ -95,7 +96,8 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   }
   function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setPin(p);setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
-  function end(v:Visit,how:StageEndReason){
+  function end(v:Visit,how:StageEndReason,estimates:Estimate[]){
+    profile(db=>recordExplanationVisits(db,v.scene,new Date().toISOString().slice(0,10),estimates),undefined);
     const latest=profile(db=>loadPropBox(db),box);
     save({...latest,visit:v});
     if(how==="unmount"||how==="navigate"){journal.clear();return;}

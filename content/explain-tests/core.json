@@ -1,0 +1,530 @@
+[
+  {
+    "id": "en-1",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "I took thirteen away from twenty and got seven. Thirteen plus seven is twenty.",
+    "label": "said"
+  },
+  {
+    "id": "en-2",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Twenty minus the price is seven, and the price plus those coins adds back to the note.",
+    "label": "said"
+  },
+  {
+    "id": "en-3",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "I got it by taking thirteen off twenty.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-4",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Seven and thirteen make twenty, so I know the coins fit.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-5",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "The change is the price plus the note, so thirty-three.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-6",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Give all twenty back so she has her note again.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-7",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "seven",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-8",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-9",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Can we play cricket outside today?",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-10",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "You give back whatever number is printed on the guava sign.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-11",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "The spoons were dry first. After we waited, the cold one collected little drops and the warm one stayed dry.",
+    "label": "said"
+  },
+  {
+    "id": "en-12",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "No water was on my cold spoon at the start, but after a bit it had drops. The warm spoon didn't.",
+    "label": "said"
+  },
+  {
+    "id": "en-13",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "You get drops on the cold one.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-14",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Both spoons began dry and the battery died.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-15",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "The bottle has a leak and drips into the spoon.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-16",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "cold",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-17",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "I want my mum.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-18",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "uh",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-19",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "At the start the metal was dry. When we waited, water turned into drops on the cold metal.",
+    "label": "said"
+  },
+  {
+    "id": "en-20",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "The warm spoon was wet because heat creates water.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-21",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "We paid twenty and our guava cost thirteen, so the difference was seven. Add the seven to thirteen and you have twenty again.",
+    "label": "said"
+  },
+  {
+    "id": "en-22",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Mithu, tell me a joke.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-1",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Bees mein se terah ghataaya toh saat. Terah aur saat jodo toh phir bees.",
+    "label": "said"
+  },
+  {
+    "id": "hi-2",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Note twenty ka, daam thirteen. Twenty minus thirteen seven, phir seven plus thirteen se same note ka amount.",
+    "label": "said"
+  },
+  {
+    "id": "hi-3",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Maine bees mein se daam terah subtract kara.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-4",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Saat aur terah milake bees hain.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-5",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Note aur daam ko add karo, thirty-three change milega.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-6",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Pura bees ka note wapas de dena, woh change hai.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-7",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "saat",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-8",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-9",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Papa ne naya bat khareeda.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-10",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Counter pe jo daam likha hai bas utna hi wapas karo.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-11",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Dono chamach pehle sukhe the. Wait kiya toh thande waale par boondein, garam waale par nahin.",
+    "label": "said"
+  },
+  {
+    "id": "hi-12",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Cold chamach pe pani starting mein nahi tha. Thoda ruke aur usi pe drops aaye, doosra sukha raha.",
+    "label": "said"
+  },
+  {
+    "id": "hi-13",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Thande waale pe boondein aa gayi.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-14",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Dono chamach start mein dry the.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-15",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Bottle leak ho gayi, isliye chamach geela hua.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-16",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "thanda",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-17",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Mujhe abhi cartoon dekhna hai.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-18",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "hmm",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-19",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Pehle chamach par kuch nahi tha, dry tha. Phir wait karne ke baad cold surface par droplets aaye.",
+    "label": "said"
+  },
+  {
+    "id": "hi-20",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Garam chamach pe paani ban gaya kyunki heat water banati hai.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-21",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Bees ka note tha, terah ka fruit. Terah minus nahin, bees minus terah saat. Saat aur terah wapas bees.",
+    "label": "said"
+  },
+  {
+    "id": "hi-22",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Chikki gaana sunao.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-1",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಇಪ್ಪತ್ತರಿಂದ ಹದಿಮೂರು ಕಳೆದರೆ ಏಳು. ಹದಿಮೂರಕ್ಕೆ ಏಳು ಸೇರಿಸಿದರೆ ಮತ್ತೆ ಇಪ್ಪತ್ತು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-2",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ನೋಟು ಇಪ್ಪತ್ತು ರೂಪಾಯಿ, ಬೆಲೆ ಹದಿಮೂರು. ವ್ಯತ್ಯಾಸ ಏಳು, ಹದಿಮೂರು ಮತ್ತು ಏಳು ಸೇರಿ ಇಪ್ಪತ್ತು ಆಗುತ್ತದೆ.",
+    "label": "said"
+  },
+  {
+    "id": "kn-3",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಇಪ್ಪತ್ತು ರೂಪಾಯಿಯಿಂದ ಹದಿಮೂರು ರೂಪಾಯಿ ತೆಗೆದೆ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-4",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಏಳು ಮತ್ತು ಹದಿಮೂರು ಸೇರಿ ಇಪ್ಪತ್ತು ಆಗುತ್ತದೆ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-5",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಇಪ್ಪತ್ತಕ್ಕೆ ಬೆಲೆ ಸೇರಿಸಿ ಮೂವತ್ತಮೂರು ರೂಪಾಯಿ ಚಿಲ್ಲರೆ ಕೊಡಬೇಕು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-6",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಇಪ್ಪತ್ತು ರೂಪಾಯಿಯ ನೋಟನ್ನೇ ಪೂರ್ತಿ ಹಿಂದಕ್ಕೆ ಕೊಡಬೇಕು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-7",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಏಳು",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-8",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-9",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ನನಗೆ ಕ್ರಿಕೆಟ್ ಆಡಬೇಕು.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-10",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಹಣ್ಣಿನ ಬೆಲೆಯಷ್ಟು ಹಣವನ್ನೇ ಹಿಂದಕ್ಕೆ ಕೊಡಬೇಕು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-11",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಮೊದಲು ಎರಡೂ ಚಮಚಗಳು ಒಣಗಿದ್ದವು. ಸ್ವಲ್ಪ ಹೊತ್ತು ಕಾದ ಮೇಲೆ ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಮಾತ್ರ ಹನಿಗಳು ಬಂದವು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-12",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ತಣ್ಣನೆಯ ಚಮಚ ಮೊದಲು ಒಣಗಿತ್ತು. ಕಾದ ಮೇಲೆ ಅದರ ಮೇಲೆ ಹನಿಗಳು ಬಂದವು, ಬಿಸಿ ಚಮಚ ಒಣಗಿಯೇ ಇತ್ತು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-13",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಹನಿಗಳು ಬಂದವು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-14",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಎರಡೂ ಚಮಚಗಳು ಮೊದಲು ಒಣಗಿದ್ದವು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-15",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಬಾಟಲಿಯಲ್ಲಿ ಸೋರಿಕೆ ಆಗಿ ನೀರು ಚಮಚದ ಮೇಲೆ ಬಿತ್ತು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-16",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ತಣ್ಣಗೆ",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-17",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ನನಗೆ ಅಮ್ಮ ಬೇಕು.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-18",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಹ್ಮ್",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-19",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಮೊದಲು ತಣ್ಣನೆಯ ಚಮಚದಲ್ಲಿ ನೀರು ಇರಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಕಾದ ಮೇಲೆ ಅದರಲ್ಲಿ ನೀರಿನ ಹನಿಗಳು ಕಾಣಿಸಿದವು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-20",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಬಿಸಿ ಚಮಚದಲ್ಲಿ ಹನಿಗಳು ಬಂದವು, ಏಕೆಂದರೆ ಶಾಖ ನೀರನ್ನು ಮಾಡುತ್ತದೆ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-21",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಕೊಟ್ಟದ್ದು ಇಪ್ಪತ್ತು, ಬೆಲೆ ಹದಿಮೂರು, ಆದ್ದರಿಂದ ಏಳು ಉಳಿಯಿತು. ಬೆಲೆ ಮತ್ತು ಉಳಿದ ಹಣ ಸೇರಿಸಿದರೆ ಇಪ್ಪತ್ತು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-22",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಮಿಥು ಒಂದು ಹಾಡು ಹೇಳು.",
+    "label": "couldn't judge"
+  }
+]

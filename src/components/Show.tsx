@@ -14,6 +14,9 @@ import type {Repair,TurnCue} from "@/lib/voice/router";
 import {createLoopBreaker,createMoveIds} from "@/lib/voice/turns";
 import {VoiceRepair} from "./VoiceRepair";
 import {HelpSteps,type HelpStep} from "./HelpSteps";
+import {TeachPrompt} from "./TeachPrompt";
+import {combineExplanation,couldNotJudge,focusIdea,type Explanation,type IdeaId} from "@/lib/explainRubric";
+import type {Estimate} from "@/lib/explainVisits";
 import type {TurnOutcome,VoiceJournal} from "@/lib/voice/journal";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
@@ -44,7 +47,7 @@ const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
   return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal}:{scene:Scene;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal}:{scene:Scene;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason,estimates:Estimate[])=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
   const call=useMemo(()=>callFor(scene,language),[scene,language]);
   const player=useCallTimeline(call);
@@ -72,6 +75,8 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [thinking,setThinking]=useState(false);
   const [blockedCoin,setBlockedCoin]=useState<Coin|null>(null);
   const loop=useRef(createLoopBreaker());
+  const [teach,setTeach]=useState<{idea:IdeaId;previous?:Explanation;result?:Explanation}|null>(null);
+  const estimates=useRef(new Map<IdeaId,Estimate>());
   const [help,setHelp]=useState<HelpStep|null>(null);
   const blocked=useRef({idea:"",count:0});
   const [cause,setCause]=useState<{kind:"palm"|"cold"|"warm";n:number}|null>(null);
@@ -99,7 +104,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   useLayoutEffect(()=>{latest.current={visit,onClose,silence,hangUp};});
   useEffect(()=>{
     ended.current=false;
-    const off=stage.onEnd(how=>{if(ended.current)return;ended.current=true;const l=latest.current;l.silence();l.hangUp();l.onClose(l.visit(),how);});
+    const off=stage.onEnd(how=>{if(ended.current)return;ended.current=true;const l=latest.current;l.silence();l.hangUp();if(typeof speechSynthesis!=="undefined")speechSynthesis.cancel();l.onClose(l.visit(),how,[...estimates.current.values()]);});
     return()=>{if(!ended.current)stage.endStage("unmount");off();};
   },[]);
   function close(how:StageEndReason){if(!ended.current)stage.endStage(how);}
@@ -234,6 +239,13 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(direction.action==="finish")onSpokenBow();
     return cueRef.current(direction);
   }
+  function grade(next:Explanation){
+    if(!teach||teach.result)return;
+    window.dispatchEvent(new Event("mithu-pause-voice"));
+    const result=combineExplanation(teach.previous,next);
+    estimates.current.set(teach.idea,{idea:teach.idea,label:result.label,misconception:result.misconception});
+    setTeach(!teach.previous&&result.label==="not yet"?{...teach,previous:result}:{...teach,result});
+  }
   function offerAfterBlock(idea:string){
     blocked.current={idea,count:blocked.current.idea===idea?blocked.current.count+1:1};
     if(blocked.current.count>=2)setHelp(current=>current??"offer");
@@ -288,16 +300,24 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     };
   }, [speaker]);
   const current=modes.find(m=>m.id===mode)!;
+  const canTeach=touched&&(isShop?balanced(shop):experimentRecipe.goal(experiment));
   return <section className="show-sheet" onClickCapture={()=>moveIds.invalidate()} aria-label={showCards[scene].title}>
     <div className="scene-frame" ref={stageArt}><h1 className="marquee-title">{showCards[scene].title}</h1>
     {isShop
       ?<ShopSet shop={frameShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} blockedCoin={blockedCoin} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
       :<SpoonSet revealDelayMs={Math.max(0,shownExperiment.config.observeMs-600)} warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={!!cap.id&&cap.id===pack.presentation.theoryLine} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
     <CaptionChit cap={cap}/>
+    {teach?<TeachPrompt idea={teach.idea} language={language} previous={teach.previous} result={teach.result} onClose={()=>setTeach(null)} onSkip={()=>{
+      if(!teach.previous)estimates.current.set(teach.idea,{idea:teach.idea,label:couldNotJudge.label,misconception:null});
+      window.dispatchEvent(new Event("mithu-pause-voice"));setTeach(null);
+    }}/>:canTeach&&<button type="button" className="bar-button" onClick={()=>{
+      window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach({idea:focusIdea[scene]});
+    }}>Teach Mithu</button>}
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}
         position={isShop?{given:amountGiven(frameShop),owed:changeOwed(frameShop),paid:frameShop.paid,price:frameShop.price}:shownWet}
+        explain={teach&&!teach.result?teach.idea:undefined} onGrade={grade}
         onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>

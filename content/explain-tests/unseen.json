@@ -1,0 +1,242 @@
+[
+  {
+    "id": "en-unseen-1",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "I set aside the guava's thirteen out of twenty. The remaining seven and the thirteen together fill up the whole twenty.",
+    "label": "said"
+  },
+  {
+    "id": "en-unseen-2",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Twenty minus thirteen was seven. I didn't check again.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-unseen-3",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "I doubled thirteen and tried to give twenty-six.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-unseen-4",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "₹7",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-unseen-5",
+    "language": "en",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Where is the music button?",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-unseen-6",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "The cold spoon started without drops. I waited and the drops showed there, while the other one stayed dry.",
+    "label": "said"
+  },
+  {
+    "id": "en-unseen-7",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "At the start my cold spoon had no drops. I stopped looking after that.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-unseen-8",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "It wasn't the air. A hole in the spoon leaked water onto it.",
+    "label": "not yet"
+  },
+  {
+    "id": "en-unseen-9",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "en-unseen-10",
+    "language": "en",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "My pencil broke during maths.",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-unseen-1",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Terah fruit ke liye rakh liye; bees se saat bache, aur terah plus saat dobara bees.",
+    "label": "said"
+  },
+  {
+    "id": "hi-unseen-2",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Bees se thirteen nikaale, phir bas coins diye.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-unseen-3",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Usne note diya tha isliye sab twenty rupees wapas.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-unseen-4",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "₹7",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-unseen-5",
+    "language": "hi",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "Mera eraser kahan gaya?",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-unseen-6",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Pehle no drops, dono dry the. Jab ruk ke dekha toh thande metal pe droplets the, warm pe nahi.",
+    "label": "said"
+  },
+  {
+    "id": "hi-unseen-7",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Start mein spoon bilkul dry tha. Aage nahi dekha.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-unseen-8",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Yeh spoon ke andar se leak hua paani hai.",
+    "label": "not yet"
+  },
+  {
+    "id": "hi-unseen-9",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "hi-unseen-10",
+    "language": "hi",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "Kal football khelenge kya?",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-unseen-1",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಇಪ್ಪತ್ತು ಕೊಟ್ಟಳು. ಹಣ್ಣಿಗೆ ಹದಿಮೂರು ಇಟ್ಟಾಗ ಏಳು ಉಳಿಯಿತು. ಏಳು ಮತ್ತು ಹದಿಮೂರು ಸೇರಿಸಿದರೆ ಕೊಟ್ಟ ಇಪ್ಪತ್ತು ಬರುತ್ತದೆ.",
+    "label": "said"
+  },
+  {
+    "id": "kn-unseen-2",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಬೆಲೆ ಹದಿಮೂರು ಆದ್ದರಿಂದ ಇಪ್ಪತ್ತರಿಂದ ಅದನ್ನು ಕಡಿಮೆ ಮಾಡಿದೆ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-unseen-3",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ಹದಿಮೂರು ಮತ್ತು ಇಪ್ಪತ್ತು ಎರಡನ್ನೂ ಸೇರಿಸಿ ಚಿಲ್ಲರೆ ಕೊಟ್ಟೆ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-unseen-4",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "₹7",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-unseen-5",
+    "language": "kn",
+    "scene": "stall",
+    "idea": "exact-change",
+    "text": "ನನ್ನ ಪೆನ್ಸಿಲ್ ಎಲ್ಲಿ ಇದೆ?",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-unseen-6",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಕಾಯುವ ಮೊದಲು ತಣ್ಣನೆಯ ಚಮಚ ಒಣಗಿತ್ತು. ಆಮೇಲೆ ಅದರ ಮೇಲೆ ಮಾತ್ರ ಹನಿಗಳು ಬಂದವು, ಬಿಸಿ ಚಮಚ ಒಣಗಿತ್ತು.",
+    "label": "said"
+  },
+  {
+    "id": "kn-unseen-7",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಕಾಯುವ ಮೊದಲು ಯಾವುದೇ ಚಮಚದಲ್ಲೂ ಹನಿ ಇರಲಿಲ್ಲ. ಆಮೇಲೆ ನೋಡಲಿಲ್ಲ.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-unseen-8",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ಚಮಚದ ತೂತಿನಿಂದ ನೀರು ಸೋರಿದ್ದರಿಂದ ಹನಿಗಳು ಬಂದವು.",
+    "label": "not yet"
+  },
+  {
+    "id": "kn-unseen-9",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "",
+    "label": "couldn't judge"
+  },
+  {
+    "id": "kn-unseen-10",
+    "language": "kn",
+    "scene": "water",
+    "idea": "notice-droplets",
+    "text": "ನಾಳೆ ಫುಟ್ಬಾಲ್ ಆಡೋಣವೇ?",
+    "label": "couldn't judge"
+  }
+]

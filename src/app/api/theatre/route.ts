@@ -6,7 +6,9 @@ import {durationOfWav} from "@/lib/live/wav";
 import {packs} from "@/lib/theatre";
 import {isSpokenLanguage} from "@/lib/voice/languages";
 import {understand} from "@/lib/voice/understand";
-import {safeTranscript} from "@/lib/voice/journal";
+import {ideaIdSchema,rubricFor,couldNotJudge} from "@/lib/explainRubric";
+import {gradeExplanation} from "@/lib/gradeExplanation";
+import {hasSpokenStop} from "@/lib/voice/commands";
 
 const reply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 const position=z.strictObject({
@@ -48,9 +50,15 @@ export async function POST(request:Request) {
     const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me"}[scene]:
       await transcribe(config,wav,signal,keyterms);
     const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
+    const target=ideaIdSchema.safeParse(form?.get("explain"));
+    if(target.success&&(scene==="stall"||scene==="water")&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
+      const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
+        language:isSpokenLanguage(language)?language:undefined},config,signal);
+      return reply({grade});
+    }
     const decision=await understand(words,{scope:scene,language:isSpokenLanguage(language)?language:undefined,
       hints,state:readPosition(form?.get("position"))},config,signal);
-    const trace={transcript:safeTranscript(words,decision),sttMs,understandingMs:Math.round(performance.now()-routingStart)};
+    const trace={sttMs,understandingMs:Math.round(performance.now()-routingStart)};
     return reply(form?.get("voiceProtocol")==="4"?{cue:decision.cue??null,decision,trace}:{cue:decision.cue??null});
   } catch {return reply({error:"unheard"},503);}
 }

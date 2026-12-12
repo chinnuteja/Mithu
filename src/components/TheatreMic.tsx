@@ -7,15 +7,16 @@ import type {VoiceScope} from "@/lib/voice/commands";
 import {routeLocal,type Decision,type Repair,type TurnCue,type VoiceContext} from "@/lib/voice/router";
 import {createMoveIds} from "@/lib/voice/turns";
 import {packs} from "@/lib/theatre";
-import {safeTranscript,type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/voice/journal";
+import {type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/voice/journal";
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
+import {couldNotJudge,explanationSchema,type Explanation,type IdeaId} from "@/lib/explainRubric";
 
 
 const END_SILENCE_MS=560, TURN_DEADLINE_MS=4_000;
 type Status="off"|"opening"|"on"|"unavailable"|"busy";
-type Reply={status:number;cue?:TurnCue|null;decision?:Decision;trace?:RecognitionTrace;token?:string};
+type Reply={status:number;cue?:TurnCue|null;decision?:Decision;trace?:RecognitionTrace;grade?:Explanation;token?:string};
 async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
   const data=new FormData();for(const [k,v] of Object.entries(form))data.set(k,v);
   const r=await fetch("/api/theatre",{method:"POST",body:data,signal});
@@ -26,10 +27,11 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false}:{
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,onGrade}:{
   scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:(timedOut?:boolean)=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
   journal?:VoiceJournal;
+  explain?:IdeaId;onGrade?:(grade:Explanation)=>void;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
 }){
   const [status,setStatus]=useState<Status>("off");
@@ -38,8 +40,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
   const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
   const backupIds=useRef(createMoveIds());
   const ids=moveIds??backupIds.current;
-  const latest=useRef({onCue,onMiss,onRepair,onThinking,position});
-  useLayoutEffect(()=>{latest.current={onCue,onMiss,onRepair,onThinking,position}},[onCue,onMiss,onRepair,onThinking,position]);
+  const latest=useRef({onCue,onMiss,onRepair,onThinking,position,explain,onGrade});
+  useLayoutEffect(()=>{latest.current={onCue,onMiss,onRepair,onThinking,position,explain,onGrade}},[onCue,onMiss,onRepair,onThinking,position,explain,onGrade]);
   useEffect(()=>{
     const hidden=()=>{if(document.visibilityState==="hidden")shut.current?.();};
     const leave=()=>shut.current?.();
@@ -85,7 +87,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
       if(cue?.action==="stop")return;
       const now=performance.now();
       journal?.add({
-        transcript:trace?.transcript??"—",layer:outcome?.layer??decision.layer,intent:decision.intent,
+        layer:outcome?.layer??decision.layer,intent:decision.intent,
         action:cue?("amount" in cue?cue.action+" ₹"+cue.amount:cue.action):repair?"offer two choices":"retry",
         change:outcome?.change??(repair?"Offered two choices.":cue?"Dispatched "+cue.action+".":"Show stayed where it was."),
         timing:{speechEndToRequestMs:speechTail,sttMs:trace?.sttMs??0,understandingMs:trace?.understandingMs??0,
@@ -109,10 +111,11 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         turn?.abort();const move=ids.next();
         const mine=new AbortController();turn=mine;
         const requestAt=performance.now();
+        const target=latest.current.explain;
         setThinking(true);latest.current.onThinking?.(true);
         const deadline=setTimeout(()=>{
           if(!open||!move.valid()||turn!==mine)return;
-          cancel();deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
+          cancel();if(target)latest.current.onGrade?.(couldNotJudge);else deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
         },TURN_DEADLINE_MS-END_SILENCE_MS);
         const unsubscribe=move.onCancel(cancel);
         function finish(){
@@ -120,13 +123,16 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
           if(turn===mine){turn=undefined;setThinking(false);latest.current.onThinking?.(false);}
         }
         function cancel(){mine.abort();finish();}
-        void stage.request(signal=>post({scene,language,voiceProtocol:"4",position:JSON.stringify(latest.current.position??{}),token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
+        void stage.request(signal=>post({scene,language,voiceProtocol:"4",...(target?{explain:target}:{}),position:JSON.stringify(latest.current.position??{}),token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
           finish();
           // A reply that arrives after the mic closed or the stage ended does nothing.
           if(!open||!move.valid()||mine.signal.aborted||(!r.ok&&r.stale))return;
           const response=r.ok?r.value:undefined;
           const decision=response?.decision??(response?.cue?{intent:"action" as const,layer:"local" as const,cue:response.cue}:{intent:"unclear" as const,layer:"repair" as const});
-          deliver(decision,response?.trace,requestAt,END_SILENCE_MS);
+          if(target&&decision.cue?.action!=="stop"){
+            const checked=explanationSchema.safeParse(response?.grade);
+            latest.current.onGrade?.(checked.success?checked.data:couldNotJudge);
+          }else deliver(decision,response?.trace,requestAt,END_SILENCE_MS);
         });
       });
       if(!open){opened.close();return;}
@@ -136,7 +142,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         ids.next();
         const hints=scene==="water"||scene==="stall"?packs[scene].voiceHints:undefined;
         const start=performance.now(),decision=routeLocal(words,{scope:scene,language,hints});
-        deliver(decision,{transcript:safeTranscript(words,decision),sttMs:0,understandingMs:Math.round(performance.now()-start)},start,0);
+        if(latest.current.explain&&decision.cue?.action!=="stop")latest.current.onGrade?.(couldNotJudge);
+        else deliver(decision,{sttMs:0,understandingMs:Math.round(performance.now()-start)},start,0);
       }).then(abort=>{
         if(!open){abort?.();return;}
         abortLocal=abort;setLocalWords(Boolean(abort));
