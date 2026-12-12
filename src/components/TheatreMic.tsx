@@ -3,15 +3,17 @@ import {memo,useEffect,useEffectEvent,useLayoutEffect,useRef,useState} from "rea
 import {openMic,VoiceDetector,type Mic} from "@/lib/live/capture";
 import {KeywordEar,matchKeyword,type Template} from "@/lib/keywordEar";
 import templates from "@/data/keywordTemplates.json";
-import {localCue} from "@/lib/theatreIntent";
-import {navigationCue,type VoiceCue,type VoiceScope} from "@/lib/voice/commands";
+import type {VoiceScope} from "@/lib/voice/commands";
+import {routeLocal,type Decision,type Repair,type TurnCue,type VoiceContext} from "@/lib/voice/router";
+import {createMoveIds} from "@/lib/voice/turns";
+import {packs} from "@/lib/theatre";
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
 
 
 type Status="off"|"opening"|"on"|"unavailable"|"busy";
-type Reply={status:number;cue?:VoiceCue|null;token?:string};
+type Reply={status:number;cue?:TurnCue|null;decision?:Decision;token?:string};
 async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
   const data=new FormData();for(const [k,v] of Object.entries(form))data.set(k,v);
   const r=await fetch("/api/theatre",{method:"POST",body:data,signal});
@@ -22,12 +24,17 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,language="en",autoOpen=false}:{scene:VoiceScope;live:boolean;onCue:(c:VoiceCue)=>void;onMiss:()=>void;language?:SpokenLanguage;autoOpen?:boolean}){
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,language="en",autoOpen=false}:{
+  scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>void;onMiss:()=>void;onRepair?:(repair:Repair)=>void;
+  moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
+}){
   const [status,setStatus]=useState<Status>("off");
   const [localWords,setLocalWords]=useState(false);
   const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
-  const latest=useRef({onCue,onMiss});
-  useLayoutEffect(()=>{latest.current={onCue,onMiss}},[onCue,onMiss]);
+  const backupIds=useRef(createMoveIds());
+  const ids=moveIds??backupIds.current;
+  const latest=useRef({onCue,onMiss,onRepair,position});
+  useLayoutEffect(()=>{latest.current={onCue,onMiss,onRepair,position}},[onCue,onMiss,onRepair,position]);
   useEffect(()=>{
     const hidden=()=>{if(document.visibilityState==="hidden")shut.current?.();};
     const leave=()=>shut.current?.();
@@ -55,7 +62,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,language="en",autoOpen=false}
     const offStage=stage.onEnd(()=>close());
     const listenAgain=()=>{turn?.abort();turn=undefined;detector?.reset();ear=new KeywordEar();};
     function close(next:Status="off"){
-      if(!open)return;open=false;offStage();listenAgain();
+      if(!open)return;open=false;ids.invalidate();offStage();listenAgain();
       abortLocal?.();mic?.close();mic=undefined;
       if(context&&context.state!=="closed")void context.close().catch(()=>{});
       if(shut.current===close)shut.current=null;
@@ -73,23 +80,29 @@ function TheatreMicButton({scene,live,onCue,onMiss,language="en",autoOpen=false}
           if(matchKeyword(frames,templates as Template[],["stop"])!=="stop")return;
           heard=true;close();latest.current.onCue({action:"stop"});
         });
-        if(heard||!open||!live||turn||!detector||!token.current)return;
+        if(heard||!open||!live||!detector||!token.current)return;
         const wav=detector.push(chunk,false).wav;if(!wav)return;
+        turn?.abort();const move=ids.next();
         const mine=new AbortController();turn=mine;
-        void stage.request(signal=>post({scene,token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
+        void stage.request(signal=>post({scene,language,voiceProtocol:"4",position:JSON.stringify(latest.current.position??{}),token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
           if(turn===mine)turn=undefined;
           // A reply that arrives after the mic closed or the stage ended does nothing.
-          if(!open||mine.signal.aborted||(!r.ok&&r.stale))return;
+          if(!open||!move.valid()||mine.signal.aborted||(!r.ok&&r.stale))return;
           const cue=r.ok?r.value.cue:undefined;
-          if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}else latest.current.onMiss();
+          if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}
+          else if(r.ok&&r.value.decision?.repair)latest.current.onRepair?.(r.value.decision.repair);
+          else latest.current.onMiss();
         });
       });
       if(!open){opened.close();return;}
       mic=opened;setStatus("on");
       if(!live)void deviceSpeech(language,opened.track,()=>open,words=>{
         if(!open)return;
-        const cue=navigationCue(words,scene)??localCue(words,scene);
-        if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}else latest.current.onMiss();
+        ids.next();
+        const hints=scene==="water"||scene==="stall"?packs[scene].voiceHints:undefined;
+        const {cue,repair}=routeLocal(words,{scope:scene,language,hints});
+        if(cue){if(cue.action==="stop")close();latest.current.onCue(cue);}
+        else if(repair)latest.current.onRepair?.(repair);else latest.current.onMiss();
       }).then(abort=>{
         if(!open){abort?.();return;}
         abortLocal=abort;setLocalWords(Boolean(abort));

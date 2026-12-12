@@ -57,6 +57,20 @@ function pay(s: Stall): Move[] {
   }
   return [];
 }
+/** Plan the requested transfer without changing the number the child asked for. */
+export function planTransfer(s:Stall, direction:"give"|"take", total:number):Move[]|undefined{
+  if(!Number.isSafeInteger(total)||total<1||total>80)return;
+  const available=(coin:Coin)=>direction==="give"?s.till[coin]:s.purse.filter(c=>c===coin).length;
+  let best:Move[]|undefined;
+  for(let f=Math.min(available(5),Math.floor(total/5));f>=0;f--){
+    for(let t=Math.min(available(2),Math.floor((total-f*5)/2));t>=0;t--){
+      const o=total-f*5-t*2;
+      if(o>available(1)||best&&f+t+o>=best.length)continue;
+      best=([[5,f],[2,t],[1,o]] as const).flatMap(([amount,count])=>Array.from({length:count},():Move=>({action:direction,amount})));
+    }
+  }
+  return best;
+}
 export const shopRecipe: Recipe<Stall,Move,ShopParams> = {
   id:"shop",difficulties,start:startShop,goal:balanced,solution:pay,
   apply(s,a){

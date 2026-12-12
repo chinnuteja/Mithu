@@ -3,14 +3,16 @@ import {memo,useCallback,useEffect,useEffectEvent,useLayoutEffect,useMemo,useRef
 import {useCallTimeline} from "@/lib/useCallTimeline";
 import {packs,showCards,callFor,spokenLine,lineAudio,scripts,shopFrame,experimentFrame,defaultExperiment,defaultShop,placeForShow} from "@/lib/theatre";
 import {experimentRecipe,type LabelIdea} from "@/engine/experiment";
-import {shopRecipe} from "@/engine/shop";
+import {planTransfer,shopRecipe,type Move,type Stall} from "@/engine/shop";
 import {recipeSchemas} from "@/packs/schema";
 import {balanced,amountGiven,changeOwed,countLine,type Deal,type Role} from "@/lib/stall";
 import {tinku} from "@/lib/sounds";
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import type {Cue} from "@/lib/theatreIntent";
-import type {VoiceCue} from "@/lib/voice/commands";
+import type {Repair,TurnCue} from "@/lib/voice/router";
+import {createLoopBreaker,createMoveIds} from "@/lib/voice/turns";
+import {VoiceRepair} from "./VoiceRepair";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
 import {TheatreMic} from "./TheatreMic";
@@ -37,7 +39,7 @@ const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
   return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow}:{scene:Scene;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds}:{scene:Scene;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
   const call=useMemo(()=>callFor(scene,language),[scene,language]);
   const player=useCallTimeline(call);
@@ -56,6 +58,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [touched,setTouched]=useState(false);
   const [moved,setMoved]=useState(false);
   const [unheard,setUnheard]=useState(false);
+  const [repair,setRepair]=useState<Repair|null>(null);
+  const [misses,setMisses]=useState(0);
+  const loop=useRef(createLoopBreaker());
   const [miniWatch,setMiniWatch]=useState(false);
   const [cause,setCause]=useState<{kind:"palm"|"cold"|"warm";n:number}|null>(null);
   const [beat,setBeat]=useState<Beat>({kind:"none",n:0});
@@ -114,7 +119,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(watching){player.pause();if(isShop)setShop(frameShop);else setExperiment(shownExperiment);setManual(caption(entry.id,language));}
     silence();setMiniWatch(false);setMode(next);
   }
-  function cue(c:Cue){
+  function cue(c:TurnCue){
     if(ended.current)return;
     if(c.action==="stop"){close("spoken-stop");return;}
     if(c.action==="finish"){close("bow");return;}
@@ -125,6 +130,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     }
     if(c.action==="direct"||c.action==="play"){manualMode(c.action);if(c.action==="play"){setAssisted(true);setManual({who:"chikki",hi:"Ab manch tumhara. Tinku bajao, ya prop badlo!",en:"Your turn! Move the props or tap Tinku."});}return;}
     manualMode(mode==="play"?"play":"direct");
+    if(c.action==="goal"||c.action==="compound"){
+      if(isShop)transfer(c.action==="goal"?planTransfer(frameShop,c.direction,c.amount):c.moves);
+      return;
+    }
     if(c.action==="why"){setAssisted(true);say(pack.why.line);return;}
     if(c.action==="help"){setAssisted(true);if(isShop&&pack.help.config){setShop(defaultShop(pack,"small",role));setTake(false);setMiniWatch(true);}say(pack.help.fromZero[0]);return;}
     if(c.action==="again"){setShop(defaultShop(pack,deal,role,variantSeed));setExperiment(defaultExperiment(pack,variantSeed));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
@@ -135,31 +144,61 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       if(c.action==="rote"){setStamp(true);const lineId=pack.presentation.actionLines?.rote;if(lineId)say(lineId);}return;
     }
     if(c.action==="give"||c.action==="take"||c.action==="undo"||c.action==="swap"){
-      const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){setManual({hi:"Woh sikka yahaan nahi hai.",en:"That coin is not here.",who:"chikki"});return;}
+      const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){say("voice-dry-till");repeatPosition(frameShop);return;}
       const next=result.state;
+      presentCoins(next,"amount" in c?c:{action:c.action});
+    }
+  }
+  function presentCoins(next:Stall,c:Move,brief=false){
       setShop(next);setTouched(true);
       if("amount" in c){tinku(c.amount);setMoved(true);poke("tilt");notice("palm");}
+      if(repeatPosition(next))return;
       if(c.action==="swap"){setManual({hi:next.seller+" ki dukaan!",en:next.seller+" runs the shop now.",who:"chikki"});return;}
       const n=amountGiven(next),due=changeOwed(next);
       setManual({...countLine(next),who:"chikki"});
       const reaction=pack.presentation.coinLines?.find(l=>l.given===n&&l.due===due&&
         (l.price===undefined||l.price===next.price)&&(l.paid===undefined||l.paid===next.paid)&&l.unlessSeller!==next.seller);
-      if(reaction)speak([reaction.line]);
+      if(brief)speak(numberClips(n));
+      else if(reaction)speak([reaction.line]);
       else speak(["hand-count",...numberClips(n),"hand-due",...numberClips(due)]);
+  }
+  function transfer(moves:Move[]|undefined){
+    if(!moves?.length){say("voice-missing-coin");repeatPosition(frameShop);return;}
+    let next=frameShop;
+    const steps:{state:Stall;move:Move}[]=[];
+    for(const move of moves){
+      const result=shopRecipe.apply(next,move);
+      if(!result.ok){say("voice-dry-till");repeatPosition(frameShop);return;}
+      next=result.state;steps.push({state:next,move});
     }
+    const lease=moveIds.next();
+    steps.forEach(({state,move},i)=>{
+      const perform=()=>{if(lease.valid()&&!ended.current)presentCoins(state,move,i<steps.length-1);};
+      if(i===0)perform();else stage.later(perform,850*i);
+    });
+  }
+  function repeatPosition(s:Stall){
+    if(!loop.current.record(JSON.stringify([s.seller,s.purse])))return false;
+    setMisses(2);say("voice-loop");return true;
   }
   // Stable handles for the memoised sets, so they never re-render just because the clock ticked.
   const cueRef=useRef(cue);useLayoutEffect(()=>{cueRef.current=cue;});
   const act=useCallback((c:Cue)=>cueRef.current(c),[]);
   const ring=useCallback(()=>{tinku("bell");setBeat(b=>({kind:"bell",n:b.n+1}));},[]);
   const missRef=useRef(()=>{});
-  useLayoutEffect(()=>{missRef.current=()=>{setUnheard(true);if(mode!=="watch")setManual({who:"chikki",hi:"Suna nahi. Sikka ya chammach chhoo kar dekho.",en:"I didn’t hear that. Say it again or tap a prop."});};});
+  useLayoutEffect(()=>{missRef.current=()=>{setUnheard(true);setMisses(m=>m+1);if(mode!=="watch")say("voice-miss");};});
   const onMiss=useCallback(()=>missRef.current(),[]);
-  function heard(direction:VoiceCue){
+  function heard(direction:TurnCue){
+    if(direction.action==="choose-repair"){
+      const chosen=repair?.choices[direction.index];
+      if(chosen)heard(chosen);else onMiss();
+      return;
+    }
+    setRepair(null);setMisses(0);
     if(direction.action==="back"){onBack();return;}
     if(direction.action==="show"||direction.action==="pin"||direction.action==="language"||direction.action==="role"){onMiss();return;}
     if(direction.action==="finish")onSpokenBow();
-    act(direction);
+    cueRef.current(direction);
   }
   const doSmall=useEffectEvent(()=>{setMiniWatch(false);let small=defaultShop(pack,"small",role);for(const a of pack.help.moves)small=shopRecipe.apply(small,recipeSchemas.shop.action.parse(a)).state;setShop(small);if(pack.help.answerLine)say(pack.help.answerLine);});
   useEffect(()=>{if(miniWatch)return stage.later(doSmall,4300);},[miniWatch]);
@@ -193,7 +232,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     };
   }, [speaker]);
   const current=modes.find(m=>m.id===mode)!;
-  return <section className="show-sheet" aria-label={showCards[scene].title}>
+  return <section className="show-sheet" onClickCapture={()=>moveIds.invalidate()} aria-label={showCards[scene].title}>
     <div className="scene-frame" ref={stageArt}><h1 className="marquee-title">{showCards[scene].title}</h1>
     {isShop
       ?<ShopSet shop={frameShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
@@ -201,9 +240,12 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     <CaptionChit cap={cap}/>
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
-      <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} onCue={heard} onMiss={onMiss}/>
+      <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds}
+        position={isShop?{given:amountGiven(frameShop),owed:changeOwed(frameShop),paid:frameShop.paid,price:frameShop.price}:shownWet}
+        onCue={heard} onMiss={onMiss} onRepair={options=>{setRepair(options);if(!watching)say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
+    <VoiceRepair repair={repair} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})}/>
     {sheet&&<div className="sheet-backdrop" onClick={()=>setSheet(false)}><div className="mode-sheet" role="dialog" aria-modal="true" aria-label="Modes" onClick={e=>e.stopPropagation()}>
       <div className="sheet-head"><h2>How do you want to play?</h2><button autoFocus aria-label="Close" onClick={()=>setSheet(false)}>✕</button></div>
       {modes.map(m=><button key={m.id} aria-pressed={mode===m.id} onClick={()=>{setSheet(false);cue({action:m.id});}}><b>{m.label}</b><small>{m.note}</small></button>)}

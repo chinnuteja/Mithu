@@ -3,7 +3,8 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
 import {TheatreMic} from "./TheatreMic";
-import type {VoiceCue} from "@/lib/voice/commands";
+import type {TurnCue} from "@/lib/voice/router";
+import {createMoveIds} from "@/lib/voice/turns";
 import {LanguageChoices} from "./LanguageChoices";
 import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
 import {lineAudio} from "@/lib/theatre";
@@ -27,6 +28,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   const [resumeMic,setResumeMic]=useState(false);
   const [frontMiss,setFrontMiss]=useState(false);
   const handoff=useRef(false);
+  const moveIds=useRef(createMoveIds()).current;
   const prompted=useRef(false);
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [showLanguage,setShowLanguage]=useState(false);
@@ -95,7 +97,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     save(addToPropBox(box,p));setPinned(true);
   }
   function nextShopkeeper(role:"You"|"Chikki"){save({...box,role});setShowChoice(false);}
-  function directFront(c:VoiceCue){
+  function directFront(c:TurnCue){
     setFrontMiss(false);
     if(c.action==="stop")stop();
     else if(c.action==="show")start(c.scene,null,true);
@@ -108,7 +110,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   }
   const nextRole=box.role??"Mithu";
   const theatreOpen=page==="opening"||page==="cards";
-  return <main className={"theatre-desk page-"+page}><div className="theatre-wrap">
+  return <main className={"theatre-desk page-"+page} onClickCapture={()=>moveIds.invalidate()}><div className="theatre-wrap">
     <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={readLimit} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">
@@ -122,10 +124,10 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     </div>}
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
     {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”.</p><div className="under-stage voice-front">
-      <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} onCue={directFront} onMiss={()=>setFrontMiss(true)}/>
+      <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} onCue={directFront} onMiss={()=>setFrontMiss(true)}/>
       <button className="link-button" onClick={stop}>Close the book</button>
     </div>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
-    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>
@@ -135,7 +137,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
         <PropBox pins={box.pins} opening empty="Pick a prop to put in!"/>
         {showChoice?<div className="next-time"><h3>Next time, who runs the Guava Shop?</h3><div>{([["You","Me"],["Chikki","Chikki"]] as const).map(([role,label],i)=><button key={role} type="button" className={"paper-tag t"+i} onClick={()=>nextShopkeeper(role)}>{label}</button>)}</div></div>
           :<p className="next-time">Next shopkeeper: {box.role==="You"?"you!":box.role}</p>}
-        <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} onCue={directFront} onMiss={()=>setFrontMiss(true)}/>
+        <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} onCue={directFront} onMiss={()=>setFrontMiss(true)}/>
         {frontMiss&&<p className="voice-stage-tag" role="status">Try a prop name or tap a choice.</p>}
         <div className="book-foot"><button className="link-button" onClick={()=>backToCards()}>Back to Show Cards</button><button className="bar-button stop" onClick={stop}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button></div>
       </div>
