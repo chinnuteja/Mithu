@@ -69,7 +69,7 @@ export const recipeConfigSchema=z.discriminatedUnion("id",[
   z.strictObject({id:z.literal("judge"),config:recipeSchemas.judge.config}),
 ]);
 const direction=z.looseObject({action:id});
-const translation=z.strictObject({text,ttsText:text.optional(),audio:audioRef.optional()}).refine(
+const translation=z.strictObject({text,ttsText:text.optional(),audio:audioRef.optional(),durationMs:positive.optional(),review:z.literal("needs fluent review").optional()}).refine(
   t=>Boolean(t.audio)===Boolean(t.ttsText),"Supply both audio and its TTS text, or neither.");
 const line=z.strictObject({
   speaker:z.enum(["mithu","chikki","child","hindi","kannada"]), durationMs:positive,

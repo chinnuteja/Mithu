@@ -1,13 +1,14 @@
 "use client";
 import {memo,useCallback,useEffect,useEffectEvent,useLayoutEffect,useMemo,useRef,useState} from "react";
 import {useCallTimeline} from "@/lib/useCallTimeline";
-import {packs,showCards,calls,line,lineAudio,scripts,shopFrame,experimentFrame,defaultExperiment,defaultShop,placeForShow} from "@/lib/theatre";
+import {packs,showCards,callFor,spokenLine,lineAudio,scripts,shopFrame,experimentFrame,defaultExperiment,defaultShop,placeForShow} from "@/lib/theatre";
 import {experimentRecipe,type LabelIdea} from "@/engine/experiment";
 import {shopRecipe} from "@/engine/shop";
 import {recipeSchemas} from "@/packs/schema";
 import {balanced,amountGiven,changeOwed,countLine,type Deal,type Role} from "@/lib/stall";
 import {tinku} from "@/lib/sounds";
 import {stage,type StageEndReason} from "@/lib/stageSession";
+import type {SpokenLanguage} from "@/lib/voice/languages";
 import type {Cue} from "@/lib/theatreIntent";
 import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
@@ -19,7 +20,7 @@ type Mode="watch"|"direct"|"play";
 type Idea=LabelIdea;
 type Caption={id?:string;hi:string;en:string;who:string};
 const envelopes: Record<string, string> = mouthCues.clips;
-const caption=(id:string):Caption=>({id,hi:line(id).hi,en:line(id).en,who:line(id).voice});
+const caption=(id:string,language:SpokenLanguage):Caption=>{const l=spokenLine(id,language);return {id,hi:l.hi,en:l.en,who:l.voice};};
 function numberClips(n:number){return n<=20||n%10===0?["number-"+n]:["number-"+(n-n%10),"number-"+(n%10)];}
 const modes=[
   {id:"watch",label:"Just watch",note:"Mithu and friends do it"},
@@ -32,12 +33,13 @@ const speakers:Record<string,string>={child:"Kid",director:"You",mithu:"Mithu",c
 
 /** The paper chit pinned under the stage. Memoised: it only changes when the line changes. */
 const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
-  return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p><small>{cap.en}</small></div></div>;
+  return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed}:{scene:Scene;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language}:{scene:Scene;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason)=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
-  const player=useCallTimeline(calls[scene]);
+  const call=useMemo(()=>callFor(scene,language),[scene,language]);
+  const player=useCallTimeline(call);
   const intro=pack.presentation.byVariant?.[deal==="fifty"?"fifty":role!=="Mithu"?"role":""]??pack.presentation.intro;
   const [mode,setMode]=useState<Mode>(watchFirst?"watch":"direct");
   const [sheet,setSheet]=useState(false);
@@ -45,7 +47,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [experiment,setExperiment]=useState(()=>defaultExperiment(pack,variantSeed));
   const variedShop=isShop&&variantSeed!==undefined&&deal==="ordinary";
   const previewCaption:Caption={who:"chikki",hi:`Daam ₹${shop.price}. Note ₹${shop.paid} ka.`,en:`Price ₹${shop.price}. The buyer has ₹${shop.paid}.`};
-  const [manual,setManual]=useState<Caption>(()=>variedShop?previewCaption:caption(intro[0]));
+  const [manual,setManual]=useState<Caption>(()=>variedShop?previewCaption:caption(intro[0],language));
   const [voiceOn,setVoiceOn]=useState(false);
   const [stamp,setStamp]=useState(false);
   const [take,setTake]=useState(false);
@@ -61,9 +63,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   // voiceOn follows the clip's own playing/pause events, so the beak moves only while sound plays.
   function silence(){stageArt.current?.removeAttribute("data-mouth");soundId.current++;if(sound.current){sound.current.onended=null;sound.current.pause();sound.current=null;}}
   function speak(ids:string[],followCaptions=false){silence();const id=soundId.current;
-    function next(i:number){if(i>=ids.length || id!==soundId.current || ended.current)return;if(followCaptions)setManual(caption(ids[i]));const src=lineAudio(ids[i]);if(!src){next(i+1);return;}const a=stage.clip(new Audio(src));sound.current=a;
+    function next(i:number){if(i>=ids.length || id!==soundId.current || ended.current)return;if(followCaptions)setManual(caption(ids[i],language));const src=lineAudio(ids[i],language);if(!src){next(i+1);return;}const a=stage.clip(new Audio(src));sound.current=a;
       a.onplaying=()=>setVoiceOn(true);a.onpause=()=>setVoiceOn(false);a.onended=()=>{setVoiceOn(false);next(i+1);};void a.play().catch(()=>setVoiceOn(false));}next(0);}
-  function say(id:string){setManual(caption(id));speak([id]);}
+  function say(id:string){setManual(caption(id,language));speak([id]);}
   function poke(kind:Beat["kind"]){setBeat(b=>({kind,n:b.n+1}));}
   function notice(kind:"palm"|"cold"|"warm"){setCause(c=>({kind,n:(c?.n??0)+1}));}
   const visit=():Visit=>{
@@ -108,7 +110,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const seenCause=watching?(scripted?{kind:scripted,n:1000+index}:null):cause;
   const seenBeat:Beat=watching?{kind:entry.effect?.tin??"none",n:entry.effect?.tin?1000+index:beat.n}:beat;
   function manualMode(next:Mode){
-    if(watching){player.pause();if(isShop)setShop(frameShop);else setExperiment(shownExperiment);setManual(caption(entry.id));}
+    if(watching){player.pause();if(isShop)setShop(frameShop);else setExperiment(shownExperiment);setManual(caption(entry.id,language));}
     silence();setMiniWatch(false);setMode(next);
   }
   function cue(c:Cue){
@@ -156,13 +158,13 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   useEffect(()=>{if(miniWatch)return stage.later(doSmall,4300);},[miniWatch]);
   useEffect(()=>{if(!sheet)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape")setSheet(false);};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[sheet]);
   const entryId=entry.id;
-  const cap=useMemo(()=>watching?caption(entryId):manual,[watching,entryId,manual]);
+  const cap=useMemo(()=>watching?caption(entryId,language):manual,[watching,entryId,manual,language]);
   const talking=watching?player.frame.speaking&&player.playing:voiceOn;
   const speaker=(talking?cap.who:null) as Speaker;
   const scriptedAudio = watching ? entry.id : undefined;
   const readMouth = useEffectEvent(() => {
     const source = scriptedAudio
-      ? player.audioFor(lineAudio(scriptedAudio) ?? "")
+      ? player.audioFor(lineAudio(scriptedAudio,language) ?? "")
       : sound.current;
     if (!source || source.paused || source.ended || source.readyState < 3) return "0";
     const clip = source.currentSrc.split("/").at(-1) ?? "";

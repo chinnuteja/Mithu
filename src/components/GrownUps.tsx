@@ -3,9 +3,11 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {showCards} from "@/lib/theatre";
 import {stage} from "@/lib/stageSession";
+import {LanguageChoices} from "./LanguageChoices";
+import type {SpokenLanguage} from "@/lib/voice/languages";
 
 /** Everything adult-facing sits behind one small corner button, away from the child's screen. */
-export function GrownUps({live,available,limit,onLimit,onOpen}:{live:boolean;available:boolean;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
+export function GrownUps({live,available,limit,onLimit,onOpen,language,onLanguage}:{language:SpokenLanguage;onLanguage:(language:SpokenLanguage)=>void;live:boolean;available:boolean;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
   const [open,setOpen]=useState(false);
   const button=useRef<HTMLButtonElement>(null);
   useEffect(()=>{if(!open)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);button.current?.focus();}};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[open]);
@@ -20,6 +22,7 @@ export function GrownUps({live,available,limit,onLimit,onOpen}:{live:boolean;ava
         {available&&<Link href={live?"/":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
       </nav>
       {limit!==undefined&&onLimit&&<label className="grownups-limit">Family time limit <select value={limit} onChange={e=>onLimit(Number(e.target.value))}>{[2,3,5].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>}
+      <LanguageChoices language={language} choose={onLanguage}/>
       <h3>Chapter sources (NCERT)</h3>
       <ul>{(["stall","water"] as const).map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">Chapter {showCards[s].chapter.number} · {showCards[s].book} ↗</a></li>)}</ul>
       <p className="grownups-privacy">The mic is only on during a show, when the mic button says “Mic on”. Mithu never saves your child’s voice. With live voice on, speech goes to Sarvam to be understood and is not kept by Mithu.</p>

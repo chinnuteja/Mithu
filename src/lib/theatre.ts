@@ -1,6 +1,8 @@
 import guava from "../../content/packs/guava-shop/pack.json";
 import spoon from "../../content/packs/magic-spoon/pack.json";
 import shared from "@/data/theatreLines.json";
+import prompts from "@/data/voicePrompts.json";
+import type {SpokenLanguage} from "./voice/languages";
 import {packSchema,recipeSchemas,type ChapterPack} from "@/packs/schema";
 import {shopRecipe,startShop,type Deal,type Role,type Stall} from "@/engine/shop";
 import {experimentRecipe,type ExperimentState,type Setup} from "@/engine/experiment";
@@ -76,4 +78,27 @@ function spoonFrames(pack:ChapterPack){
 const shopWatch=shopFrames(salesPack),spoonWatch=spoonFrames(spoonsPack);
 export function shopFrame(index:number){return shopWatch[index]??defaultShop(salesPack,"ordinary","Mithu");}
 export function experimentFrame(index:number){return spoonWatch[index]??defaultExperiment(spoonsPack);}
-export function lineAudio(id:string){return line(id).audio;}
+const localisedLibrary:Record<string,ChapterPack["lines"][string]>={...prompts as Record<string,ChapterPack["lines"][string]>,...salesPack.lines,...spoonsPack.lines};
+
+export function spokenLine(id:string,language:SpokenLanguage){
+  const entry=localisedLibrary[id];
+  if(!entry) return line(id);
+  const english=entry.translations.en;
+  const preferred=entry.translations[language];
+  const chosen=preferred??english??entry.translations.hi??entry.translations.kn;
+  const primary=chosen?.text??"";
+  return {id,voice:entry.speaker,hi:primary,en:english?.text===primary?"":english?.text??"",
+    say:chosen?.ttsText??primary,audio:chosen?.audio??english?.audio,durationMs:chosen?.durationMs??entry.durationMs};
+}
+export function lineAudio(id:string,language?:SpokenLanguage){
+  return language?spokenLine(id,language).audio:line(id).audio;
+}
+export function callFor(scene:Scene,language:SpokenLanguage):DemoCall{
+  if(language==="hi")return calls[scene];
+  return {...calls[scene],turns:calls[scene].turns.map(turn=>{
+    const clip=spokenLine(turn.id,language);
+    return {...turn,hinglish:clip.hi,english:clip.en,audioSrc:clip.audio,
+      durationMs:"durationMs" in clip?clip.durationMs:turn.durationMs,
+      audioDurationMs:"durationMs" in clip?clip.durationMs:turn.audioDurationMs};
+  })};
+}

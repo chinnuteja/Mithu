@@ -156,204 +156,300 @@
       "durationMs": 3870,
       "translations": {
         "en": {
-          "text": "My theatre sign! The corner beside the cold bottle is wet."
+          "text": "My theatre sign! The corner beside the cold bottle is wet.",
+          "ttsText": "My theatre sign! The corner beside the cold bottle is wet.",
+          "audio": "/theatre/sign-v4-en.mp3",
+          "durationMs": 4280
         },
         "hi": {
           "text": "Mera rangmanch ka board! Thandi bottle ke paas kona geela hai.",
           "ttsText": "मेरा रंगमंच का बोर्ड! ठंडी बोतल के पास कोना गीला है।",
           "audio": "/theatre/sign.mp3"
+        },
+        "kn": {
+          "text": "ನನ್ನ ರಂಗಮಂದಿರದ ಚಿಹ್ನೆ! ತಣ್ಣನೆಯ ಬಾಟಲಿಯ ಪಕ್ಕದ ಮೂಲೆಯು ಒದ್ದೆಯಾಗಿದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ನನ್ನ ರಂಗಮಂದಿರದ ಚಿಹ್ನೆ! ತಣ್ಣನೆಯ ಬಾಟಲಿಯ ಪಕ್ಕದ ಮೂಲೆಯು ಒದ್ದೆಯಾಗಿದೆ.",
+          "audio": "/theatre/sign-v4-kn.mp3",
+          "durationMs": 5170
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "leak": {
       "speaker": "mithu",
       "durationMs": 3700,
       "translations": {
         "en": {
-          "text": "The bottle is leaking! Tinku, fetch an umbrella!"
+          "text": "The bottle is leaking! Tinku, fetch an umbrella!",
+          "ttsText": "The bottle is leaking! Tinku, fetch an umbrella!",
+          "audio": "/theatre/leak-v4-en.mp3",
+          "durationMs": 5140
         },
         "hi": {
           "text": "Bottle tapak rahi hai! Tinku, chhatri lao!",
           "ttsText": "बोतल टपक रही है! टिंकू, छतरी लाओ!",
           "audio": "/theatre/leak.mp3"
+        },
+        "kn": {
+          "text": "ಬಾಟಲ್ ಸೋರುತ್ತಿದೆ! ಟಿಂಕು, ಒಂದು ಛತ್ರಿ ತಂದುಕೊ!",
+          "review": "needs fluent review",
+          "ttsText": "ಬಾಟಲ್ ಸೋರುತ್ತಿದೆ! ಟಿಂಕು, ಒಂದು ಛತ್ರಿ ತಂದುಕೊ!",
+          "audio": "/theatre/leak-v4-kn.mp3",
+          "durationMs": 3770
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "test": {
       "speaker": "child",
       "durationMs": 6270,
       "translations": {
         "en": {
-          "text": "Two dry spoons. One cold, one warm. Put them nearby without touching the bottle."
+          "text": "Two dry spoons. One cold, one warm. Put them nearby without touching the bottle.",
+          "ttsText": "Two dry spoons. One cold, one warm. Put them nearby without touching the bottle.",
+          "audio": "/theatre/test-v4-en.mp3",
+          "durationMs": 6920
         },
         "hi": {
           "text": "Do sookhe chammach. Ek thanda, ek garam. Paas rakho, bottle ko chhuye bina.",
           "ttsText": "दो सूखे चम्मच। एक ठंडा, एक गरम। पास रखो, बोतल को छुए बिना।",
           "audio": "/theatre/test.mp3"
+        },
+        "kn": {
+          "text": "ಎರಡು ಒಣ ಚಮಚಗಳು. ಒಂದು ತಣ್ಣನೆಯದು, ಒಂದು ಬೆಚ್ಚಗಿನದು. ಬಾಟಲಿಯನ್ನು ಮುಟ್ಟದೆ ಅವುಗಳನ್ನು ಹತ್ತಿರದಲ್ಲಿ ಇಡಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಎರಡು ಒಣ ಚಮಚಗಳು. ಒಂದು ತಣ್ಣನೆಯದು, ಒಂದು ಬೆಚ್ಚಗಿನದು. ಬಾಟಲಿಯನ್ನು ಮುಟ್ಟದೆ ಅವುಗಳನ್ನು ಹತ್ತಿರದಲ್ಲಿ ಇಡಿ.",
+          "audio": "/theatre/test-v4-kn.mp3",
+          "durationMs": 8600
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "warm": {
       "speaker": "chikki",
       "durationMs": 4010,
       "translations": {
         "en": {
-          "text": "Same air, same time. The warm spoon stays dry."
+          "text": "Same air, same time. The warm spoon stays dry.",
+          "ttsText": "Same air, same time. The warm spoon stays dry.",
+          "audio": "/theatre/warm-v4-en.mp3",
+          "durationMs": 4520
         },
         "hi": {
           "text": "Wahi hawa, utni hi der. Garam chammach ab bhi sookha.",
           "ttsText": "वही हवा, उतनी ही देर। गरम चम्मच अब भी सूखा।",
           "audio": "/theatre/warm.mp3"
+        },
+        "kn": {
+          "text": "ಅದೇ ಗಾಳಿ, ಅದೇ ಸಮಯ. ಬಿಸಿ ಚಮಚ ಒಣಗುತ್ತದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಅದೇ ಗಾಳಿ, ಅದೇ ಸಮಯ. ಬಿಸಿ ಚಮಚ ಒಣಗುತ್ತದೆ.",
+          "audio": "/theatre/warm-v4-kn.mp3",
+          "durationMs": 4040
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "cold": {
       "speaker": "child",
       "durationMs": 4950,
       "translations": {
         "en": {
-          "text": "Put out the cold spoon too. Look, drops like little pearls!"
+          "text": "Put out the cold spoon too. Look, drops like little pearls!",
+          "ttsText": "Put out the cold spoon too. Look, drops like little pearls!",
+          "audio": "/theatre/cold-v4-en.mp3",
+          "durationMs": 5890
         },
         "hi": {
           "text": "Thanda chammach bhi rakho. Dekho, moti jaisi boondein!",
           "ttsText": "ठंडा चम्मच भी रखो। देखो, मोती जैसी बूँदें!",
           "audio": "/theatre/cold.mp3"
+        },
+        "kn": {
+          "text": "ತಣ್ಣನೆಯ ಚಮಚವನ್ನು ಸಹ ಹೊರಗೆ ಹಾಕು. ನೋಡು, ಸಣ್ಣ ಮುತ್ತುಗಳಂತೆ ಹನಿಗಳು!",
+          "review": "needs fluent review",
+          "ttsText": "ತಣ್ಣನೆಯ ಚಮಚವನ್ನು ಸಹ ಹೊರಗೆ ಹಾಕು. ನೋಡು, ಸಣ್ಣ ಮುತ್ತುಗಳಂತೆ ಹನಿಗಳು!",
+          "audio": "/theatre/cold-v4-kn.mp3",
+          "durationMs": 5960
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "air": {
       "speaker": "mithu",
       "durationMs": 3610,
       "translations": {
         "en": {
-          "text": "Oh! Did the water come from the air around us?"
+          "text": "Oh! Did the water come from the air around us?",
+          "ttsText": "Oh! Did the water come from the air around us?",
+          "audio": "/theatre/air-v4-en.mp3",
+          "durationMs": 4660
         },
         "hi": {
           "text": "Arre! Paani bottle ke andar se nahi… hawa se aaya?",
           "ttsText": "अरे! पानी बोतल के अंदर से नहीं… हवा से आया?",
           "audio": "/theatre/air.mp3"
+        },
+        "kn": {
+          "text": "ಓಹ್! ನೀರು ನಮ್ಮ ಸುತ್ತಲಿನ ಗಾಳಿಯಿಂದಲೇ ಬಂದಿತಾ?",
+          "review": "needs fluent review",
+          "ttsText": "ಓಹ್! ನೀರು ನಮ್ಮ ಸುತ್ತಲಿನ ಗಾಳಿಯಿಂದಲೇ ಬಂದಿತಾ?",
+          "audio": "/theatre/air-v4-kn.mp3",
+          "durationMs": 3340
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "vapour": {
       "speaker": "child",
       "durationMs": 4520,
       "translations": {
         "en": {
-          "text": "There’s water vapour in the air. We can’t see it."
+          "text": "There’s water vapour in the air. We can’t see it.",
+          "ttsText": "There’s water vapour in the air. We can’t see it.",
+          "audio": "/theatre/vapour-v4-en.mp3",
+          "durationMs": 5650
         },
         "hi": {
           "text": "Hawa mein paani ki bhaap hai. Use dekh nahi sakte.",
           "ttsText": "हवा में पानी की भाप है। उसे देख नहीं सकते।",
           "audio": "/theatre/vapour.mp3"
+        },
+        "kn": {
+          "text": "ಗಾಳಿಯಲ್ಲಿ ನೀರಿನ ಆವಿ ಇದೆ. ನಮಗೆ ಅದು ಕಾಣಿಸುವುದಿಲ್ಲ.",
+          "review": "needs fluent review",
+          "ttsText": "ಗಾಳಿಯಲ್ಲಿ ನೀರಿನ ಆವಿ ಇದೆ. ನಮಗೆ ಅದು ಕಾಣಿಸುವುದಿಲ್ಲ.",
+          "audio": "/theatre/vapour-v4-kn.mp3",
+          "durationMs": 5170
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "cooling": {
       "speaker": "child",
       "durationMs": 3200,
       "translations": {
         "en": {
-          "text": "The vapour cooled near the cold spoon."
+          "text": "The vapour cooled near the cold spoon.",
+          "ttsText": "The vapour cooled near the cold spoon.",
+          "audio": "/theatre/cooling-v4-en.mp3",
+          "durationMs": 3800
         },
         "hi": {
           "text": "Thande chammach ke paas bhaap thandi hui.",
           "ttsText": "ठंडे चम्मच के पास भाप ठंडी हुई।",
           "audio": "/theatre/cooling.mp3"
+        },
+        "kn": {
+          "text": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಆವಿಯು ತಣ್ಣಗಾಯಿತು.",
+          "review": "needs fluent review",
+          "ttsText": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಆವಿಯು ತಣ್ಣಗಾಯಿತು.",
+          "audio": "/theatre/cooling-v4-kn.mp3",
+          "durationMs": 4520
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "droplets": {
       "speaker": "child",
       "durationMs": 4250,
       "translations": {
         "en": {
-          "text": "Then tiny drops formed. Move my sign a little!"
+          "text": "Then tiny drops formed. Move my sign a little!",
+          "ttsText": "Then tiny drops formed. Move my sign a little!",
+          "audio": "/theatre/droplets-v4-en.mp3",
+          "durationMs": 4930
         },
         "hi": {
           "text": "Phir chhoti boondein ban gayin. Mera board zara hata do!",
           "ttsText": "फिर छोटी बूँदें बन गईं। मेरा बोर्ड ज़रा हटा दो!",
           "audio": "/theatre/droplets.mp3"
+        },
+        "kn": {
+          "text": "ನಂತರ ಸಣ್ಣ ಹನಿಗಳು ರೂಪುಗೊಂಡವು. ನನ್ನ ಚಿಹ್ನೆಯನ್ನು ಸ್ವಲ್ಪ ಸರಿಸಿ!",
+          "review": "needs fluent review",
+          "ttsText": "ನಂತರ ಸಣ್ಣ ಹನಿಗಳು ರೂಪುಗೊಂಡವು. ನನ್ನ ಚಿಹ್ನೆಯನ್ನು ಸ್ವಲ್ಪ ಸರಿಸಿ!",
+          "audio": "/theatre/droplets-v4-kn.mp3",
+          "durationMs": 5810
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "dry": {
       "speaker": "chikki",
       "durationMs": 2530,
       "translations": {
         "en": {
-          "text": "The sign can stay dry here. Curtain!"
+          "text": "The sign can stay dry here. Curtain!",
+          "ttsText": "The sign can stay dry here. Curtain!",
+          "audio": "/theatre/dry-v4-en.mp3",
+          "durationMs": 2690
         },
         "hi": {
           "text": "Board yahaan sookha rahega. Parda!",
           "ttsText": "बोर्ड यहाँ सूखा रहेगा। पर्दा!",
           "audio": "/theatre/dry.mp3"
+        },
+        "kn": {
+          "text": "ಇಲ್ಲಿ ಚಿಹ್ನೆಯು ಒಣಗಿರಬಹುದು. ಪರದೆ!",
+          "review": "needs fluent review",
+          "ttsText": "ಇಲ್ಲಿ ಚಿಹ್ನೆಯು ಒಣಗಿರಬಹುದು. ಪರದೆ!",
+          "audio": "/theatre/dry-v4-kn.mp3",
+          "durationMs": 3010
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "whywater": {
       "speaker": "chikki",
       "durationMs": 3770,
       "translations": {
         "en": {
-          "text": "Drops away from the bottle? Try both spoons in the same air."
+          "text": "Drops away from the bottle? Try both spoons in the same air.",
+          "ttsText": "Drops away from the bottle? Try both spoons in the same air.",
+          "audio": "/theatre/whywater-v4-en.mp3",
+          "durationMs": 3800
         },
         "hi": {
           "text": "Bottle se door bhi boondein? Dono chammach ek hi hawa mein rakho.",
           "ttsText": "बोतल से दूर भी बूँदें? दोनों चम्मच एक ही हवा में रखो।",
           "audio": "/theatre/whywater.mp3"
+        },
+        "kn": {
+          "text": "ಬಾಟಲಿಯಿಂದ ಹನಿಗಳು ಬೀಳುತ್ತಿವೆಯೇ? ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಬಾಟಲಿಯಿಂದ ಹನಿಗಳು ಬೀಳುತ್ತಿವೆಯೇ? ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.",
+          "audio": "/theatre/whywater-v4-kn.mp3",
+          "durationMs": 5650
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "rote": {
       "speaker": "mithu",
       "durationMs": 4210,
       "translations": {
         "en": {
-          "text": "Condensation! Condensation! Could you show me on stage?"
+          "text": "Condensation! Condensation! Could you show me on stage?",
+          "ttsText": "Condensation! Condensation! Could you show me on stage?",
+          "audio": "/theatre/rote-v4-en.mp3",
+          "durationMs": 5500
         },
         "hi": {
           "text": "Sanghanan! Sanghanan! Arre, zara manch par dikhao?",
           "ttsText": "संघनन! संघनन! अरे, ज़रा मंच पर दिखाओ?",
           "audio": "/theatre/rote.mp3"
+        },
+        "kn": {
+          "text": "ಘನೀಕರಣ! ಘನೀಕರಣ! ನೀವು ನನಗೆ ವೇದಿಕೆಯ ಮೇಲೆ ತೋರಿಸಬಹುದೇ?",
+          "review": "needs fluent review",
+          "ttsText": "ಘನೀಕರಣ! ಘನೀಕರಣ! ನೀವು ನನಗೆ ವೇದಿಕೆಯ ಮೇಲೆ ತೋರಿಸಬಹುದೇ?",
+          "audio": "/theatre/rote-v4-kn.mp3",
+          "durationMs": 5050
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "water-independent-hi": {
       "speaker": "hindi",
@@ -363,12 +459,23 @@
           "text": "आज का दृश्य: चम्मचों का प्रयोग। बच्चे ने खुद ठंडे और गरम चम्मच आज़माए।",
           "ttsText": "आज का दृश्य: चम्मचों का प्रयोग। बच्चे ने खुद ठंडे और गरम चम्मच आज़माए।",
           "audio": "/theatre/water-independent-hi.mp3"
+        },
+        "en": {
+          "text": "Today's theme: Using Spoons. The child tried the cold and hot spoons himself.",
+          "review": "needs fluent review",
+          "ttsText": "Today's theme: Using Spoons. The child tried the cold and hot spoons himself.",
+          "audio": "/theatre/water-independent-hi-v4-en.mp3",
+          "durationMs": 5570
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ವಿಷಯ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಮಗು ತಣ್ಣನೆಯ ಮತ್ತು ಬಿಸಿಯಾದ ಚಮಚಗಳನ್ನು ತಾನೇ ಪ್ರಯತ್ನಿಸಿದಳು.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ವಿಷಯ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಮಗು ತಣ್ಣನೆಯ ಮತ್ತು ಬಿಸಿಯಾದ ಚಮಚಗಳನ್ನು ತಾನೇ ಪ್ರಯತ್ನಿಸಿದಳು.",
+          "audio": "/theatre/water-independent-hi-v4-kn.mp3",
+          "durationMs": 7330
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "water-independent-kn": {
       "speaker": "kannada",
@@ -378,12 +485,23 @@
           "text": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಮಗು ತಾನೇ ತಣ್ಣಗಿನ ಮತ್ತು ಬೆಚ್ಚಗಿನ ಚಮಚಗಳನ್ನು ಪರೀಕ್ಷಿಸಿತು.",
           "ttsText": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಮಗು ತಾನೇ ತಣ್ಣಗಿನ ಮತ್ತು ಬೆಚ್ಚಗಿನ ಚಮಚಗಳನ್ನು ಪರೀಕ್ಷಿಸಿತು.",
           "audio": "/theatre/water-independent-kn.mp3"
+        },
+        "en": {
+          "text": "In the spoon experiment the child tested cold and hot spoons.",
+          "review": "needs fluent review",
+          "ttsText": "In the spoon experiment the child tested cold and hot spoons.",
+          "audio": "/theatre/water-independent-kn-v4-en.mp3",
+          "durationMs": 4280
+        },
+        "hi": {
+          "text": "चम्मच प्रयोग में बच्ची ने ठंडे और गर्म चम्मचों का परीक्षण किया।",
+          "review": "needs fluent review",
+          "ttsText": "चम्मच प्रयोग में बच्ची ने ठंडे और गर्म चम्मचों का परीक्षण किया।",
+          "audio": "/theatre/water-independent-kn-v4-hi.mp3",
+          "durationMs": 4370
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "water-together-hi": {
       "speaker": "hindi",
@@ -393,12 +511,23 @@
           "text": "आज का दृश्य: चम्मचों का प्रयोग। आज साथ मिलकर खेला।",
           "ttsText": "आज का दृश्य: चम्मचों का प्रयोग। आज साथ मिलकर खेला।",
           "audio": "/theatre/water-together-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: Using spoons. Today, we played together.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: Using spoons. Today, we played together.",
+          "audio": "/theatre/water-together-hi-v4-en.mp3",
+          "durationMs": 4610
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ನಾವು ಒಟ್ಟಿಗೆ ಆಡಿದೆವು.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ನಾವು ಒಟ್ಟಿಗೆ ಆಡಿದೆವು.",
+          "audio": "/theatre/water-together-hi-v4-kn.mp3",
+          "durationMs": 5170
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "water-together-kn": {
       "speaker": "kannada",
@@ -408,12 +537,23 @@
           "text": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
           "ttsText": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
           "audio": "/theatre/water-together-kn.mp3"
+        },
+        "en": {
+          "text": "Today, they played together in a spoon experiment.",
+          "review": "needs fluent review",
+          "ttsText": "Today, they played together in a spoon experiment.",
+          "audio": "/theatre/water-together-kn-v4-en.mp3",
+          "durationMs": 3560
+        },
+        "hi": {
+          "text": "आज, वे एक साथ चम्मच खेलने के प्रयोग में खेलीं।",
+          "review": "needs fluent review",
+          "ttsText": "आज, वे एक साथ चम्मच खेलने के प्रयोग में खेलीं।",
+          "audio": "/theatre/water-together-kn-v4-hi.mp3",
+          "durationMs": 4690
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "water-watched-hi": {
       "speaker": "hindi",
@@ -423,12 +563,23 @@
           "text": "आज का दृश्य: चम्मचों का प्रयोग। आज बच्चे ने नाटक देखा।",
           "ttsText": "आज का दृश्य: चम्मचों का प्रयोग। आज बच्चे ने नाटक देखा।",
           "audio": "/theatre/water-watched-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: Using spoons. Today, the child watched a play.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: Using spoons. Today, the child watched a play.",
+          "audio": "/theatre/water-watched-hi-v4-en.mp3",
+          "durationMs": 4760
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ಹುಡುಗಿ ನಾಟಕ ನೋಡಿದಳು.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ಹುಡುಗಿ ನಾಟಕ ನೋಡಿದಳು.",
+          "audio": "/theatre/water-watched-hi-v4-kn.mp3",
+          "durationMs": 5240
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "water-watched-kn": {
       "speaker": "kannada",
@@ -438,12 +589,23 @@
           "text": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
           "ttsText": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
           "audio": "/theatre/water-watched-kn.mp3"
+        },
+        "en": {
+          "text": "Today, the child watched a play in the spoon experiment.",
+          "review": "needs fluent review",
+          "ttsText": "Today, the child watched a play in the spoon experiment.",
+          "audio": "/theatre/water-watched-kn-v4-en.mp3",
+          "durationMs": 3970
+        },
+        "hi": {
+          "text": "आज, बच्ची ने चम्मच प्रयोग में एक नाटक देखा।",
+          "review": "needs fluent review",
+          "ttsText": "आज, बच्ची ने चम्मच प्रयोग में एक नाटक देखा।",
+          "audio": "/theatre/water-watched-kn-v4-hi.mp3",
+          "durationMs": 3970
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "water-unclear-hi": {
       "speaker": "hindi",
@@ -453,12 +615,23 @@
           "text": "आज का दृश्य: चम्मचों का प्रयोग। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
           "ttsText": "आज का दृश्य: चम्मचों का प्रयोग। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
           "audio": "/theatre/water-unclear-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: Using spoons. Today, the child came on stage. It's difficult to say about understanding right now.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: Using spoons. Today, the child came on stage. It's difficult to say about understanding right now.",
+          "audio": "/theatre/water-unclear-hi-v4-en.mp3",
+          "durationMs": 7330
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ಹುಡುಗಿ ವೇದಿಕೆಗೆ ಬಂದಳು. ಈಗ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಬಗ್ಗೆ ಹೇಳುವುದು ಕಷ್ಟ.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಚಮಚಗಳನ್ನು ಬಳಸುವುದು. ಇಂದು, ಹುಡುಗಿ ವೇದಿಕೆಗೆ ಬಂದಳು. ಈಗ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಬಗ್ಗೆ ಹೇಳುವುದು ಕಷ್ಟ.",
+          "audio": "/theatre/water-unclear-hi-v4-kn.mp3",
+          "durationMs": 8120
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "water-unclear-kn": {
       "speaker": "kannada",
@@ -468,12 +641,23 @@
           "text": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
           "ttsText": "ಚಮಚದ ಪ್ರಯೋಗದಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
           "audio": "/theatre/water-unclear-kn.mp3"
+        },
+        "en": {
+          "text": "Today, the child came to the theater for the spoon experiment. The understanding is not yet clear.",
+          "review": "needs fluent review",
+          "ttsText": "Today, the child came to the theater for the spoon experiment. The understanding is not yet clear.",
+          "audio": "/theatre/water-unclear-kn-v4-en.mp3",
+          "durationMs": 6050
+        },
+        "hi": {
+          "text": "आज, बच्ची चम्मच प्रयोग के लिए थिएटर आई। समझ अभी तक स्पष्ट नहीं है।",
+          "review": "needs fluent review",
+          "ttsText": "आज, बच्ची चम्मच प्रयोग के लिए थिएटर आई। समझ अभी तक स्पष्ट नहीं है।",
+          "audio": "/theatre/water-unclear-kn-v4-hi.mp3",
+          "durationMs": 5650
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     }
   },
   "watch": {

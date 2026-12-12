@@ -171,238 +171,350 @@
       "durationMs": 6390,
       "translations": {
         "en": {
-          "text": "Curtain up! My Guava Shop is open. Is my moustache straight?"
+          "text": "Curtain up! My Guava Shop is open. Is my moustache straight?",
+          "ttsText": "Curtain up! My Guava Shop is open. Is my moustache straight?",
+          "audio": "/theatre/market-v4-en.mp3",
+          "durationMs": 5330
         },
         "hi": {
           "text": "Parda uthao! Aaj meri Guava Shop khuli hai. Arey, meri moochh seedhi hai?",
           "ttsText": "पर्दा उठाओ! आज मेरी Guava Shop खुली है। अरे, मेरी मूँछ सीधी है?",
           "audio": "/theatre/market.mp3"
+        },
+        "kn": {
+          "text": "ತೆರೆ ಎತ್ತು! ನನ್ನ ಪೇರಲಂಗಡಿ ತೆರೆದಿದೆ. ನನ್ನ ಮೀಸೆ ನೆಟ್ಟಗಿತ್ತಾ?",
+          "review": "needs fluent review",
+          "ttsText": "ತೆರೆ ಎತ್ತು! ನನ್ನ ಪೇರಲಂಗಡಿ ತೆರೆದಿದೆ. ನನ್ನ ಮೀಸೆ ನೆಟ್ಟಗಿತ್ತಾ?",
+          "audio": "/theatre/market-v4-kn.mp3",
+          "durationMs": 5670
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "price": {
       "speaker": "chikki",
       "durationMs": 3250,
       "translations": {
         "en": {
-          "text": "One guava costs thirteen. Here is my twenty-rupee note."
+          "text": "One guava costs thirteen. Here is my twenty-rupee note.",
+          "ttsText": "One guava costs thirteen. Here is my twenty-rupee note.",
+          "audio": "/theatre/price-v4-en.mp3",
+          "durationMs": 3800
         },
         "hi": {
           "text": "Ek amrood teraah ka. Yeh lo, bees rupaye.",
           "ttsText": "एक अमरूद तेरह का। ये लो, बीस रुपये।",
           "audio": "/theatre/price.mp3"
+        },
+        "kn": {
+          "text": "ಒಂದು ಸೀಬೆ ಹಣ್ಣಿನ ಬೆಲೆ ಹದಿಮೂರು. ಇದು ನನ್ನ ಇಪ್ಪತ್ತು ರೂಪಾಯಿ ನೋಟು.",
+          "review": "needs fluent review",
+          "ttsText": "ಒಂದು ಸೀಬೆ ಹಣ್ಣಿನ ಬೆಲೆ ಹದಿಮೂರು. ಇದು ನನ್ನ ಇಪ್ಪತ್ತು ರೂಪಾಯಿ ನೋಟು.",
+          "audio": "/theatre/price-v4-kn.mp3",
+          "durationMs": 4930
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "mistake": {
       "speaker": "mithu",
       "durationMs": 3560,
       "translations": {
         "en": {
-          "text": "Here’s your guava… and your whole note back!"
+          "text": "Here’s your guava… and your whole note back!",
+          "ttsText": "Here’s your guava… and your whole note back!",
+          "audio": "/theatre/mistake-v4-en.mp3",
+          "durationMs": 3650
         },
         "hi": {
           "text": "Lo, tumhara amrood… aur tumhara poora note bhi!",
           "ttsText": "लो, तुम्हारा अमरूद… और तुम्हारा पूरा नोट भी!",
           "audio": "/theatre/mistake.mp3"
+        },
+        "kn": {
+          "text": "ಇಗೋ ನಿನ್ನ ಸೀಬೆಹಣ್ಣು... ಮತ್ತು ನಿನ್ನ ಪೂರ್ತಿ ಟಿಪ್ಪಣಿ ವಾಪಸ್!",
+          "review": "needs fluent review",
+          "ttsText": "ಇಗೋ ನಿನ್ನ ಸೀಬೆಹಣ್ಣು... ಮತ್ತು ನಿನ್ನ ಪೂರ್ತಿ ಟಿಪ್ಪಣಿ ವಾಪಸ್!",
+          "audio": "/theatre/mistake-v4-kn.mp3",
+          "durationMs": 4400
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "halt": {
       "speaker": "chikki",
       "durationMs": 3680,
       "translations": {
         "en": {
-          "text": "Hang on. How will the shop keep the price of the guava?"
+          "text": "Hang on. How will the shop keep the price of the guava?",
+          "ttsText": "Hang on. How will the shop keep the price of the guava?",
+          "audio": "/theatre/halt-v4-en.mp3",
+          "durationMs": 3730
         },
         "hi": {
           "text": "Ek minute. Phir amrood ke paise dukaan mein kaise rahenge?",
           "ttsText": "एक मिनट। फिर अमरूद के पैसे दुकान में कैसे रहेंगे?",
           "audio": "/theatre/halt.mp3"
+        },
+        "kn": {
+          "text": "ನಿರೀಕ್ಷಿಸಿ. ಅಂಗಡಿಯವರು ಸೀಬೆಹಣ್ಣಿನ ಬೆಲೆಯನ್ನು ಹೇಗೆ ಕಾಪಾಡುತ್ತಾರೆ?",
+          "review": "needs fluent review",
+          "ttsText": "ನಿರೀಕ್ಷಿಸಿ. ಅಂಗಡಿಯವರು ಸೀಬೆಹಣ್ಣಿನ ಬೆಲೆಯನ್ನು ಹೇಗೆ ಕಾಪಾಡುತ್ತಾರೆ?",
+          "audio": "/theatre/halt-v4-kn.mp3",
+          "durationMs": 4760
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "five": {
       "speaker": "child",
       "durationMs": 4780,
       "translations": {
         "en": {
-          "text": "Keep the note. Slide a five into Chikki’s hand."
+          "text": "Keep the note. Slide a five into Chikki’s hand.",
+          "ttsText": "Keep the note. Slide a five into Chikki’s hand.",
+          "audio": "/theatre/five-v4-en.mp3",
+          "durationMs": 3490
         },
         "hi": {
           "text": "Note rakho. Chikki ke haath mein paanch ka sikka rakho.",
           "ttsText": "नोट रखो। चिक्की के हाथ में पाँच का सिक्का रखो।",
           "audio": "/theatre/five.mp3"
+        },
+        "kn": {
+          "text": "ಟಿಪ್ಪಣಿಯನ್ನು ಇಟ್ಟುಕೋ. ಚಿಕ್ಕಿಯ ಕೈಗೆ ಐದನ್ನು ಜಾರಿಸಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಟಿಪ್ಪಣಿಯನ್ನು ಇಟ್ಟುಕೋ. ಚಿಕ್ಕಿಯ ಕೈಗೆ ಐದನ್ನು ಜಾರಿಸಿ.",
+          "audio": "/theatre/five-v4-kn.mp3",
+          "durationMs": 5170
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "count5": {
       "speaker": "chikki",
       "durationMs": 3250,
       "translations": {
         "en": {
-          "text": "Five in my hand. Are both little coins coming too?"
+          "text": "Five in my hand. Are both little coins coming too?",
+          "ttsText": "Five in my hand. Are both little coins coming too?",
+          "audio": "/theatre/count5-v4-en.mp3",
+          "durationMs": 3410
         },
         "hi": {
           "text": "Haath mein paanch. Dono chhote sikke bhi aa rahe hain?",
           "ttsText": "हाथ में पाँच। दोनों छोटे सिक्के भी आ रहे हैं?",
           "audio": "/theatre/count5.mp3"
+        },
+        "kn": {
+          "text": "ನನ್ನ ಕೈಯಲ್ಲಿ ಐದು ಇವೆ. ಎರಡೂ ಸಣ್ಣ ನಾಣ್ಯಗಳು ಬರುತ್ತಿವೆಯೇ?",
+          "review": "needs fluent review",
+          "ttsText": "ನನ್ನ ಕೈಯಲ್ಲಿ ಐದು ಇವೆ. ಎರಡೂ ಸಣ್ಣ ನಾಣ್ಯಗಳು ಬರುತ್ತಿವೆಯೇ?",
+          "audio": "/theatre/count5-v4-kn.mp3",
+          "durationMs": 4040
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "pair": {
       "speaker": "child",
       "durationMs": 4880,
       "translations": {
         "en": {
-          "text": "Yes, one two-rupee coin, then another two."
+          "text": "Yes, one two-rupee coin, then another two.",
+          "ttsText": "Yes, one two-rupee coin, then another two.",
+          "audio": "/theatre/pair-v4-en.mp3",
+          "durationMs": 3890
         },
         "hi": {
           "text": "Haan, do ka ek sikka. Aur do ka ek aur.",
           "ttsText": "हाँ, दो का एक सिक्का। और दो का एक और।",
           "audio": "/theatre/pair.mp3"
+        },
+        "kn": {
+          "text": "ಹೌದು, ಒಂದು ಎರಡು ರೂಪಾಯಿ ನಾಣ್ಯ, ನಂತರ ಇನ್ನೆರಡು.",
+          "review": "needs fluent review",
+          "ttsText": "ಹೌದು, ಒಂದು ಎರಡು ರೂಪಾಯಿ ನಾಣ್ಯ, ನಂತರ ಇನ್ನೆರಡು.",
+          "audio": "/theatre/pair-v4-kn.mp3",
+          "durationMs": 4760
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "count9": {
       "speaker": "chikki",
       "durationMs": 3440,
       "translations": {
         "en": {
-          "text": "That’s nine. My change is seven. Shall we undo a move?"
+          "text": "That’s nine. My change is seven. Shall we undo a move?",
+          "ttsText": "That’s nine. My change is seven. Shall we undo a move?",
+          "audio": "/theatre/count9-v4-en.mp3",
+          "durationMs": 4280
         },
         "hi": {
           "text": "Ye toh nau hain, mujhe saat chahiye. Ek chaal waapas lein?",
           "ttsText": "ये तो नौ हैं, मुझे सात चाहिए। एक चाल वापस लें?",
           "audio": "/theatre/count9.mp3"
+        },
+        "kn": {
+          "text": "ಅದು ಒಂಬತ್ತು. ನನ್ನ ಚೇಂಜ್ ಏಳು. ನಾವು ಒಂದು ಮೂವ್ ಅನ್ನು ರದ್ದುಗೊಳಿಸಬೇಕೆ?",
+          "review": "needs fluent review",
+          "ttsText": "ಅದು ಒಂಬತ್ತು. ನನ್ನ ಚೇಂಜ್ ಏಳು. ನಾವು ಒಂದು ಮೂವ್ ಅನ್ನು ರದ್ದುಗೊಳಿಸಬೇಕೆ?",
+          "audio": "/theatre/count9-v4-kn.mp3",
+          "durationMs": 5650
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "back": {
       "speaker": "child",
       "durationMs": 3940,
       "translations": {
         "en": {
-          "text": "Take the last two back. Now count!"
+          "text": "Take the last two back. Now count!",
+          "ttsText": "Take the last two back. Now count!",
+          "audio": "/theatre/back-v4-en.mp3",
+          "durationMs": 3730
         },
         "hi": {
           "text": "Do ka aakhiri sikka waapas lo. Ab gino!",
           "ttsText": "दो का आख़िरी सिक्का वापस लो। अब गिनो!",
           "audio": "/theatre/back.mp3"
+        },
+        "kn": {
+          "text": "ಕಳೆದ ಎರಡನ್ನು ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳಿ. ಈಗ ಎಣಿಸಿ!",
+          "review": "needs fluent review",
+          "ttsText": "ಕಳೆದ ಎರಡನ್ನು ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳಿ. ಈಗ ಎಣಿಸಿ!",
+          "audio": "/theatre/back-v4-kn.mp3",
+          "durationMs": 4760
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "seven": {
       "speaker": "chikki",
       "durationMs": 5500,
       "translations": {
         "en": {
-          "text": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!"
+          "text": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!",
+          "ttsText": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!",
+          "audio": "/theatre/seven-v4-en.mp3",
+          "durationMs": 4760
         },
         "hi": {
           "text": "Paanch aur do, saat! Teraah dukaan ke, saat mere. Amrood le chali!",
           "ttsText": "पाँच और दो, सात! तेरह दुकान के, सात मेरे। अमरूद ले चली!",
           "audio": "/theatre/seven.mp3"
+        },
+        "kn": {
+          "text": "ಐದು ಮತ್ತು ಎರಡು, ಏಳು! ಅಂಗಡಿಗಾಗಿ ಹದಿಮೂರು, ನನಗಾಗಿ ಏಳು. ಹೊರಡುತ್ತೇನೆ!",
+          "review": "needs fluent review",
+          "ttsText": "ಐದು ಮತ್ತು ಎರಡು, ಏಳು! ಅಂಗಡಿಗಾಗಿ ಹದಿಮೂರು, ನನಗಾಗಿ ಏಳು. ಹೊರಡುತ್ತೇನೆ!",
+          "audio": "/theatre/seven-v4-kn.mp3",
+          "durationMs": 6050
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "bow": {
       "speaker": "mithu",
       "durationMs": 3490,
       "translations": {
         "en": {
-          "text": "Even my moustache takes a bow. Curtain down!"
+          "text": "Even my moustache takes a bow. Curtain down!",
+          "ttsText": "Even my moustache takes a bow. Curtain down!",
+          "audio": "/theatre/bow-v4-en.mp3",
+          "durationMs": 3800
         },
         "hi": {
           "text": "Meri moochh bhi salaam karti hai. Parda girao!",
           "ttsText": "मेरी मूँछ भी सलाम करती है। पर्दा गिराओ!",
           "audio": "/theatre/bow.mp3"
+        },
+        "kn": {
+          "text": "ನನ್ನ ಮೀಸೆ ಕೂಡ ನಮಸ್ಕರಿಸುತ್ತದೆ. ಪರದೆ ಇಳಿಸಿ!",
+          "review": "needs fluent review",
+          "ttsText": "ನನ್ನ ಮೀಸೆ ಕೂಡ ನಮಸ್ಕರಿಸುತ್ತದೆ. ಪರದೆ ಇಳಿಸಿ!",
+          "audio": "/theatre/bow-v4-kn.mp3",
+          "durationMs": 4090
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "mini": {
       "speaker": "chikki",
       "durationMs": 5120,
       "translations": {
         "en": {
-          "text": "Try the little shop. Price eight, note ten. Watch or slide a coin."
+          "text": "Try the little shop. Price eight, note ten. Watch or slide a coin.",
+          "ttsText": "Try the little shop. Price eight, note ten. Watch or slide a coin.",
+          "audio": "/theatre/mini-v4-en.mp3",
+          "durationMs": 5330
         },
         "hi": {
           "text": "Chhoti dukaan kholein? Daam aath, note das ka. Dekho ya sikka chalao.",
           "ttsText": "छोटी दुकान खोलें? दाम आठ, नोट दस का। देखो या सिक्का चलाओ।",
           "audio": "/theatre/mini.mp3"
+        },
+        "kn": {
+          "text": "ಚಿಕ್ಕ ಅಂಗಡಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ. ಎಂಟು ಬೆಲೆ, ಹತ್ತು ಗಮನಿಸಿ. ನಾಣ್ಯವನ್ನು ವೀಕ್ಷಿಸಿ ಅಥವಾ ಸ್ಲೈಡ್ ಮಾಡಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಚಿಕ್ಕ ಅಂಗಡಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ. ಎಂಟು ಬೆಲೆ, ಹತ್ತು ಗಮನಿಸಿ. ನಾಣ್ಯವನ್ನು ವೀಕ್ಷಿಸಿ ಅಥವಾ ಸ್ಲೈಡ್ ಮಾಡಿ.",
+          "audio": "/theatre/mini-v4-kn.mp3",
+          "durationMs": 7490
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "smallwin": {
       "speaker": "chikki",
       "durationMs": 3850,
       "translations": {
         "en": {
-          "text": "Two back. Eight plus two makes ten. Open the big shop again?"
+          "text": "Two back. Eight plus two makes ten. Open the big shop again?",
+          "ttsText": "Two back. Eight plus two makes ten. Open the big shop again?",
+          "audio": "/theatre/smallwin-v4-en.mp3",
+          "durationMs": 3890
         },
         "hi": {
           "text": "Do rupaye. Aath aur do, das! Badi dukaan phir kholein?",
           "ttsText": "दो रुपये। आठ और दो, दस! बड़ी दुकान फिर खोलें?",
           "audio": "/theatre/smallwin.mp3"
+        },
+        "kn": {
+          "text": "ಎರಡು ಹಿಂದೆ. ಎಂಟು ಮತ್ತು ಎರಡು ಹತ್ತು ಆಗುತ್ತದೆ. ಮತ್ತೆ ದೊಡ್ಡ ಅಂಗಡಿ ತೆರೆಯಬೇಕೆ?",
+          "review": "needs fluent review",
+          "ttsText": "ಎರಡು ಹಿಂದೆ. ಎಂಟು ಮತ್ತು ಎರಡು ಹತ್ತು ಆಗುತ್ತದೆ. ಮತ್ತೆ ದೊಡ್ಡ ಅಂಗಡಿ ತೆರೆಯಬೇಕೆ?",
+          "audio": "/theatre/smallwin-v4-kn.mp3",
+          "durationMs": 5570
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "whyshop": {
       "speaker": "chikki",
       "durationMs": 3850,
       "translations": {
         "en": {
-          "text": "Split the note in two. The shop keeps the price. The rest goes in the hand."
+          "text": "Split the note in two. The shop keeps the price. The rest goes in the hand.",
+          "ttsText": "Split the note in two. The shop keeps the price. The rest goes in the hand.",
+          "audio": "/theatre/whyshop-v4-en.mp3",
+          "durationMs": 5410
         },
         "hi": {
           "text": "Note ke do hisse karo. Ek amrood ke liye, baaki haath mein.",
           "ttsText": "नोट के दो हिस्से करो। एक अमरूद के लिए, बाकी हाथ में।",
           "audio": "/theatre/whyshop.mp3"
+        },
+        "kn": {
+          "text": "ಚೀಟಿಯನ್ನು ಎರಡಾಗಿ ಸೀಳಿರಿ. ಅಂಗಡಿಯವರು ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾರೆ. ಉಳಿದದ್ದು ಕೈಗೆ ಹೋಗುತ್ತದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಚೀಟಿಯನ್ನು ಎರಡಾಗಿ ಸೀಳಿರಿ. ಅಂಗಡಿಯವರು ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾರೆ. ಉಳಿದದ್ದು ಕೈಗೆ ಹೋಗುತ್ತದೆ.",
+          "audio": "/theatre/whyshop-v4-kn.mp3",
+          "durationMs": 6680
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "stall-independent-hi": {
       "speaker": "hindi",
@@ -412,12 +524,23 @@
           "text": "आज का दृश्य: दुकान। बच्चे ने खुद सही छुट्टे लौटाए।",
           "ttsText": "आज का दृश्य: दुकान। बच्चे ने खुद सही छुट्टे लौटाए।",
           "audio": "/theatre/stall-independent-hi.mp3"
+        },
+        "en": {
+          "text": "Shop Assistant: Did you just drop the coins in the wrong way?",
+          "review": "needs fluent review",
+          "ttsText": "Shop Assistant: Did you just drop the coins in the wrong way?",
+          "audio": "/theatre/stall-independent-hi-v4-en.mp3",
+          "durationMs": 3890
+        },
+        "kn": {
+          "text": "ಅಂಗಡಿ ಸಹಾಯಕ: ನೀವು ಈಗಷ್ಟೇ ನಾಣ್ಯಗಳನ್ನು ತಪ್ಪಾದ ರೀತಿಯಲ್ಲಿ ಹಾಕಿದಿರಾ?",
+          "review": "needs fluent review",
+          "ttsText": "ಅಂಗಡಿ ಸಹಾಯಕ: ನೀವು ಈಗಷ್ಟೇ ನಾಣ್ಯಗಳನ್ನು ತಪ್ಪಾದ ರೀತಿಯಲ್ಲಿ ಹಾಕಿದಿರಾ?",
+          "audio": "/theatre/stall-independent-hi-v4-kn.mp3",
+          "durationMs": 4610
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "stall-independent-kn": {
       "speaker": "kannada",
@@ -427,12 +550,23 @@
           "text": "ಅಂಗಡಿಯಲ್ಲಿ ಮಗು ತಾನೇ ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಟ್ಟಿತು.",
           "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಮಗು ತಾನೇ ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಟ್ಟಿತು.",
           "audio": "/theatre/stall-independent-kn.mp3"
+        },
+        "en": {
+          "text": "The child gave the correct change in the store",
+          "review": "needs fluent review",
+          "ttsText": "The child gave the correct change in the store",
+          "audio": "/theatre/stall-independent-kn-v4-en.mp3",
+          "durationMs": 2530
+        },
+        "hi": {
+          "text": "बच्ची ने दुकान में सही चिल्लर दिया।",
+          "review": "needs fluent review",
+          "ttsText": "बच्ची ने दुकान में सही चिल्लर दिया।",
+          "audio": "/theatre/stall-independent-kn-v4-hi.mp3",
+          "durationMs": 2770
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "stall-together-hi": {
       "speaker": "hindi",
@@ -442,12 +576,23 @@
           "text": "आज का दृश्य: दुकान। आज साथ मिलकर खेला।",
           "ttsText": "आज का दृश्य: दुकान। आज साथ मिलकर खेला।",
           "audio": "/theatre/stall-together-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: The shop. Today, we played together.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: The shop. Today, we played together.",
+          "audio": "/theatre/stall-together-hi-v4-en.mp3",
+          "durationMs": 3800
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಅಂಗಡಿ. ಇಂದು, ನಾವು ಒಟ್ಟಿಗೆ ಆಡಿದೆವು.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ಸನ್ನಿವೇಶ: ಅಂಗಡಿ. ಇಂದು, ನಾವು ಒಟ್ಟಿಗೆ ಆಡಿದೆವು.",
+          "audio": "/theatre/stall-together-hi-v4-kn.mp3",
+          "durationMs": 4610
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "stall-together-kn": {
       "speaker": "kannada",
@@ -457,12 +602,23 @@
           "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
           "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
           "audio": "/theatre/stall-together-kn.mp3"
+        },
+        "en": {
+          "text": "They played together in the shop today.",
+          "review": "needs fluent review",
+          "ttsText": "They played together in the shop today.",
+          "audio": "/theatre/stall-together-kn-v4-en.mp3",
+          "durationMs": 2120
+        },
+        "hi": {
+          "text": "वे आज दुकान में साथ खेलीं।",
+          "review": "needs fluent review",
+          "ttsText": "वे आज दुकान में साथ खेलीं।",
+          "audio": "/theatre/stall-together-kn-v4-hi.mp3",
+          "durationMs": 2290
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "stall-watched-hi": {
       "speaker": "hindi",
@@ -472,12 +628,23 @@
           "text": "आज का दृश्य: दुकान। आज बच्चे ने नाटक देखा।",
           "ttsText": "आज का दृश्य: दुकान। आज बच्चे ने नाटक देखा।",
           "audio": "/theatre/stall-watched-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: The shop. Today, the child watched the play.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: The shop. Today, the child watched the play.",
+          "audio": "/theatre/stall-watched-hi-v4-en.mp3",
+          "durationMs": 4690
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ದೃಶ್ಯ: ಅಂಗಡಿ. ಇಂದು, ಮಗು ನಾಟಕವನ್ನು ನೋಡಿತು.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ದೃಶ್ಯ: ಅಂಗಡಿ. ಇಂದು, ಮಗು ನಾಟಕವನ್ನು ನೋಡಿತು.",
+          "audio": "/theatre/stall-watched-hi-v4-kn.mp3",
+          "durationMs": 4610
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "stall-watched-kn": {
       "speaker": "kannada",
@@ -487,12 +654,23 @@
           "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
           "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
           "audio": "/theatre/stall-watched-kn.mp3"
+        },
+        "en": {
+          "text": "The child watched a play at the store today.",
+          "review": "needs fluent review",
+          "ttsText": "The child watched a play at the store today.",
+          "audio": "/theatre/stall-watched-kn-v4-en.mp3",
+          "durationMs": 2840
+        },
+        "hi": {
+          "text": "बच्ची ने आज दुकान पर एक नाटक देखा।",
+          "review": "needs fluent review",
+          "ttsText": "बच्ची ने आज दुकान पर एक नाटक देखा।",
+          "audio": "/theatre/stall-watched-kn-v4-hi.mp3",
+          "durationMs": 3890
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "stall-unclear-hi": {
       "speaker": "hindi",
@@ -502,12 +680,23 @@
           "text": "आज का दृश्य: दुकान। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
           "ttsText": "आज का दृश्य: दुकान। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
           "audio": "/theatre/stall-unclear-hi.mp3"
+        },
+        "en": {
+          "text": "Today's scene: The shop. Today, the child came on stage. It's difficult to say about understanding right now.",
+          "review": "needs fluent review",
+          "ttsText": "Today's scene: The shop. Today, the child came on stage. It's difficult to say about understanding right now.",
+          "audio": "/theatre/stall-unclear-hi-v4-en.mp3",
+          "durationMs": 7010
+        },
+        "kn": {
+          "text": "ಇಂದಿನ ದೃಶ್ಯ: ಅಂಗಡಿ. ಇಂದು, ಹುಡುಗಿ ವೇದಿಕೆಗೆ ಬಂದಳು. ಈಗ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಬಗ್ಗೆ ಹೇಳುವುದು ಕಷ್ಟ.",
+          "review": "needs fluent review",
+          "ttsText": "ಇಂದಿನ ದೃಶ್ಯ: ಅಂಗಡಿ. ಇಂದು, ಹುಡುಗಿ ವೇದಿಕೆಗೆ ಬಂದಳು. ಈಗ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಬಗ್ಗೆ ಹೇಳುವುದು ಕಷ್ಟ.",
+          "audio": "/theatre/stall-unclear-hi-v4-kn.mp3",
+          "durationMs": 7160
         }
       },
-      "missing": [
-        "en",
-        "kn"
-      ]
+      "missing": []
     },
     "stall-unclear-kn": {
       "speaker": "kannada",
@@ -517,46 +706,73 @@
           "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
           "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
           "audio": "/theatre/stall-unclear-kn.mp3"
+        },
+        "en": {
+          "text": "The child came to the theater today at the store. The information is not yet clear.",
+          "review": "needs fluent review",
+          "ttsText": "The child came to the theater today at the store. The information is not yet clear.",
+          "audio": "/theatre/stall-unclear-kn-v4-en.mp3",
+          "durationMs": 4930
+        },
+        "hi": {
+          "text": "बच्ची आज दुकान पर थिएटर आई। जानकारी अभी तक स्पष्ट नहीं है।",
+          "review": "needs fluent review",
+          "ttsText": "बच्ची आज दुकान पर थिएटर आई। जानकारी अभी तक स्पष्ट नहीं है।",
+          "audio": "/theatre/stall-unclear-kn-v4-hi.mp3",
+          "durationMs": 4450
         }
       },
-      "missing": [
-        "en",
-        "hi"
-      ]
+      "missing": []
     },
     "fiftysetup": {
       "speaker": "chikki",
       "durationMs": 3970,
       "translations": {
         "en": {
-          "text": "A thirteen-rupee guava. Today the customer has a fifty!"
+          "text": "A thirteen-rupee guava. Today the customer has a fifty!",
+          "ttsText": "A thirteen-rupee guava. Today the customer has a fifty!",
+          "audio": "/theatre/fiftysetup-v4-en.mp3",
+          "durationMs": 4280
         },
         "hi": {
           "text": "Amrood teraah ka. Aaj graahak ke paas pachaas ka note hai!",
           "ttsText": "अमरूद तेरह का। आज ग्राहक के पास पचास का नोट है!",
           "audio": "/theatre/fiftysetup.mp3"
+        },
+        "kn": {
+          "text": "ಹದಿಮೂರು ರೂಪಾಯಿ ಪೇರಳೆ ಹಣ್ಣು. ಇಂದು ಗ್ರಾಹಕಿಗೆ ಐವತ್ತು ರೂಪಾಯಿ ಸಿಕ್ಕಿದೆ!",
+          "review": "needs fluent review",
+          "ttsText": "ಹದಿಮೂರು ರೂಪಾಯಿ ಪೇರಳೆ ಹಣ್ಣು. ಇಂದು ಗ್ರಾಹಕಿಗೆ ಐವತ್ತು ರೂಪಾಯಿ ಸಿಕ್ಕಿದೆ!",
+          "audio": "/theatre/fiftysetup-v4-kn.mp3",
+          "durationMs": 4690
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     },
     "rolesetup": {
       "speaker": "chikki",
       "durationMs": 3850,
       "translations": {
         "en": {
-          "text": "A new shopkeeper! The price is thirteen, the note is twenty."
+          "text": "A new shopkeeper! The price is thirteen, the note is twenty.",
+          "ttsText": "A new shopkeeper! The price is thirteen, the note is twenty.",
+          "audio": "/theatre/rolesetup-v4-en.mp3",
+          "durationMs": 4450
         },
         "hi": {
           "text": "Naya dukandaar! Daam teraah, note bees ka.",
           "ttsText": "नया दुकानदार! दाम तेरह, नोट बीस का।",
           "audio": "/theatre/rolesetup.mp3"
+        },
+        "kn": {
+          "text": "ಹೊಸ ಅಂಗಡಿಯವಳು! ಬೆಲೆ ಹದಿಮೂರು, ಟಿಪ್ಪಣಿ ಇಪ್ಪತ್ತು.",
+          "review": "needs fluent review",
+          "ttsText": "ಹೊಸ ಅಂಗಡಿಯವಳು! ಬೆಲೆ ಹದಿಮೂರು, ಟಿಪ್ಪಣಿ ಇಪ್ಪತ್ತು.",
+          "audio": "/theatre/rolesetup-v4-kn.mp3",
+          "durationMs": 4130
         }
       },
-      "missing": [
-        "kn"
-      ]
+      "missing": []
     }
   },
   "watch": {

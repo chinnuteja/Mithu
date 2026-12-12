@@ -1,0 +1,1349 @@
+{
+  "language-welcome": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Hello, I’m Chikki. Pick a language to hear us speak.",
+        "ttsText": "Hello, I’m Chikki. Pick a language to hear us speak.",
+        "audio": "/theatre/language-welcome-v4-en.mp3",
+        "durationMs": 4040
+      },
+      "hi": {
+        "text": "नमस्ते, मैं चिक्की हूँ। हमें सुनने के लिए एक भाषा चुनें।",
+        "review": "needs fluent review",
+        "ttsText": "नमस्ते, मैं चिक्की हूँ। हमें सुनने के लिए एक भाषा चुनें।",
+        "audio": "/theatre/language-welcome-v4-hi.mp3",
+        "durationMs": 4210
+      },
+      "kn": {
+        "text": "ನಮಸ್ಕಾರ, ನಾನು ಚಿಕ್ಕಿ. ನಾವು ಮಾತನಾಡುವುದನ್ನು ಕೇಳಲು ಒಂದು ಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ನಮಸ್ಕಾರ, ನಾನು ಚಿಕ್ಕಿ. ನಾವು ಮಾತನಾಡುವುದನ್ನು ಕೇಳಲು ಒಂದು ಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
+        "audio": "/theatre/language-welcome-v4-kn.mp3",
+        "durationMs": 5810
+      }
+    },
+    "missing": []
+  },
+  "pick-show": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Say Guava Shop or Magic Spoon.",
+        "ttsText": "Say Guava Shop or Magic Spoon.",
+        "audio": "/theatre/pick-show-v4-en.mp3",
+        "durationMs": 2930
+      },
+      "hi": {
+        "text": "अमरूद की दुकान या जादुई चम्मच कहो।",
+        "review": "needs fluent review",
+        "ttsText": "अमरूद की दुकान या जादुई चम्मच कहो।",
+        "audio": "/theatre/pick-show-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ಸೇ ಗುವಾ ಶಾಪ್ ಅಥವಾ ಮ್ಯಾಜಿಕ್ ಸ್ಪೂನ್ ಎಂದು ಹೇಳಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ಸೇ ಗುವಾ ಶಾಪ್ ಅಥವಾ ಮ್ಯಾಜಿಕ್ ಸ್ಪೂನ್ ಎಂದು ಹೇಳಿ.",
+        "audio": "/theatre/pick-show-v4-kn.mp3",
+        "durationMs": 3800
+      }
+    },
+    "missing": []
+  },
+  "voice-repair": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "This one, or this one?",
+        "ttsText": "This one, or this one?",
+        "audio": "/theatre/voice-repair-v4-en.mp3",
+        "durationMs": 1730
+      },
+      "hi": {
+        "text": "यह, या यह?",
+        "review": "needs fluent review",
+        "ttsText": "यह, या यह?",
+        "audio": "/theatre/voice-repair-v4-hi.mp3",
+        "durationMs": 1400
+      },
+      "kn": {
+        "text": "ಇದು, ಅಥವಾ ಇದು?",
+        "review": "needs fluent review",
+        "ttsText": "ಇದು, ಅಥವಾ ಇದು?",
+        "audio": "/theatre/voice-repair-v4-kn.mp3",
+        "durationMs": 1970
+      }
+    },
+    "missing": []
+  },
+  "voice-miss": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "I didn’t catch that. Try again or tap a prop.",
+        "ttsText": "I didn’t catch that. Try again or tap a prop.",
+        "audio": "/theatre/voice-miss-v4-en.mp3",
+        "durationMs": 3560
+      },
+      "hi": {
+        "text": "मुझे वो समझ नहीं आया। फिर से कोशिश करो या किसी प्रॉप को टैप करो।",
+        "review": "needs fluent review",
+        "ttsText": "मुझे वो समझ नहीं आया। फिर से कोशिश करो या किसी प्रॉप को टैप करो।",
+        "audio": "/theatre/voice-miss-v4-hi.mp3",
+        "durationMs": 4690
+      },
+      "kn": {
+        "text": "ನನಗೆ ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಒಂದು ಪ್ರಾಪರ್ಟಿಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ನನಗೆ ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಒಂದು ಪ್ರಾಪರ್ಟಿಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        "audio": "/theatre/voice-miss-v4-kn.mp3",
+        "durationMs": 6130
+      }
+    },
+    "missing": []
+  },
+  "voice-loop": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Shall we try Help me together?",
+        "ttsText": "Shall we try Help me together?",
+        "audio": "/theatre/voice-loop-v4-en.mp3",
+        "durationMs": 2290
+      },
+      "hi": {
+        "text": "क्या हम मिलकर मदद करने की कोशिश करें?",
+        "review": "needs fluent review",
+        "ttsText": "क्या हम मिलकर मदद करने की कोशिश करें?",
+        "audio": "/theatre/voice-loop-v4-hi.mp3",
+        "durationMs": 2450
+      },
+      "kn": {
+        "text": "ನಾವಿಬ್ಬರೂ ಒಟ್ಟಿಗೆ ಸಹಾಯ ಮಾಡಲು ಪ್ರಯತ್ನಿಸೋಣವೇ?",
+        "review": "needs fluent review",
+        "ttsText": "ನಾವಿಬ್ಬರೂ ಒಟ್ಟಿಗೆ ಸಹಾಯ ಮಾಡಲು ಪ್ರಯತ್ನಿಸೋಣವೇ?",
+        "audio": "/theatre/voice-loop-v4-kn.mp3",
+        "durationMs": 3490
+      }
+    },
+    "missing": []
+  },
+  "voice-dry-till": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "That coin isn’t here. Try another one.",
+        "ttsText": "That coin isn’t here. Try another one.",
+        "audio": "/theatre/voice-dry-till-v4-en.mp3",
+        "durationMs": 2930
+      },
+      "hi": {
+        "text": "वह सिक्का यहाँ नहीं है। एक और सिक्का आज़माओ।",
+        "review": "needs fluent review",
+        "ttsText": "वह सिक्का यहाँ नहीं है। एक और सिक्का आज़माओ।",
+        "audio": "/theatre/voice-dry-till-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ಆ ನಾಣ್ಯ ಇಲ್ಲಿಲ್ಲ. ಇನ್ನೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ಆ ನಾಣ್ಯ ಇಲ್ಲಿಲ್ಲ. ಇನ್ನೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+        "audio": "/theatre/voice-dry-till-v4-kn.mp3",
+        "durationMs": 3080
+      }
+    },
+    "missing": []
+  },
+  "voice-chat": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "I’m Chikki, the stage mouse. Shall we carry on with the show?",
+        "ttsText": "I’m Chikki, the stage mouse. Shall we carry on with the show?",
+        "audio": "/theatre/voice-chat-v4-en.mp3",
+        "durationMs": 3800
+      },
+      "hi": {
+        "text": "मैं चिक्की हूँ, मंच की चूही। क्या हम शो जारी रखें?",
+        "review": "needs fluent review",
+        "ttsText": "मैं चिक्की हूँ, मंच की चूही। क्या हम शो जारी रखें?",
+        "audio": "/theatre/voice-chat-v4-hi.mp3",
+        "durationMs": 4210
+      },
+      "kn": {
+        "text": "ನಾನು ಚಿಕ್ಕಿ, ರಂಗದ ಇಲಿ. ನಾವು ಪ್ರದರ್ಶನವನ್ನು ಮುಂದುವರಿಸೋಣವೇ?",
+        "review": "needs fluent review",
+        "ttsText": "ನಾನು ಚಿಕ್ಕಿ, ರಂಗದ ಇಲಿ. ನಾವು ಪ್ರದರ್ಶನವನ್ನು ಮುಂದುವರಿಸೋಣವೇ?",
+        "audio": "/theatre/voice-chat-v4-kn.mp3",
+        "durationMs": 4760
+      }
+    },
+    "missing": []
+  },
+  "voice-redirect": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Let’s stay with our show. Try naming a prop.",
+        "ttsText": "Let’s stay with our show. Try naming a prop.",
+        "audio": "/theatre/voice-redirect-v4-en.mp3",
+        "durationMs": 3080
+      },
+      "hi": {
+        "text": "चलिए, अपने शो पर ही बने रहते हैं। एक प्रॉप का नाम बताने की कोशिश करें।",
+        "review": "needs fluent review",
+        "ttsText": "चलिए, अपने शो पर ही बने रहते हैं। एक प्रॉप का नाम बताने की कोशिश करें।",
+        "audio": "/theatre/voice-redirect-v4-hi.mp3",
+        "durationMs": 5170
+      },
+      "kn": {
+        "text": "ನಮ್ಮ ಕಾರ್ಯಕ್ರಮದೊಂದಿಗೆ ಇರೋಣ. ಒಂದು ಆಸ್ತಿಯ ಹೆಸರನ್ನು ಹೇಳಲು ಪ್ರಯತ್ನಿಸೋಣ.",
+        "review": "needs fluent review",
+        "ttsText": "ನಮ್ಮ ಕಾರ್ಯಕ್ರಮದೊಂದಿಗೆ ಇರೋಣ. ಒಂದು ಆಸ್ತಿಯ ಹೆಸರನ್ನು ಹೇಳಲು ಪ್ರಯತ್ನಿಸೋಣ.",
+        "audio": "/theatre/voice-redirect-v4-kn.mp3",
+        "durationMs": 5170
+      }
+    },
+    "missing": []
+  },
+  "voice-why-shop": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Keep the price and return the rest. The price and change add back up to the note.",
+        "ttsText": "Keep the price and return the rest. The price and change add back up to the note.",
+        "audio": "/theatre/voice-why-shop-v4-en.mp3",
+        "durationMs": 4760
+      },
+      "hi": {
+        "text": "कीमत रखें और बाकी वापस कर दें। कीमत और बदलाव मिलकर नोट तक वापस आ जाते हैं।",
+        "review": "needs fluent review",
+        "ttsText": "कीमत रखें और बाकी वापस कर दें। कीमत और बदलाव मिलकर नोट तक वापस आ जाते हैं।",
+        "audio": "/theatre/voice-why-shop-v4-hi.mp3",
+        "durationMs": 6130
+      },
+      "kn": {
+        "text": "ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಉಳಿದದ್ದನ್ನು ಹಿಂತಿರುಗಿಸಿ. ಬೆಲೆ ಮತ್ತು ಬದಲಾವಣೆಯು ನೋಟಿಗೆ ಮತ್ತೆ ಸೇರಿಕೊಳ್ಳುತ್ತದೆ.",
+        "review": "needs fluent review",
+        "ttsText": "ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಉಳಿದದ್ದನ್ನು ಹಿಂತಿರುಗಿಸಿ. ಬೆಲೆ ಮತ್ತು ಬದಲಾವಣೆಯು ನೋಟಿಗೆ ಮತ್ತೆ ಸೇರಿಕೊಳ್ಳುತ್ತದೆ.",
+        "audio": "/theatre/voice-why-shop-v4-kn.mp3",
+        "durationMs": 7090
+      }
+    },
+    "missing": []
+  },
+  "voice-why-water": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Water vapour in the air can turn into drops near the cold spoon. Keep both spoons in the same air for the same time.",
+        "ttsText": "Water vapour in the air can turn into drops near the cold spoon. Keep both spoons in the same air for the same time.",
+        "audio": "/theatre/voice-why-water-v4-en.mp3",
+        "durationMs": 7010
+      },
+      "hi": {
+        "text": "ठंडी चम्मच के पास हवा में मौजूद जल वाष्प बूंदों में बदल सकती है। दोनों चम्मचों को एक ही समय के लिए एक ही हवा में रखें।",
+        "review": "needs fluent review",
+        "ttsText": "ठंडी चम्मच के पास हवा में मौजूद जल वाष्प बूंदों में बदल सकती है। दोनों चम्मचों को एक ही समय के लिए एक ही हवा में रखें।",
+        "audio": "/theatre/voice-why-water-v4-hi.mp3",
+        "durationMs": 8530
+      },
+      "kn": {
+        "text": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಗಾಳಿಯಲ್ಲಿರುವ ನೀರಿನ ಆವಿ ಹನಿಗಳಾಗಿ ಬದಲಾಗಬಹುದು. ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಒಂದೇ ಸಮಯದವರೆಗೆ ಇಡಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಗಾಳಿಯಲ್ಲಿರುವ ನೀರಿನ ಆವಿ ಹನಿಗಳಾಗಿ ಬದಲಾಗಬಹುದು. ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಒಂದೇ ಸಮಯದವರೆಗೆ ಇಡಿ.",
+        "audio": "/theatre/voice-why-water-v4-kn.mp3",
+        "durationMs": 9410
+      }
+    },
+    "missing": []
+  },
+  "voice-directions": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your turn. Move the props or tap Tinku.",
+        "ttsText": "Your turn. Move the props or tap Tinku.",
+        "audio": "/theatre/voice-directions-v4-en.mp3",
+        "durationMs": 3250
+      },
+      "hi": {
+        "text": "अब तुम्हारी बारी है। प्रॉप्स हिलाओ या टिंकू को टैप करो।",
+        "review": "needs fluent review",
+        "ttsText": "अब तुम्हारी बारी है। प्रॉप्स हिलाओ या टिंकू को टैप करो।",
+        "audio": "/theatre/voice-directions-v4-hi.mp3",
+        "durationMs": 4130
+      },
+      "kn": {
+        "text": "ನಿಮ್ಮ ಸರದಿ. ವಸ್ತುಗಳನ್ನು ಸರಿಸಿ ಅಥವಾ ಟಿಂಕುವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ನಿಮ್ಮ ಸರದಿ. ವಸ್ತುಗಳನ್ನು ಸರಿಸಿ ಅಥವಾ ಟಿಂಕುವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        "audio": "/theatre/voice-directions-v4-kn.mp3",
+        "durationMs": 4610
+      }
+    },
+    "missing": []
+  },
+  "voice-missing-coin": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "There aren’t enough of those coins. Try another amount.",
+        "ttsText": "There aren’t enough of those coins. Try another amount.",
+        "audio": "/theatre/voice-missing-coin-v4-en.mp3",
+        "durationMs": 3490
+      },
+      "hi": {
+        "text": "पर्याप्त सिक्के नहीं हैं। दूसरी राशि आज़माएँ।",
+        "review": "needs fluent review",
+        "ttsText": "पर्याप्त सिक्के नहीं हैं। दूसरी राशि आज़माएँ।",
+        "audio": "/theatre/voice-missing-coin-v4-hi.mp3",
+        "durationMs": 3170
+      },
+      "kn": {
+        "text": "ಆ ನಾಣ್ಯಗಳು ಸಾಕಷ್ಟಿಲ್ಲ. ಬೇರೆ ಮೊತ್ತವನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ಆ ನಾಣ್ಯಗಳು ಸಾಕಷ್ಟಿಲ್ಲ. ಬೇರೆ ಮೊತ್ತವನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+        "audio": "/theatre/voice-missing-coin-v4-kn.mp3",
+        "durationMs": 4210
+      }
+    },
+    "missing": []
+  },
+  "voice-stop-paused": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The mic is off.",
+        "ttsText": "The mic is off.",
+        "audio": "/theatre/voice-stop-paused-v4-en.mp3",
+        "durationMs": 1640
+      },
+      "hi": {
+        "text": "माइक बंद है।",
+        "review": "needs fluent review",
+        "ttsText": "माइक बंद है।",
+        "audio": "/theatre/voice-stop-paused-v4-hi.mp3",
+        "durationMs": 1250
+      },
+      "kn": {
+        "text": "ಮೈಕ್ ಆಫ್ ಆಗಿದೆ.",
+        "review": "needs fluent review",
+        "ttsText": "ಮೈಕ್ ಆಫ್ ಆಗಿದೆ.",
+        "audio": "/theatre/voice-stop-paused-v4-kn.mp3",
+        "durationMs": 1490
+      }
+    },
+    "missing": []
+  },
+  "voice-ask-shopkeeper": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Next time, who runs the shop? Say me or Chikki.",
+        "ttsText": "Next time, who runs the shop? Say me or Chikki.",
+        "audio": "/theatre/voice-ask-shopkeeper-v4-en.mp3",
+        "durationMs": 3970
+      },
+      "hi": {
+        "text": "अगली बार, दुकान कौन चलाएगी? मुझे या चिक्की को कहो।",
+        "review": "needs fluent review",
+        "ttsText": "अगली बार, दुकान कौन चलाएगी? मुझे या चिक्की को कहो।",
+        "audio": "/theatre/voice-ask-shopkeeper-v4-hi.mp3",
+        "durationMs": 4040
+      },
+      "kn": {
+        "text": "ಮುಂದಿನ ಬಾರಿ, ಅಂಗಡಿಯನ್ನು ಯಾರು ನಡೆಸುತ್ತಾರೆ? ನನ್ನನ್ನೋ ಅಥವಾ ಚಿಕ್ಕಿಯನ್ನೋ ಹೇಳಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ಮುಂದಿನ ಬಾರಿ, ಅಂಗಡಿಯನ್ನು ಯಾರು ನಡೆಸುತ್ತಾರೆ? ನನ್ನನ್ನೋ ಅಥವಾ ಚಿಕ್ಕಿಯನ್ನೋ ಹೇಳಿ.",
+        "audio": "/theatre/voice-ask-shopkeeper-v4-kn.mp3",
+        "durationMs": 5330
+      }
+    },
+    "missing": []
+  },
+  "voice-ask-prop": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Tell me which prop you want, or tap it.",
+        "ttsText": "Tell me which prop you want, or tap it.",
+        "audio": "/theatre/voice-ask-prop-v4-en.mp3",
+        "durationMs": 2840
+      },
+      "hi": {
+        "text": "मुझे बताओ कि तुम्हें कौन सा प्रॉप चाहिए, या उस पर टैप करो।",
+        "review": "needs fluent review",
+        "ttsText": "मुझे बताओ कि तुम्हें कौन सा प्रॉप चाहिए, या उस पर टैप करो।",
+        "audio": "/theatre/voice-ask-prop-v4-hi.mp3",
+        "durationMs": 4370
+      },
+      "kn": {
+        "text": "ನಿನಗೆ ಯಾವ ಆಸನ ಬೇಕು ಎಂದು ಹೇಳು, ಅಥವಾ ಅದನ್ನು ಒತ್ತಿ.",
+        "review": "needs fluent review",
+        "ttsText": "ನಿನಗೆ ಯಾವ ಆಸನ ಬೇಕು ಎಂದು ಹೇಳು, ಅಥವಾ ಅದನ್ನು ಒತ್ತಿ.",
+        "audio": "/theatre/voice-ask-prop-v4-kn.mp3",
+        "durationMs": 4280
+      }
+    },
+    "missing": []
+  },
+  "voice-pick-mode": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Say just watch, I’ll do it, free play, help me, or why.",
+        "ttsText": "Say just watch, I’ll do it, free play, help me, or why.",
+        "audio": "/theatre/voice-pick-mode-v4-en.mp3",
+        "durationMs": 4850
+      },
+      "hi": {
+        "text": "बस कहो देखो, मैं करूँगी, फ्री प्ले, मेरी मदद करो, या क्यों।",
+        "review": "needs fluent review",
+        "ttsText": "बस कहो देखो, मैं करूँगी, फ्री प्ले, मेरी मदद करो, या क्यों।",
+        "audio": "/theatre/voice-pick-mode-v4-hi.mp3",
+        "durationMs": 5810
+      },
+      "kn": {
+        "text": "ಕೇವಲ ನೋಡು ಎಂದು ಹೇಳಿ, ನಾನು ಮಾಡುತ್ತೇನೆ, ಫ್ರೀ ಪ್ಲೇ, ನನಗೆ ಸಹಾಯ ಮಾಡಿ, ಅಥವಾ ಏಕೆ ಎಂದು.",
+        "review": "needs fluent review",
+        "ttsText": "ಕೇವಲ ನೋಡು ಎಂದು ಹೇಳಿ, ನಾನು ಮಾಡುತ್ತೇನೆ, ಫ್ರೀ ಪ್ಲೇ, ನನಗೆ ಸಹಾಯ ಮಾಡಿ, ಅಥವಾ ಏಕೆ ಎಂದು.",
+        "audio": "/theatre/voice-pick-mode-v4-kn.mp3",
+        "durationMs": 6920
+      }
+    },
+    "missing": []
+  },
+  "voice-spoon-back": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The spoon went back.",
+        "ttsText": "The spoon went back.",
+        "audio": "/theatre/voice-spoon-back-v4-en.mp3",
+        "durationMs": 1730
+      },
+      "hi": {
+        "text": "चम्मच वापस चला गया।",
+        "review": "needs fluent review",
+        "ttsText": "चम्मच वापस चला गया।",
+        "audio": "/theatre/voice-spoon-back-v4-hi.mp3",
+        "durationMs": 1640
+      },
+      "kn": {
+        "text": "ಚಮಚವು ಹಿಂದಕ್ಕೆ ಹೋಯಿತು.",
+        "review": "needs fluent review",
+        "ttsText": "ಚಮಚವು ಹಿಂದಕ್ಕೆ ಹೋಯಿತು.",
+        "audio": "/theatre/voice-spoon-back-v4-kn.mp3",
+        "durationMs": 2050
+      }
+    },
+    "missing": []
+  },
+  "voice-label": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your words are on the wall.",
+        "ttsText": "Your words are on the wall.",
+        "audio": "/theatre/voice-label-v4-en.mp3",
+        "durationMs": 2120
+      },
+      "hi": {
+        "text": "तुम्हारे शब्द दीवार पर हैं।",
+        "review": "needs fluent review",
+        "ttsText": "तुम्हारे शब्द दीवार पर हैं।",
+        "audio": "/theatre/voice-label-v4-hi.mp3",
+        "durationMs": 1970
+      },
+      "kn": {
+        "text": "ನಿಮ್ಮ ಮಾತುಗಳು ಗೋಡೆಯ ಮೇಲಿವೆ.",
+        "review": "needs fluent review",
+        "ttsText": "ನಿಮ್ಮ ಮಾತುಗಳು ಗೋಡೆಯ ಮೇಲಿವೆ.",
+        "audio": "/theatre/voice-label-v4-kn.mp3",
+        "durationMs": 2120
+      }
+    },
+    "missing": []
+  },
+  "voice-role-swap": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "We swapped who runs the shop.",
+        "ttsText": "We swapped who runs the shop.",
+        "audio": "/theatre/voice-role-swap-v4-en.mp3",
+        "durationMs": 2120
+      },
+      "hi": {
+        "text": "हमने दुकान चलाने वाले की अदला-बदली की।",
+        "review": "needs fluent review",
+        "ttsText": "हमने दुकान चलाने वाले की अदला-बदली की।",
+        "audio": "/theatre/voice-role-swap-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ನಾವು ಅಂಗಡಿಯನ್ನು ಯಾರು ನಡೆಸುತ್ತಾರೆ ಎಂಬುದನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡೆವು.",
+        "review": "needs fluent review",
+        "ttsText": "ನಾವು ಅಂಗಡಿಯನ್ನು ಯಾರು ನಡೆಸುತ್ತಾರೆ ಎಂಬುದನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡೆವು.",
+        "audio": "/theatre/voice-role-swap-v4-kn.mp3",
+        "durationMs": 4370
+      }
+    },
+    "missing": []
+  },
+  "voice-count-start": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "In the hand:",
+        "ttsText": "In the hand:",
+        "audio": "/theatre/voice-count-start-v4-en.mp3",
+        "durationMs": 1090
+      },
+      "hi": {
+        "text": "हाथ में:",
+        "review": "needs fluent review",
+        "ttsText": "हाथ में:",
+        "audio": "/theatre/voice-count-start-v4-hi.mp3",
+        "durationMs": 1010
+      },
+      "kn": {
+        "text": "ಕೈಯಲ್ಲಿ:",
+        "review": "needs fluent review",
+        "ttsText": "ಕೈಯಲ್ಲಿ:",
+        "audio": "/theatre/voice-count-start-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "voice-count-due": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Change due:",
+        "ttsText": "Change due:",
+        "audio": "/theatre/voice-count-due-v4-en.mp3",
+        "durationMs": 1090
+      },
+      "hi": {
+        "text": "परिवर्तन की नियत तिथि:",
+        "review": "needs fluent review",
+        "ttsText": "परिवर्तन की नियत तिथि:",
+        "audio": "/theatre/voice-count-due-v4-hi.mp3",
+        "durationMs": 1880
+      },
+      "kn": {
+        "text": "ಬದಲಾವಣೆಯ ದಿನಾಂಕ:",
+        "review": "needs fluent review",
+        "ttsText": "ಬದಲಾವಣೆಯ ದಿನಾಂಕ:",
+        "audio": "/theatre/voice-count-due-v4-kn.mp3",
+        "durationMs": 1730
+      }
+    },
+    "missing": []
+  },
+  "thanks": {
+    "speaker": "chikki",
+    "durationMs": 3940,
+    "translations": {
+      "en": {
+        "text": "Curtain down. Thank you for joining the show!",
+        "ttsText": "Curtain down. Thank you for joining the show!",
+        "audio": "/theatre/thanks-v4-en.mp3",
+        "durationMs": 2530
+      },
+      "hi": {
+        "text": "Parda gira. Aaj ke khel mein saath dene ke liye shukriya!",
+        "ttsText": "पर्दा गिरा। आज के खेल में साथ देने के लिए शुक्रिया!",
+        "audio": "/theatre/thanks.mp3",
+        "durationMs": 3940
+      },
+      "kn": {
+        "text": "ತೆರೆ ಇಳಿಸಿ. ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಸೇರಿದ ನಿಮಗೆ ಧನ್ಯವಾದಗಳು!",
+        "review": "needs fluent review",
+        "ttsText": "ತೆರೆ ಇಳಿಸಿ. ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಸೇರಿದ ನಿಮಗೆ ಧನ್ಯವಾದಗಳು!",
+        "audio": "/theatre/thanks-v4-kn.mp3",
+        "durationMs": 3890
+      }
+    },
+    "missing": []
+  },
+  "number-0": {
+    "speaker": "chikki",
+    "durationMs": 850,
+    "translations": {
+      "en": {
+        "text": "zero",
+        "ttsText": "zero",
+        "audio": "/theatre/number-0-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "zero",
+        "ttsText": "zero",
+        "audio": "/theatre/number-0.mp3",
+        "durationMs": 850
+      },
+      "kn": {
+        "text": "ಶೂನ್ಯ",
+        "review": "needs fluent review",
+        "ttsText": "ಶೂನ್ಯ",
+        "audio": "/theatre/number-0-v4-kn.mp3",
+        "durationMs": 1010
+      }
+    },
+    "missing": []
+  },
+  "number-1": {
+    "speaker": "chikki",
+    "durationMs": 700,
+    "translations": {
+      "en": {
+        "text": "one",
+        "ttsText": "one",
+        "audio": "/theatre/number-1-v4-en.mp3",
+        "durationMs": 680
+      },
+      "hi": {
+        "text": "one",
+        "ttsText": "one",
+        "audio": "/theatre/number-1.mp3",
+        "durationMs": 700
+      },
+      "kn": {
+        "text": "ಒಂದು",
+        "review": "needs fluent review",
+        "ttsText": "ಒಂದು",
+        "audio": "/theatre/number-1-v4-kn.mp3",
+        "durationMs": 770
+      }
+    },
+    "missing": []
+  },
+  "number-2": {
+    "speaker": "chikki",
+    "durationMs": 890,
+    "translations": {
+      "en": {
+        "text": "two",
+        "ttsText": "two",
+        "audio": "/theatre/number-2-v4-en.mp3",
+        "durationMs": 610
+      },
+      "hi": {
+        "text": "two",
+        "ttsText": "two",
+        "audio": "/theatre/number-2.mp3",
+        "durationMs": 890
+      },
+      "kn": {
+        "text": "ಎರಡು",
+        "review": "needs fluent review",
+        "ttsText": "ಎರಡು",
+        "audio": "/theatre/number-2-v4-kn.mp3",
+        "durationMs": 850
+      }
+    },
+    "missing": []
+  },
+  "number-3": {
+    "speaker": "chikki",
+    "durationMs": 870,
+    "translations": {
+      "en": {
+        "text": "three",
+        "ttsText": "three",
+        "audio": "/theatre/number-3-v4-en.mp3",
+        "durationMs": 770
+      },
+      "hi": {
+        "text": "three",
+        "ttsText": "three",
+        "audio": "/theatre/number-3.mp3",
+        "durationMs": 870
+      },
+      "kn": {
+        "text": "ಮೂರು",
+        "review": "needs fluent review",
+        "ttsText": "ಮೂರು",
+        "audio": "/theatre/number-3-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "number-4": {
+    "speaker": "chikki",
+    "durationMs": 800,
+    "translations": {
+      "en": {
+        "text": "four",
+        "ttsText": "four",
+        "audio": "/theatre/number-4-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "four",
+        "ttsText": "four",
+        "audio": "/theatre/number-4.mp3",
+        "durationMs": 800
+      },
+      "kn": {
+        "text": "ನಾಲ್ಕು",
+        "review": "needs fluent review",
+        "ttsText": "ನಾಲ್ಕು",
+        "audio": "/theatre/number-4-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "number-5": {
+    "speaker": "chikki",
+    "durationMs": 730,
+    "translations": {
+      "en": {
+        "text": "five",
+        "ttsText": "five",
+        "audio": "/theatre/number-5-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "five",
+        "ttsText": "five",
+        "audio": "/theatre/number-5.mp3",
+        "durationMs": 730
+      },
+      "kn": {
+        "text": "ಐದು",
+        "review": "needs fluent review",
+        "ttsText": "ಐದು",
+        "audio": "/theatre/number-5-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "number-6": {
+    "speaker": "chikki",
+    "durationMs": 820,
+    "translations": {
+      "en": {
+        "text": "six",
+        "ttsText": "six",
+        "audio": "/theatre/number-6-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "six",
+        "ttsText": "six",
+        "audio": "/theatre/number-6.mp3",
+        "durationMs": 820
+      },
+      "kn": {
+        "text": "ಆರು",
+        "review": "needs fluent review",
+        "ttsText": "ಆರು",
+        "audio": "/theatre/number-6-v4-kn.mp3",
+        "durationMs": 770
+      }
+    },
+    "missing": []
+  },
+  "number-7": {
+    "speaker": "chikki",
+    "durationMs": 820,
+    "translations": {
+      "en": {
+        "text": "seven",
+        "ttsText": "seven",
+        "audio": "/theatre/number-7-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "seven",
+        "ttsText": "seven",
+        "audio": "/theatre/number-7.mp3",
+        "durationMs": 820
+      },
+      "kn": {
+        "text": "ಏಳು",
+        "review": "needs fluent review",
+        "ttsText": "ಏಳು",
+        "audio": "/theatre/number-7-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "number-8": {
+    "speaker": "chikki",
+    "durationMs": 800,
+    "translations": {
+      "en": {
+        "text": "eight",
+        "ttsText": "eight",
+        "audio": "/theatre/number-8-v4-en.mp3",
+        "durationMs": 770
+      },
+      "hi": {
+        "text": "eight",
+        "ttsText": "eight",
+        "audio": "/theatre/number-8.mp3",
+        "durationMs": 800
+      },
+      "kn": {
+        "text": "ಎಂಟು",
+        "review": "needs fluent review",
+        "ttsText": "ಎಂಟು",
+        "audio": "/theatre/number-8-v4-kn.mp3",
+        "durationMs": 850
+      }
+    },
+    "missing": []
+  },
+  "number-9": {
+    "speaker": "chikki",
+    "durationMs": 700,
+    "translations": {
+      "en": {
+        "text": "nine",
+        "ttsText": "nine",
+        "audio": "/theatre/number-9-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "nine",
+        "ttsText": "nine",
+        "audio": "/theatre/number-9.mp3",
+        "durationMs": 700
+      },
+      "kn": {
+        "text": "ಒಂಬತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಒಂಬತ್ತು",
+        "audio": "/theatre/number-9-v4-kn.mp3",
+        "durationMs": 920
+      }
+    },
+    "missing": []
+  },
+  "number-10": {
+    "speaker": "chikki",
+    "durationMs": 650,
+    "translations": {
+      "en": {
+        "text": "ten",
+        "ttsText": "ten",
+        "audio": "/theatre/number-10-v4-en.mp3",
+        "durationMs": 680
+      },
+      "hi": {
+        "text": "ten",
+        "ttsText": "ten",
+        "audio": "/theatre/number-10.mp3",
+        "durationMs": 650
+      },
+      "kn": {
+        "text": "ಹತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಹತ್ತು",
+        "audio": "/theatre/number-10-v4-kn.mp3",
+        "durationMs": 770
+      }
+    },
+    "missing": []
+  },
+  "number-11": {
+    "speaker": "chikki",
+    "durationMs": 800,
+    "translations": {
+      "en": {
+        "text": "eleven",
+        "ttsText": "eleven",
+        "audio": "/theatre/number-11-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "eleven",
+        "ttsText": "eleven",
+        "audio": "/theatre/number-11.mp3",
+        "durationMs": 800
+      },
+      "kn": {
+        "text": "ಹನ್ನೊಂದು",
+        "review": "needs fluent review",
+        "ttsText": "ಹನ್ನೊಂದು",
+        "audio": "/theatre/number-11-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-12": {
+    "speaker": "chikki",
+    "durationMs": 890,
+    "translations": {
+      "en": {
+        "text": "twelve",
+        "ttsText": "twelve",
+        "audio": "/theatre/number-12-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "twelve",
+        "ttsText": "twelve",
+        "audio": "/theatre/number-12.mp3",
+        "durationMs": 890
+      },
+      "kn": {
+        "text": "ಹನ್ನೆರಡು",
+        "review": "needs fluent review",
+        "ttsText": "ಹನ್ನೆರಡು",
+        "audio": "/theatre/number-12-v4-kn.mp3",
+        "durationMs": 1160
+      }
+    },
+    "missing": []
+  },
+  "number-13": {
+    "speaker": "chikki",
+    "durationMs": 870,
+    "translations": {
+      "en": {
+        "text": "thirteen",
+        "ttsText": "thirteen",
+        "audio": "/theatre/number-13-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "thirteen",
+        "ttsText": "thirteen",
+        "audio": "/theatre/number-13.mp3",
+        "durationMs": 870
+      },
+      "kn": {
+        "text": "ಹದಿಮೂರು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿಮೂರು",
+        "audio": "/theatre/number-13-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-14": {
+    "speaker": "chikki",
+    "durationMs": 820,
+    "translations": {
+      "en": {
+        "text": "fourteen",
+        "ttsText": "fourteen",
+        "audio": "/theatre/number-14-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "fourteen",
+        "ttsText": "fourteen",
+        "audio": "/theatre/number-14.mp3",
+        "durationMs": 820
+      },
+      "kn": {
+        "text": "ಹದಿನಾಲ್ಕು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿನಾಲ್ಕು",
+        "audio": "/theatre/number-14-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-15": {
+    "speaker": "chikki",
+    "durationMs": 940,
+    "translations": {
+      "en": {
+        "text": "fifteen",
+        "ttsText": "fifteen",
+        "audio": "/theatre/number-15-v4-en.mp3",
+        "durationMs": 1730
+      },
+      "hi": {
+        "text": "fifteen",
+        "ttsText": "fifteen",
+        "audio": "/theatre/number-15.mp3",
+        "durationMs": 940
+      },
+      "kn": {
+        "text": "ಹದಿನೈದು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿನೈದು",
+        "audio": "/theatre/number-15-v4-kn.mp3",
+        "durationMs": 1010
+      }
+    },
+    "missing": []
+  },
+  "number-16": {
+    "speaker": "chikki",
+    "durationMs": 940,
+    "translations": {
+      "en": {
+        "text": "sixteen",
+        "ttsText": "sixteen",
+        "audio": "/theatre/number-16-v4-en.mp3",
+        "durationMs": 1010
+      },
+      "hi": {
+        "text": "sixteen",
+        "ttsText": "sixteen",
+        "audio": "/theatre/number-16.mp3",
+        "durationMs": 940
+      },
+      "kn": {
+        "text": "ಹದಿನಾರು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿನಾರು",
+        "audio": "/theatre/number-16-v4-kn.mp3",
+        "durationMs": 1250
+      }
+    },
+    "missing": []
+  },
+  "number-17": {
+    "speaker": "chikki",
+    "durationMs": 1040,
+    "translations": {
+      "en": {
+        "text": "seventeen",
+        "ttsText": "seventeen",
+        "audio": "/theatre/number-17-v4-en.mp3",
+        "durationMs": 1090
+      },
+      "hi": {
+        "text": "seventeen",
+        "ttsText": "seventeen",
+        "audio": "/theatre/number-17.mp3",
+        "durationMs": 1040
+      },
+      "kn": {
+        "text": "ಹದಿನೇಳು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿನೇಳು",
+        "audio": "/theatre/number-17-v4-kn.mp3",
+        "durationMs": 1010
+      }
+    },
+    "missing": []
+  },
+  "number-18": {
+    "speaker": "chikki",
+    "durationMs": 970,
+    "translations": {
+      "en": {
+        "text": "eighteen",
+        "ttsText": "eighteen",
+        "audio": "/theatre/number-18-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "eighteen",
+        "ttsText": "eighteen",
+        "audio": "/theatre/number-18.mp3",
+        "durationMs": 970
+      },
+      "kn": {
+        "text": "ಹದಿನೆಂಟು",
+        "review": "needs fluent review",
+        "ttsText": "ಹದಿನೆಂಟು",
+        "audio": "/theatre/number-18-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-19": {
+    "speaker": "chikki",
+    "durationMs": 1040,
+    "translations": {
+      "en": {
+        "text": "nineteen",
+        "ttsText": "nineteen",
+        "audio": "/theatre/number-19-v4-en.mp3",
+        "durationMs": 1160
+      },
+      "hi": {
+        "text": "nineteen",
+        "ttsText": "nineteen",
+        "audio": "/theatre/number-19.mp3",
+        "durationMs": 1040
+      },
+      "kn": {
+        "text": "ಹತ್ತೊಂಬತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಹತ್ತೊಂಬತ್ತು",
+        "audio": "/theatre/number-19-v4-kn.mp3",
+        "durationMs": 1250
+      }
+    },
+    "missing": []
+  },
+  "number-20": {
+    "speaker": "chikki",
+    "durationMs": 820,
+    "translations": {
+      "en": {
+        "text": "twenty",
+        "ttsText": "twenty",
+        "audio": "/theatre/number-20-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "twenty",
+        "ttsText": "twenty",
+        "audio": "/theatre/number-20.mp3",
+        "durationMs": 820
+      },
+      "kn": {
+        "text": "ಇಪ್ಪತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಇಪ್ಪತ್ತು",
+        "audio": "/theatre/number-20-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-30": {
+    "speaker": "chikki",
+    "durationMs": 800,
+    "translations": {
+      "en": {
+        "text": "thirty",
+        "ttsText": "thirty",
+        "audio": "/theatre/number-30-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "thirty",
+        "ttsText": "thirty",
+        "audio": "/theatre/number-30.mp3",
+        "durationMs": 800
+      },
+      "kn": {
+        "text": "ಮೂವತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಮೂವತ್ತು",
+        "audio": "/theatre/number-30-v4-kn.mp3",
+        "durationMs": 1160
+      }
+    },
+    "missing": []
+  },
+  "number-40": {
+    "speaker": "chikki",
+    "durationMs": 1180,
+    "translations": {
+      "en": {
+        "text": "forty",
+        "ttsText": "forty",
+        "audio": "/theatre/number-40-v4-en.mp3",
+        "durationMs": 850
+      },
+      "hi": {
+        "text": "forty",
+        "ttsText": "forty",
+        "audio": "/theatre/number-40.mp3",
+        "durationMs": 1180
+      },
+      "kn": {
+        "text": "ನಲವತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ನಲವತ್ತು",
+        "audio": "/theatre/number-40-v4-kn.mp3",
+        "durationMs": 1160
+      }
+    },
+    "missing": []
+  },
+  "number-50": {
+    "speaker": "chikki",
+    "durationMs": 1350,
+    "translations": {
+      "en": {
+        "text": "fifty",
+        "ttsText": "fifty",
+        "audio": "/theatre/number-50-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "fifty",
+        "ttsText": "fifty",
+        "audio": "/theatre/number-50.mp3",
+        "durationMs": 1350
+      },
+      "kn": {
+        "text": "ಐವತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಐವತ್ತು",
+        "audio": "/theatre/number-50-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "number-60": {
+    "speaker": "chikki",
+    "durationMs": 970,
+    "translations": {
+      "en": {
+        "text": "sixty",
+        "ttsText": "sixty",
+        "audio": "/theatre/number-60-v4-en.mp3",
+        "durationMs": 1010
+      },
+      "hi": {
+        "text": "sixty",
+        "ttsText": "sixty",
+        "audio": "/theatre/number-60.mp3",
+        "durationMs": 970
+      },
+      "kn": {
+        "text": "ಅರವತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಅರವತ್ತು",
+        "audio": "/theatre/number-60-v4-kn.mp3",
+        "durationMs": 1160
+      }
+    },
+    "missing": []
+  },
+  "number-70": {
+    "speaker": "chikki",
+    "durationMs": 1110,
+    "translations": {
+      "en": {
+        "text": "seventy",
+        "ttsText": "seventy",
+        "audio": "/theatre/number-70-v4-en.mp3",
+        "durationMs": 1250
+      },
+      "hi": {
+        "text": "seventy",
+        "ttsText": "seventy",
+        "audio": "/theatre/number-70.mp3",
+        "durationMs": 1110
+      },
+      "kn": {
+        "text": "ಎಪ್ಪತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಎಪ್ಪತ್ತು",
+        "audio": "/theatre/number-70-v4-kn.mp3",
+        "durationMs": 1010
+      }
+    },
+    "missing": []
+  },
+  "number-80": {
+    "speaker": "chikki",
+    "durationMs": 890,
+    "translations": {
+      "en": {
+        "text": "eighty",
+        "ttsText": "eighty",
+        "audio": "/theatre/number-80-v4-en.mp3",
+        "durationMs": 920
+      },
+      "hi": {
+        "text": "eighty",
+        "ttsText": "eighty",
+        "audio": "/theatre/number-80.mp3",
+        "durationMs": 890
+      },
+      "kn": {
+        "text": "ಎಂಭತ್ತು",
+        "review": "needs fluent review",
+        "ttsText": "ಎಂಭತ್ತು",
+        "audio": "/theatre/number-80-v4-kn.mp3",
+        "durationMs": 1010
+      }
+    },
+    "missing": []
+  },
+  "hand-count": {
+    "speaker": "chikki",
+    "durationMs": 1110,
+    "translations": {
+      "en": {
+        "text": "In the hand",
+        "ttsText": "In the hand",
+        "audio": "/theatre/hand-count-v4-en.mp3",
+        "durationMs": 1250
+      },
+      "hi": {
+        "text": "Haath mein",
+        "ttsText": "हाथ में रुपये।",
+        "audio": "/theatre/hand-count.mp3",
+        "durationMs": 1110
+      },
+      "kn": {
+        "text": "ಕೈಯಲ್ಲಿ",
+        "review": "needs fluent review",
+        "ttsText": "ಕೈಯಲ್ಲಿ",
+        "audio": "/theatre/hand-count-v4-kn.mp3",
+        "durationMs": 1090
+      }
+    },
+    "missing": []
+  },
+  "hand-due": {
+    "speaker": "chikki",
+    "durationMs": 1060,
+    "translations": {
+      "en": {
+        "text": "Change due",
+        "ttsText": "Change due",
+        "audio": "/theatre/hand-due-v4-en.mp3",
+        "durationMs": 1250
+      },
+      "hi": {
+        "text": "Chahiye",
+        "ttsText": "छुट्टे चाहिए।",
+        "audio": "/theatre/hand-due.mp3",
+        "durationMs": 1060
+      },
+      "kn": {
+        "text": "ಬದಲಾವಣೆ ಬಾಕಿ ಇದೆ",
+        "review": "needs fluent review",
+        "ttsText": "ಬದಲಾವಣೆ ಬಾಕಿ ಇದೆ",
+        "audio": "/theatre/hand-due-v4-kn.mp3",
+        "durationMs": 1810
+      }
+    },
+    "missing": []
+  }
+}

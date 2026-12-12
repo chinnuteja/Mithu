@@ -193,6 +193,11 @@ async function voiceTurn(turn: Turn, previous: Turn | undefined, workspace: stri
 }
 
 async function main() {
+  if (selected?.includes("languages")) {
+    const {localiseTheatre} = await import("./localise-theatre.mjs");
+    await localiseTheatre();
+    return;
+  }
   if (!apiKey) throw new Error("Set SARVAM_API_KEY before running npm run voices.");
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;

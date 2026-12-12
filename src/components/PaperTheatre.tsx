@@ -2,6 +2,9 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
+import {LanguageChoices} from "./LanguageChoices";
+import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
+import {lineAudio} from "@/lib/theatre";
 import {GrownUps} from "./GrownUps";
 import {BowStage,Braces,CardsStage,ClosedBook,OpeningGag,PropArt,PropBox,propNames} from "./theatre/Screens";
 import {showCards} from "@/lib/theatre";
@@ -18,18 +21,30 @@ function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);
 
 export function PaperTheatre({live,available,variantSeed}:{live:boolean;available:boolean;variantSeed?:number}){
   const [page,setPage]=useState<Page>("closed");
+  const [language,setLanguage]=useState<SpokenLanguage>("en");
+  const [showLanguage,setShowLanguage]=useState(false);
   const [run,setRun]=useState(0);
   const [scene,setScene]=useState<Scene>("stall"),[pin,setPin]=useState<Pin|null>(null);
   const [box,setBox]=useState<Box>({pins:[]}),[pinned,setPinned]=useState(false);
   const [limit,setLimit]=useState(5),[showChoice,setShowChoice]=useState(true);
   const timers=useRef<number[]>([]);
   useEffect(()=>()=>{timers.current.forEach(clearTimeout);stage.endStage("unmount");},[]);
+  useEffect(()=>{
+    if(page!=="cards"||!showLanguage)return;
+    const src=lineAudio("language-welcome","en");
+    if(!src)return;
+    const audio=stage.clip(new Audio(src));
+    void audio.play().catch(()=>{});
+    return ()=>audio.pause();
+  },[page,showLanguage]);
   function save(s:Box){setBox(s);storage(db=>savePropBox(db,s),undefined);}
   function readLimit(){const n=storage(db=>Number(db.getItem(LIMIT_KEY)),0);if([2,3,5].includes(n))setLimit(n);}
   function chooseLimit(n:number){setLimit(n);storage(db=>db.setItem(LIMIT_KEY,String(n)),undefined);}
   function open(){
     if(page!=="closed")return;
     readLimit();setBox(storage(db=>loadPropBox(db),{pins:[]}));unlockAudio();
+    const preference=storage(db=>readLanguage(db),{language:"en" as SpokenLanguage,chosen:false});
+    setLanguage(preference.language);setShowLanguage(!preference.chosen&&!storage(db=>db.getItem(OPENED_KEY)==="1",false));
     const returning=storage(db=>db.getItem(OPENED_KEY)==="1",false);
     const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(returning||still){tinku("creak");setPage("cards");return;}
@@ -37,7 +52,11 @@ export function PaperTheatre({live,available,variantSeed}:{live:boolean;availabl
     theatreOpening();setPage("opening");
     timers.current.push(window.setTimeout(theatreGag,GAG_AT),window.setTimeout(()=>setPage(p=>p==="opening"?"cards":p),OPEN_MS));
   }
-  function start(s:Scene,p:Pin|null=null){stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setPin(p);setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
+  function chooseLanguage(next:SpokenLanguage){
+    storage(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
+
+  }
+  function start(s:Scene,p:Pin|null=null){setShowLanguage(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setPin(p);setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
   function end(v:Visit,how:StageEndReason){
     const latest=storage(db=>loadPropBox(db),box);
@@ -45,14 +64,14 @@ export function PaperTheatre({live,available,variantSeed}:{live:boolean;availabl
     if(how==="unmount"||how==="navigate")return;
     if(how!=="bow"){setPage("closed");return;}
     setPage("bow");tinku("bell");
-    void stage.clip(new Audio("/theatre/thanks.mp3")).play().catch(()=>{});
+    const src=lineAudio("thanks",language);if(src)void stage.clip(new Audio(src)).play().catch(()=>{});
   }
   function stop(){stage.endStage("stop");setPage("closed");}
   function backToCards(){stage.endStage("show-cards");setPage("cards");}
   const nextRole=box.role??"Mithu";
   const theatreOpen=page==="opening"||page==="cards";
   return <main className={"theatre-desk page-"+page}><div className="theatre-wrap">
-    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={live} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={readLimit}/></header>
+    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={live} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={readLimit} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">
         {theatreOpen&&<div className="op-wall"><CardsStage pins={box.pins} onPick={s=>start(s)} onPlay={p=>start(p==="spoon"?"water":"stall",p)} curtainDown={page==="opening"}/></div>}
@@ -63,8 +82,9 @@ export function PaperTheatre({live,available,variantSeed}:{live:boolean;availabl
         </div>}
       </div>
     </div>}
+    {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
     {page==="cards"&&<div className="under-stage"><button className="link-button" onClick={stop}>Close the book</button></div>}
-    {page==="scene"&&<Show key={run} scene={scene} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={live} onClose={end}/>}
+    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={live} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>

@@ -19,6 +19,14 @@
 .grownups-button{font:600 14px var(--body);background:var(--cream);border:1.5px solid var(--pencil);border-radius:999px;padding:6px 14px;min-height:44px;box-shadow:2px 3px 0 #5a3a22;transition:transform 60ms,box-shadow 60ms}
 .grownups-button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3a22}
 
+.language-slip{background:var(--cream) var(--grain);border:1.5px solid var(--pencil);border-radius:7px;padding:10px 8px;margin:10px 0 0;color:var(--pencil)}
+.language-slip h3{font:700 17px var(--hand);margin:0 0 6px}
+.language-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.language-choices button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:65px;padding:4px 2px;background:#FFFAED;border:1px solid var(--pencil);border-radius:5px;font-size:13px;line-height:1.1;font-weight:700}
+.language-choices button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.language-bubble{font-size:22px;line-height:1}
+.language-slip+ .under-stage{padding-top:5px}
+
 /* The stage box. Height comes from the SVG's viewBox; overlays use % of that box. */
 .tt-stage{position:relative;width:min(100%,calc((100svh - 312px) * .6923));margin:0 auto;border-radius:4px 6px 3px 5px;box-shadow:3px 5px 0 #4a2f1b66}
 .cards-stage,.op-wall .tt-stage{width:min(100%,calc((100svh - 130px) * .6923))}
