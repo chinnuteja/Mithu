@@ -3,6 +3,8 @@ import shop from "../../content/packs/guava-shop/pack.json" with {type:"json"};
 import spoon from "../../content/packs/magic-spoon/pack.json" with {type:"json"};
 import type {Scene} from "./propBox.ts";
 
+export const LIVE_EXPLANATION_DEADLINE_MS=75_000;
+
 export const ideaIds=["move-coin","exact-change","notice-excess","change-temperature","notice-droplets","fair-comparison"] as const;
 export const ideaIdSchema=z.enum(ideaIds);
 export type IdeaId=z.infer<typeof ideaIdSchema>;

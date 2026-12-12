@@ -83,7 +83,10 @@ try{
     if(!form.includes('name="explain"'))return route.continue();
     assert.match(form,/name="explain"\r\n\r\nexact-change/);
     assert.ok(grades.length,"An explanation sent without an expected response");
-    await route.fulfill({json:{grade:grades.shift()}});
+    const grade=grades.shift();
+    if(grade.delay)await new Promise(resolve=>setTimeout(resolve,grade.delay));
+    const {label,mask,misconception}=grade;
+    await route.fulfill({json:{grade:{label,mask,misconception}}});
   });
 
   await child.goto(base+"/?mode=live");
@@ -109,9 +112,11 @@ try{
   await button(child,"Teach Mithu").click();
   const teach=child.getByRole("region",{name:"Teach Mithu"});
   await capture(child,"05-teach-mithu.png",teach);
-  grades.push({label:"not yet",mask:1,misconception:null});
+  grades.push({label:"not yet",mask:1,misconception:null,delay:5_200});
   await mic(child);
   await child.evaluate(()=>window.replyToMithu());
+  await button(child,"Keep playing").waitFor();
+  assert.ok((await child.evaluate(()=>window.trackStates())).includes("live"));
   await capture(child,"06-teach-follow-up.png",heading(child,"Mithu has one more question"));
   grades.push({label:"not yet",mask:0,misconception:"add-price"});
   await mic(child);

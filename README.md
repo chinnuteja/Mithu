@@ -16,7 +16,7 @@ Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **He
 ## How voice works
 
 - **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
-- **With keys:** live mic turns go to Sarvam speech-to-text. The local router handles recognised directions, and the configured model handles ambiguous directions and explanation checks. If the model cannot grade an explanation, the notebook records “couldn’t judge”.
+- **With keys:** live mic turns go to Sarvam speech-to-text. The local router handles recognised directions, and the configured model handles ambiguous directions and explanation checks. If the model cannot grade an explanation, the notebook records “couldn’t judge”. Explanation requests are paced per provider and model. A busy provider can be retried while the child is free to keep playing or stop.
 
 ## Privacy
 
@@ -61,7 +61,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 node scripts/screenshots.mjs http://localhost:3000                       # Playwright phone checks
 node scripts/screenshots-phase5.mjs http://localhost:3000               # Start the server with MOCK_LIVE=1
 npm run eval:voice                                                        # Add -- --audio for real Sarvam STT
-npm run eval:explain                                                      # Configured model, core and held-out samples
+npm run eval:explain                                                      # About 7 minutes at default pacing
+npm run eval:explain -- --core-only                                         # Core set only when tuning the prompt
 npm run voices -- --only=five,leak,market                               # regenerate a few clips (needs SARVAM_API_KEY)
 ```
 

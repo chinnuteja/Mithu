@@ -8,14 +8,14 @@ export const MITHU_VOICE = "advait_hi_character";
 export const TRANSLATE_MODEL = "sarvam-translate:v1";
 
 export class ProviderError extends Error {
-  constructor(readonly provider: string, readonly status: number) {
+  constructor(readonly provider: string, readonly status: number, readonly retryAfter: string | null = null) {
     super("Voice service unavailable");
   }
 }
 
 async function request(url: string, options: RequestInit, provider: string): Promise<unknown> {
   const response = await fetch(url, { ...options, cache: "no-store" });
-  if (!response.ok) throw new ProviderError(provider, response.status);
+  if (!response.ok) throw new ProviderError(provider, response.status, response.headers.get("Retry-After"));
   return response.json();
 }
 
@@ -112,7 +112,9 @@ export async function validatedJson<T>(schema: z.ZodType<T>, generate: (correcti
   throw new Error("Model response did not match the schema");
 }
 
-export function llm<T>(config: LiveConfig, prompt: string, input: object, schema: z.ZodType<T>, signal: AbortSignal): Promise<T> {
+export function llm<T>(config: LiveConfig, prompt: string, input: object, schema: z.ZodType<T>, signal: AbortSignal,
+  schedule: (send: () => Promise<string>) => Promise<string> = send => send()): Promise<T> {
   const json = providerSchema(schema);
-  return validatedJson(schema, (correction) => ask(config, prompt + correction, JSON.stringify(input), json, signal));
+  const payload=JSON.stringify(input);
+  return validatedJson(schema, correction => schedule(() => ask(config, prompt + correction, payload, json, signal)));
 }

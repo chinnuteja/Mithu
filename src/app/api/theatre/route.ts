@@ -6,7 +6,7 @@ import {durationOfWav} from "@/lib/live/wav";
 import {packs} from "@/lib/theatre";
 import {isSpokenLanguage} from "@/lib/voice/languages";
 import {understand} from "@/lib/voice/understand";
-import {ideaIdSchema,rubricFor,couldNotJudge} from "@/lib/explainRubric";
+import {ideaIdSchema,rubricFor,couldNotJudge,LIVE_EXPLANATION_DEADLINE_MS} from "@/lib/explainRubric";
 import {gradeExplanation} from "@/lib/gradeExplanation";
 import {hasSpokenStop} from "@/lib/voice/commands";
 
@@ -44,13 +44,13 @@ export async function POST(request:Request) {
   const language=form?.get("language");
   const keyterms=[...new Set(["Mithu","Chikki","Tinku","bas","ruko","Guava Shop","Magic Spoon",
     ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
+  const target=ideaIdSchema.safeParse(form?.get("explain"));
   try {
-    const signal=AbortSignal.any([request.signal,AbortSignal.timeout(12000)]);
+    const signal=AbortSignal.any([request.signal,AbortSignal.timeout(target.success?LIVE_EXPLANATION_DEADLINE_MS:12_000)]);
     const speechStart=performance.now();
     const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me"}[scene]:
       await transcribe(config,wav,signal,keyterms);
     const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
-    const target=ideaIdSchema.safeParse(form?.get("explain"));
     if(target.success&&(scene==="stall"||scene==="water")&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
       const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
         language:isSpokenLanguage(language)?language:undefined},config,signal);

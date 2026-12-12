@@ -11,7 +11,7 @@ import {type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/vo
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
-import {couldNotJudge,explanationSchema,type Explanation,type IdeaId} from "@/lib/explainRubric";
+import {couldNotJudge,explanationSchema,LIVE_EXPLANATION_DEADLINE_MS,type Explanation,type IdeaId} from "@/lib/explainRubric";
 
 
 const END_SILENCE_MS=560, TURN_DEADLINE_MS=4_000;
@@ -117,7 +117,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         const deadline=setTimeout(()=>{
           if(!open||!move.valid()||turn!==mine)return;
           cancel();if(target)latest.current.onGrade?.(couldNotJudge);else deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
-        },TURN_DEADLINE_MS-END_SILENCE_MS);
+        },(target?LIVE_EXPLANATION_DEADLINE_MS:TURN_DEADLINE_MS)-END_SILENCE_MS);
         const unsubscribe=move.onCancel(cancel);
         function finish(){
           clearTimeout(deadline);unsubscribe();
@@ -156,7 +156,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
   const hint=status==="on"?(live||localWords?"Talk, or say “Bas”":"Say “Bas” or tap a prop"):status==="unavailable"?"Tap the props":status==="busy"?"Try again tomorrow":"Tap to talk";
   return <button type="button" className={"mic-button "+status+(thinking?" thinking":"")} onClick={toggle} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
     <span className="mic-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill={status==="on"?"currentColor":"none"}/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>{status!=="on"&&status!=="opening"&&<path d="M4 4l16 16" opacity={status==="off"?0:1}/>}</svg></span>
-    <span className="mic-text"><b>{label}</b><small role={thinking||status==="unavailable"||status==="busy"?"status":undefined}>{thinking?"Chikki is thinking…":hint}</small></span>
+    <span className="mic-text"><b>{label}</b><small role={thinking||status==="unavailable"||status==="busy"?"status":undefined}>{thinking?(explain?"Mithu is checking…":"Chikki is thinking…"):hint}</small></span>
   </button>;
 }
 /** Memoised so the per-frame timeline clock in the Show never re-renders the mic. */
