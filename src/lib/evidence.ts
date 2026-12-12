@@ -58,7 +58,7 @@ export function nextAdaptation(visits:EvidenceVisit[],scene:Scene,at:string):Ada
     if(lastAction?.row.action==="alone"&&observedExplanations.length>=2&&lastExplanation?.row.explanation==="said"){
       const lastDate=[lastAction.date,lastExplanation.date].sort().at(-1)!;
       if(Date.parse(at)-Date.parse(lastDate)>=REVIEW_GAP_DAYS*86400_000)
-        return [{idea,reason:"review" as const,seed,priority:2}];
+        return [{idea,reason:"review" as const,seed,priority:-1}];
     }
     return [];
   });

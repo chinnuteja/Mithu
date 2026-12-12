@@ -19,6 +19,8 @@
 
 # Local SQLite
 /.data/
+*.sqlite
+*.sqlite-*
 
 # production
 /build

@@ -48,7 +48,12 @@ export const scripts={stall:salesPack.watch.steps.map(s=>({...s,id:s.line})),wat
 export function defaultShop(pack:ChapterPack,deal:Deal,role:Role,seed?:number,level:"intro"|"practice"|"challenge"="challenge"):Stall {
   if(pack.recipe.id!=="shop")return startShop({deal:"ordinary",seller:role,price:13,paid:20,stock:10});
   const base={...pack.recipe.config,seller:role};
-  if(deal==="small")return startShop({...recipeSchemas.shop.config.parse(pack.help.config),seller:role});
+  if(deal==="small"){
+    const guided=recipeSchemas.shop.config.parse(pack.help.config);
+    const independent=seed===undefined?undefined:base.examples?.find(example=>
+      example.paid-example.price<=5&&(example.price!==guided.price||example.paid!==guided.paid));
+    return startShop({...guided,...independent,seller:role});
+  }
   if(deal==="fifty")return startShop({...base,deal,paid:50});
   return startShop(seed===undefined?base:shopRecipe.variants(base,seed,level));
 }

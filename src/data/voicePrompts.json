@@ -1750,5 +1750,545 @@
       }
     },
     "missing": []
+  },
+  "p5-question-move-coin": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Tell me what a coin was worth and where it went.",
+        "ttsText": "Tell me what a coin was worth and where it went.",
+        "audio": "/theatre/p5-question-move-coin-v4-en.mp3",
+        "durationMs": 3560
+      },
+      "hi": {
+        "text": "बताओ सिक्का कितने का था और कहाँ गया।",
+        "ttsText": "बताओ सिक्का कितने का था और कहाँ गया।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-move-coin-v4-hi.mp3",
+        "durationMs": 3050
+      },
+      "kn": {
+        "text": "ನಾಣ್ಯದ ಬೆಲೆ ಎಷ್ಟು ಮತ್ತು ಅದು ಎಲ್ಲಿಗೆ ಹೋಯಿತು ಎಂದು ಹೇಳು.",
+        "ttsText": "ನಾಣ್ಯದ ಬೆಲೆ ಎಷ್ಟು ಮತ್ತು ಅದು ಎಲ್ಲಿಗೆ ಹೋಯಿತು ಎಂದು ಹೇಳು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-move-coin-v4-kn.mp3",
+        "durationMs": 4230
+      }
+    },
+    "missing": []
+  },
+  "p5-question-exact-change": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "How did you know how much change to give?",
+        "ttsText": "How did you know how much change to give?",
+        "audio": "/theatre/p5-question-exact-change-v4-en.mp3",
+        "durationMs": 4330
+      },
+      "hi": {
+        "text": "तुम्हें कैसे पता चला कि कितने छुट्टे देने हैं?",
+        "ttsText": "तुम्हें कैसे पता चला कि कितने छुट्टे देने हैं?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-exact-change-v4-hi.mp3",
+        "durationMs": 3010
+      },
+      "kn": {
+        "text": "ಎಷ್ಟು ಚಿಲ್ಲರೆ ಕೊಡಬೇಕು ಎಂದು ನಿನಗೆ ಹೇಗೆ ಗೊತ್ತಾಯಿತು?",
+        "ttsText": "ಎಷ್ಟು ಚಿಲ್ಲರೆ ಕೊಡಬೇಕು ಎಂದು ನಿನಗೆ ಹೇಗೆ ಗೊತ್ತಾಯಿತು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-exact-change-v4-kn.mp3",
+        "durationMs": 3560
+      }
+    },
+    "missing": []
+  },
+  "p5-question-notice-excess": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "What if the customer already has too much change?",
+        "ttsText": "What if the customer already has too much change?",
+        "audio": "/theatre/p5-question-notice-excess-v4-en.mp3",
+        "durationMs": 3650
+      },
+      "hi": {
+        "text": "अगर खरीदार के हाथ में ज़्यादा छुट्टे हों तो क्या करोगे?",
+        "ttsText": "अगर खरीदार के हाथ में ज़्यादा छुट्टे हों तो क्या करोगे?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-notice-excess-v4-hi.mp3",
+        "durationMs": 4300
+      },
+      "kn": {
+        "text": "ಕೊಳ್ಳುವವರ ಕೈಯಲ್ಲಿ ಚಿಲ್ಲರೆ ಹೆಚ್ಚಾದರೆ ಏನು ಮಾಡುತ್ತೀಯ?",
+        "ttsText": "ಕೊಳ್ಳುವವರ ಕೈಯಲ್ಲಿ ಚಿಲ್ಲರೆ ಹೆಚ್ಚಾದರೆ ಏನು ಮಾಡುತ್ತೀಯ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-notice-excess-v4-kn.mp3",
+        "durationMs": 3340
+      }
+    },
+    "missing": []
+  },
+  "p5-question-change-temperature": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "What did you change about the spoons, and what stayed the same?",
+        "ttsText": "What did you change about the spoons, and what stayed the same?",
+        "audio": "/theatre/p5-question-change-temperature-v4-en.mp3",
+        "durationMs": 4010
+      },
+      "hi": {
+        "text": "चम्मचों में क्या बदला और क्या एक जैसा रखा?",
+        "ttsText": "चम्मचों में क्या बदला और क्या एक जैसा रखा?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-change-temperature-v4-hi.mp3",
+        "durationMs": 3750
+      },
+      "kn": {
+        "text": "ಚಮಚಗಳಲ್ಲಿ ಏನನ್ನು ಬದಲಾಯಿಸಿದೆ ಮತ್ತು ಏನು ಒಂದೇ ರೀತಿ ಇತ್ತು?",
+        "ttsText": "ಚಮಚಗಳಲ್ಲಿ ಏನನ್ನು ಬದಲಾಯಿಸಿದೆ ಮತ್ತು ಏನು ಒಂದೇ ರೀತಿ ಇತ್ತು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-change-temperature-v4-kn.mp3",
+        "durationMs": 4370
+      }
+    },
+    "missing": []
+  },
+  "p5-question-notice-droplets": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The spoons started dry. Why did drops show up only on the cold spoon?",
+        "ttsText": "The spoons started dry. Why did drops show up only on the cold spoon?",
+        "audio": "/theatre/p5-question-notice-droplets-v4-en.mp3",
+        "durationMs": 5210
+      },
+      "hi": {
+        "text": "दोनों चम्मच सूखे थे। बूँदें सिर्फ़ ठंडे चम्मच पर क्यों आईं?",
+        "ttsText": "दोनों चम्मच सूखे थे। बूँदें सिर्फ़ ठंडे चम्मच पर क्यों आईं?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-notice-droplets-v4-hi.mp3",
+        "durationMs": 4690
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳು ಒಣಗಿದ್ದವು. ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಮಾತ್ರ ಹನಿಗಳು ಏಕೆ ಬಂದವು?",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳು ಒಣಗಿದ್ದವು. ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಮಾತ್ರ ಹನಿಗಳು ಏಕೆ ಬಂದವು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-notice-droplets-v4-kn.mp3",
+        "durationMs": 6200
+      }
+    },
+    "missing": []
+  },
+  "p5-question-fair-comparison": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "How did you make the two spoons a fair test?",
+        "ttsText": "How did you make the two spoons a fair test?",
+        "audio": "/theatre/p5-question-fair-comparison-v4-en.mp3",
+        "durationMs": 3270
+      },
+      "hi": {
+        "text": "दोनों चम्मचों की तुलना ठीक से करने के लिए क्या किया?",
+        "ttsText": "दोनों चम्मचों की तुलना ठीक से करने के लिए क्या किया?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-fair-comparison-v4-hi.mp3",
+        "durationMs": 3800
+      },
+      "kn": {
+        "text": "ಎರಡು ಚಮಚಗಳ ಹೋಲಿಕೆ ಸರಿಯಾಗಿರಲು ಏನು ಮಾಡಿದೆ?",
+        "ttsText": "ಎರಡು ಚಮಚಗಳ ಹೋಲಿಕೆ ಸರಿಯಾಗಿರಲು ಏನು ಮಾಡಿದೆ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-question-fair-comparison-v4-kn.mp3",
+        "durationMs": 3510
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-move-coin": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "What changed when the coin moved?",
+        "ttsText": "What changed when the coin moved?",
+        "audio": "/theatre/p5-follow-move-coin-v4-en.mp3",
+        "durationMs": 2570
+      },
+      "hi": {
+        "text": "सिक्का देने पर किसके पास कितने पैसे बदले?",
+        "ttsText": "सिक्का देने पर किसके पास कितने पैसे बदले?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-move-coin-v4-hi.mp3",
+        "durationMs": 3200
+      },
+      "kn": {
+        "text": "ನಾಣ್ಯ ಸರಿದಾಗ ಏನು ಬದಲಾಯಿತು?",
+        "ttsText": "ನಾಣ್ಯ ಸರಿದಾಗ ಏನು ಬದಲಾಯಿತು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-move-coin-v4-kn.mp3",
+        "durationMs": 2960
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-exact-change": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Can you check your answer with the price and the money you gave back?",
+        "ttsText": "Can you check your answer with the price and the money you gave back?",
+        "audio": "/theatre/p5-follow-exact-change-v4-en.mp3",
+        "durationMs": 4230
+      },
+      "hi": {
+        "text": "दाम और लौटाए पैसे से अपना जवाब जाँच सकते हो?",
+        "ttsText": "दाम और लौटाए पैसे से अपना जवाब जाँच सकते हो?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-exact-change-v4-hi.mp3",
+        "durationMs": 3630
+      },
+      "kn": {
+        "text": "ಬೆಲೆ ಮತ್ತು ಹಿಂತಿರುಗಿಸಿದ ಹಣದಿಂದ ಉತ್ತರವನ್ನು ಪರಿಶೀಲಿಸಬಹುದೇ?",
+        "ttsText": "ಬೆಲೆ ಮತ್ತು ಹಿಂತಿರುಗಿಸಿದ ಹಣದಿಂದ ಉತ್ತರವನ್ನು ಪರಿಶೀಲಿಸಬಹುದೇ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-exact-change-v4-kn.mp3",
+        "durationMs": 4590
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-notice-excess": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "How would you know when to stop taking coins back?",
+        "ttsText": "How would you know when to stop taking coins back?",
+        "audio": "/theatre/p5-follow-notice-excess-v4-en.mp3",
+        "durationMs": 3270
+      },
+      "hi": {
+        "text": "सिक्के वापस लेना कब रोकना है, कैसे पता चलेगा?",
+        "ttsText": "सिक्के वापस लेना कब रोकना है, कैसे पता चलेगा?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-notice-excess-v4-hi.mp3",
+        "durationMs": 3750
+      },
+      "kn": {
+        "text": "ನಾಣ್ಯಗಳನ್ನು ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳುವುದನ್ನು ಯಾವಾಗ ನಿಲ್ಲಿಸುತ್ತೀಯ?",
+        "ttsText": "ನಾಣ್ಯಗಳನ್ನು ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳುವುದನ್ನು ಯಾವಾಗ ನಿಲ್ಲಿಸುತ್ತೀಯ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-notice-excess-v4-kn.mp3",
+        "durationMs": 4610
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-change-temperature": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "What about the air around the spoons?",
+        "ttsText": "What about the air around the spoons?",
+        "audio": "/theatre/p5-follow-change-temperature-v4-en.mp3",
+        "durationMs": 2530
+      },
+      "hi": {
+        "text": "दोनों चम्मचों के आसपास की हवा कैसी थी?",
+        "ttsText": "दोनों चम्मचों के आसपास की हवा कैसी थी?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-change-temperature-v4-hi.mp3",
+        "durationMs": 3320
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳ ಸುತ್ತಲಿನ ಗಾಳಿ ಹೇಗಿತ್ತು?",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳ ಸುತ್ತಲಿನ ಗಾಳಿ ಹೇಗಿತ್ತು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-change-temperature-v4-kn.mp3",
+        "durationMs": 2960
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-notice-droplets": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "How did the spoon change from the start to the end?",
+        "ttsText": "How did the spoon change from the start to the end?",
+        "audio": "/theatre/p5-follow-notice-droplets-v4-en.mp3",
+        "durationMs": 3100
+      },
+      "hi": {
+        "text": "शुरुआत से अंत तक चम्मच में क्या बदला?",
+        "ttsText": "शुरुआत से अंत तक चम्मच में क्या बदला?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-notice-droplets-v4-hi.mp3",
+        "durationMs": 3730
+      },
+      "kn": {
+        "text": "ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ ಚಮಚ ಹೇಗೆ ಬದಲಾಯಿತು?",
+        "ttsText": "ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ ಚಮಚ ಹೇಗೆ ಬದಲಾಯಿತು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-notice-droplets-v4-kn.mp3",
+        "durationMs": 3340
+      }
+    },
+    "missing": []
+  },
+  "p5-follow-fair-comparison": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "What did you keep the same for both spoons?",
+        "ttsText": "What did you keep the same for both spoons?",
+        "audio": "/theatre/p5-follow-fair-comparison-v4-en.mp3",
+        "durationMs": 2790
+      },
+      "hi": {
+        "text": "दोनों चम्मचों के लिए क्या एक जैसा रखा?",
+        "ttsText": "दोनों चम्मचों के लिए क्या एक जैसा रखा?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-fair-comparison-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳಿಗೆ ಏನನ್ನು ಒಂದೇ ರೀತಿ ಇಟ್ಟೆ?",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳಿಗೆ ಏನನ್ನು ಒಂದೇ ರೀತಿ ಇಟ್ಟೆ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-follow-fair-comparison-v4-kn.mp3",
+        "durationMs": 3270
+      }
+    },
+    "missing": []
+  },
+  "p5-thanks-clear": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Now I can tell the family how it works. Thank you!",
+        "ttsText": "Now I can tell the family how it works. Thank you!",
+        "audio": "/theatre/p5-thanks-clear-v4-en.mp3",
+        "durationMs": 4230
+      },
+      "hi": {
+        "text": "अब मैं घर पर भी बता सकता हूँ। शुक्रिया!",
+        "ttsText": "अब मैं घर पर भी बता सकता हूँ। शुक्रिया!",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-thanks-clear-v4-hi.mp3",
+        "durationMs": 3800
+      },
+      "kn": {
+        "text": "ಈಗ ಮನೆಯವರಿಗೆ ಹೇಗೆ ಆಗುತ್ತದೆ ಎಂದು ಹೇಳಬಲ್ಲೆ. ಧನ್ಯವಾದ!",
+        "ttsText": "ಈಗ ಮನೆಯವರಿಗೆ ಹೇಗೆ ಆಗುತ್ತದೆ ಎಂದು ಹೇಳಬಲ್ಲೆ. ಧನ್ಯವಾದ!",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-thanks-clear-v4-kn.mp3",
+        "durationMs": 4610
+      }
+    },
+    "missing": []
+  },
+  "p5-thanks-thinking": {
+    "speaker": "mithu",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Thanks for helping me think. We can come back to it another time.",
+        "ttsText": "Thanks for helping me think. We can come back to it another time.",
+        "audio": "/theatre/p5-thanks-thinking-v4-en.mp3",
+        "durationMs": 4250
+      },
+      "hi": {
+        "text": "सोचने में मदद के लिए शुक्रिया। इसे फिर कभी देखेंगे।",
+        "ttsText": "सोचने में मदद के लिए शुक्रिया। इसे फिर कभी देखेंगे।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-thanks-thinking-v4-hi.mp3",
+        "durationMs": 4210
+      },
+      "kn": {
+        "text": "ಯೋಚಿಸಲು ಸಹಾಯ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. ಇದನ್ನು ಇನ್ನೊಮ್ಮೆ ನೋಡೋಣ.",
+        "ttsText": "ಯೋಚಿಸಲು ಸಹಾಯ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. ಇದನ್ನು ಇನ್ನೊಮ್ಮೆ ನೋಡೋಣ.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-thanks-thinking-v4-kn.mp3",
+        "durationMs": 4690
+      }
+    },
+    "missing": []
+  },
+  "p5-help-stall-show": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The guava costs eight. I keep eight from ten and put two in the customer’s hand.",
+        "ttsText": "The guava costs eight. I keep eight from ten and put two in the customer’s hand.",
+        "audio": "/theatre/p5-help-stall-show-v4-en.mp3",
+        "durationMs": 5570
+      },
+      "hi": {
+        "text": "अमरूद आठ का है। दस में से आठ रखकर ग्राहक को दो देती हूँ।",
+        "ttsText": "अमरूद आठ का है। दस में से आठ रखकर ग्राहक को दो देती हूँ।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-show-v4-hi.mp3",
+        "durationMs": 4450
+      },
+      "kn": {
+        "text": "ಸೀಬೆ ಹಣ್ಣಿನ ಬೆಲೆ ಎಂಟು. ಹತ್ತರಲ್ಲಿ ಎಂಟು ಇಟ್ಟುಕೊಂಡು ಎರಡು ಚಿಲ್ಲರೆ ಕೊಡುತ್ತೇನೆ.",
+        "ttsText": "ಸೀಬೆ ಹಣ್ಣಿನ ಬೆಲೆ ಎಂಟು. ಹತ್ತರಲ್ಲಿ ಎಂಟು ಇಟ್ಟುಕೊಂಡು ಎರಡು ಚಿಲ್ಲರೆ ಕೊಡುತ್ತೇನೆ.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-show-v4-kn.mp3",
+        "durationMs": 5570
+      }
+    },
+    "missing": []
+  },
+  "p5-help-stall-together": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The customer paid ten for an eight-rupee guava. Hand them a two-rupee coin.",
+        "ttsText": "The customer paid ten for an eight-rupee guava. Hand them a two-rupee coin.",
+        "audio": "/theatre/p5-help-stall-together-v4-en.mp3",
+        "durationMs": 4520
+      },
+      "hi": {
+        "text": "ग्राहक ने आठ के अमरूद के लिए दस दिए। उन्हें दो का सिक्का दो।",
+        "ttsText": "ग्राहक ने आठ के अमरूद के लिए दस दिए। उन्हें दो का सिक्का दो।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-together-v4-hi.mp3",
+        "durationMs": 4690
+      },
+      "kn": {
+        "text": "ಎಂಟು ರೂಪಾಯಿಯ ಸೀಬೆ ಹಣ್ಣಿಗೆ ಹತ್ತು ಕೊಟ್ಟಿದ್ದಾರೆ. ಎರಡು ರೂಪಾಯಿ ನಾಣ್ಯ ಕೊಡು.",
+        "ttsText": "ಎಂಟು ರೂಪಾಯಿಯ ಸೀಬೆ ಹಣ್ಣಿಗೆ ಹತ್ತು ಕೊಟ್ಟಿದ್ದಾರೆ. ಎರಡು ರೂಪಾಯಿ ನಾಣ್ಯ ಕೊಡು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-together-v4-kn.mp3",
+        "durationMs": 4610
+      }
+    },
+    "missing": []
+  },
+  "p5-help-stall-alone": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "A new customer is here. Give the change all by yourself.",
+        "ttsText": "A new customer is here. Give the change all by yourself.",
+        "audio": "/theatre/p5-help-stall-alone-v4-en.mp3",
+        "durationMs": 4130
+      },
+      "hi": {
+        "text": "नए ग्राहक आए हैं। अब तुम खुद छुट्टे दो।",
+        "ttsText": "नए ग्राहक आए हैं। अब तुम खुद छुट्टे दो।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-alone-v4-hi.mp3",
+        "durationMs": 3170
+      },
+      "kn": {
+        "text": "ಹೊಸ ಗ್ರಾಹಕರು ಬಂದಿದ್ದಾರೆ. ಈಗ ನೀನೇ ಚಿಲ್ಲರೆ ಕೊಡು.",
+        "ttsText": "ಹೊಸ ಗ್ರಾಹಕರು ಬಂದಿದ್ದಾರೆ. ಈಗ ನೀನೇ ಚಿಲ್ಲರೆ ಕೊಡು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-stall-alone-v4-kn.mp3",
+        "durationMs": 3560
+      }
+    },
+    "missing": []
+  },
+  "p5-help-water-show": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "I put both spoons in the same air. After the same wait, look for drops on the cold one.",
+        "ttsText": "I put both spoons in the same air. After the same wait, look for drops on the cold one.",
+        "audio": "/theatre/p5-help-water-show-v4-en.mp3",
+        "durationMs": 5570
+      },
+      "hi": {
+        "text": "दोनों चम्मच एक ही हवा में हैं। उतनी ही देर रुककर ठंडे चम्मच की बूँदें देखो।",
+        "ttsText": "दोनों चम्मच एक ही हवा में हैं। उतनी ही देर रुककर ठंडे चम्मच की बूँदें देखो।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-show-v4-hi.mp3",
+        "durationMs": 5570
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿವೆ. ಒಂದೇ ಸಮಯ ಕಾದು ತಣ್ಣನೆಯ ಚಮಚದ ಹನಿಗಳನ್ನು ನೋಡು.",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿವೆ. ಒಂದೇ ಸಮಯ ಕಾದು ತಣ್ಣನೆಯ ಚಮಚದ ಹನಿಗಳನ್ನು ನೋಡು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-show-v4-kn.mp3",
+        "durationMs": 6530
+      }
+    },
+    "missing": []
+  },
+  "p5-help-water-together": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The warm spoon is ready. Put out the cold spoon so we can compare them.",
+        "ttsText": "The warm spoon is ready. Put out the cold spoon so we can compare them.",
+        "audio": "/theatre/p5-help-water-together-v4-en.mp3",
+        "durationMs": 4520
+      },
+      "hi": {
+        "text": "गर्म चम्मच तैयार है। तुलना के लिए ठंडा चम्मच रखो।",
+        "ttsText": "गर्म चम्मच तैयार है। तुलना के लिए ठंडा चम्मच रखो।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-together-v4-hi.mp3",
+        "durationMs": 3650
+      },
+      "kn": {
+        "text": "ಬಿಸಿ ಚಮಚ ಸಿದ್ಧವಾಗಿದೆ. ಹೋಲಿಸಲು ತಣ್ಣನೆಯ ಚಮಚವನ್ನು ಇಡು.",
+        "ttsText": "ಬಿಸಿ ಚಮಚ ಸಿದ್ಧವಾಗಿದೆ. ಹೋಲಿಸಲು ತಣ್ಣನೆಯ ಚಮಚವನ್ನು ಇಡು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-together-v4-kn.mp3",
+        "durationMs": 4760
+      }
+    },
+    "missing": []
+  },
+  "p5-help-water-alone": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Both spoons are offstage. Can you set up the comparison yourself?",
+        "ttsText": "Both spoons are offstage. Can you set up the comparison yourself?",
+        "audio": "/theatre/p5-help-water-alone-v4-en.mp3",
+        "durationMs": 4280
+      },
+      "hi": {
+        "text": "दोनों चम्मच हटा दिए हैं। अब तुम खुद तुलना करके दिखाओ।",
+        "ttsText": "दोनों चम्मच हटा दिए हैं। अब तुम खुद तुलना करके दिखाओ।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-alone-v4-hi.mp3",
+        "durationMs": 3650
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳನ್ನು ತೆಗೆದಿದ್ದೇನೆ. ಈಗ ನೀನೇ ಹೋಲಿಕೆ ಮಾಡಿ ತೋರಿಸುವೆಯಾ?",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳನ್ನು ತೆಗೆದಿದ್ದೇನೆ. ಈಗ ನೀನೇ ಹೋಲಿಕೆ ಮಾಡಿ ತೋರಿಸುವೆಯಾ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-help-water-alone-v4-kn.mp3",
+        "durationMs": 4610
+      }
+    },
+    "missing": []
   }
 }

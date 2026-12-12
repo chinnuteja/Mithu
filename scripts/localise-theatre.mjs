@@ -3,6 +3,7 @@ import { readFile, writeFile, access } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
 import {voiceNoteCopy} from "../src/lib/parentEvidence.ts";
+import {lessonAudio} from "../src/lib/lessonPrompts.ts";
 
 const require = createRequire(import.meta.url);
 const languages = ["en", "hi", "kn"];
@@ -33,8 +34,9 @@ export async function localiseTheatre() {
   const packs = await Promise.all(paths.map(json));
   const promptsPath="src/data/voicePrompts.json";
   const prompts = await json(promptsPath);
-  for(const [id,copy] of Object.entries(voiceNoteCopy)){
-    prompts[id]??={speaker:"chikki",durationMs:3500,translations:Object.fromEntries(languages.map(lang=>[lang,{
+  const stories=[...Object.entries(voiceNoteCopy).map(([id,copy])=>({id,copy,speaker:"chikki"})),...lessonAudio];
+  for(const {id,copy,speaker} of stories){
+    prompts[id]??={speaker,durationMs:3500,translations:Object.fromEntries(languages.map(lang=>[lang,{
       text:copy[lang],ttsText:copy[lang],...(lang==="en"?{}:{review:"needs fluent review"}),
     }]))};
   }

@@ -27,11 +27,11 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,onGrade}:{
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,onGrade,onBeforeOpen}:{
   scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:(timedOut?:boolean)=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
   journal?:VoiceJournal;
-  explain?:IdeaId;onGrade?:(grade:Explanation)=>void;
+  explain?:IdeaId;onGrade?:(grade:Explanation)=>void;onBeforeOpen?:()=>void;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
 }){
   const [status,setStatus]=useState<Status>("off");
@@ -63,6 +63,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
 
   async function toggle(){
     if(shut.current){shut.current();return;}
+    onBeforeOpen?.();
     let open=true,mic:Mic|undefined,context:AudioContext|undefined,turn:AbortController|undefined;
     let detector:VoiceDetector|undefined, ear=new KeywordEar(), abortLocal:(()=>void)|undefined;
     setLocalWords(false);

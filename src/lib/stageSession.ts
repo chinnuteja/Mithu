@@ -6,7 +6,7 @@
  * Bow Time, back to Show Cards, route changes, a hidden page and unmount.
  * After it runs, late callbacks and late server replies from that stage do nothing.
  */
-export type StageEndReason = "stop" | "spoken-stop" | "timer" | "bow" | "show-cards" | "navigate" | "hidden" | "unmount";
+export type StageEndReason = "stop" | "spoken-stop" | "timer" | "bow" | "show-cards" | "navigate" | "hidden" | "unmount" | "home-show";
 type Cleanup = (reason: StageEndReason) => void;
 
 export function createStage() {

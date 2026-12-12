@@ -15,6 +15,7 @@ import {createLoopBreaker,createMoveIds} from "@/lib/voice/turns";
 import {VoiceRepair} from "./VoiceRepair";
 import {HelpSteps,type HelpStep} from "./HelpSteps";
 import {TeachPrompt} from "./TeachPrompt";
+import {questions} from "@/lib/lessonPrompts";
 import {combineExplanation,couldNotJudge,focusIdea,type Explanation,type IdeaId} from "@/lib/explainRubric";
 type Estimate={idea:IdeaId;label:Explanation["label"];misconception:Explanation["misconception"]};
 import {observedShopMove,strongerAction,type ActionEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
@@ -119,8 +120,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   useLayoutEffect(()=>{latest.current={visit,onClose,silence,hangUp,results};});
   useEffect(()=>{
     ended.current=false;
+    let mounted=false;
+    queueMicrotask(()=>{mounted=true;});
     const off=stage.onEnd(how=>{if(ended.current)return;ended.current=true;const l=latest.current;l.silence();l.hangUp();if(typeof speechSynthesis!=="undefined")speechSynthesis.cancel();l.onClose(l.visit(),how,l.results());});
-    return()=>{if(!ended.current)stage.endStage("unmount");off();};
+    return()=>{if(mounted&&!ended.current)stage.endStage("unmount");off();};
   },[]);
   function close(how:StageEndReason){if(!ended.current)stage.endStage(how);}
   const exit=useEffectEvent((how:StageEndReason)=>close(how));
@@ -194,7 +197,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(!isShop){
       if(c.action==="undo"){const result=experimentRecipe.apply(shownExperiment,{action:"undo"});if(result.ok){setExperiment(result.state);say("voice-spoon-back");return {change:"Returned the last spoon to its previous position."};}
         say("voice-miss");offerAfterBlock("fair-comparison");return {layer:"rule-blocked",change:result.reason};}
-      if(c.action==="warm"||c.action==="cold"){setTouched(true);const next=placeForShow(shownExperiment,c.action);setExperiment(next);if(experimentRecipe.goal(next))record(["change-temperature","fair-comparison"],actionMode);if(help==="together"&&experimentRecipe.goal(next)){setExperiment(defaultExperiment(pack));setHelp("alone");}const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
+      if(c.action==="warm"||c.action==="cold"){setTouched(true);const next=placeForShow(shownExperiment,c.action);setExperiment(next);if(experimentRecipe.goal(next))record(["change-temperature","fair-comparison"],actionMode);if(help==="together"&&experimentRecipe.goal(next)){setExperiment(defaultExperiment(pack,1));setHelp("alone");say("p5-help-water-alone");return {change:"Finished the shared comparison."};}const lineId=pack.presentation.actionLines?.[c.action];if(lineId)say(lineId);notice(c.action);if(c.action==="cold"){tinku("thunder");poke("thunder");}return {change:"Placed the "+c.action+" spoon."};}
       if(c.action==="label"){setExperiment(experimentRecipe.apply(shownExperiment,{...c,idea:c.idea as Idea}).state);setTouched(true);setManual({hi:c.words,en:"Your words are on the wall!",who:"director"});}
       if(c.action==="rote"){setStamp(true);const lineId=pack.presentation.actionLines?.rote;if(lineId)say(lineId);}return;
     }
@@ -208,7 +211,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   }
   function presentCoins(next:Stall,c:Move,earned:IdeaId[],brief=false){
       record(earned,actionMode);
-      if(help==="together"&&balanced(next)){setShop(defaultShop(pack,"small",role));setHelp("alone");say(pack.help.answerLine??pack.help.fromZero[0]);return;}
+      if(help==="together"&&balanced(next)){setShop(defaultShop(pack,"small",role,1));setHelp("alone");say("p5-help-stall-alone");return;}
       setShop(next);setTouched(true);
       if("amount" in c){tinku(c.amount);setMoved(true);poke("tilt");notice("palm");}
       if(repeatPosition(next))return;
@@ -275,7 +278,11 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     window.dispatchEvent(new Event("mithu-pause-voice"));
     const result=combineExplanation(teach.previous,next);
     estimates.current.set(teach.idea,{idea:teach.idea,label:result.label,misconception:result.misconception});
-    setTeach(!teach.previous&&result.label==="not yet"?{...teach,previous:result}:{...teach,result});
+    if(!teach.previous&&result.label==="not yet"){
+      say("p5-follow-"+teach.idea);setTeach({...teach,previous:result});
+    }else{
+      say("p5-thanks-"+(result.label==="said"?"clear":"thinking"));setTeach({...teach,result});
+    }
   }
   function offerAfterBlock(idea:string){
     blocked.current={idea,count:blocked.current.idea===idea?blocked.current.count+1:1};
@@ -287,19 +294,20 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(isShop){
       let example=defaultShop(pack,"small",role);
       for(const action of pack.help.moves)example=shopRecipe.apply(example,recipeSchemas.shop.action.parse(action)).state;
-      setShop(example);
+      setShop(example);record(["move-coin","exact-change"],"watched");
     }else{
       const example=defaultExperiment(pack);
       setExperiment(placeForShow(placeForShow(example,"warm"),"cold"));
+      record(["change-temperature","notice-droplets","fair-comparison"],"watched");
     }
-    say(pack.help.fromZero[0]);
+    say("p5-help-"+scene+"-show");
   }
   function advanceHelp(){
     if(help==="offer"){beginHelp();return;}
     if(help!=="show")return;
     if(isShop)setShop(defaultShop(pack,"small",role));
     else setExperiment(placeForShow(defaultExperiment(pack),"warm"));
-    setHelp("together");
+    setHelp("together");say("p5-help-"+scene+"-together");
   }
   useEffect(()=>{if(!sheet)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape")setSheet(false);};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[sheet]);
   const entryId=entry.id;
@@ -333,7 +341,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const current=modes.find(m=>m.id===mode)!;
   const canTeach=touched&&(isShop?balanced(shop):experimentRecipe.goal(experiment));
   function beginTeaching(){
-    window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach({idea:adaptation?.idea??focusIdea[scene]});
+    const idea=adaptation?.idea??focusIdea[scene];
+    if(!estimates.current.has(idea))estimates.current.set(idea,{idea,label:couldNotJudge.label,misconception:null});
+    window.dispatchEvent(new Event("mithu-pause-voice"));say("p5-question-"+idea);setTeach({idea});
   }
   return <section className="show-sheet" onClickCapture={()=>moveIds.invalidate()} aria-label={showCards[scene].title}>
     {adaptation&&<section className="notebook-picker" aria-label="Next visit"><h2>{adaptation.reason==="review"?"An idea to revisit":"A new try"}</h2>
@@ -345,16 +355,15 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       ?<ShopSet shop={shownShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} blockedCoin={blockedCoin} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
       :<SpoonSet revealDelayMs={Math.max(0,shownExperiment.config.observeMs-600)} warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={actOut&&adaptation?.misconception==="leaky-spoon"||!!cap.id&&cap.id===pack.presentation.theoryLine} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
     <CaptionChit cap={cap}/>
-    {teach?<TeachPrompt idea={teach.idea} language={language} previous={teach.previous} result={teach.result} onClose={()=>setTeach(null)} onSkip={()=>{
-      if(!teach.previous)estimates.current.set(teach.idea,{idea:teach.idea,label:couldNotJudge.label,misconception:null});
-      window.dispatchEvent(new Event("mithu-pause-voice"));setTeach(null);
-    }}/>:canTeach&&<button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button>}
+    {teach?<TeachPrompt idea={teach.idea} language={language} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
+      window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
+    }}/>:canTeach&&<section className="notebook-picker"><p>{questions[adaptation?.idea??focusIdea[scene]][language]}</p><button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button></section>}
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}
         position={isShop?{given:amountGiven(frameShop),owed:changeOwed(frameShop),paid:frameShop.paid,price:frameShop.price}:shownWet}
         explain={teach&&!teach.result?teach.idea:undefined} onGrade={grade}
-        onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
+        onBeforeOpen={silence} onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
     {help&&<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>}

@@ -15,14 +15,14 @@ Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **He
 
 ## How voice works
 
-- **Without keys (default):** the shows use bundled voice clips. The mic is optional. When it is on, it only listens for the word “bas” or “stop”, and this check runs in the browser.
-- **With keys (live voice):** grown-ups can turn on live voice in the **Grown-ups** panel. Each mic turn goes to Sarvam speech-to-text. Simple directions such as “give five”, “cold spoon” or “bas” are understood with local rules. An LLM is only used to confirm a spoken coin direction.
+- **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
+- **With keys:** live mic turns go to Sarvam speech-to-text. The local router handles recognised directions, and the configured model handles ambiguous directions and explanation checks. If the model cannot grade an explanation, the notebook records “couldn’t judge”.
 
 ## Privacy
 
-- The mic opens only during a show, after the child taps the mic button, and only while that button shows **Mic on**. The mic turns off when the child taps Stop or says “bas”, at Bow Time, when the family time limit runs out, when going back to Show Cards, when changing page, and when the app goes into the background.
+- The child opts in with the mic button, and the **Mic on** sign stays visible during capture. Stop, leaving a page, the family timer and going into the background release the track. A chosen voice session can carry into a new stage with a fresh track. Entering Home Show ends capture before the family stage opens.
 - Child audio is never stored. In live mode each turn is sent to Sarvam to be transcribed, then discarded. Transcripts are not logged.
-- The browser’s local storage keeps only the Prop Box, the next shopkeeper and a summary of the last show (which scene, which mode, and whether coins were moved). There are no accounts.
+- Each notebook stores an optional nickname, a mark, choices and dated per-idea results in the browser. No account is required. Joining a class is optional and shares that notebook’s mark, nickname and recorded evidence with the teacher. Home Show records and uploads nothing.
 
 ## Run it
 
@@ -37,7 +37,9 @@ npm install
 npm run dev        # or: npm run build && npm start
 ```
 
-Open [localhost:3000](http://localhost:3000), tap the book, and pick a show. Parent and teacher views are under **Grown-ups**.
+Open [localhost:3000](http://localhost:3000), pick a notebook mark, and open the book. Under **Grown-ups**, the parent view shows that notebook’s visits and the teacher view can create a class. Families enter the short join code from the parent view. The teacher’s separate access credential stays in the browser where the class was created.
+
+The class SQLite file defaults to `.data/classes.sqlite`. Docker Compose mounts the `class_data` volume and sets `MITHU_CLASS_DB=/data/classes.sqlite`. Without a class code, a child’s notebook works locally.
 
 ## Environment variables (optional)
 
@@ -56,7 +58,10 @@ Real microphone access needs HTTPS or localhost. Rate limits are kept in memory,
 
 ```sh
 npm run lint && npm run typecheck && npm test && npm run build
-node scripts/screenshots.mjs http://localhost:3000 docs/screens/phase1   # Playwright phone checks
+node scripts/screenshots.mjs http://localhost:3000                       # Playwright phone checks
+node scripts/screenshots-phase5.mjs http://localhost:3000               # Start the server with MOCK_LIVE=1
+npm run eval:voice                                                        # Add -- --audio for real Sarvam STT
+npm run eval:explain                                                      # Configured model, core and held-out samples
 npm run voices -- --only=five,leak,market                               # regenerate a few clips (needs SARVAM_API_KEY)
 ```
 
@@ -73,10 +78,9 @@ See the [engine and authoring guide](docs/engine.md) and the [NCERT chapter shor
 
 ## Known limitations
 
-- There are two shows and two chapters. The parent note covers Hindi and Kannada.
-- The teacher view does not assess spoken explanations yet. For example, “Explain condensation” shows **Not checked yet**.
+- There are two shows and two chapters. Parent voice notes are available in English, Hindi and Kannada.
+- Explanation grading requires live credentials. The [evaluation report](docs/explain-eval.md) records the provider quota limits encountered during verification.
 - The on-device “bas” detector compares sounds against a few recorded samples. It can miss real children’s voices, so the Stop button is always on screen. With live voice on, “bas” also goes through speech-to-text.
-- The scene art is wide, so on phones the stage has empty backdrop above it. The art will be redrawn in a later phase.
 - The voices are AI-generated (Sarvam Bulbul). Recognition of real children’s speech in noisy homes is still being validated.
 - The earlier water-cycle call is no longer linked from the app. Its samples remain at `/parent?sample=1` and `/teacher?sample=1`.
 

@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
+import {HomeShow} from "./HomeShow";
+import {enterHomeShow} from "@/lib/homeShow";
 import {NotebookPicker} from "./NotebookPicker";
 import {syncEvidence} from "@/lib/classes/client";
 import {nextAdaptation,readEvidence,saveEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
@@ -26,23 +28,24 @@ import "./notebooks.css";
 const LIMIT_KEY="mithu.theatre.limit", OPENED_KEY="mithu.theatre.opened.v1";
 /** Opening: 850 ms unfold, then the curtain gag; Show Cards are live at OPEN_MS. */
 const GAG_AT=850, OPEN_MS=2150;
-type Page="closed"|"opening"|"cards"|"scene"|"bow";
+type Page="closed"|"opening"|"cards"|"scene"|"bow"|"home";
 function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);}catch{return fallback;}}
 
 export function PaperTheatre({live,available,offline=false,variantSeed}:{live:boolean;available:boolean;offline?:boolean;variantSeed?:number}){
   const apiVoice=available&&!offline;
   const [notebooks,setNotebooks]=useState<NotebookIndex>();
   const active=notebooks?.active;
-  useEffect(()=>{const load=()=>setNotebooks(storage(readNotebooks,{active:null,notebooks:[]}));load();window.addEventListener("storage",load);return()=>window.removeEventListener("storage",load);},[]);
+  useEffect(()=>{const load=()=>setNotebooks(storage(readNotebooks,{active:null,notebooks:[]}));load();},[]);
   function profile<T>(fn:(db:Pick<Storage,"getItem"|"setItem"|"removeItem">)=>T,fallback:T){
     return active?storage(db=>fn(notebookStorage(db,active)),fallback):fallback;
   }
+  const [page,setPage]=useState<Page>("closed");
+  const atHomeShow=page==="home";
   useEffect(()=>{
-    if(!active)return;
+    if(!active||atHomeShow)return;
     const send=()=>{void syncEvidence(active,storage(db=>readEvidence(notebookStorage(db,active)),[])).catch(()=>{});};
     send();window.addEventListener("online",send);return()=>window.removeEventListener("online",send);
-  },[active]);
-  const [page,setPage]=useState<Page>("closed");
+  },[active,atHomeShow]);
   const [resumeMic,setResumeMic]=useState(false);
   const [frontMiss,setFrontMiss]=useState(false);
   const [frontRepair,setFrontRepair]=useState<Repair|null>(null);
@@ -142,6 +145,10 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   function repairFront(options:Repair){setFrontRepair(options);sayFront("voice-repair");}
   const nextRole=box.role??"Mithu";
   const theatreOpen=page==="opening"||page==="cards";
+  function perform(s:Scene){
+    enterHomeShow(stage,()=>{journal.clear();setResumeMic(false);setScene(s);setPage("home");});
+  }
+  if(page==="home")return <HomeShow scene={scene} role={nextRole} keptNote={box.pins.includes("fifty")} onExit={()=>setPage("cards")}/>;
   return <main className={"theatre-desk page-"+page} onClickCapture={()=>moveIds.invalidate()}><div className="theatre-wrap">
     <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
@@ -160,6 +167,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
       <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
       <button className="link-button" onClick={stop}>Close the book</button>
     </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
+    {page==="cards"&&<div className="book-foot"><button className="link-button" type="button" onClick={()=>perform(box.visit?.scene??"stall")}>Home Show</button></div>}
     {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
@@ -173,7 +181,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
         <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
         <VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>
         {frontMiss&&<p className="voice-stage-tag" role="status">Try a prop name or tap a choice.</p>}
-        <div className="book-foot"><button className="link-button" onClick={()=>backToCards()}>Back to Show Cards</button><button className="bar-button stop" onClick={stop}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button></div>
+        <div className="book-foot"><button className="link-button" type="button" onClick={()=>perform(scene)}>Home Show</button><button className="link-button" onClick={()=>backToCards()}>Back to Show Cards</button><button className="bar-button stop" onClick={stop}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button></div>
       </div>
     </section>}
   </div></main>;
