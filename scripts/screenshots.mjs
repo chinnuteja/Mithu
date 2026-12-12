@@ -43,7 +43,13 @@ async function expectEnded(page,path){
   results.push(path+": mic "+states.join(","));
 }
 /** Skip the first-run opening (returning visitor). */
+async function firstNotebook(page){
+  await page.getByRole("region",{name:"Notebooks"}).waitFor();
+  const leaf=page.getByRole("button",{name:"Pick leaf",exact:true});
+  if(await leaf.count())await leaf.click();
+}
 async function openBook(page,returning=true){
+  await firstNotebook(page);
   if(returning)await page.evaluate(k=>localStorage.setItem(k,"1"),OPENED);
   await page.getByRole("button",{name:"Open the book"}).click();
   await page.getByRole("button",{name:/Magic Spoon/}).waitFor();
@@ -58,6 +64,7 @@ if(!only){
   const page=await newPage();
   await page.goto(base);await page.waitForTimeout(400);
   await shot(page,"01-closed-book.png");
+  await firstNotebook(page);
   await page.getByRole("button",{name:"Open the book"}).click();
   await page.waitForTimeout(40);
   await freeze(page,120);await shot(page,"02-opening-start.png");
@@ -81,7 +88,7 @@ if(!only){
 // 2. prefers-reduced-motion: closed → open with no tilt.
 {
   const page=await newPage(browser,{...phone,reducedMotion:"reduce"});
-  await page.goto(base);await page.getByRole("button",{name:"Open the book"}).click();
+  await page.goto(base);await firstNotebook(page);await page.getByRole("button",{name:"Open the book"}).click();
   await page.getByRole("button",{name:/Guava Shop/}).waitFor({timeout:600});
   const running=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==="running"&&a.effect?.getTiming().duration>50).length);
   assert.equal(running,0,"reduced motion should not run the opening");

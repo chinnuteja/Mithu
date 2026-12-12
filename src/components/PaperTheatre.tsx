@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
+import {NotebookPicker} from "./NotebookPicker";
+import {addNotebook,notebookStorage,readNotebooks,saveNotebooks,type NotebookIndex} from "@/lib/profiles";
 import {TheatreMic} from "./TheatreMic";
 import {VoiceRepair} from "./VoiceRepair";
 import type {Repair,TurnCue} from "@/lib/voice/router";
@@ -17,6 +19,7 @@ import {loadPropBox,savePropBox,addToPropBox,type Pin,type PropBox as Box,type V
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import {theatreGag,theatreOpening,tinku,unlockAudio} from "@/lib/sounds";
 import "./theatre.css";
+import "./notebooks.css";
 
 const LIMIT_KEY="mithu.theatre.limit", OPENED_KEY="mithu.theatre.opened.v1";
 /** Opening: 850 ms unfold, then the curtain gag; Show Cards are live at OPEN_MS. */
@@ -26,6 +29,12 @@ function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);
 
 export function PaperTheatre({live,available,offline=false,variantSeed}:{live:boolean;available:boolean;offline?:boolean;variantSeed?:number}){
   const apiVoice=available&&!offline;
+  const [notebooks,setNotebooks]=useState<NotebookIndex>();
+  const active=notebooks?.active;
+  useEffect(()=>{const load=()=>setNotebooks(storage(readNotebooks,{active:null,notebooks:[]}));load();window.addEventListener("storage",load);return()=>window.removeEventListener("storage",load);},[]);
+  function profile<T>(fn:(db:Pick<Storage,"getItem"|"setItem"|"removeItem">)=>T,fallback:T){
+    return active?storage(db=>fn(notebookStorage(db,active)),fallback):fallback;
+  }
   const [page,setPage]=useState<Page>("closed");
   const [resumeMic,setResumeMic]=useState(false);
   const [frontMiss,setFrontMiss]=useState(false);
@@ -65,14 +74,14 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     const cancel=stage.later(()=>{stage.endStage("timer");journal.clear();setResumeMic(false);setPage("closed");},limit*60000);
     return ()=>{cancel();document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",exit);};
   },[page,limit,journal]);
-  function save(s:Box){setBox(s);storage(db=>savePropBox(db,s),undefined);}
+  function save(s:Box){setBox(s);profile(db=>savePropBox(db,s),undefined);}
   function readLimit(){const n=storage(db=>Number(db.getItem(LIMIT_KEY)),0);if([2,3,5].includes(n))setLimit(n);}
   function chooseLimit(n:number){setLimit(n);storage(db=>db.setItem(LIMIT_KEY,String(n)),undefined);}
   function open(){
-    if(page!=="closed")return;
-    readLimit();setBox(storage(db=>loadPropBox(db),{pins:[]}));unlockAudio();
-    const preference=storage(db=>readLanguage(db),{language:"en" as SpokenLanguage,chosen:false});
-    setLanguage(preference.language);setShowLanguage(!preference.chosen&&!storage(db=>db.getItem(OPENED_KEY)==="1",false));
+    if(page!=="closed"||!active)return;
+    readLimit();setBox(profile(db=>loadPropBox(db),{pins:[]}));unlockAudio();
+    const preference=profile(db=>readLanguage(db),{language:"en" as SpokenLanguage,chosen:false});
+    setLanguage(preference.language);setShowLanguage(!preference.chosen);
     const returning=storage(db=>db.getItem(OPENED_KEY)==="1",false);
     const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(returning||still){tinku("creak");setPage("cards");return;}
@@ -81,13 +90,13 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     timers.current.push(window.setTimeout(theatreGag,GAG_AT),window.setTimeout(()=>setPage(p=>p==="opening"?"cards":p),OPEN_MS));
   }
   function chooseLanguage(next:SpokenLanguage){
-    storage(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
+    profile(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
 
   }
   function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setPin(p);setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
   function end(v:Visit,how:StageEndReason){
-    const latest=storage(db=>loadPropBox(db),box);
+    const latest=profile(db=>loadPropBox(db),box);
     save({...latest,visit:v});
     if(how==="unmount"||how==="navigate"){journal.clear();return;}
     if(how!=="bow"){if(how!=="show-cards")journal.clear();setResumeMic(false);setPage("closed");return;}
@@ -130,10 +139,11 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
         {page==="opening"&&<><Braces/><OpeningGag/></>}
         {page!=="cards"&&<div className="op-cover" onClick={open}>
           <ClosedBook/>
-          {page==="closed"&&<><span className="corner-hint" aria-hidden="true">Tap the corner</span><button type="button" className="corner-hit" aria-label="Open the book" onClick={e=>{e.stopPropagation();open();}}/></>}
+          {page==="closed"&&<><span className="corner-hint" aria-hidden="true">Tap the corner</span><button type="button" className="corner-hit" aria-label="Open the book" disabled={!active} onClick={e=>{e.stopPropagation();open();}}/></>}
         </div>}
       </div>
     </div>}
+    {page==="closed"&&notebooks&&<NotebookPicker index={notebooks} choose={id=>{const next={...notebooks,active:id};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);journal.clear();}} create={notebook=>setNotebooks(storage(db=>addNotebook(db,notebooks,notebook),{active:notebook.id,notebooks:[...notebooks.notebooks,notebook]}))}/>}
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
     {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”.</p><div className="under-stage voice-front">
       <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>

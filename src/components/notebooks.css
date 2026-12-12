@@ -1,0 +1,22 @@
+.notebook-picker {
+  display: grid;
+  gap: .65rem;
+  margin: .6rem auto 1rem;
+  padding: .85rem;
+  border: 1px solid #6a543a;
+  border-radius: .65rem;
+  background: #fff2d5;
+  color: #322717;
+}
+.notebook-picker h2 { margin: 0; font: 700 1.2rem var(--font-hand, cursive); }
+.notebook-picker form { display: grid; gap: .65rem; }
+.notebook-picker label { display: grid; gap: .2rem; }
+.notebook-picker input { width: 100%; border: 1px solid #8a765a; border-radius: .3rem; padding: .55rem; }
+.notebook-marks { display: flex; flex-wrap: wrap; gap: .4rem; }
+.notebook-marks button {
+  display: grid; place-items: center; gap: .2rem; min-width: 58px;
+  padding: .4rem; border-radius: .5rem; border: 1px solid #6d644a;
+  background: #f8edcf; color: #2e2b23; overflow-wrap: anywhere;
+}
+.notebook-marks button span { font-size: 1.5rem; line-height: 1.15; }
+.notebook-marks button[aria-pressed="true"] { background: #254f46; color: #fff8e9; }

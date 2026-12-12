@@ -2,12 +2,13 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {loadPropBox,type Visit} from "@/lib/propBox";
+import {notebookStorage,readNotebooks} from "@/lib/profiles";
 import {packs,showCards,spokenLine} from "@/lib/theatre";
 import {readLanguage,type SpokenLanguage} from "@/lib/voice/languages";
 import "./theatre.css";
 export function TheatreReport({teacher=false}:{teacher?:boolean}){
   const [visit,setVisit]=useState<Visit>(),[lang,setLang]=useState<SpokenLanguage>("en");
-  useEffect(()=>{const read=()=>{try{setLang(readLanguage(localStorage).language);setVisit(loadPropBox(localStorage).visit);}catch{/* Storage may be unavailable. */}};read();window.addEventListener("storage",read);return()=>window.removeEventListener("storage",read)},[]);
+  useEffect(()=>{const read=()=>{try{const id=readNotebooks(localStorage).active;if(!id){setVisit(undefined);return;}const db=notebookStorage(localStorage,id);setLang(readLanguage(db).language);setVisit(loadPropBox(db).visit);}catch{/* Storage may be unavailable. */}};read();window.addEventListener("storage",read);return()=>window.removeEventListener("storage",read)},[]);
   const pack=visit?packs[visit.scene]:undefined;
   const recording=pack&&visit?spokenLine(pack.parent.recordings[visit.mode][lang==="kn"?"kn":"hi"],lang):undefined;
   const rows=pack?.teacher.rows??[];

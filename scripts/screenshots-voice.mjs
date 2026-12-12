@@ -71,6 +71,7 @@ try {
   const drawer=page.getByRole("dialog",{name:"For grown-ups"});
 
   await page.goto(base+"/?mode=live",{waitUntil:"networkidle"});
+  await page.getByRole("button",{name:"Pick leaf",exact:true}).click();
   await page.getByRole("button",{name:"Open the book"}).click();
   const language=page.getByRole("region",{name:"Spoken language"});
   await capture("01-language-choice.png",language);
