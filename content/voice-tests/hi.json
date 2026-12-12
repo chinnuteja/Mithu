@@ -1,0 +1,482 @@
+[
+  {
+    "id": "hi-1",
+    "language": "hi",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "अमरूद की दुकान",
+    "expected": "show:stall"
+  },
+  {
+    "id": "hi-2",
+    "language": "hi",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "पानी वाला नाटक",
+    "expected": "show:water"
+  },
+  {
+    "id": "hi-3",
+    "language": "hi",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "हिंदी",
+    "expected": "language:hi"
+  },
+  {
+    "id": "hi-4",
+    "language": "hi",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "कन्नड़",
+    "expected": "language:kn"
+  },
+  {
+    "id": "hi-5",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "मूँछ रखो",
+    "expected": "pin:moustache"
+  },
+  {
+    "id": "hi-6",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "पचास का नोट रखो",
+    "expected": "pin:fifty"
+  },
+  {
+    "id": "hi-7",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "चम्मच रखो",
+    "expected": "pin:spoon"
+  },
+  {
+    "id": "hi-8",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "मैं",
+    "expected": "role:You"
+  },
+  {
+    "id": "hi-9",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "चिक्की",
+    "expected": "role:Chikki"
+  },
+  {
+    "id": "hi-10",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "फिर से",
+    "expected": "again"
+  },
+  {
+    "id": "hi-11",
+    "language": "hi",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "वापस चलो",
+    "expected": "back"
+  },
+  {
+    "id": "hi-12",
+    "language": "hi",
+    "scope": "water",
+    "category": "mode",
+    "text": "सिर्फ देखना है",
+    "expected": "watch"
+  },
+  {
+    "id": "hi-13",
+    "language": "hi",
+    "scope": "stall",
+    "category": "mode",
+    "text": "मेरी बारी",
+    "expected": "direct"
+  },
+  {
+    "id": "hi-14",
+    "language": "hi",
+    "scope": "water",
+    "category": "mode",
+    "text": "खेलना है",
+    "expected": "play"
+  },
+  {
+    "id": "hi-15",
+    "language": "hi",
+    "scope": "stall",
+    "category": "mode",
+    "text": "मदद करो",
+    "expected": "help"
+  },
+  {
+    "id": "hi-16",
+    "language": "hi",
+    "scope": "water",
+    "category": "mode",
+    "text": "पर्दा गिराओ",
+    "expected": "finish"
+  },
+  {
+    "id": "hi-17",
+    "language": "hi",
+    "scope": "stall",
+    "category": "coin",
+    "text": "पाँच रुपये दे दो",
+    "expected": "give:5"
+  },
+  {
+    "id": "hi-18",
+    "language": "hi",
+    "scope": "stall",
+    "category": "coin",
+    "text": "एक रुपया वापस लो",
+    "expected": "take:1"
+  },
+  {
+    "id": "hi-19",
+    "language": "hi",
+    "scope": "stall",
+    "category": "coin",
+    "text": "किरदार बदलो",
+    "expected": "swap"
+  },
+  {
+    "id": "hi-20",
+    "language": "hi",
+    "scope": "water",
+    "category": "experiment",
+    "text": "ठंडा चम्मच रखो",
+    "expected": "cold"
+  },
+  {
+    "id": "hi-21",
+    "language": "hi",
+    "scope": "water",
+    "category": "experiment",
+    "text": "गरम चम्मच रखो",
+    "expected": "warm"
+  },
+  {
+    "id": "hi-22",
+    "language": "hi",
+    "scope": "water",
+    "category": "experiment",
+    "text": "पहले जैसा",
+    "expected": "undo"
+  },
+  {
+    "id": "hi-23",
+    "language": "hi",
+    "scope": "stall",
+    "category": "compound",
+    "text": "पाँच और दो",
+    "expected": "compound:give5,give2"
+  },
+  {
+    "id": "hi-24",
+    "language": "hi",
+    "scope": "stall",
+    "category": "compound",
+    "text": "दो और पाँच दे दो",
+    "expected": "compound:give2,give5"
+  },
+  {
+    "id": "hi-25",
+    "language": "hi",
+    "scope": "stall",
+    "category": "goal",
+    "text": "सात रुपये दे दो",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "hi-26",
+    "language": "hi",
+    "scope": "stall",
+    "category": "goal",
+    "text": "बारह वापस लो",
+    "expected": "goal:take:12"
+  },
+  {
+    "id": "hi-27",
+    "language": "hi",
+    "scope": "water",
+    "category": "question",
+    "text": "चम्मच गीला क्यों हुआ",
+    "expected": "ask:why"
+  },
+  {
+    "id": "hi-28",
+    "language": "hi",
+    "scope": "stall",
+    "category": "question",
+    "text": "कितना छुट्टा देना है",
+    "expected": "ask:change"
+  },
+  {
+    "id": "hi-29",
+    "language": "hi",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "गाना सुनाओ",
+    "expected": "chat"
+  },
+  {
+    "id": "hi-30",
+    "language": "hi",
+    "scope": "stall",
+    "category": "off-topic",
+    "text": "नमस्कार",
+    "expected": "chat"
+  },
+  {
+    "id": "hi-31",
+    "language": "hi",
+    "scope": "water",
+    "category": "redirect",
+    "text": "मेरा नाम अमित है",
+    "expected": "redirect"
+  },
+  {
+    "id": "hi-32",
+    "language": "hi",
+    "scope": "stall",
+    "category": "redirect",
+    "text": "मार दो",
+    "expected": "redirect"
+  },
+  {
+    "id": "hi-33",
+    "language": "hi",
+    "scope": "water",
+    "category": "ambiguous",
+    "text": "ठंडा या गरम चम्मच",
+    "expected": "repair"
+  },
+  {
+    "id": "hi-34",
+    "language": "hi",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "दो या पाँच दो",
+    "expected": "repair"
+  },
+  {
+    "id": "hi-35",
+    "language": "hi",
+    "scope": "stall",
+    "category": "unclear",
+    "text": "ऊँ अं",
+    "expected": "unclear"
+  },
+  {
+    "id": "hi-36",
+    "language": "hi",
+    "scope": "water",
+    "category": "unclear",
+    "text": "एक",
+    "expected": "unclear"
+  },
+  {
+    "id": "hi-37",
+    "language": "hi",
+    "scope": "water",
+    "category": "stop",
+    "text": "बस",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-38",
+    "language": "hi",
+    "scope": "stall",
+    "category": "stop",
+    "text": "रुको पाँच दे दो",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-39",
+    "language": "hi",
+    "scope": "cards",
+    "category": "stop",
+    "text": "बंद करो",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-40",
+    "language": "hi",
+    "scope": "bow",
+    "category": "stop",
+    "text": "बस चम्मच",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-number-1",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "एक रुपये दे दो",
+    "expected": "give:1"
+  },
+  {
+    "id": "hi-number-2",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "दो रुपये वापस लो",
+    "expected": "take:2"
+  },
+  {
+    "id": "hi-number-3",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "तीन रुपये दे दो",
+    "expected": "goal:give:3"
+  },
+  {
+    "id": "hi-number-4",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "चार रुपये दे दो",
+    "expected": "goal:give:4"
+  },
+  {
+    "id": "hi-number-5",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "पाँच रुपये वापस लो",
+    "expected": "take:5"
+  },
+  {
+    "id": "hi-number-6",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "छह रुपये दे दो",
+    "expected": "goal:give:6"
+  },
+  {
+    "id": "hi-number-7",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "सात रुपये दे दो",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "hi-number-8",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "आठ रुपये वापस लो",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "hi-number-9",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "नौ रुपये दे दो",
+    "expected": "goal:give:9"
+  },
+  {
+    "id": "hi-number-10",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "दस रुपये दे दो",
+    "expected": "goal:give:10"
+  },
+  {
+    "id": "hi-number-11",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "ग्यारह रुपये वापस लो",
+    "expected": "goal:take:11"
+  },
+  {
+    "id": "hi-number-12",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "बारह रुपये दे दो",
+    "expected": "goal:give:12"
+  },
+  {
+    "id": "hi-number-13",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "तेरह रुपये दे दो",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "hi-number-14",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "चौदह रुपये वापस लो",
+    "expected": "goal:take:14"
+  },
+  {
+    "id": "hi-number-15",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "पंद्रह रुपये दे दो",
+    "expected": "goal:give:15"
+  },
+  {
+    "id": "hi-number-16",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "सोलह रुपये दे दो",
+    "expected": "goal:give:16"
+  },
+  {
+    "id": "hi-number-17",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "सत्रह रुपये वापस लो",
+    "expected": "goal:take:17"
+  },
+  {
+    "id": "hi-number-18",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "अठारह रुपये दे दो",
+    "expected": "goal:give:18"
+  },
+  {
+    "id": "hi-number-19",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "उन्नीस रुपये दे दो",
+    "expected": "goal:give:19"
+  },
+  {
+    "id": "hi-number-20",
+    "language": "hi",
+    "scope": "stall",
+    "category": "number",
+    "text": "बीस रुपये वापस लो",
+    "expected": "goal:take:20"
+  }
+]

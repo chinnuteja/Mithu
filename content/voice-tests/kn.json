@@ -1,0 +1,484 @@
+[
+  {
+    "id": "kn-1",
+    "language": "kn",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "ಸೀಬೆ ಹಣ್ಣಿನ ಅಂಗಡಿ",
+    "expected": "show:stall",
+    "audio": true
+  },
+  {
+    "id": "kn-2",
+    "language": "kn",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "ಚಮಚದ ಆಟ",
+    "expected": "show:water"
+  },
+  {
+    "id": "kn-3",
+    "language": "kn",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "ಕನ್ನಡ",
+    "expected": "language:kn"
+  },
+  {
+    "id": "kn-4",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಐವತ್ತು ರೂಪಾಯಿ ನೋಟು",
+    "expected": "pin:fifty",
+    "audio": true
+  },
+  {
+    "id": "kn-5",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಮೀಸೆ ಇಡು",
+    "expected": "pin:moustache"
+  },
+  {
+    "id": "kn-6",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಚಮಚ ಇಡು",
+    "expected": "pin:spoon"
+  },
+  {
+    "id": "kn-7",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ನಾನು",
+    "expected": "role:You"
+  },
+  {
+    "id": "kn-8",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಚಿಕ್ಕಿ",
+    "expected": "role:Chikki"
+  },
+  {
+    "id": "kn-9",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಮತ್ತೆ",
+    "expected": "again"
+  },
+  {
+    "id": "kn-10",
+    "language": "kn",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "ಹಿಂದೆ ಹೋಗು",
+    "expected": "back"
+  },
+  {
+    "id": "kn-11",
+    "language": "kn",
+    "scope": "water",
+    "category": "mode",
+    "text": "ನೋಡೋಣ",
+    "expected": "watch",
+    "audio": true
+  },
+  {
+    "id": "kn-12",
+    "language": "kn",
+    "scope": "stall",
+    "category": "mode",
+    "text": "ನಾನು ಮಾಡುತ್ತೇನೆ",
+    "expected": "direct"
+  },
+  {
+    "id": "kn-13",
+    "language": "kn",
+    "scope": "water",
+    "category": "mode",
+    "text": "ಆಟ ಆಡೋಣ",
+    "expected": "play"
+  },
+  {
+    "id": "kn-14",
+    "language": "kn",
+    "scope": "stall",
+    "category": "mode",
+    "text": "ಸಹಾಯ ಮಾಡಿ",
+    "expected": "help"
+  },
+  {
+    "id": "kn-15",
+    "language": "kn",
+    "scope": "water",
+    "category": "mode",
+    "text": "ಮುಗಿಸಿ",
+    "expected": "finish"
+  },
+  {
+    "id": "kn-16",
+    "language": "kn",
+    "scope": "stall",
+    "category": "coin",
+    "text": "ಐದು ರೂಪಾಯಿ ಕೊಡಿ",
+    "expected": "give:5",
+    "audio": true
+  },
+  {
+    "id": "kn-17",
+    "language": "kn",
+    "scope": "stall",
+    "category": "coin",
+    "text": "ಎರಡು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "take:2"
+  },
+  {
+    "id": "kn-18",
+    "language": "kn",
+    "scope": "stall",
+    "category": "coin",
+    "text": "ಪಾತ್ರ ಬದಲಾಯಿಸು",
+    "expected": "swap"
+  },
+  {
+    "id": "kn-19",
+    "language": "kn",
+    "scope": "water",
+    "category": "experiment",
+    "text": "ತಣ್ಣನೆಯ ಚಮಚ ಹಾಕು",
+    "expected": "cold",
+    "audio": true
+  },
+  {
+    "id": "kn-20",
+    "language": "kn",
+    "scope": "water",
+    "category": "experiment",
+    "text": "ಬೆಚ್ಚಗಿನ ಚಮಚ ತಾ",
+    "expected": "warm"
+  },
+  {
+    "id": "kn-21",
+    "language": "kn",
+    "scope": "water",
+    "category": "experiment",
+    "text": "ಹಿಂದಿನದು",
+    "expected": "undo"
+  },
+  {
+    "id": "kn-22",
+    "language": "kn",
+    "scope": "stall",
+    "category": "compound",
+    "text": "ಐದು ಮತ್ತು ಎರಡು",
+    "expected": "compound:give5,give2",
+    "audio": true
+  },
+  {
+    "id": "kn-23",
+    "language": "kn",
+    "scope": "stall",
+    "category": "compound",
+    "text": "ಎರಡು ಮತ್ತು ಐದು ಕೊಡು",
+    "expected": "compound:give2,give5"
+  },
+  {
+    "id": "kn-24",
+    "language": "kn",
+    "scope": "stall",
+    "category": "goal",
+    "text": "ಏಳು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:7",
+    "audio": true
+  },
+  {
+    "id": "kn-25",
+    "language": "kn",
+    "scope": "stall",
+    "category": "goal",
+    "text": "ಎಂಟು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "kn-26",
+    "language": "kn",
+    "scope": "water",
+    "category": "question",
+    "text": "ಚಮಚ ಯಾಕೆ ಒದ್ದೆ ಆಯಿತು",
+    "expected": "ask:why",
+    "audio": true
+  },
+  {
+    "id": "kn-27",
+    "language": "kn",
+    "scope": "stall",
+    "category": "question",
+    "text": "ಎಷ್ಟು ಚಿಲ್ಲರೆ ಕೊಡಬೇಕು",
+    "expected": "ask:change"
+  },
+  {
+    "id": "kn-28",
+    "language": "kn",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "ಹಾಡು ಹೇಳು",
+    "expected": "chat"
+  },
+  {
+    "id": "kn-29",
+    "language": "kn",
+    "scope": "stall",
+    "category": "off-topic",
+    "text": "ನಮಸ್ಕಾರ",
+    "expected": "chat"
+  },
+  {
+    "id": "kn-30",
+    "language": "kn",
+    "scope": "water",
+    "category": "redirect",
+    "text": "ನನ್ನ ಹೆಸರು ರವಿ",
+    "expected": "redirect",
+    "audio": true
+  },
+  {
+    "id": "kn-31",
+    "language": "kn",
+    "scope": "stall",
+    "category": "redirect",
+    "text": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "expected": "redirect"
+  },
+  {
+    "id": "kn-32",
+    "language": "kn",
+    "scope": "water",
+    "category": "ambiguous",
+    "text": "ತಣ್ಣನೆಯ ಅಥವಾ ಬೆಚ್ಚಗಿನ ಚಮಚ",
+    "expected": "repair"
+  },
+  {
+    "id": "kn-33",
+    "language": "kn",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "ಎರಡು ಅಥವಾ ಐದು ಕೊಡು",
+    "expected": "repair"
+  },
+  {
+    "id": "kn-34",
+    "language": "kn",
+    "scope": "stall",
+    "category": "unclear",
+    "text": "ಅಂ ಆ",
+    "expected": "unclear"
+  },
+  {
+    "id": "kn-35",
+    "language": "kn",
+    "scope": "water",
+    "category": "unclear",
+    "text": "ಒಂದು",
+    "expected": "unclear"
+  },
+  {
+    "id": "kn-36",
+    "language": "kn",
+    "scope": "water",
+    "category": "stop",
+    "text": "ನಿಲ್ಲಿಸಿ",
+    "expected": "stop",
+    "audio": true
+  },
+  {
+    "id": "kn-37",
+    "language": "kn",
+    "scope": "stall",
+    "category": "stop",
+    "text": "ಸಾಕು ಐದು ಕೊಡು",
+    "expected": "stop"
+  },
+  {
+    "id": "kn-38",
+    "language": "kn",
+    "scope": "cards",
+    "category": "stop",
+    "text": "ನಿಲ್ಲಿಸು",
+    "expected": "stop"
+  },
+  {
+    "id": "kn-39",
+    "language": "kn",
+    "scope": "bow",
+    "category": "stop",
+    "text": "ಸಾಕು ಚಿಕ್ಕಿ",
+    "expected": "stop"
+  },
+  {
+    "id": "kn-number-1",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಒಂದು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "give:1"
+  },
+  {
+    "id": "kn-number-2",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಎರಡು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "take:2"
+  },
+  {
+    "id": "kn-number-3",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಮೂರು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:3"
+  },
+  {
+    "id": "kn-number-4",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ನಾಲ್ಕು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:4"
+  },
+  {
+    "id": "kn-number-5",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಐದು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "take:5"
+  },
+  {
+    "id": "kn-number-6",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಆರು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:6"
+  },
+  {
+    "id": "kn-number-7",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಏಳು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "kn-number-8",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಎಂಟು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "kn-number-9",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಒಂಬತ್ತು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:9"
+  },
+  {
+    "id": "kn-number-10",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹತ್ತು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:10"
+  },
+  {
+    "id": "kn-number-11",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹನ್ನೊಂದು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:11"
+  },
+  {
+    "id": "kn-number-12",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹನ್ನೆರಡು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:12"
+  },
+  {
+    "id": "kn-number-13",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿಮೂರು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "kn-number-14",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿನಾಲ್ಕು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:14"
+  },
+  {
+    "id": "kn-number-15",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿನೈದು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:15"
+  },
+  {
+    "id": "kn-number-16",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿನಾರು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:16"
+  },
+  {
+    "id": "kn-number-17",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿನೇಳು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:17"
+  },
+  {
+    "id": "kn-number-18",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹದಿನೆಂಟು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:18"
+  },
+  {
+    "id": "kn-number-19",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಹತ್ತೊಂಬತ್ತು ರೂಪಾಯಿ ಕೊಡು",
+    "expected": "goal:give:19"
+  },
+  {
+    "id": "kn-number-20",
+    "language": "kn",
+    "scope": "stall",
+    "category": "number",
+    "text": "ಇಪ್ಪತ್ತು ರೂಪಾಯಿ ಹಿಂದೆ ತೆಗೆದುಕೋ",
+    "expected": "goal:take:20"
+  }
+]

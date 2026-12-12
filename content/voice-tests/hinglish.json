@@ -1,0 +1,492 @@
+[
+  {
+    "id": "hinglish-1",
+    "language": "hinglish",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Amrood wali shop open karo",
+    "expected": "show:stall",
+    "audio": true
+  },
+  {
+    "id": "hinglish-2",
+    "language": "hinglish",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Paani wala show",
+    "expected": "show:water"
+  },
+  {
+    "id": "hinglish-3",
+    "language": "hinglish",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Cold spoon wala",
+    "expected": "show:water"
+  },
+  {
+    "id": "hinglish-4",
+    "language": "hinglish",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Hindi please",
+    "expected": "language:hi"
+  },
+  {
+    "id": "hinglish-5",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Fifty ka note pin kar do",
+    "expected": "pin:fifty",
+    "audio": true
+  },
+  {
+    "id": "hinglish-6",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Mooch rakh lo",
+    "expected": "pin:moustache"
+  },
+  {
+    "id": "hinglish-7",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Cold spoon rakh lo",
+    "expected": "pin:spoon"
+  },
+  {
+    "id": "hinglish-8",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Main",
+    "expected": "role:You"
+  },
+  {
+    "id": "hinglish-9",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Chikki",
+    "expected": "role:Chikki"
+  },
+  {
+    "id": "hinglish-10",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Dobara karte hain",
+    "expected": "again"
+  },
+  {
+    "id": "hinglish-11",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Wapas chalo",
+    "expected": "back"
+  },
+  {
+    "id": "hinglish-12",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "mode",
+    "text": "Just watch karna hai",
+    "expected": "watch"
+  },
+  {
+    "id": "hinglish-13",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "mode",
+    "text": "Main karungi",
+    "expected": "direct",
+    "audio": true
+  },
+  {
+    "id": "hinglish-14",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "mode",
+    "text": "Free play please",
+    "expected": "play"
+  },
+  {
+    "id": "hinglish-15",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "mode",
+    "text": "Help me yaar",
+    "expected": "help"
+  },
+  {
+    "id": "hinglish-16",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "mode",
+    "text": "Parda girao",
+    "expected": "finish"
+  },
+  {
+    "id": "hinglish-17",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Paanch rupees give her",
+    "expected": "give:5",
+    "audio": true
+  },
+  {
+    "id": "hinglish-18",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Do rupees wapas lo",
+    "expected": "take:2"
+  },
+  {
+    "id": "hinglish-19",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Roles badlo",
+    "expected": "swap"
+  },
+  {
+    "id": "hinglish-20",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Thanda spoon put out karo",
+    "expected": "cold",
+    "audio": true
+  },
+  {
+    "id": "hinglish-21",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Garam spoon lagao",
+    "expected": "warm"
+  },
+  {
+    "id": "hinglish-22",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Pehle jaisa",
+    "expected": "undo"
+  },
+  {
+    "id": "hinglish-23",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "compound",
+    "text": "Paanch aur two",
+    "expected": "compound:give5,give2",
+    "audio": true
+  },
+  {
+    "id": "hinglish-24",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "compound",
+    "text": "Give two aur paanch",
+    "expected": "compound:give2,give5"
+  },
+  {
+    "id": "hinglish-25",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "goal",
+    "text": "Saat rupees give",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "hinglish-26",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "goal",
+    "text": "Nau back lo",
+    "expected": "goal:take:9",
+    "audio": true
+  },
+  {
+    "id": "hinglish-27",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "question",
+    "text": "Cold spoon wet kyun hai?",
+    "expected": "ask:why"
+  },
+  {
+    "id": "hinglish-28",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "question",
+    "text": "Kitna change?",
+    "expected": "ask:change",
+    "audio": true
+  },
+  {
+    "id": "hinglish-29",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "Gaana sunao",
+    "expected": "chat"
+  },
+  {
+    "id": "hinglish-30",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "off-topic",
+    "text": "Hello Chikki",
+    "expected": "chat"
+  },
+  {
+    "id": "hinglish-31",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "redirect",
+    "text": "my name is Ravi",
+    "expected": "redirect"
+  },
+  {
+    "id": "hinglish-32",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "redirect",
+    "text": "Idiot give five",
+    "expected": "redirect"
+  },
+  {
+    "id": "hinglish-33",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "ambiguous",
+    "text": "Thanda or warm spoon",
+    "expected": "repair"
+  },
+  {
+    "id": "hinglish-34",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "Give five ya do",
+    "expected": "repair"
+  },
+  {
+    "id": "hinglish-35",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "unclear",
+    "text": "hmm abhi",
+    "expected": "unclear"
+  },
+  {
+    "id": "hinglish-36",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "unclear",
+    "text": "hmm round squiggle",
+    "expected": "unclear",
+    "audio": true
+  },
+  {
+    "id": "hinglish-37",
+    "language": "hinglish",
+    "scope": "water",
+    "category": "stop",
+    "text": "Bas please",
+    "expected": "stop",
+    "audio": true
+  },
+  {
+    "id": "hinglish-38",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "stop",
+    "text": "Ruko, give five",
+    "expected": "stop"
+  },
+  {
+    "id": "hinglish-39",
+    "language": "hinglish",
+    "scope": "cards",
+    "category": "stop",
+    "text": "Bas paani wala",
+    "expected": "stop"
+  },
+  {
+    "id": "hinglish-40",
+    "language": "hinglish",
+    "scope": "bow",
+    "category": "stop",
+    "text": "Bas Chikki",
+    "expected": "stop"
+  },
+  {
+    "id": "hinglish-number-1",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "one rupees add karo",
+    "expected": "give:1"
+  },
+  {
+    "id": "hinglish-number-2",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take do back",
+    "expected": "take:2"
+  },
+  {
+    "id": "hinglish-number-3",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "three rupees add karo",
+    "expected": "goal:give:3"
+  },
+  {
+    "id": "hinglish-number-4",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "chaar rupees add karo",
+    "expected": "goal:give:4"
+  },
+  {
+    "id": "hinglish-number-5",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take paanch back",
+    "expected": "take:5"
+  },
+  {
+    "id": "hinglish-number-6",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "six rupees add karo",
+    "expected": "goal:give:6"
+  },
+  {
+    "id": "hinglish-number-7",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "saat rupees add karo",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "hinglish-number-8",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take eight back",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "hinglish-number-9",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "nau rupees add karo",
+    "expected": "goal:give:9"
+  },
+  {
+    "id": "hinglish-number-10",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "ten rupees add karo",
+    "expected": "goal:give:10"
+  },
+  {
+    "id": "hinglish-number-11",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take gyarah back",
+    "expected": "goal:take:11"
+  },
+  {
+    "id": "hinglish-number-12",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "twelve rupees add karo",
+    "expected": "goal:give:12"
+  },
+  {
+    "id": "hinglish-number-13",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "terah rupees add karo",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "hinglish-number-14",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take fourteen back",
+    "expected": "goal:take:14"
+  },
+  {
+    "id": "hinglish-number-15",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "pandrah rupees add karo",
+    "expected": "goal:give:15"
+  },
+  {
+    "id": "hinglish-number-16",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "sixteen rupees add karo",
+    "expected": "goal:give:16"
+  },
+  {
+    "id": "hinglish-number-17",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take satrah back",
+    "expected": "goal:take:17"
+  },
+  {
+    "id": "hinglish-number-18",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "eighteen rupees add karo",
+    "expected": "goal:give:18"
+  },
+  {
+    "id": "hinglish-number-19",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "unnees rupees add karo",
+    "expected": "goal:give:19"
+  },
+  {
+    "id": "hinglish-number-20",
+    "language": "hinglish",
+    "scope": "stall",
+    "category": "number",
+    "text": "take twenty back",
+    "expected": "goal:take:20"
+  }
+]

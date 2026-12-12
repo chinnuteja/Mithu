@@ -15,7 +15,7 @@ export function normaliseVoice(text:string) {
   return text.normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{M}\p{N}'₹\s]/gu," ").replace(/\s+/g," ").trim();
 }
 export function hasSpokenStop(text:string){
-  return /(?:^|[^\p{L}\p{M}])(?:stop|bas|bus|ruko|ruk jao|बस|रुको|बंद करो|ನಿಲ್ಲಿಸು|ನಿಲ್ಲಿಸಿ|ಸಾಕು|nilisu|nillisi|saaku)(?=$|[^\p{L}\p{M}])/iu.test(text);
+  return /(?:^|[^\p{L}\p{M}])(?:stop|bas|bus|ruko|ruk jao|बस|બસ|रुको|बंद करो|ನಿಲ್ಲಿಸು|ನಿಲ್ಲಿಸಿ|ಸಾಕು|nilisu|nillisi|saaku)(?=$|[^\p{L}\p{M}])/iu.test(text);
 }
 export function navigationCue(text:string,scope:VoiceScope):VoiceCue|undefined {
   const t=normaliseVoice(text);
@@ -37,7 +37,7 @@ export function navigationCue(text:string,scope:VoiceScope):VoiceCue|undefined {
   if((scope==="cards"||scope==="bow") && /guava|shop|store|stall|amrood|dukaan|अमरूद|दुकान|ಸೀಬೆ|ಅಂಗಡಿ|angadi/u.test(t))return {action:"show",scene:"stall"};
   if((scope==="cards"||scope==="bow") && /magic spoon|spoon|water|pa+ni|chamm?ach|पानी|चम्मच|ಚಮಚ|ನೀರು|chamacha/u.test(t))return {action:"show",scene:"water"};
   if(scope==="cards"||scope==="bow")return;
-  if(/^(i'll do it|i will do it|let me try|my turn|main karunga|main karungi|मैं करूँगा|मैं करूंगी|ನಾನು ಮಾಡುತ್ತೇನೆ)( please)?$/u.test(t))return {action:"direct"};
+  if(/^(i'll do it|i will do it|let me try|my turn|main karunga|main karungi|(?:main|मैं) करूँगा|(?:main|मैं) करूँगी|(?:main|मैं) करूंगी|ನಾನು ಮಾಡುತ್ತೇನೆ)( please)?$/u.test(t))return {action:"direct"};
   if(/free play|khud khelu|खेलना है|ಆಟ ಆಡೋಣ|ಮುಕ್ತ ಆಟ/u.test(t))return {action:"play"};
   if(/just watch|let me watch|watch mode|sirf dekh|सिर्फ देख|ನೋಡುತ್ತೇನೆ|ನೋಡೋಣ/u.test(t))return {action:"watch"};
   if(/help me|madad|मदद|ಸಹಾಯ|ಗೊತ್ತಿಲ್ಲ/u.test(t))return {action:"help"};

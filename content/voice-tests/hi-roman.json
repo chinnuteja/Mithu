@@ -1,0 +1,474 @@
+[
+  {
+    "id": "hi-roman-1",
+    "language": "hi-roman",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "amrood wali dukaan",
+    "expected": "show:stall"
+  },
+  {
+    "id": "hi-roman-2",
+    "language": "hi-roman",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "paani wala",
+    "expected": "show:water"
+  },
+  {
+    "id": "hi-roman-3",
+    "language": "hi-roman",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "angrezi",
+    "expected": "language:en"
+  },
+  {
+    "id": "hi-roman-4",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "mooch",
+    "expected": "pin:moustache"
+  },
+  {
+    "id": "hi-roman-5",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "pachaas ka note",
+    "expected": "pin:fifty"
+  },
+  {
+    "id": "hi-roman-6",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "chammach rakh lo",
+    "expected": "pin:spoon"
+  },
+  {
+    "id": "hi-roman-7",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "main",
+    "expected": "role:You"
+  },
+  {
+    "id": "hi-roman-8",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Chikki",
+    "expected": "role:Chikki"
+  },
+  {
+    "id": "hi-roman-9",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "dobara",
+    "expected": "again"
+  },
+  {
+    "id": "hi-roman-10",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "wapas chalo",
+    "expected": "back"
+  },
+  {
+    "id": "hi-roman-11",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "mode",
+    "text": "sirf dekhna hai",
+    "expected": "watch"
+  },
+  {
+    "id": "hi-roman-12",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "mode",
+    "text": "main karunga",
+    "expected": "direct"
+  },
+  {
+    "id": "hi-roman-13",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "mode",
+    "text": "khud khelu",
+    "expected": "play"
+  },
+  {
+    "id": "hi-roman-14",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "mode",
+    "text": "madad chahiye",
+    "expected": "help"
+  },
+  {
+    "id": "hi-roman-15",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "mode",
+    "text": "parda girao",
+    "expected": "finish"
+  },
+  {
+    "id": "hi-roman-16",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "coin",
+    "text": "ek rupaya de do",
+    "expected": "give:1"
+  },
+  {
+    "id": "hi-roman-17",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "coin",
+    "text": "paanch wapas le lo",
+    "expected": "take:5"
+  },
+  {
+    "id": "hi-roman-18",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "coin",
+    "text": "kirdar badlo",
+    "expected": "swap"
+  },
+  {
+    "id": "hi-roman-19",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "experiment",
+    "text": "thanda chammach rakho",
+    "expected": "cold"
+  },
+  {
+    "id": "hi-roman-20",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "experiment",
+    "text": "garam chammach rakho",
+    "expected": "warm"
+  },
+  {
+    "id": "hi-roman-21",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "experiment",
+    "text": "pehle jaisa",
+    "expected": "undo"
+  },
+  {
+    "id": "hi-roman-22",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "compound",
+    "text": "paanch aur do",
+    "expected": "compound:give5,give2"
+  },
+  {
+    "id": "hi-roman-23",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "compound",
+    "text": "do aur paanch de do",
+    "expected": "compound:give2,give5"
+  },
+  {
+    "id": "hi-roman-24",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "goal",
+    "text": "terah rupaye do",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "hi-roman-25",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "goal",
+    "text": "aath wapas lo",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "hi-roman-26",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "question",
+    "text": "chammach geela kyun hai",
+    "expected": "ask:why"
+  },
+  {
+    "id": "hi-roman-27",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "question",
+    "text": "kitna chhutta dena hai",
+    "expected": "ask:change"
+  },
+  {
+    "id": "hi-roman-28",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "gaana sunao",
+    "expected": "chat"
+  },
+  {
+    "id": "hi-roman-29",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "off-topic",
+    "text": "namaste",
+    "expected": "chat"
+  },
+  {
+    "id": "hi-roman-30",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "redirect",
+    "text": "i live at 8 French Street",
+    "expected": "redirect"
+  },
+  {
+    "id": "hi-roman-31",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "redirect",
+    "text": "my phone is 12345678",
+    "expected": "redirect"
+  },
+  {
+    "id": "hi-roman-32",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "ambiguous",
+    "text": "thanda ya garam chammach",
+    "expected": "repair"
+  },
+  {
+    "id": "hi-roman-33",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "paanch ya ek de do",
+    "expected": "repair"
+  },
+  {
+    "id": "hi-roman-34",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "unclear",
+    "text": "mmmm",
+    "expected": "unclear"
+  },
+  {
+    "id": "hi-roman-35",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "unclear",
+    "text": "wahi waha",
+    "expected": "unclear"
+  },
+  {
+    "id": "hi-roman-36",
+    "language": "hi-roman",
+    "scope": "water",
+    "category": "stop",
+    "text": "ruko bhai",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-roman-37",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "stop",
+    "text": "bas ek de do",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-roman-38",
+    "language": "hi-roman",
+    "scope": "cards",
+    "category": "stop",
+    "text": "ruk jao",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-roman-39",
+    "language": "hi-roman",
+    "scope": "bow",
+    "category": "stop",
+    "text": "bas mooch",
+    "expected": "stop"
+  },
+  {
+    "id": "hi-roman-number-1",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "ek rupaye de do",
+    "expected": "give:1"
+  },
+  {
+    "id": "hi-roman-number-2",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "do rupaye wapas lo",
+    "expected": "take:2"
+  },
+  {
+    "id": "hi-roman-number-3",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "teen rupaye de do",
+    "expected": "goal:give:3"
+  },
+  {
+    "id": "hi-roman-number-4",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "chaar rupaye de do",
+    "expected": "goal:give:4"
+  },
+  {
+    "id": "hi-roman-number-5",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "paanch rupaye wapas lo",
+    "expected": "take:5"
+  },
+  {
+    "id": "hi-roman-number-6",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "chhe rupaye de do",
+    "expected": "goal:give:6"
+  },
+  {
+    "id": "hi-roman-number-7",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "saat rupaye de do",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "hi-roman-number-8",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "aath rupaye wapas lo",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "hi-roman-number-9",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "nau rupaye de do",
+    "expected": "goal:give:9"
+  },
+  {
+    "id": "hi-roman-number-10",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "das rupaye de do",
+    "expected": "goal:give:10"
+  },
+  {
+    "id": "hi-roman-number-11",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "gyarah rupaye wapas lo",
+    "expected": "goal:take:11"
+  },
+  {
+    "id": "hi-roman-number-12",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "barah rupaye de do",
+    "expected": "goal:give:12"
+  },
+  {
+    "id": "hi-roman-number-13",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "terah rupaye de do",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "hi-roman-number-14",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "chaudah rupaye wapas lo",
+    "expected": "goal:take:14"
+  },
+  {
+    "id": "hi-roman-number-15",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "pandrah rupaye de do",
+    "expected": "goal:give:15"
+  },
+  {
+    "id": "hi-roman-number-16",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "solah rupaye de do",
+    "expected": "goal:give:16"
+  },
+  {
+    "id": "hi-roman-number-17",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "satrah rupaye wapas lo",
+    "expected": "goal:take:17"
+  },
+  {
+    "id": "hi-roman-number-18",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "atharah rupaye de do",
+    "expected": "goal:give:18"
+  },
+  {
+    "id": "hi-roman-number-19",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "unnees rupaye de do",
+    "expected": "goal:give:19"
+  },
+  {
+    "id": "hi-roman-number-20",
+    "language": "hi-roman",
+    "scope": "stall",
+    "category": "number",
+    "text": "bees rupaye wapas lo",
+    "expected": "goal:take:20"
+  }
+]

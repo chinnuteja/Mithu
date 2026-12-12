@@ -27,7 +27,7 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
 function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false}:{
-  scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:()=>void;onRepair?:(repair:Repair)=>void;
+  scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:(timedOut?:boolean)=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
   journal?:VoiceJournal;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
@@ -73,7 +73,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
       if(shut.current===close)shut.current=null;
       setStatus(next);
     }
-    function deliver(decision:Decision,trace:RecognitionTrace|undefined,requestAt:number,speechTail:number){
+    function deliver(decision:Decision,trace:RecognitionTrace|undefined,requestAt:number,speechTail:number,timedOut=false){
       const dispatched=performance.now();
       const {cue,repair}=decision;
       let outcome:TurnOutcome|void=undefined;
@@ -81,7 +81,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         if(cue.action==="stop")close();
         outcome=latest.current.onCue(cue);
       }else if(repair)latest.current.onRepair?.(repair);
-      else latest.current.onMiss();
+      else latest.current.onMiss(timedOut);
       if(cue?.action==="stop")return;
       const now=performance.now();
       journal?.add({
@@ -112,7 +112,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         setThinking(true);latest.current.onThinking?.(true);
         const deadline=setTimeout(()=>{
           if(!open||!move.valid()||turn!==mine)return;
-          cancel();deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS);
+          cancel();deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
         },TURN_DEADLINE_MS-END_SILENCE_MS);
         const unsubscribe=move.onCancel(cancel);
         function finish(){

@@ -220,24 +220,24 @@
     "durationMs": 3500,
     "translations": {
       "en": {
-        "text": "Keep the price and return the rest. The price and change add back up to the note.",
-        "ttsText": "Keep the price and return the rest. The price and change add back up to the note.",
+        "ttsText": "The shop keeps the price. The rest goes back to the buyer.",
+        "text": "The shop keeps the price. The rest goes back to the buyer.",
         "audio": "/theatre/voice-why-shop-v4-en.mp3",
-        "durationMs": 4760
+        "durationMs": 3650
       },
       "hi": {
-        "text": "कीमत रखें और बाकी वापस कर दें। कीमत और बदलाव मिलकर नोट तक वापस आ जाते हैं।",
+        "text": "दुकान वाले दाम के पैसे रखते हैं। बाकी पैसे खरीदार को वापस मिलते हैं।",
         "review": "needs fluent review",
-        "ttsText": "कीमत रखें और बाकी वापस कर दें। कीमत और बदलाव मिलकर नोट तक वापस आ जाते हैं।",
+        "ttsText": "दुकान वाले दाम के पैसे रखते हैं। बाकी पैसे खरीदार को वापस मिलते हैं।",
         "audio": "/theatre/voice-why-shop-v4-hi.mp3",
-        "durationMs": 6130
+        "durationMs": 5000
       },
       "kn": {
-        "text": "ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಉಳಿದದ್ದನ್ನು ಹಿಂತಿರುಗಿಸಿ. ಬೆಲೆ ಮತ್ತು ಬದಲಾವಣೆಯು ನೋಟಿಗೆ ಮತ್ತೆ ಸೇರಿಕೊಳ್ಳುತ್ತದೆ.",
+        "text": "ಅಂಗಡಿಯವರು ಬೆಲೆಯಷ್ಟು ಹಣ ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾರೆ. ಉಳಿದ ಹಣವನ್ನು ಕೊಳ್ಳುವವರಿಗೆ ಹಿಂದಿರುಗಿಸುತ್ತಾರೆ.",
         "review": "needs fluent review",
-        "ttsText": "ಬೆಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ ಮತ್ತು ಉಳಿದದ್ದನ್ನು ಹಿಂತಿರುಗಿಸಿ. ಬೆಲೆ ಮತ್ತು ಬದಲಾವಣೆಯು ನೋಟಿಗೆ ಮತ್ತೆ ಸೇರಿಕೊಳ್ಳುತ್ತದೆ.",
+        "ttsText": "ಅಂಗಡಿಯವರು ಬೆಲೆಯಷ್ಟು ಹಣ ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾರೆ. ಉಳಿದ ಹಣವನ್ನು ಕೊಳ್ಳುವವರಿಗೆ ಹಿಂದಿರುಗಿಸುತ್ತಾರೆ.",
         "audio": "/theatre/voice-why-shop-v4-kn.mp3",
-        "durationMs": 7090
+        "durationMs": 5890
       }
     },
     "missing": []
@@ -247,24 +247,24 @@
     "durationMs": 3500,
     "translations": {
       "en": {
-        "text": "Water vapour in the air can turn into drops near the cold spoon. Keep both spoons in the same air for the same time.",
-        "ttsText": "Water vapour in the air can turn into drops near the cold spoon. Keep both spoons in the same air for the same time.",
+        "ttsText": "There is water vapour in the air. It cools on the cold spoon and forms drops.",
+        "text": "There is water vapour in the air. It cools on the cold spoon and forms drops.",
         "audio": "/theatre/voice-why-water-v4-en.mp3",
-        "durationMs": 7010
+        "durationMs": 4760
       },
       "hi": {
-        "text": "ठंडी चम्मच के पास हवा में मौजूद जल वाष्प बूंदों में बदल सकती है। दोनों चम्मचों को एक ही समय के लिए एक ही हवा में रखें।",
+        "text": "हवा में पानी की भाप होती है। ठंडे चम्मच पर वह ठंडी होकर बूँदें बनाती है।",
         "review": "needs fluent review",
-        "ttsText": "ठंडी चम्मच के पास हवा में मौजूद जल वाष्प बूंदों में बदल सकती है। दोनों चम्मचों को एक ही समय के लिए एक ही हवा में रखें।",
+        "ttsText": "हवा में पानी की भाप होती है। ठंडे चम्मच पर वह ठंडी होकर बूँदें बनाती है।",
         "audio": "/theatre/voice-why-water-v4-hi.mp3",
-        "durationMs": 8530
+        "durationMs": 5090
       },
       "kn": {
-        "text": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಗಾಳಿಯಲ್ಲಿರುವ ನೀರಿನ ಆವಿ ಹನಿಗಳಾಗಿ ಬದಲಾಗಬಹುದು. ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಒಂದೇ ಸಮಯದವರೆಗೆ ಇಡಿ.",
+        "text": "ಗಾಳಿಯಲ್ಲಿ ನೀರಾವಿ ಇದೆ. ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಅದು ತಣ್ಣಗಾಗಿ ಹನಿಗಳಾಗುತ್ತದೆ.",
         "review": "needs fluent review",
-        "ttsText": "ತಣ್ಣನೆಯ ಚಮಚದ ಬಳಿ ಗಾಳಿಯಲ್ಲಿರುವ ನೀರಿನ ಆವಿ ಹನಿಗಳಾಗಿ ಬದಲಾಗಬಹುದು. ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಗಾಳಿಯಲ್ಲಿ ಒಂದೇ ಸಮಯದವರೆಗೆ ಇಡಿ.",
+        "ttsText": "ಗಾಳಿಯಲ್ಲಿ ನೀರಾವಿ ಇದೆ. ತಣ್ಣನೆಯ ಚಮಚದ ಮೇಲೆ ಅದು ತಣ್ಣಗಾಗಿ ಹನಿಗಳಾಗುತ್ತದೆ.",
         "audio": "/theatre/voice-why-water-v4-kn.mp3",
-        "durationMs": 9410
+        "durationMs": 5480
       }
     },
     "missing": []
@@ -550,16 +550,16 @@
         "durationMs": 1090
       },
       "hi": {
-        "text": "परिवर्तन की नियत तिथि:",
+        "text": "देने के छुट्टे:",
         "review": "needs fluent review",
-        "ttsText": "परिवर्तन की नियत तिथि:",
+        "ttsText": "देने के छुट्टे:",
         "audio": "/theatre/voice-count-due-v4-hi.mp3",
-        "durationMs": 1880
+        "durationMs": 1250
       },
       "kn": {
-        "text": "ಬದಲಾವಣೆಯ ದಿನಾಂಕ:",
+        "text": "ಕೊಡಬೇಕಾದ ಚಿಲ್ಲರೆ:",
         "review": "needs fluent review",
-        "ttsText": "ಬದಲಾವಣೆಯ ದಿನಾಂಕ:",
+        "ttsText": "ಕೊಡಬೇಕಾದ ಚಿಲ್ಲರೆ:",
         "audio": "/theatre/voice-count-due-v4-kn.mp3",
         "durationMs": 1730
       }

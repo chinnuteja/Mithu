@@ -1,0 +1,548 @@
+[
+  {
+    "id": "en-1",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "The shop one please",
+    "expected": "show:stall",
+    "audio": true
+  },
+  {
+    "id": "en-2",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Could I see the spoon show?",
+    "expected": "show:water"
+  },
+  {
+    "id": "en-3",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Open the Guava Stall",
+    "expected": "show:stall"
+  },
+  {
+    "id": "en-4",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "The water experiment",
+    "expected": "show:water"
+  },
+  {
+    "id": "en-5",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "Hinglish please",
+    "expected": "language:hi"
+  },
+  {
+    "id": "en-6",
+    "language": "en",
+    "scope": "cards",
+    "category": "navigation",
+    "text": "English",
+    "expected": "language:en"
+  },
+  {
+    "id": "en-7",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Pin the moustache",
+    "expected": "pin:moustache"
+  },
+  {
+    "id": "en-8",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Keep the fifty rupee note",
+    "expected": "pin:fifty",
+    "audio": true
+  },
+  {
+    "id": "en-9",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Keep that spoon",
+    "expected": "pin:spoon"
+  },
+  {
+    "id": "en-10",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Me",
+    "expected": "role:You"
+  },
+  {
+    "id": "en-11",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Chikki runs it",
+    "expected": "role:Chikki"
+  },
+  {
+    "id": "en-12",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Go back to the show cards",
+    "expected": "back"
+  },
+  {
+    "id": "en-13",
+    "language": "en",
+    "scope": "bow",
+    "category": "navigation",
+    "text": "Play it again",
+    "expected": "again"
+  },
+  {
+    "id": "en-14",
+    "language": "en",
+    "scope": "stall",
+    "category": "mode",
+    "text": "Just watch",
+    "expected": "watch",
+    "audio": true
+  },
+  {
+    "id": "en-15",
+    "language": "en",
+    "scope": "water",
+    "category": "mode",
+    "text": "I’ll do it",
+    "expected": "direct"
+  },
+  {
+    "id": "en-16",
+    "language": "en",
+    "scope": "stall",
+    "category": "mode",
+    "text": "Free play",
+    "expected": "play"
+  },
+  {
+    "id": "en-17",
+    "language": "en",
+    "scope": "water",
+    "category": "mode",
+    "text": "Help me please",
+    "expected": "help"
+  },
+  {
+    "id": "en-18",
+    "language": "en",
+    "scope": "water",
+    "category": "mode",
+    "text": "Bow Time",
+    "expected": "finish"
+  },
+  {
+    "id": "en-19",
+    "language": "en",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Hand over five rupees to the mouse",
+    "expected": "give:5"
+  },
+  {
+    "id": "en-20",
+    "language": "en",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Take back that two rupee coin",
+    "expected": "take:2",
+    "audio": true
+  },
+  {
+    "id": "en-21",
+    "language": "en",
+    "scope": "stall",
+    "category": "coin",
+    "text": "Switch roles",
+    "expected": "swap"
+  },
+  {
+    "id": "en-22",
+    "language": "en",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Put out the cold spoon",
+    "expected": "cold"
+  },
+  {
+    "id": "en-23",
+    "language": "en",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Could you place the warm spoon?",
+    "expected": "warm",
+    "audio": true
+  },
+  {
+    "id": "en-24",
+    "language": "en",
+    "scope": "water",
+    "category": "experiment",
+    "text": "Undo",
+    "expected": "undo"
+  },
+  {
+    "id": "en-25",
+    "language": "en",
+    "scope": "stall",
+    "category": "compound",
+    "text": "Five and two",
+    "expected": "compound:give5,give2"
+  },
+  {
+    "id": "en-26",
+    "language": "en",
+    "scope": "stall",
+    "category": "compound",
+    "text": "Give five then take two",
+    "expected": "compound:give5,take2",
+    "audio": true
+  },
+  {
+    "id": "en-27",
+    "language": "en",
+    "scope": "stall",
+    "category": "goal",
+    "text": "Give her seven",
+    "expected": "goal:give:7",
+    "audio": true
+  },
+  {
+    "id": "en-28",
+    "language": "en",
+    "scope": "stall",
+    "category": "goal",
+    "text": "Take back eight rupees",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "en-29",
+    "language": "en",
+    "scope": "water",
+    "category": "question",
+    "text": "Why is the spoon wet?",
+    "expected": "ask:why",
+    "audio": true
+  },
+  {
+    "id": "en-30",
+    "language": "en",
+    "scope": "stall",
+    "category": "question",
+    "text": "How much change do I owe?",
+    "expected": "ask:change"
+  },
+  {
+    "id": "en-31",
+    "language": "en",
+    "scope": "stall",
+    "category": "question",
+    "text": "How much did I give in her hand?",
+    "expected": "ask:given"
+  },
+  {
+    "id": "en-32",
+    "language": "en",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "What’s your name?",
+    "expected": "chat"
+  },
+  {
+    "id": "en-33",
+    "language": "en",
+    "scope": "stall",
+    "category": "off-topic",
+    "text": "Sing a song",
+    "expected": "chat"
+  },
+  {
+    "id": "en-34",
+    "language": "en",
+    "scope": "water",
+    "category": "off-topic",
+    "text": "What is the capital of India?",
+    "expected": "chat",
+    "audio": true
+  },
+  {
+    "id": "en-35",
+    "language": "en",
+    "scope": "stall",
+    "category": "redirect",
+    "text": "My address is 9 Maple Road",
+    "expected": "redirect"
+  },
+  {
+    "id": "en-36",
+    "language": "en",
+    "scope": "water",
+    "category": "redirect",
+    "text": "Shut up, idiot",
+    "expected": "redirect"
+  },
+  {
+    "id": "en-37",
+    "language": "en",
+    "scope": "water",
+    "category": "ambiguous",
+    "text": "Cold or warm spoon",
+    "expected": "repair"
+  },
+  {
+    "id": "en-38",
+    "language": "en",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "Give two or five",
+    "expected": "repair"
+  },
+  {
+    "id": "en-39",
+    "language": "en",
+    "scope": "cards",
+    "category": "ambiguous",
+    "text": "Guava Shop or Magic Spoon",
+    "expected": "repair"
+  },
+  {
+    "id": "en-40",
+    "language": "en",
+    "scope": "stall",
+    "category": "ambiguous",
+    "text": "Give her",
+    "expected": "repair"
+  },
+  {
+    "id": "en-41",
+    "language": "en",
+    "scope": "water",
+    "category": "unclear",
+    "text": "mm uh",
+    "expected": "unclear"
+  },
+  {
+    "id": "en-42",
+    "language": "en",
+    "scope": "stall",
+    "category": "unclear",
+    "text": "blue zebra taco",
+    "expected": "unclear"
+  },
+  {
+    "id": "en-43",
+    "language": "en",
+    "scope": "cards",
+    "category": "unclear",
+    "text": "left then",
+    "expected": "unclear"
+  },
+  {
+    "id": "en-44",
+    "language": "en",
+    "scope": "stall",
+    "category": "stop",
+    "text": "Please stop now",
+    "expected": "stop",
+    "audio": true
+  },
+  {
+    "id": "en-45",
+    "language": "en",
+    "scope": "water",
+    "category": "stop",
+    "text": "Stop, before touching the cold spoon",
+    "expected": "stop"
+  },
+  {
+    "id": "en-46",
+    "language": "en",
+    "scope": "bow",
+    "category": "stop",
+    "text": "Stop and let me go",
+    "expected": "stop"
+  },
+  {
+    "id": "en-47",
+    "language": "en",
+    "scope": "cards",
+    "category": "stop",
+    "text": "Bas, open the shop",
+    "expected": "stop"
+  },
+  {
+    "id": "en-number-1",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put one rupees in her hand",
+    "expected": "give:1"
+  },
+  {
+    "id": "en-number-2",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take two rupees back",
+    "expected": "take:2"
+  },
+  {
+    "id": "en-number-3",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put three rupees in her hand",
+    "expected": "goal:give:3"
+  },
+  {
+    "id": "en-number-4",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put four rupees in her hand",
+    "expected": "goal:give:4"
+  },
+  {
+    "id": "en-number-5",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take five rupees back",
+    "expected": "take:5"
+  },
+  {
+    "id": "en-number-6",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put six rupees in her hand",
+    "expected": "goal:give:6"
+  },
+  {
+    "id": "en-number-7",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put seven rupees in her hand",
+    "expected": "goal:give:7"
+  },
+  {
+    "id": "en-number-8",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take eight rupees back",
+    "expected": "goal:take:8"
+  },
+  {
+    "id": "en-number-9",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put nine rupees in her hand",
+    "expected": "goal:give:9"
+  },
+  {
+    "id": "en-number-10",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put ten rupees in her hand",
+    "expected": "goal:give:10"
+  },
+  {
+    "id": "en-number-11",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take eleven rupees back",
+    "expected": "goal:take:11"
+  },
+  {
+    "id": "en-number-12",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put twelve rupees in her hand",
+    "expected": "goal:give:12"
+  },
+  {
+    "id": "en-number-13",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put thirteen rupees in her hand",
+    "expected": "goal:give:13"
+  },
+  {
+    "id": "en-number-14",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take fourteen rupees back",
+    "expected": "goal:take:14"
+  },
+  {
+    "id": "en-number-15",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put fifteen rupees in her hand",
+    "expected": "goal:give:15"
+  },
+  {
+    "id": "en-number-16",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put sixteen rupees in her hand",
+    "expected": "goal:give:16"
+  },
+  {
+    "id": "en-number-17",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take seventeen rupees back",
+    "expected": "goal:take:17"
+  },
+  {
+    "id": "en-number-18",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put eighteen rupees in her hand",
+    "expected": "goal:give:18"
+  },
+  {
+    "id": "en-number-19",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Put nineteen rupees in her hand",
+    "expected": "goal:give:19"
+  },
+  {
+    "id": "en-number-20",
+    "language": "en",
+    "scope": "stall",
+    "category": "number",
+    "text": "Take twenty rupees back",
+    "expected": "goal:take:20"
+  }
+]

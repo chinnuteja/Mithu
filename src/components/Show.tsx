@@ -25,6 +25,9 @@ type Idea=LabelIdea;
 type Caption={id?:string;hi:string;en:string;who:string};
 const envelopes: Record<string, string> = mouthCues.clips;
 const caption=(id:string,language:SpokenLanguage):Caption=>{const l=spokenLine(id,language);return {id,hi:l.hi,en:l.en,who:l.voice};};
+function shopCaption(language:SpokenLanguage,lines:Record<SpokenLanguage,string>){
+  return {hi:lines[language],en:language==="en"?"":lines.en};
+}
 function numberClips(n:number){return n<=20||n%10===0?["number-"+n]:["number-"+(n-n%10),"number-"+(n%10)];}
 const modes=[
   {id:"watch",label:"Just watch",note:"Mithu and friends do it"},
@@ -50,7 +53,11 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [shop,setShop]=useState(()=>defaultShop(pack,deal,role,variantSeed));
   const [experiment,setExperiment]=useState(()=>defaultExperiment(pack,variantSeed));
   const variedShop=isShop&&variantSeed!==undefined&&deal==="ordinary";
-  const previewCaption:Caption={who:"chikki",hi:`Daam ₹${shop.price}. Note ₹${shop.paid} ka.`,en:`Price ₹${shop.price}. The buyer has ₹${shop.paid}.`};
+  const previewCaption:Caption={who:"chikki",...shopCaption(language,{
+    hi:`दाम ₹${shop.price}। खरीदार के पास ₹${shop.paid} हैं।`,
+    kn:`ಬೆಲೆ ₹${shop.price}. ಕೊಳ್ಳುವವರ ಬಳಿ ₹${shop.paid} ಇದೆ.`,
+    en:`Price ₹${shop.price}. The buyer has ₹${shop.paid}.`,
+  })};
   const [manual,setManual]=useState<Caption>(()=>variedShop?previewCaption:caption(intro[0],language));
   const [voiceOn,setVoiceOn]=useState(false);
   const [stamp,setStamp]=useState(false);
@@ -131,12 +138,12 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       if(shop.deal==="small"&&isShop&&!watching){setMiniWatch(true);say(pack.help.fromZero[0]);return;}
       setMode("watch");player.restart();return;
     }
-    if(c.action==="direct"||c.action==="play"){manualMode(c.action);if(c.action==="play"){setAssisted(true);setManual({who:"chikki",hi:"Ab manch tumhara. Tinku bajao, ya prop badlo!",en:"Your turn! Move the props or tap Tinku."});}return;}
+    if(c.action==="direct"||c.action==="play"){manualMode(c.action);if(c.action==="play"){setAssisted(true);say("voice-directions");}return;}
     manualMode(mode==="play"?"play":"direct");
     if(c.action==="chat"||c.action==="redirect"){say(c.action==="chat"?"voice-chat":"voice-redirect");return;}
     if(c.action==="ask"){
       setAssisted(true);
-      if(c.topic==="why"||!isShop){say(pack.why.line);return;}
+      if(c.topic==="why"||!isShop){say(isShop?"voice-why-shop":"voice-why-water");return;}
       const given=c.topic==="given",amount=given?amountGiven(frameShop):changeOwed(frameShop);
       const prompt=given?"voice-count-start":"voice-count-due";
       const primary=spokenLine(prompt,language).hi;
@@ -168,9 +175,15 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       setShop(next);setTouched(true);
       if("amount" in c){tinku(c.amount);setMoved(true);poke("tilt");notice("palm");}
       if(repeatPosition(next))return;
-      if(c.action==="swap"){setManual({hi:next.seller+" ki dukaan!",en:next.seller+" runs the shop now.",who:"chikki"});return;}
+      if(c.action==="swap"){
+        setManual({who:"chikki",...shopCaption(language,{
+          en:next.seller==="You"?"You run the shop now.":next.seller+" runs the shop now.",
+          hi:next.seller==="You"?"अब दुकान तुम्हारी है।":next.seller+" अब दुकान चलाएगा।",
+          kn:next.seller==="You"?"ಈಗ ಅಂಗಡಿ ನಿನ್ನದು.":"ಈಗ ಅಂಗಡಿ "+next.seller+" ಅವರದು.",
+        })});return;
+      }
       const n=amountGiven(next),due=changeOwed(next);
-      setManual({...countLine(next),who:"chikki"});
+      setManual({...shopCaption(language,countLine(next)),who:"chikki"});
       const reaction=pack.presentation.coinLines?.find(l=>l.given===n&&l.due===due&&
         (l.price===undefined||l.price===next.price)&&(l.paid===undefined||l.paid===next.paid)&&l.unlessSeller!==next.seller);
       if(brief)speak(numberClips(n));
@@ -204,9 +217,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const cueRef=useRef(cue);useLayoutEffect(()=>{cueRef.current=cue;});
   const act=useCallback((c:Cue)=>cueRef.current(c),[]);
   const ring=useCallback(()=>{tinku("bell");setBeat(b=>({kind:"bell",n:b.n+1}));},[]);
-  const missRef=useRef(()=>{});
-  useLayoutEffect(()=>{missRef.current=()=>{setUnheard(true);setMisses(m=>m+1);if(mode==="watch")manualMode("direct");say("voice-miss");};});
-  const onMiss=useCallback(()=>missRef.current(),[]);
+  const missRef=useRef<(timedOut?:boolean)=>void>(()=>{});
+  useLayoutEffect(()=>{missRef.current=(timedOut)=>{setRepair(null);setUnheard(true);setMisses(m=>timedOut?2:m+1);if(mode==="watch")manualMode("direct");say("voice-miss");};});
+  const onMiss=useCallback((timedOut?:boolean)=>missRef.current(timedOut),[]);
   function heard(direction:TurnCue):TurnOutcome|void{
     if(direction.action==="choose-repair"){
       const chosen=repair?.choices[direction.index];
