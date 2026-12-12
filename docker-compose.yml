@@ -8,4 +8,11 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      MITHU_CLASS_DB: /data/classes.sqlite
+    volumes:
+      - class_data:/data
     restart: unless-stopped
+
+volumes:
+  class_data:

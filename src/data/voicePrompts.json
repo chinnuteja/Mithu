@@ -1345,5 +1345,410 @@
       }
     },
     "missing": []
+  },
+  "p5-topic-move-coin": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Moving coins",
+        "ttsText": "Moving coins",
+        "audio": "/theatre/p5-topic-move-coin-v4-en.mp3",
+        "durationMs": 1330
+      },
+      "hi": {
+        "text": "सिक्के देना या वापस लेना",
+        "ttsText": "सिक्के देना या वापस लेना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-move-coin-v4-hi.mp3",
+        "durationMs": 2210
+      },
+      "kn": {
+        "text": "ನಾಣ್ಯ ಕೊಡುವುದು ಅಥವಾ ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳುವುದು",
+        "ttsText": "ನಾಣ್ಯ ಕೊಡುವುದು ಅಥವಾ ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-move-coin-v4-kn.mp3",
+        "durationMs": 3170
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-exact-change": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Giving the right change",
+        "ttsText": "Giving the right change",
+        "audio": "/theatre/p5-topic-exact-change-v4-en.mp3",
+        "durationMs": 1640
+      },
+      "hi": {
+        "text": "सही छुट्टे देना",
+        "ttsText": "सही छुट्टे देना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-exact-change-v4-hi.mp3",
+        "durationMs": 1570
+      },
+      "kn": {
+        "text": "ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಡುವುದು",
+        "ttsText": "ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಡುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-exact-change-v4-kn.mp3",
+        "durationMs": 1730
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-notice-excess": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Noticing too much change",
+        "ttsText": "Noticing too much change",
+        "audio": "/theatre/p5-topic-notice-excess-v4-en.mp3",
+        "durationMs": 1810
+      },
+      "hi": {
+        "text": "ज़रूरत से ज़्यादा छुट्टे पहचानना",
+        "ttsText": "ज़रूरत से ज़्यादा छुट्टे पहचानना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-notice-excess-v4-hi.mp3",
+        "durationMs": 2450
+      },
+      "kn": {
+        "text": "ಚಿಲ್ಲರೆ ಹೆಚ್ಚಾಗಿದೆ ಎಂದು ಗುರುತಿಸುವುದು",
+        "ttsText": "ಚಿಲ್ಲರೆ ಹೆಚ್ಚಾಗಿದೆ ಎಂದು ಗುರುತಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-notice-excess-v4-kn.mp3",
+        "durationMs": 2930
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-change-temperature": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Comparing warm and cold spoons",
+        "ttsText": "Comparing warm and cold spoons",
+        "audio": "/theatre/p5-topic-change-temperature-v4-en.mp3",
+        "durationMs": 2290
+      },
+      "hi": {
+        "text": "गर्म और ठंडे चम्मच की तुलना",
+        "ttsText": "गर्म और ठंडे चम्मच की तुलना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-change-temperature-v4-hi.mp3",
+        "durationMs": 2120
+      },
+      "kn": {
+        "text": "ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವುದು",
+        "ttsText": "ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-change-temperature-v4-kn.mp3",
+        "durationMs": 3170
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-notice-droplets": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Noticing where drops appear",
+        "ttsText": "Noticing where drops appear",
+        "audio": "/theatre/p5-topic-notice-droplets-v4-en.mp3",
+        "durationMs": 2050
+      },
+      "hi": {
+        "text": "बूँदें कहाँ दिखीं, यह देखना",
+        "ttsText": "बूँदें कहाँ दिखीं, यह देखना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-notice-droplets-v4-hi.mp3",
+        "durationMs": 2290
+      },
+      "kn": {
+        "text": "ಹನಿಗಳು ಎಲ್ಲಿ ಕಾಣಿಸಿದವು ಎಂದು ಗಮನಿಸುವುದು",
+        "ttsText": "ಹನಿಗಳು ಎಲ್ಲಿ ಕಾಣಿಸಿದವು ಎಂದು ಗಮನಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-notice-droplets-v4-kn.mp3",
+        "durationMs": 3010
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-fair-comparison": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Making the spoon test fair",
+        "ttsText": "Making the spoon test fair",
+        "audio": "/theatre/p5-topic-fair-comparison-v4-en.mp3",
+        "durationMs": 1970
+      },
+      "hi": {
+        "text": "दोनों चम्मचों की सही तुलना करना",
+        "ttsText": "दोनों चम्मचों की सही तुलना करना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-fair-comparison-v4-hi.mp3",
+        "durationMs": 2360
+      },
+      "kn": {
+        "text": "ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಪರೀಕ್ಷಿಸುವುದು",
+        "ttsText": "ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಪರೀಕ್ಷಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-fair-comparison-v4-kn.mp3",
+        "durationMs": 3800
+      }
+    },
+    "missing": []
+  },
+  "p5-note-alone": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your child did this independently.",
+        "ttsText": "Your child did this independently.",
+        "audio": "/theatre/p5-note-alone-v4-en.mp3",
+        "durationMs": 2290
+      },
+      "hi": {
+        "text": "बच्चे ने यह काम खुद किया।",
+        "ttsText": "बच्चे ने यह काम खुद किया।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-alone-v4-hi.mp3",
+        "durationMs": 2210
+      },
+      "kn": {
+        "text": "ಮಗು ಇದನ್ನು ತಾನೇ ಮಾಡಿತು.",
+        "ttsText": "ಮಗು ಇದನ್ನು ತಾನೇ ಮಾಡಿತು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-alone-v4-kn.mp3",
+        "durationMs": 2050
+      }
+    },
+    "missing": []
+  },
+  "p5-note-with-help": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your child did this with help.",
+        "ttsText": "Your child did this with help.",
+        "audio": "/theatre/p5-note-with-help-v4-en.mp3",
+        "durationMs": 2050
+      },
+      "hi": {
+        "text": "बच्चे ने यह काम मदद के साथ किया।",
+        "ttsText": "बच्चे ने यह काम मदद के साथ किया।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-with-help-v4-hi.mp3",
+        "durationMs": 2450
+      },
+      "kn": {
+        "text": "ಮಗು ಇದನ್ನು ಸಹಾಯದೊಂದಿಗೆ ಮಾಡಿತು.",
+        "ttsText": "ಮಗು ಇದನ್ನು ಸಹಾಯದೊಂದಿಗೆ ಮಾಡಿತು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-with-help-v4-kn.mp3",
+        "durationMs": 2770
+      }
+    },
+    "missing": []
+  },
+  "p5-note-watched": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your child watched this part.",
+        "ttsText": "Your child watched this part.",
+        "audio": "/theatre/p5-note-watched-v4-en.mp3",
+        "durationMs": 1970
+      },
+      "hi": {
+        "text": "बच्चे ने यह हिस्सा देखा।",
+        "ttsText": "बच्चे ने यह हिस्सा देखा।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-watched-v4-hi.mp3",
+        "durationMs": 1730
+      },
+      "kn": {
+        "text": "ಮಗು ಈ ಭಾಗವನ್ನು ನೋಡಿತು.",
+        "ttsText": "ಮಗು ಈ ಭಾಗವನ್ನು ನೋಡಿತು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-watched-v4-kn.mp3",
+        "durationMs": 2210
+      }
+    },
+    "missing": []
+  },
+  "p5-note-said": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Your child explained the idea in their own words.",
+        "ttsText": "Your child explained the idea in their own words.",
+        "audio": "/theatre/p5-note-said-v4-en.mp3",
+        "durationMs": 3250
+      },
+      "hi": {
+        "text": "बच्चे ने यह बात अपने शब्दों में समझाई।",
+        "ttsText": "बच्चे ने यह बात अपने शब्दों में समझाई।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-said-v4-hi.mp3",
+        "durationMs": 2770
+      },
+      "kn": {
+        "text": "ಮಗು ಈ ವಿಚಾರವನ್ನು ತನ್ನ ಮಾತಿನಲ್ಲಿ ವಿವರಿಸಿತು.",
+        "ttsText": "ಮಗು ಈ ವಿಚಾರವನ್ನು ತನ್ನ ಮಾತಿನಲ್ಲಿ ವಿವರಿಸಿತು.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-said-v4-kn.mp3",
+        "durationMs": 3320
+      }
+    },
+    "missing": []
+  },
+  "p5-note-not-yet": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "The explanation is still taking shape.",
+        "ttsText": "The explanation is still taking shape.",
+        "audio": "/theatre/p5-note-not-yet-v4-en.mp3",
+        "durationMs": 2690
+      },
+      "hi": {
+        "text": "बच्चा अभी इस बात को समझाने की कोशिश कर रहा है।",
+        "ttsText": "बच्चा अभी इस बात को समझाने की कोशिश कर रहा है।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-not-yet-v4-hi.mp3",
+        "durationMs": 3320
+      },
+      "kn": {
+        "text": "ಮಗು ಇನ್ನೂ ಈ ವಿಚಾರವನ್ನು ವಿವರಿಸಲು ಕಲಿಯುತ್ತಿದೆ.",
+        "ttsText": "ಮಗು ಇನ್ನೂ ಈ ವಿಚಾರವನ್ನು ವಿವರಿಸಲು ಕಲಿಯುತ್ತಿದೆ.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-not-yet-v4-kn.mp3",
+        "durationMs": 3410
+      }
+    },
+    "missing": []
+  },
+  "p5-note-couldnt-judge": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Mithu could not tell what the child understood from this answer.",
+        "ttsText": "Mithu could not tell what the child understood from this answer.",
+        "audio": "/theatre/p5-note-couldnt-judge-v4-en.mp3",
+        "durationMs": 3410
+      },
+      "hi": {
+        "text": "इस जवाब से मिठू समझ नहीं पाया कि बच्चे ने कितना समझा।",
+        "ttsText": "इस जवाब से मिठू समझ नहीं पाया कि बच्चे ने कितना समझा।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-couldnt-judge-v4-hi.mp3",
+        "durationMs": 3890
+      },
+      "kn": {
+        "text": "ಈ ಉತ್ತರದಿಂದ ಮಗುವಿಗೆ ಎಷ್ಟು ಅರ್ಥವಾಯಿತೆಂದು ಮಿಥುವಿಗೆ ತಿಳಿಯಲಿಲ್ಲ.",
+        "ttsText": "ಈ ಉತ್ತರದಿಂದ ಮಗುವಿಗೆ ಎಷ್ಟು ಅರ್ಥವಾಯಿತೆಂದು ಮಿಥುವಿಗೆ ತಿಳಿಯಲಿಲ್ಲ.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-couldnt-judge-v4-kn.mp3",
+        "durationMs": 4370
+      }
+    },
+    "missing": []
+  },
+  "p5-note-no-evidence": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "There is no evidence for an idea in this visit yet.",
+        "ttsText": "There is no evidence for an idea in this visit yet.",
+        "audio": "/theatre/p5-note-no-evidence-v4-en.mp3",
+        "durationMs": 3250
+      },
+      "hi": {
+        "text": "इस बार किसी बात का नतीजा दर्ज नहीं हुआ।",
+        "ttsText": "इस बार किसी बात का नतीजा दर्ज नहीं हुआ।",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-no-evidence-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ಈ ಭೇಟಿಯಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರದ ಫಲಿತಾಂಶ ದಾಖಲಾಗಿಲ್ಲ.",
+        "ttsText": "ಈ ಭೇಟಿಯಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರದ ಫಲಿತಾಂಶ ದಾಖಲಾಗಿಲ್ಲ.",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-note-no-evidence-v4-kn.mp3",
+        "durationMs": 4210
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-stall": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "At dinner, ask: if a snack costs eight rupees and you hand over ten, what comes back, and why?",
+        "ttsText": "At dinner, ask: if a snack costs eight rupees and you hand over ten, what comes back, and why?",
+        "audio": "/theatre/p5-dinner-stall-v4-en.mp3",
+        "durationMs": 6680
+      },
+      "hi": {
+        "text": "खाने के समय पूछें: अगर नाश्ता आठ रुपये का है और दस रुपये दिए, तो कितने रुपये वापस मिलेंगे और क्यों?",
+        "ttsText": "खाने के समय पूछें: अगर नाश्ता आठ रुपये का है और दस रुपये दिए, तो कितने रुपये वापस मिलेंगे और क्यों?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-stall-v4-hi.mp3",
+        "durationMs": 6770
+      },
+      "kn": {
+        "text": "ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ತಿಂಡಿಯ ಬೆಲೆ ಎಂಟು ರೂಪಾಯಿ, ಹತ್ತು ಕೊಟ್ಟರೆ ಎಷ್ಟು ಚಿಲ್ಲರೆ ಬರುತ್ತದೆ? ಏಕೆ?",
+        "ttsText": "ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ತಿಂಡಿಯ ಬೆಲೆ ಎಂಟು ರೂಪಾಯಿ, ಹತ್ತು ಕೊಟ್ಟರೆ ಎಷ್ಟು ಚಿಲ್ಲರೆ ಬರುತ್ತದೆ? ಏಕೆ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-stall-v4-kn.mp3",
+        "durationMs": 6770
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-water": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "At dinner, ask: what would you keep the same when comparing a warm spoon and a cold spoon?",
+        "ttsText": "At dinner, ask: what would you keep the same when comparing a warm spoon and a cold spoon?",
+        "audio": "/theatre/p5-dinner-water-v4-en.mp3",
+        "durationMs": 6050
+      },
+      "hi": {
+        "text": "खाने के समय पूछें: गर्म और ठंडे चम्मच की तुलना करते समय क्या एक जैसा रखोगे?",
+        "ttsText": "खाने के समय पूछें: गर्म और ठंडे चम्मच की तुलना करते समय क्या एक जैसा रखोगे?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-water-v4-hi.mp3",
+        "durationMs": 5720
+      },
+      "kn": {
+        "text": "ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವಾಗ ಏನನ್ನು ಒಂದೇ ರೀತಿ ಇಡುತ್ತೀಯ?",
+        "ttsText": "ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವಾಗ ಏನನ್ನು ಒಂದೇ ರೀತಿ ಇಡುತ್ತೀಯ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-water-v4-kn.mp3",
+        "durationMs": 7160
+      }
+    },
+    "missing": []
   }
 }

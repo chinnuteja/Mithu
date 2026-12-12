@@ -3,6 +3,7 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
 import {NotebookPicker} from "./NotebookPicker";
+import {syncEvidence} from "@/lib/classes/client";
 import {nextAdaptation,readEvidence,saveEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
 import {addNotebook,notebookStorage,readNotebooks,saveNotebooks,type NotebookIndex} from "@/lib/profiles";
 import {TheatreMic} from "./TheatreMic";
@@ -36,6 +37,11 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   function profile<T>(fn:(db:Pick<Storage,"getItem"|"setItem"|"removeItem">)=>T,fallback:T){
     return active?storage(db=>fn(notebookStorage(db,active)),fallback):fallback;
   }
+  useEffect(()=>{
+    if(!active)return;
+    const send=()=>{void syncEvidence(active,storage(db=>readEvidence(notebookStorage(db,active)),[])).catch(()=>{});};
+    send();window.addEventListener("online",send);return()=>window.removeEventListener("online",send);
+  },[active]);
   const [page,setPage]=useState<Page>("closed");
   const [resumeMic,setResumeMic]=useState(false);
   const [frontMiss,setFrontMiss]=useState(false);
@@ -98,7 +104,9 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
   function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[]){
-    profile(db=>saveEvidence(db,{id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows}),undefined);
+    const evidence={id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows};
+    profile(db=>saveEvidence(db,evidence),undefined);
+    if(active)void syncEvidence(active,profile(readEvidence,[evidence])).catch(()=>{});
     const latest=profile(db=>loadPropBox(db),box);
     save({...latest,visit:v});
     if(how==="unmount"||how==="navigate"){journal.clear();return;}

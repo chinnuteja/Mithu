@@ -20,3 +20,14 @@
 }
 .notebook-marks button span { font-size: 1.5rem; line-height: 1.15; }
 .notebook-marks button[aria-pressed="true"] { background: #254f46; color: #fff8e9; }
+.evidence-page { overflow-wrap: anywhere; }
+.evidence-language, .register-head, .evidence-counts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.evidence-counts button, .evidence-language button, .evidence-page select {
+  border: 1px solid #766347; background: #fff7e2; border-radius: .5rem; min-height: 44px;
+  max-width: 100%; padding: .4rem .7rem;
+}
+.evidence-counts button[aria-pressed="true"], .evidence-language button[aria-pressed="true"] {
+  background: #254f46; color: #fff8e9;
+}
+.evidence-page details { margin-block: .35rem; padding: .55rem; border: 1px solid #b2a382; border-radius: .4rem; }
+.sample-class-label { background: #fff2cf; color: #30271d; padding: .65rem; text-align: center; font-weight: 700; }

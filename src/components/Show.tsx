@@ -199,9 +199,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       if(c.action==="rote"){setStamp(true);const lineId=pack.presentation.actionLines?.rote;if(lineId)say(lineId);}return;
     }
     if(c.action==="give"||c.action==="take"||c.action==="undo"||c.action==="swap"){
-      const result=shopRecipe.apply(frameShop,"amount" in c?c:{action:c.action});if(!result.ok){if("amount" in c)markBlocked(c.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
+      const requested:Move="amount" in c?c:{action:c.action};
+      const result=shopRecipe.apply(frameShop,requested);if(!result.ok){if("amount" in c)markBlocked(c.amount);else say("voice-dry-till");offerAfterBlock("move-coin");repeatPosition(frameShop);return {layer:"rule-blocked",change:result.reason};}
       const next=result.state;
-      presentCoins(next,"amount" in c?c:{action:c.action},observedShopMove(frameShop,next,c,result.evidence.map(e=>e.ideaId)));
+      presentCoins(next,requested,observedShopMove(frameShop,next,requested,result.evidence.map(e=>e.ideaId)));
       return {change:c.action==="swap"?next.seller+" runs the shop.":"₹"+amountGiven(next)+" now in the hand."};
     }
   }

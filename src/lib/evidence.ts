@@ -47,7 +47,7 @@ export type Adaptation={idea:IdeaId;reason:"practice"|"review";seed:number;misco
 export const REVIEW_GAP_DAYS=7;
 export function nextAdaptation(visits:EvidenceVisit[],scene:Scene,at:string):Adaptation|undefined {
   const work=visits.filter(visit=>visit.scene===scene).sort((a,b)=>a.date.localeCompare(b.date));
-  const candidates=ideaIds.filter(idea=>ideaOwners[idea]===scene).flatMap(idea=>{
+  const candidates=ideaIds.filter(idea=>ideaOwners[idea]===scene).flatMap<Adaptation&{priority:number}>(idea=>{
     const history=work.flatMap(visit=>visit.rows.filter(r=>r.idea===idea).map(row=>({row,date:visit.date})));
     const lastAction=history.findLast(e=>e.row.action);
     const lastExplanation=history.findLast(e=>e.row.explanation&&e.row.explanation!=="couldn't judge");

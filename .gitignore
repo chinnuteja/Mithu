@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# Local SQLite
+/.data/
+
 # production
 /build
 

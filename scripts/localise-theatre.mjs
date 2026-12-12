@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFile, writeFile, access } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
+import {voiceNoteCopy} from "../src/lib/parentEvidence.ts";
 
 const require = createRequire(import.meta.url);
 const languages = ["en", "hi", "kn"];
@@ -32,6 +33,11 @@ export async function localiseTheatre() {
   const packs = await Promise.all(paths.map(json));
   const promptsPath="src/data/voicePrompts.json";
   const prompts = await json(promptsPath);
+  for(const [id,copy] of Object.entries(voiceNoteCopy)){
+    prompts[id]??={speaker:"chikki",durationMs:3500,translations:Object.fromEntries(languages.map(lang=>[lang,{
+      text:copy[lang],ttsText:copy[lang],...(lang==="en"?{}:{review:"needs fluent review"}),
+    }]))};
+  }
   const shared = await json("src/data/theatreLines.json");
   const durations = await json("src/data/theatreDurations.json");
   for (const row of shared) {
