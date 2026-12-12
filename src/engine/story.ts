@@ -23,7 +23,7 @@ export const storyRecipe:Recipe<State,Action,StoryParams>={
   goal:s=>s.line===s.scene.lines.length&&!Object.keys(s.scene.choices).length,
   apply(s,a){
     const next=s.scene.lines[s.line];
-    if(a.action==="say")return next?.id===a.line&&next.speaker===a.speaker?accepted({...s,line:s.line+1},a.action,"match-speaker"):blocked(s,"Wait for the character’s line");
+    if(a.action==="say")return next?.id===a.line&&next.speaker===a.speaker?accepted({...s,line:s.line+1},a.action,"match-speaker",...(s.line>0?["sequence-talk"]:[])):blocked(s,"Wait for the character’s line");
     const destination=a.action==="choose"&&Object.hasOwn(s.scene.choices,a.choice)?scene(s.config,s.scene.choices[a.choice]):undefined;
     return !next&&destination?accepted({...s,scene:destination,line:0},a.action,"choose-consequence"):blocked(s,"Choice is not available");
   },

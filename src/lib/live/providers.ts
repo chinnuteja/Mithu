@@ -63,7 +63,7 @@ function providerSchema(schema: z.ZodType) {
   )) as Record<string, unknown>;
 }
 
-async function ask(config: LiveConfig, prompt: string, input: string, schema: Record<string, unknown>, signal: AbortSignal): Promise<string> {
+async function ask(config: LiveConfig, prompt: string, input: string, schema: Record<string, unknown>, signal: AbortSignal, outputTokens: number): Promise<string> {
   if (!config.provider || !config.llmKey) throw new ProviderError("llm-config", 400);
   const { model, llmKey } = config;
   const base = { method: "POST", signal };
@@ -73,7 +73,7 @@ async function ask(config: LiveConfig, prompt: string, input: string, schema: Re
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: prompt }] },
         contents: [{ role: "user", parts: [{ text: input }] }],
-        generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: 600,
+        generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: outputTokens,
           ...(model.startsWith("gemini-3") ? { thinkingConfig: { thinkingLevel: "minimal" } } : {}) },
       }),
     }, "gemini");
@@ -83,7 +83,7 @@ async function ask(config: LiveConfig, prompt: string, input: string, schema: Re
   if (config.provider === "anthropic") {
     const raw = await request("https://api.anthropic.com/v1/messages", {
       ...base, headers: { "Content-Type": "application/json", "x-api-key": llmKey, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model, max_tokens: 600, system: prompt, messages: [{ role: "user", content: input }],
+      body: JSON.stringify({ model, max_tokens: outputTokens, system: prompt, messages: [{ role: "user", content: input }],
         output_config: { format: { type: "json_schema", schema } } }),
     }, "anthropic");
     return z.object({ content: z.array(z.object({ type: z.string(), text: z.string().optional() })) }).parse(raw)
@@ -91,7 +91,7 @@ async function ask(config: LiveConfig, prompt: string, input: string, schema: Re
   }
   const raw = await request("https://api.openai.com/v1/responses", {
     ...base, headers: { "Content-Type": "application/json", Authorization: `Bearer ${llmKey}` },
-    body: JSON.stringify({ model, store: false, instructions: prompt, input, max_output_tokens: 600,
+    body: JSON.stringify({ model, store: false, instructions: prompt, input, max_output_tokens: outputTokens,
       ...(model.startsWith("gpt-5") || model.startsWith("gpt-6") ? { reasoning: { effort: "none" } } : {}),
       text: { format: { type: "json_schema", name: "mithu_response", strict: true, schema } } }),
   }, "openai");
@@ -113,8 +113,8 @@ export async function validatedJson<T>(schema: z.ZodType<T>, generate: (correcti
 }
 
 export function llm<T>(config: LiveConfig, prompt: string, input: object, schema: z.ZodType<T>, signal: AbortSignal,
-  schedule: (send: () => Promise<string>) => Promise<string> = send => send()): Promise<T> {
+  schedule: (send: () => Promise<string>) => Promise<string> = send => send(), outputTokens=600): Promise<T> {
   const json = providerSchema(schema);
   const payload=JSON.stringify(input);
-  return validatedJson(schema, correction => schedule(() => ask(config, prompt + correction, payload, json, signal)));
+  return validatedJson(schema, correction => schedule(() => ask(config, prompt + correction, payload, json, signal, outputTokens)));
 }

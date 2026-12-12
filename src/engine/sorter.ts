@@ -18,7 +18,10 @@ export const sorterRecipe:Recipe<State,Action,SorterParams>={
     if(a.action!=="place"||!s.config.groups.includes(a.group)||item.attributes[s.config.rule]!==a.group)
       return blocked(s,"Group does not match the rule");
     if(Object.hasOwn(s.placed,a.item))return blocked(s,"Item is already placed");
-    return accepted({...s,placed:{...s.placed,[a.item]:a.group}},a.action,"apply-rule");
+    const placed={...s.placed,[a.item]:a.group};
+    return accepted({...s,placed},a.action,"apply-rule",
+      ...(new Set(Object.values(placed)).size>1?["separate-at-source"]:[]),
+      ...(a.group==="reuse"?["reduce-reuse"]:[]));
   },
   variants(p,seed,level){const rules=p.alternateRules?.filter(r=>valid(p,r));return level!=="intro"&&rules?.length?{...p,rule:select(rules,seed)}:p;},
   solution:s=>s.config.items.filter(i=>!Object.hasOwn(s.placed,i.id)).map(i=>({action:"place",item:i.id,group:i.attributes[s.config.rule]})),

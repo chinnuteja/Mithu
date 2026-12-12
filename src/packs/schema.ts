@@ -73,6 +73,7 @@ const translation=z.strictObject({text,ttsText:text.optional(),audio:audioRef.op
   t=>Boolean(t.audio)===Boolean(t.ttsText),"Supply both audio and its TTS text, or neither.");
 const line=z.strictObject({
   speaker:z.enum(["mithu","chikki","child","hindi","kannada"]), durationMs:positive,
+  draft:z.literal(true).optional(),
   translations:z.partialRecord(language,translation), missing:z.array(language),
 }).superRefine((line,ctx)=>{
   for(const lang of language.options){
@@ -83,6 +84,14 @@ const line=z.strictObject({
 const note=z.strictObject({hi:id,kn:id});
 export const packSchema=z.strictObject({
   version:z.literal(1),
+  status:z.literal("draft — needs teacher review and child testing").optional(),
+  interactive:z.strictObject({
+    labels:z.record(id,text),
+    controls:z.record(id,z.strictObject({label:text,move:direction})),
+    aliases:z.array(text).min(1),
+    teach:z.strictObject({idea:id,question:id,followUp:id}),
+    dinner:z.record(language,text),
+  }).optional(),
   id,board:z.enum(["CBSE/NCERT","NCERT"]),class:z.int().min(1).max(12),subject:z.enum(["Maths","English","EVS"]),
   title:text,tagline:text,book:text,chapter:z.strictObject({number:positive,title:text,link:z.url().refine(u=>["ncert.nic.in","www.ncert.nic.in"].includes(new URL(u).hostname))}),
   recipe:recipeConfigSchema,difficulty:z.array(z.enum(difficulties)).min(1),
@@ -119,12 +128,17 @@ export const packSchema=z.strictObject({
     ...p.misconceptions.flatMap((m,i)=>[...m.setup.map((a,j)=>({a,path:["misconceptions",i,"setup",j]})),{a:m.action,path:["misconceptions",i,"action"]}]),
     ...p.watch.steps.flatMap((s,i)=>s.moves.map((a,j)=>({a,path:["watch","steps",i,"moves",j]}))),
     ...p.help.moves.map((a,i)=>({a,path:["help","moves",i]})),
+    ...Object.entries(p.interactive?.controls??{}).map(([key,{move: a}])=>({a,path:["interactive","controls",key,"move"]})),
   ];
   for(const {a,path} of paths)if(!sub.action.safeParse(a).success)ctx.addIssue({code:"custom",path,message:"Action is invalid for "+p.recipe.id});
   if(p.help.config!==undefined&&!sub.config.safeParse(p.help.config).success)ctx.addIssue({code:"custom",path:["help","config"],message:"Help config is invalid for "+p.recipe.id});
   const refs=[...p.watch.steps.map(s=>s.line),...p.help.fromZero,p.why.line,...p.presentation.intro,
     ...Object.values(p.presentation.byVariant??{}).flat(),...Object.values(p.presentation.actionLines??{}),
     ...p.presentation.thinking??[],...p.presentation.coinLines?.map(l=>l.line)??[],...Object.values(p.parent.recordings).flatMap(x=>[x.hi,x.kn])];
+  if(p.interactive){
+    refs.push(p.interactive.teach.question,p.interactive.teach.followUp);
+    if(!p.ideas.some(idea=>idea.id===p.interactive?.teach.idea))ctx.addIssue({code:"custom",path:["interactive","teach","idea"],message:"Unknown explanation idea"});
+  }
   if(p.presentation.theoryLine)refs.push(p.presentation.theoryLine);
   if(p.help.answerLine)refs.push(p.help.answerLine);
   for(const ref of refs)if(!Object.hasOwn(p.lines,ref))ctx.addIssue({code:"custom",path:["lines",ref],message:"Missing referenced line"});

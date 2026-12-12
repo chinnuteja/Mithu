@@ -11,7 +11,7 @@ export const judgeRecipe:Recipe<State,Action,JudgeParams>={
     const c=s.config.cases[s.index];if(!c)return blocked(s,"All cases are complete");
     if(a.action==="hear")return s.heard?blocked(s,"Case already heard"):accepted({...s,heard:true},a.action,"hear-case");
     if(!s.heard)return blocked(s,"Hear the case first");
-    if(a.action==="decide")return c.options.includes(a.option)?accepted({...s,verdict:a.option},a.action):blocked(s,"Unknown verdict");
+    if(a.action==="decide")return c.options.includes(a.option)?accepted({...s,verdict:a.option},a.action,...(a.option===c.correct?["choose-fairly"]:[])):blocked(s,"Unknown verdict");
     if(a.action==="reason"&&s.verdict===c.correct&&c.reasons.includes(a.reason))return accepted({...s,index:s.index+1,heard:false,verdict:null},a.action,"support-verdict");
     return blocked(s,"Choose a verdict and a reason that supports it");
   },

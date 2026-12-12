@@ -17,6 +17,7 @@ function driver<S extends object,A,P>(recipe:Recipe<S,A,P>,config:z.ZodType<P>,a
     let state=recipe.start(settings);
     return {
       settings,
+      state:()=>state,
       apply(input:unknown){
         const parsed=action.safeParse(input);
         if(!parsed.success)return {ok:false as const,reason:"Invalid action shape"};
@@ -42,7 +43,7 @@ const drivers={
   judge:driver(judgeRecipe,recipeSchemas.judge.config,recipeSchemas.judge.action),
 };
 type Player=ReturnType<typeof drivers[keyof typeof drivers]>;
-const round=(p:ChapterPack,variant?:{seed:number;level:Difficulty},config:unknown=p.recipe.config)=>
+export const openPack=(p:ChapterPack,variant?:{seed:number;level:Difficulty},config:unknown=p.recipe.config)=>
   drivers[p.recipe.id](config,variant);
 const players=["correct","careless","confused","random"] as const;
 
@@ -60,7 +61,7 @@ export function validatePack(input:unknown,exists:(path:string)=>boolean){
     if(!exists(name.startsWith("/")?"public"+name:name))issues.push("Missing art "+name);
   }
   for(const idea of p.ideas){
-    const run=round(p);
+    const run=openPack(p);
     let found=false;
     for(const a of idea.proof){
       const result=run.apply(a);
@@ -71,7 +72,7 @@ export function validatePack(input:unknown,exists:(path:string)=>boolean){
     if(!found)issues.push("Unreachable idea "+idea.id);
   }
   for(const m of p.misconceptions){
-    const run=round(p);
+    const run=openPack(p);
     if(m.setup.some(a=>!run.apply(a).ok)||((run.apply(m.action).ok?"accepted":"blocked")!==m.expected)||!run.valid())
       issues.push("Invalid misconception: "+m.description);
   }
@@ -79,7 +80,7 @@ export function validatePack(input:unknown,exists:(path:string)=>boolean){
     ["Watch",p.watch.steps.flatMap(s=>s.moves),p.recipe.config],
     ["Help",p.help.moves,p.help.config??p.recipe.config],
   ] as const){
-    const run=round(p,undefined,config);
+    const run=openPack(p,undefined,config);
     for(const move of moves)if(!run.apply(move).ok||!run.valid())issues.push(label+" contains a blocked move or broken rule");
     if(moves.length&&!run.goal())issues.push(label+" does not reach its goal");
   }
@@ -104,7 +105,7 @@ export function simulatePack(p:ChapterPack,seeds=200):Simulation{
     for(const persona of players){
       report.runs++;
       let run:Player;
-      try{run=round(p,{seed,level});}catch{report.violations++;continue;}
+      try{run=openPack(p,{seed,level});}catch{report.violations++;continue;}
       variants.add(JSON.stringify(run.settings));
       if(!run.valid()){report.violations++;continue;}
       const seen=new Map<string,number>([[run.key(),1]]);

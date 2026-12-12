@@ -25,7 +25,7 @@ export const journeyRecipe:Recipe<State,Action,JourneyParams>={
     if(a.action!=="walk"||!Object.hasOwn(directions,a.direction)||!Number.isSafeInteger(a.steps)||a.steps<1||a.steps>Math.max(s.config.width,s.config.height))return blocked(s,"Choose a direction and step count");
     const [x,y]=directions[a.direction];let point=s.point;
     for(let i=0;i<a.steps;i++){point=[point[0]+x,point[1]+y];if(!inside(s.config,point))return blocked(s,"Path is blocked");}
-    return accepted({...s,point,distance:s.distance+a.steps},a.action,"direct-route",...(key(point)===key(s.config.target)?["reach-place"]:[]));
+    return accepted({...s,point,distance:s.distance+a.steps},a.action,"direct-route",...(a.steps>=2?["count-distance"]:[]),...(key(point)===key(s.config.target)?["reach-place"]:[]));
   },
   variants(p,seed,level){const targets=p.examples?.filter(target=>path({...p,target},p.start));return level!=="intro"&&targets?.length?{...p,target:select(targets,seed)}:p;},
   solution:s=>path(s.config,s.point)??[],
