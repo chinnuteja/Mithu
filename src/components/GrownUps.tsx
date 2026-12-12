@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {showCards} from "@/lib/theatre";
+import {showIds} from "@/packs/ids";
+import {allShowCards as showCards} from "@/lib/theatre";
 import {stage} from "@/lib/stageSession";
 import {LanguageChoices} from "./LanguageChoices";
 import {VoiceJournalView} from "./VoiceJournalView";
@@ -27,7 +28,7 @@ export function GrownUps({live,available,limit,onLimit,onOpen,language,onLanguag
       <LanguageChoices language={language} choose={onLanguage}/>
       <VoiceJournalView journal={journal}/>
       <h3>Chapter sources (NCERT)</h3>
-      <ul>{(["stall","water"] as const).map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">Chapter {showCards[s].chapter.number} · {showCards[s].book} ↗</a></li>)}</ul>
+      <ul>{showIds.map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">Chapter {showCards[s].chapter.number} · {showCards[s].book} ↗</a></li>)}</ul>
       <p className="grownups-privacy">The mic is only on when the mic button says “Mic on”. Mithu never saves your child’s voice. With live voice on, speech goes to Sarvam to be understood and is not kept by Mithu.</p>
     </div></div>}
   </>;

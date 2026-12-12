@@ -2,6 +2,9 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {Show} from "./Show";
+import {ChapterShow} from "./ChapterShow";
+import {ChapterHomeShow} from "./ChapterHomeShow";
+import {isChapterId,type ShowId} from "@/packs/ids";
 import {HomeShow} from "./HomeShow";
 import {enterHomeShow} from "@/lib/homeShow";
 import {NotebookPicker} from "./NotebookPicker";
@@ -18,8 +21,8 @@ import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languag
 import {lineAudio} from "@/lib/theatre";
 import {GrownUps} from "./GrownUps";
 import {BowStage,Braces,CardsStage,ClosedBook,OpeningGag,PropArt,PropBox,propNames} from "./theatre/Screens";
-import {showCards} from "@/lib/theatre";
-import {loadPropBox,savePropBox,addToPropBox,type Pin,type PropBox as Box,type Visit,type Scene} from "@/lib/propBox";
+import {allShowCards as showCards} from "@/lib/theatre";
+import {loadPropBox,savePropBox,addToPropBox,type Pin,type PropBox as Box,type Visit} from "@/lib/propBox";
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import {theatreGag,theatreOpening,tinku,unlockAudio} from "@/lib/sounds";
 import "./theatre.css";
@@ -57,7 +60,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   const [showLanguage,setShowLanguage]=useState(false);
   const [run,setRun]=useState(0);
   const [adaptation,setAdaptation]=useState<Adaptation>();
-  const [scene,setScene]=useState<Scene>("stall"),[pin,setPin]=useState<Pin|null>(null);
+  const [scene,setScene]=useState<ShowId>("stall"),[pin,setPin]=useState<Pin|null>(null);
   const [box,setBox]=useState<Box>({pins:[]}),[pinned,setPinned]=useState(false);
   const [limit,setLimit]=useState(5),[showChoice,setShowChoice]=useState(true);
   const timers=useRef<number[]>([]);
@@ -104,7 +107,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     profile(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
 
   }
-  function start(s:Scene,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
+  function start(s:ShowId,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
   function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[]){
     const evidence={id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows};
@@ -144,16 +147,18 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   function missedFront(){setFrontMiss(true);sayFront("voice-miss");}
   function repairFront(options:Repair){setFrontRepair(options);sayFront("voice-repair");}
   const nextRole=box.role??"Mithu";
+  const notebookClass=notebooks?.notebooks.find(book=>book.id===active)?.class??3;
   const theatreOpen=page==="opening"||page==="cards";
-  function perform(s:Scene){
+  function perform(s:ShowId){
     enterHomeShow(stage,()=>{journal.clear();setResumeMic(false);setScene(s);setPage("home");});
   }
-  if(page==="home")return <HomeShow scene={scene} role={nextRole} keptNote={box.pins.includes("fifty")} onExit={()=>setPage("cards")}/>;
+  if(page==="home"&&isChapterId(scene))return <ChapterHomeShow scene={scene} onExit={()=>setPage("cards")}/>;
+  if(page==="home"&&!isChapterId(scene))return <HomeShow scene={scene} role={nextRole} keptNote={box.pins.includes("fifty")} onExit={()=>setPage("cards")}/>;
   return <main className={"theatre-desk page-"+page} onClickCapture={()=>moveIds.invalidate()}><div className="theatre-wrap">
     <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">
-        {theatreOpen&&<div className="op-wall"><CardsStage pins={box.pins} onPick={s=>start(s)} onPlay={p=>start(p==="spoon"?"water":"stall",p)} curtainDown={page==="opening"}/></div>}
+        {theatreOpen&&<div className="op-wall"><CardsStage notebookClass={notebookClass} pins={box.pins} onPick={s=>start(s)} onPlay={p=>start(p==="spoon"?"water":"stall",p)} curtainDown={page==="opening"}/></div>}
         {page==="opening"&&<><Braces/><OpeningGag/></>}
         {page!=="cards"&&<div className="op-cover" onClick={open}>
           <ClosedBook/>
@@ -161,23 +166,24 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
         </div>}
       </div>
     </div>}
-    {page==="closed"&&notebooks&&<NotebookPicker index={notebooks} choose={id=>{const next={...notebooks,active:id};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);journal.clear();}} create={notebook=>setNotebooks(storage(db=>addNotebook(db,notebooks,notebook),{active:notebook.id,notebooks:[...notebooks.notebooks,notebook]}))}/>}
+    {page==="closed"&&notebooks&&<NotebookPicker index={notebooks} choose={id=>{const next={...notebooks,active:id};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);journal.clear();}} setClass={nextClass=>{const next={...notebooks,notebooks:notebooks.notebooks.map(n=>n.id===active?{...n,class:nextClass}:n)};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);}} create={notebook=>setNotebooks(storage(db=>addNotebook(db,notebooks,notebook),{active:notebook.id,notebooks:[...notebooks.notebooks,notebook]}))}/>}
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
-    {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”.</p><div className="under-stage voice-front">
+    {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”. You can say any show’s name.</p><div className="under-stage voice-front">
       <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
       <button className="link-button" onClick={stop}>Close the book</button>
     </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
     {page==="cards"&&<div className="book-foot"><button className="link-button" type="button" onClick={()=>perform(box.visit?.scene??"stall")}>Home Show</button></div>}
-    {page==="scene"&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&isChapterId(scene)&&<ChapterShow key={run} scene={scene} language={language} limit={limit*60000} live={apiVoice} autoMic={resumeMic} moveIds={moveIds} journal={journal} adaptation={adaptation} onBack={()=>backToCards(true)} onBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&!isChapterId(scene)&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>
       <div className="bow-panel">
-        <h2>{pinned?"It’s in your Prop Box!":"Pick a prop for your Prop Box"}</h2>
+        {isChapterId(scene)?<h2>Ready to perform this show at home?</h2>:<><h2>{pinned?"It’s in your Prop Box!":"Pick a prop for your Prop Box"}</h2>
         <div className="pick-row">{(scene==="stall"?["moustache","fifty"]:["spoon"]).map(k=>{const p=k as Pin;return <button key={p} type="button" className="pick-prop" disabled={pinned} onClick={()=>keep(p)}><PropArt pin={p}/><span>{propNames[p]}</span></button>;})}</div>
         <PropBox pins={box.pins} opening empty="Pick a prop to put in!"/>
         {showChoice?<div className="next-time"><h3>Next time, who runs the Guava Shop?</h3><div>{([["You","Me"],["Chikki","Chikki"]] as const).map(([role,label],i)=><button key={role} type="button" className={"paper-tag t"+i} onClick={()=>nextShopkeeper(role)}>{label}</button>)}</div></div>
-          :<p className="next-time">Next shopkeeper: {box.role==="You"?"you!":box.role}</p>}
+          :<p className="next-time">Next shopkeeper: {box.role==="You"?"you!":box.role}</p>}</>}
         <TheatreMic scene="bow" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
         <VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>
         {frontMiss&&<p className="voice-stage-tag" role="status">Try a prop name or tap a choice.</p>}

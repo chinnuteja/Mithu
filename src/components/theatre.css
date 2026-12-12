@@ -91,6 +91,14 @@
 .curtain{transition:transform 420ms cubic-bezier(.5,0,.3,1)}
 
 /* Scene screen */
+.six-show-cards{position:absolute;z-index:2;inset:9% 5% auto;display:grid;gap:6px}
+.six-show-cards h2{margin:0 0 2px;text-align:left;font:700 clamp(11px,3.1vw,16px) var(--hand);color:#38332b}
+.show-card-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.six-show-cards .show-card{position:relative;inset:auto;width:auto;min-width:0;transform:none;padding:4px 3px;display:grid;justify-items:center;grid-template-rows:34px 1fr auto;min-height:84px}
+.six-show-cards .show-card svg{width:44px;height:34px;max-width:100%;margin:0}
+.six-show-cards .show-card-title{font-size:clamp(10px,3.3vw,16px);line-height:1.04;overflow-wrap:anywhere}
+.six-show-cards .show-card-class{font-size:clamp(8px,2.45vw,11px);line-height:1.05}
+.six-show-cards .card-pin{top:3px;width:8px;height:8px}
 .show-sheet{display:flex;flex-direction:column;gap:8px}
 .scene-frame{position:relative}
 .marquee-title{position:absolute;z-index:2;top:3px;left:50%;transform:translateX(-50%) rotate(-1deg);margin:0;padding:1px 12px 2px;font:700 17px/1.2 var(--hand);white-space:nowrap;background:var(--cream) var(--grain);border:1.5px solid var(--pencil);border-radius:3px 6px 4px 5px;box-shadow:2px 2px 0 #302F2A55;pointer-events:none}

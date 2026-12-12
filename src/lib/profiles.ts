@@ -5,7 +5,7 @@ import {readLanguage, saveLanguage} from "./voice/languages.ts";
 export const marks = {leaf:"🍃", boat:"⛵", star:"★", kite:"🪁", flower:"✿", moon:"☾"} as const;
 const markSchema = z.enum(["leaf","boat","star","kite","flower","moon"]);
 export type Mark = z.infer<typeof markSchema>;
-export const notebookSchema = z.strictObject({id:z.uuid(),mark:markSchema,nickname:z.string().max(20)});
+export const notebookSchema = z.strictObject({id:z.uuid(),mark:markSchema,nickname:z.string().max(20),class:z.union([z.literal(3),z.literal(5)]).optional()});
 export type Notebook = z.infer<typeof notebookSchema>;
 type StorageAccess = Pick<Storage,"getItem"|"setItem"|"removeItem">;
 const indexKey = "mithu.notebooks.v1";

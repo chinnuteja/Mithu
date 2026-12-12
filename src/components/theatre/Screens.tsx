@@ -4,7 +4,10 @@ import type {Pin as PropPin} from "@/lib/propBox";
 import {Chikki,Mithu,MithuTail,Place,Tinku} from "./Cast";
 import {Cut,Note,Pin,Reg,Shade,Tape,ink} from "./paper";
 import {StageSvg,W,lipTop} from "./Stage";
-import {showCards} from "@/lib/theatre";
+import {allShowCards as showCards} from "@/lib/theatre";
+import {allPacks} from "@/packs/library";
+import {isChapterId,showIds,type ShowId} from "@/packs/ids";
+import {ChapterDrawing} from "./ChapterProps";
 
 export const propNames:Record<PropPin,string>={spoon:"Cold spoon",moustache:"Paper moustache",fifty:"₹50 note"};
 
@@ -49,8 +52,8 @@ function SpoonArt(){return <svg viewBox="0 0 90 70" aria-hidden="true"><g transf
 export type Scene="water"|"stall";
 const cardArt={water:<SpoonArt/>,stall:<GuavaArt/>};
 const STAGE_H=520;
-/** The open theatre with two Show Cards pinned to the rear wall and the Prop Box on the floor. */
-export function CardsStage({pins,onPick,onPlay,curtainDown=false,className=""}:{pins:PropPin[];onPick:(s:Scene)=>void;onPlay:(p:PropPin)=>void;curtainDown?:boolean;className?:string}){
+/** The open theatre with the notebook’s class on the first shelf and the Prop Box on the floor. */
+export function CardsStage({pins,onPick,onPlay,notebookClass=3,curtainDown=false,className=""}:{pins:PropPin[];onPick:(s:ShowId)=>void;onPlay:(p:PropPin)=>void;notebookClass?:3|5;curtainDown?:boolean;className?:string}){
   return <div className={"tt-stage cards-stage "+className}>
     <StageSvg h={STAGE_H} label="Mithu’s Paper Theatre. Pick a show." curtain={curtainDown} curtainClass="opening-curtain">
       <Place className="actor gag-hide" x={16} y={299} w={88} h={153} vw={120} vh={210}><Mithu look="right"/></Place>
@@ -61,10 +64,17 @@ export function CardsStage({pins,onPick,onPlay,curtainDown=false,className=""}:{
         <Place x={120} y={314} w={44} h={54} vw={72} vh={88}><Tinku look="right"/></Place>
       </g>
     </StageSvg>
-    <div className="show-cards">{(["water","stall"] as const).map(s=><button key={s} type="button" className={"show-card "+s} onClick={()=>onPick(s)}>
-      <span className="card-pin" aria-hidden="true"/>{cardArt[s]}
-      <span className="show-card-title">{showCards[s].title}</span><span className="show-card-class">{showCards[s].subject}</span><small>{showCards[s].tagline}</small>
-    </button>)}</div>
+    <div className="six-show-cards">
+      {[true,false].map(current=><section key={String(current)} aria-label={current?"Class "+notebookClass+" shows":"Other shows"}>
+        <h2>{current?"Class "+notebookClass+" shows":"Other shows"}</h2>
+        <div className="show-card-row">{showIds.filter(id=>(allPacks[id].class===notebookClass)===current).map(s=>
+          <button key={s} type="button" className={"show-card "+s} onClick={()=>onPick(s)}>
+            <span className="card-pin" aria-hidden="true"/>
+            {isChapterId(s)?<svg aria-hidden="true" viewBox="0 0 100 100"><ChapterDrawing recipe={allPacks[s].recipe.id}/></svg>:cardArt[s]}
+            <span className="show-card-title">{showCards[s].title}</span><span className="show-card-class">{showCards[s].subject}</span>
+          </button>)}</div>
+      </section>)}
+    </div>
     <div className="floor-box"><PropBox pins={pins} onPlay={onPlay}/></div>
   </div>;
 }
