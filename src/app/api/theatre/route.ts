@@ -3,7 +3,8 @@ import {liveConfig} from "@/lib/live/config";
 import {admit,boundedForm,startTheatreScene,theatreSceneOpen} from "@/lib/live/server";
 import {transcribe} from "@/lib/live/providers";
 import {durationOfWav} from "@/lib/live/wav";
-import {packs} from "@/lib/theatre";
+import {allPacks} from "@/packs/library";
+import {isShowId} from "@/packs/ids";
 import {isSpokenLanguage} from "@/lib/voice/languages";
 import {understand} from "@/lib/voice/understand";
 import {ideaIdSchema,rubricFor,couldNotJudge,LIVE_EXPLANATION_DEADLINE_MS} from "@/lib/explainRubric";
@@ -29,7 +30,7 @@ export async function POST(request:Request) {
   if(request.headers.get("sec-fetch-site")==="cross-site"||origin&&URL.parse(origin)?.host!==(request.headers.get("host")||new URL(request.url).host))
     return reply({error:"origin"},403);
   const form=await boundedForm(request),scene=form?.get("scene");
-  if(scene!=="water"&&scene!=="stall"&&scene!=="cards"&&scene!=="bow")return reply({error:"scene"},400);
+  if(!isShowId(scene)&&scene!=="cards"&&scene!=="bow")return reply({error:"scene"},400);
   const now=Date.now();
   if(form?.get("action")==="start"){
     const token=startTheatreScene(request,config,now);
@@ -40,7 +41,7 @@ export async function POST(request:Request) {
   if(!(wav instanceof Blob)||!durationOfWav(await wav.arrayBuffer()))return reply({error:"audio"},400);
   if(!admit(request,false,config,now))return reply({error:"busy"},429);
 
-  const hints=scene==="stall"||scene==="water"?packs[scene].voiceHints:undefined;
+  const hints=isShowId(scene)?allPacks[scene].voiceHints:undefined;
   const language=form?.get("language");
   const keyterms=[...new Set(["Mithu","Chikki","Tinku","bas","ruko","Guava Shop","Magic Spoon",
     ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
@@ -48,10 +49,10 @@ export async function POST(request:Request) {
   try {
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(target.success?LIVE_EXPLANATION_DEADLINE_MS:12_000)]);
     const speechStart=performance.now();
-    const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me"}[scene]:
+    const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me","talking-toys":"drum says hello","taking-charge-of-waste":"recycle paper","maps-and-locations":"east two","decision-of-the-panchayat":"hear both"}[scene]:
       await transcribe(config,wav,signal,keyterms);
     const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
-    if(target.success&&(scene==="stall"||scene==="water")&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
+    if(target.success&&isShowId(scene)&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
       const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
         language:isSpokenLanguage(language)?language:undefined},config,signal);
       return reply({grade});

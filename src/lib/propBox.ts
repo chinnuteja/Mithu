@@ -1,8 +1,9 @@
 import {z} from "zod";
+import {showIds} from "../packs/ids.ts";
 const pin = z.enum(["spoon","moustache","fifty"]);
 export type Pin = z.infer<typeof pin>;
 export type Scene = "water"|"stall";
-const visit = z.strictObject({scene:z.enum(["water","stall"]),mode:z.enum(["independent","together","watched","unclear"]),coins:z.boolean(),change:z.boolean(),comparison:z.boolean()});
+const visit = z.strictObject({scene:z.enum(showIds),mode:z.enum(["independent","together","watched","unclear"]),coins:z.boolean(),change:z.boolean(),comparison:z.boolean()});
 export type Visit = z.infer<typeof visit>;
 const propBox=z.object({pins:z.array(pin).max(3),role:z.enum(["Chikki","You"]).optional(),visit:visit.optional()});
 export type PropBox=z.infer<typeof propBox>;

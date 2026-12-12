@@ -1,0 +1,637 @@
+{
+  "version": 1,
+  "status": "draft — needs teacher review and child testing",
+  "interactive": {
+    "labels": {
+      "start": "Nimbu Lane",
+      "target": "Destination",
+      "north": "North",
+      "east": "East",
+      "south": "South",
+      "west": "West"
+    },
+    "controls": {
+      "east": {
+        "label": "East two",
+        "move": {
+          "action": "walk",
+          "direction": "east",
+          "steps": 2
+        }
+      },
+      "south": {
+        "label": "South two",
+        "move": {
+          "action": "walk",
+          "direction": "south",
+          "steps": 2
+        }
+      },
+      "north": {
+        "label": "North one",
+        "move": {
+          "action": "walk",
+          "direction": "north",
+          "steps": 1
+        }
+      },
+      "west": {
+        "label": "West one",
+        "move": {
+          "action": "walk",
+          "direction": "west",
+          "steps": 1
+        }
+      }
+    },
+    "aliases": [
+      "map show",
+      "map game",
+      "map",
+      "directions show",
+      "naksha",
+      "नक्शा",
+      "ನಕ್ಷೆ"
+    ],
+    "teach": {
+      "idea": "reach-place",
+      "question": "maps-and-locations-question",
+      "followUp": "maps-and-locations-follow"
+    },
+    "dinner": {
+      "en": "Draw a tiny grid map to a shop. How many squares and which direction would you go first?",
+      "hi": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+      "kn": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?"
+    }
+  },
+  "id": "maps-and-locations",
+  "board": "NCERT",
+  "class": 5,
+  "subject": "Maths",
+  "title": "Maps and Locations",
+  "tagline": "Guide Chikki through Nimbu Lane",
+  "book": "Maths Mela",
+  "chapter": {
+    "number": 14,
+    "title": "Maps and Locations",
+    "link": "https://ncert.nic.in/textbook/pdf/eemm114.pdf"
+  },
+  "recipe": {
+    "id": "journey",
+    "config": {
+      "width": 5,
+      "height": 5,
+      "start": [
+        0,
+        0
+      ],
+      "target": [
+        2,
+        2
+      ],
+      "walls": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "examples": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  },
+  "difficulty": [
+    "intro",
+    "practice",
+    "challenge"
+  ],
+  "ideas": [
+    {
+      "id": "direct-route",
+      "statement": "Give a compass direction to guide a traveller.",
+      "evidenceActions": [
+        "walk"
+      ],
+      "explanationKeyPoints": [
+        "East is to the right on this map.",
+        "The direction tells Chikki which way to move."
+      ],
+      "proof": [
+        {
+          "action": "walk",
+          "direction": "east",
+          "steps": 2
+        }
+      ]
+    },
+    {
+      "id": "count-distance",
+      "statement": "Count grid squares to describe the distance.",
+      "evidenceActions": [
+        "walk"
+      ],
+      "explanationKeyPoints": [
+        "Count one square for each step.",
+        "Two steps cover two neighbouring squares in that direction."
+      ],
+      "proof": [
+        {
+          "action": "walk",
+          "direction": "east",
+          "steps": 2
+        }
+      ]
+    },
+    {
+      "id": "reach-place",
+      "statement": "Use a route that reaches the marked destination.",
+      "evidenceActions": [
+        "walk"
+      ],
+      "explanationKeyPoints": [
+        "The route uses the direction and number of squares.",
+        "The endpoint must match the destination on the map."
+      ],
+      "proof": [
+        {
+          "action": "walk",
+          "direction": "east",
+          "steps": 2
+        },
+        {
+          "action": "walk",
+          "direction": "south",
+          "steps": 2
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "description": "Mithu reads the map as though the top were south and sends Chikki off the grid.",
+      "setup": [],
+      "action": {
+        "action": "walk",
+        "direction": "north",
+        "steps": 1
+      },
+      "expected": "blocked"
+    }
+  ],
+  "lines": {
+    "maps-and-locations-opening": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Chikki is at the corner of Nimbu Lane. Guide her to the flag, one grid square at a time.",
+          "ttsText": "Chikki is at the corner of Nimbu Lane. Guide her to the flag, one grid square at a time.",
+          "audio": "/theatre/maps-and-locations-opening-v4-en.mp3",
+          "durationMs": 5720
+        },
+        "hi": {
+          "text": "चिक्कू निम्बू लेन के कोने पर है। उसे एक समय में एक ग्रिड वर्ग आगे बढ़ाकर झंडे तक ले चलें।",
+          "review": "needs fluent review",
+          "ttsText": "चिक्कू निम्बू लेन के कोने पर है। उसे एक समय में एक ग्रिड वर्ग आगे बढ़ाकर झंडे तक ले चलें।",
+          "audio": "/theatre/maps-and-locations-opening-v4-hi.mp3",
+          "durationMs": 7010
+        },
+        "kn": {
+          "text": "ಚಿಕ್ಕು ನಿಂಬು ಲೇನ್ ಮೂಲೆಯಲ್ಲಿದ್ದಾರೆ. ಪ್ರತಿ ಬಾರಿ ಒಂದು ಗ್ರಿಡ್ ಚೌಕದಂತೆ ಧ್ವಜದ ಕಡೆಗೆ ಮಾರ್ಗದರ್ಶನ ಮಾಡಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಚಿಕ್ಕು ನಿಂಬು ಲೇನ್ ಮೂಲೆಯಲ್ಲಿದ್ದಾರೆ. ಪ್ರತಿ ಬಾರಿ ಒಂದು ಗ್ರಿಡ್ ಚೌಕದಂತೆ ಧ್ವಜದ ಕಡೆಗೆ ಮಾರ್ಗದರ್ಶನ ಮಾಡಿ.",
+          "audio": "/theatre/maps-and-locations-opening-v4-kn.mp3",
+          "durationMs": 7010
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-mixup": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "North must be down the page. I’ll go north! Does the arrow agree?",
+          "ttsText": "North must be down the page. I’ll go north! Does the arrow agree?",
+          "audio": "/theatre/maps-and-locations-mixup-v4-en.mp3",
+          "durationMs": 5530
+        },
+        "hi": {
+          "text": "उत्तर दिशा पन्ने के नीचे होनी चाहिए। मैं उत्तर जाऊँगा! क्या तीर इससे सहमत है?",
+          "review": "needs fluent review",
+          "ttsText": "उत्तर दिशा पन्ने के नीचे होनी चाहिए। मैं उत्तर जाऊँगा! क्या तीर इससे सहमत है?",
+          "audio": "/theatre/maps-and-locations-mixup-v4-hi.mp3",
+          "durationMs": 6940
+        },
+        "kn": {
+          "text": "ಉತ್ತರವು ಪುಟದ ಕೆಳಗೆ ಇರಬೇಕು. ನಾನು ಉತ್ತರಕ್ಕೆ ಹೋಗುತ್ತೇನೆ! ಬಾಣದ ಗುರುತು ಇದನ್ನು ಒಪ್ಪುತ್ತದೆಯೇ?",
+          "review": "needs fluent review",
+          "ttsText": "ಉತ್ತರವು ಪುಟದ ಕೆಳಗೆ ಇರಬೇಕು. ನಾನು ಉತ್ತರಕ್ಕೆ ಹೋಗುತ್ತೇನೆ! ಬಾಣದ ಗುರುತು ಇದನ್ನು ಒಪ್ಪುತ್ತದೆಯೇ?",
+          "audio": "/theatre/maps-and-locations-mixup-v4-kn.mp3",
+          "durationMs": 7400
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-first": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "The arrow marks north. On this map, east is to the right.",
+          "ttsText": "The arrow marks north. On this map, east is to the right.",
+          "audio": "/theatre/maps-and-locations-first-v4-en.mp3",
+          "durationMs": 4370
+        },
+        "hi": {
+          "text": "तीर उत्तर दिशा को दर्शाता है। इस नक्शे पर पूरब दाईं ओर है।",
+          "review": "needs fluent review",
+          "ttsText": "तीर उत्तर दिशा को दर्शाता है। इस नक्शे पर पूरब दाईं ओर है।",
+          "audio": "/theatre/maps-and-locations-first-v4-hi.mp3",
+          "durationMs": 4520
+        },
+        "kn": {
+          "text": "ಬಾಣದ ಗುರುತು ಉತ್ತರವನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಈ ನಕ್ಷೆಯಲ್ಲಿ ಪೂರ್ವವು ಬಲಭಾಗದಲ್ಲಿದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಬಾಣದ ಗುರುತು ಉತ್ತರವನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಈ ನಕ್ಷೆಯಲ್ಲಿ ಪೂರ್ವವು ಬಲಭಾಗದಲ್ಲಿದೆ.",
+          "audio": "/theatre/maps-and-locations-first-v4-kn.mp3",
+          "durationMs": 5410
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-second": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Count the squares and stop before a blocked lane.",
+          "ttsText": "Count the squares and stop before a blocked lane.",
+          "audio": "/theatre/maps-and-locations-second-v4-en.mp3",
+          "durationMs": 3010
+        },
+        "hi": {
+          "text": "वर्गों को गिनें और बंद रास्ते से पहले रुक जाएं।",
+          "review": "needs fluent review",
+          "ttsText": "वर्गों को गिनें और बंद रास्ते से पहले रुक जाएं।",
+          "audio": "/theatre/maps-and-locations-second-v4-hi.mp3",
+          "durationMs": 3650
+        },
+        "kn": {
+          "text": "ಚೌಕಗಳನ್ನು ಎಣಿಸಿ ಮತ್ತು ನಿರ್ಬಂಧಿತ ದಾರಿಯ ಮೊದಲು ನಿಲ್ಲಿಸಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಚೌಕಗಳನ್ನು ಎಣಿಸಿ ಮತ್ತು ನಿರ್ಬಂಧಿತ ದಾರಿಯ ಮೊದಲು ನಿಲ್ಲಿಸಿ.",
+          "audio": "/theatre/maps-and-locations-second-v4-kn.mp3",
+          "durationMs": 4610
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-finish": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Chikki reached the flag. You gave both a direction and a distance.",
+          "ttsText": "Chikki reached the flag. You gave both a direction and a distance.",
+          "audio": "/theatre/maps-and-locations-finish-v4-en.mp3",
+          "durationMs": 4850
+        },
+        "hi": {
+          "text": "चिक्कू झंडे तक पहुँच गई। आपने दिशा और दूरी दोनों बताईं।",
+          "review": "needs fluent review",
+          "ttsText": "चिक्कू झंडे तक पहुँच गई। आपने दिशा और दूरी दोनों बताईं।",
+          "audio": "/theatre/maps-and-locations-finish-v4-hi.mp3",
+          "durationMs": 4280
+        },
+        "kn": {
+          "text": "ಚಿಕ್ಕು ಧ್ವಜವನ್ನು ತಲುಪಿದಳು. ನೀವು ದಿಕ್ಕು ಮತ್ತು ದೂರ ಎರಡನ್ನೂ ನೀಡಿದ್ದೀರಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಚಿಕ್ಕು ಧ್ವಜವನ್ನು ತಲುಪಿದಳು. ನೀವು ದಿಕ್ಕು ಮತ್ತು ದೂರ ಎರಡನ್ನೂ ನೀಡಿದ್ದೀರಿ.",
+          "audio": "/theatre/maps-and-locations-finish-v4-kn.mp3",
+          "durationMs": 5480
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-why": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "The compass arrow marks north. Every grid step moves to the next square.",
+          "ttsText": "The compass arrow marks north. Every grid step moves to the next square.",
+          "audio": "/theatre/maps-and-locations-why-v4-en.mp3",
+          "durationMs": 4930
+        },
+        "hi": {
+          "text": "कम्पास का तीर उत्तर दर्शाता है। हर ग्रिड कदम अगले वर्ग पर ले जाता है।",
+          "review": "needs fluent review",
+          "ttsText": "कम्पास का तीर उत्तर दर्शाता है। हर ग्रिड कदम अगले वर्ग पर ले जाता है।",
+          "audio": "/theatre/maps-and-locations-why-v4-hi.mp3",
+          "durationMs": 5330
+        },
+        "kn": {
+          "text": "ಕಂಪಾಸ್ ಬಾಣವು ಉತ್ತರವನ್ನು ಗುರುತಿಸುತ್ತದೆ. ಪ್ರತಿಯs ಗ್ರಿಡ್ ಹೆಜ್ಜೆಯು ಮುಂದಿನ ಚೌಕಕ್ಕೆ ಚಲಿಸುತ್ತದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಕಂಪಾಸ್ ಬಾಣವು ಉತ್ತರವನ್ನು ಗುರುತಿಸುತ್ತದೆ. ಪ್ರತಿಯs ಗ್ರಿಡ್ ಹೆಜ್ಜೆಯು ಮುಂದಿನ ಚೌಕಕ್ಕೆ ಚಲಿಸುತ್ತದೆ.",
+          "audio": "/theatre/maps-and-locations-why-v4-kn.mp3",
+          "durationMs": 6290
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-question": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "How did you know where your directions would end?",
+          "ttsText": "How did you know where your directions would end?",
+          "audio": "/theatre/maps-and-locations-question-v4-en.mp3",
+          "durationMs": 3630
+        },
+        "hi": {
+          "text": "आपको कैसे पता चला कि आपकी दिशाएँ कहाँ समाप्त होंगी?",
+          "review": "needs fluent review",
+          "ttsText": "आपको कैसे पता चला कि आपकी दिशाएँ कहाँ समाप्त होंगी?",
+          "audio": "/theatre/maps-and-locations-question-v4-hi.mp3",
+          "durationMs": 3800
+        },
+        "kn": {
+          "text": "ನಿಮ್ಮ ದಿಕ್ಕುಗಳು ಎಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ ಎಂದು ನಿಮಗೆ ಹೇಗೆ ತಿಳಿದಿತ್ತು?",
+          "review": "needs fluent review",
+          "ttsText": "ನಿಮ್ಮ ದಿಕ್ಕುಗಳು ಎಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ ಎಂದು ನಿಮಗೆ ಹೇಗೆ ತಿಳಿದಿತ್ತು?",
+          "audio": "/theatre/maps-and-locations-question-v4-kn.mp3",
+          "durationMs": 4300
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-follow": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "How did the squares help you check where Chikki would stop?",
+          "ttsText": "How did the squares help you check where Chikki would stop?",
+          "audio": "/theatre/maps-and-locations-follow-v4-en.mp3",
+          "durationMs": 3610
+        },
+        "hi": {
+          "text": "वर्गों ने चिक्कू के रुकने की जगह जाँचने में कैसे मदद की?",
+          "review": "needs fluent review",
+          "ttsText": "वर्गों ने चिक्कू के रुकने की जगह जाँचने में कैसे मदद की?",
+          "audio": "/theatre/maps-and-locations-follow-v4-hi.mp3",
+          "durationMs": 4181
+        },
+        "kn": {
+          "text": "ಚಿಕ್ಕು ಎಲ್ಲಿ ನಿಲ್ಲುತ್ತಾಳೆ ಎಂದು ಪರಿಶೀಲಿಸಲು ಚೌಕಗಳು ಹೇಗೆ ಸಹಾಯ ಮಾಡಿದವು?",
+          "review": "needs fluent review",
+          "ttsText": "ಚಿಕ್ಕು ಎಲ್ಲಿ ನಿಲ್ಲುತ್ತಾಳೆ ಎಂದು ಪರಿಶೀಲಿಸಲು ಚೌಕಗಳು ಹೇಗೆ ಸಹಾಯ ಮಾಡಿದವು?",
+          "audio": "/theatre/maps-and-locations-follow-v4-kn.mp3",
+          "durationMs": 4830
+        }
+      },
+      "missing": []
+    },
+    "maps-and-locations-home": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Draw a tiny grid map to a shop. How many squares and which direction would you go first?",
+          "ttsText": "Draw a tiny grid map to a shop. How many squares and which direction would you go first?",
+          "audio": "/theatre/maps-and-locations-home-v4-en.mp3",
+          "durationMs": 5960
+        },
+        "hi": {
+          "text": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+          "review": "needs fluent review",
+          "ttsText": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+          "audio": "/theatre/maps-and-locations-home-v4-hi.mp3",
+          "durationMs": 4690
+        },
+        "kn": {
+          "text": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?",
+          "audio": "/theatre/maps-and-locations-home-v4-kn.mp3",
+          "durationMs": 6050
+        }
+      },
+      "missing": []
+    }
+  },
+  "watch": {
+    "gapMs": 600,
+    "steps": [
+      {
+        "line": "maps-and-locations-opening",
+        "moves": []
+      },
+      {
+        "line": "maps-and-locations-first",
+        "moves": [
+          {
+            "action": "walk",
+            "direction": "east",
+            "steps": 2
+          }
+        ]
+      },
+      {
+        "line": "maps-and-locations-second",
+        "moves": [
+          {
+            "action": "walk",
+            "direction": "south",
+            "steps": 2
+          }
+        ]
+      },
+      {
+        "line": "maps-and-locations-finish",
+        "moves": []
+      }
+    ]
+  },
+  "why": {
+    "simple": "The compass arrow marks north. Every grid step moves to the next square.",
+    "deeper": "A route can be written as directions and numbers of steps. Paths with the same endpoint can cover different distances.",
+    "line": "maps-and-locations-why"
+  },
+  "approvedFacts": [
+    "The compass arrow marks north. Every grid step moves to the next square.",
+    "A route can be written as directions and numbers of steps. Paths with the same endpoint can cover different distances.",
+    "Use compass directions",
+    "interpret symbols and route maps",
+    "compare grid routes by distance"
+  ],
+  "help": {
+    "fromZero": [
+      "maps-and-locations-first",
+      "maps-and-locations-second"
+    ],
+    "moves": [
+      {
+        "action": "walk",
+        "direction": "east",
+        "steps": 2
+      },
+      {
+        "action": "walk",
+        "direction": "south",
+        "steps": 2
+      }
+    ],
+    "answerLine": "maps-and-locations-finish"
+  },
+  "explainQuestions": [
+    "How did you know where your directions would end?",
+    "How did the squares help you check where Chikki would stop?"
+  ],
+  "variantParameters": [
+    "target"
+  ],
+  "parent": {
+    "recordings": {
+      "independent": {
+        "hi": "maps-and-locations-home",
+        "kn": "maps-and-locations-home"
+      },
+      "together": {
+        "hi": "maps-and-locations-home",
+        "kn": "maps-and-locations-home"
+      },
+      "watched": {
+        "hi": "maps-and-locations-home",
+        "kn": "maps-and-locations-home"
+      },
+      "unclear": {
+        "hi": "maps-and-locations-home",
+        "kn": "maps-and-locations-home"
+      }
+    },
+    "prompt": {
+      "hi": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+      "kn": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?"
+    }
+  },
+  "teacher": {
+    "rows": [
+      {
+        "idea": "Give a compass direction to guide a traveller.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Count grid squares to describe the distance.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Use a route that reaches the marked destination.",
+        "unchecked": "No evidence yet"
+      }
+    ],
+    "tip": "Put a north arrow on a floor grid. Let pairs compare two routes by counting squares."
+  },
+  "voiceHints": {
+    "en": {
+      "east": [
+        "east two",
+        "go east two",
+        "two squares east"
+      ],
+      "south": [
+        "south two",
+        "go south two",
+        "two squares south"
+      ],
+      "north": [
+        "north one",
+        "go north"
+      ],
+      "west": [
+        "west one",
+        "go west"
+      ]
+    },
+    "hi": {
+      "east": [
+        "purab do",
+        "पूरब दो"
+      ],
+      "south": [
+        "dakshin do",
+        "दक्षिण दो"
+      ],
+      "north": [
+        "uttar ek",
+        "उत्तर एक"
+      ],
+      "west": [
+        "paschim ek",
+        "पश्चिम एक"
+      ]
+    },
+    "kn": {
+      "east": [
+        "ಪೂರ್ವಕ್ಕೆ ಎರಡು"
+      ],
+      "south": [
+        "ದಕ್ಷಿಣಕ್ಕೆ ಎರಡು"
+      ],
+      "north": [
+        "ಉತ್ತರಕ್ಕೆ ಒಂದು"
+      ],
+      "west": [
+        "ಪಶ್ಚಿಮಕ್ಕೆ ಒಂದು"
+      ]
+    }
+  },
+  "art": {
+    "set": "journey",
+    "assets": [
+      "src/components/theatre/ChapterProps.tsx"
+    ],
+    "neededForMoreVariants": []
+  },
+  "presentation": {
+    "intro": [
+      "maps-and-locations-opening"
+    ],
+    "theoryLine": "maps-and-locations-mixup"
+  }
+}

@@ -1,4 +1,6 @@
-import type {Pin,Scene} from "../propBox";
+import type {Pin} from "../propBox";
+import type {ShowId as Scene} from "../../packs/ids.ts";
+import {chapterNamed} from "./chapterVoice.ts";
 import type {Cue} from "../theatreIntent";
 import type {SpokenLanguage} from "./languages";
 
@@ -33,6 +35,9 @@ export function navigationCue(text:string,scope:VoiceScope):VoiceCue|undefined {
     if(/50|fifty|pachaas|पचास|ಐವತ್ತು/u.test(t))return {action:"pin",pin:"fifty"};
     if(/spoon|chamm?ach|चम्मच|ಚಮಚ|chamacha/u.test(t))return {action:"pin",pin:"spoon"};
     if(/again|repeat|dobara|फिर से|ಮತ್ತೆ/u.test(t))return {action:"again"};
+  }
+  if(scope==="cards"||scope==="bow"){
+    const scene=chapterNamed(t);if(scene)return {action:"show",scene};
   }
   if((scope==="cards"||scope==="bow") && /guava|shop|store|stall|amrood|dukaan|अमरूद|दुकान|ಸೀಬೆ|ಅಂಗಡಿ|angadi/u.test(t))return {action:"show",scene:"stall"};
   if((scope==="cards"||scope==="bow") && /magic spoon|spoon|water|pa+ni|chamm?ach|पानी|चम्मच|ಚಮಚ|ನೀರು|chamacha/u.test(t))return {action:"show",scene:"water"};

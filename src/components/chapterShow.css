@@ -1,0 +1,9 @@
+.chapter-show .chapter-stage{width:min(100%,410px,calc((100svh - 225px)*.84))}
+.chapter-show .show-title{line-height:1.05;margin:.25rem auto .4rem;overflow-wrap:anywhere}
+.chapter-actions,.chapter-modes,.chapter-actions>div{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center}
+.chapter-actions button,.chapter-modes button,.chapter-show .notebook-picker>button{min-height:44px;padding:.35rem .55rem;font-weight:650;color:#30261c;background:#fff3d4;border:1px solid #745c43;border-radius:.4rem}
+.chapter-actions button[aria-pressed="true"]{background:#2a5849;color:#fff4d8}
+.chapter-actions select{background:#fff3d4;border:1px solid #745c43;padding:.35rem;min-height:42px}
+.chapter-show .stage-bar{grid-template-columns:1fr minmax(0,1.4fr) 1fr}
+.chapter-show .caption-chit{min-height:58px}
+.chapter-show .link-button{color:#413329}

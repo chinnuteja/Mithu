@@ -77,6 +77,7 @@ export function ChapterSet({pack,state,acting=false,speaker}:{pack:ChapterPack;s
         {"scene" in state&&<Ticket x={77} y={195} width={205} text={state.scene.lines[state.line]?named(state.scene.lines[state.line].id):"Choose what happens next"}/>}
         {"verdict" in state&&<Ticket x={55} y={199} width={250} text={state.config.cases[state.index]?named(state.config.cases[state.index].id):"Meeting finished"}/>}
       </>}
+      {acting&&<Ticket x={98} y={map?289:339} width={119} text="Mithu’s try"/>}
       <Place x={29} y={map?278:189} w={72} h={125} vw={120} vh={210}><Mithu pose={acting?"thinking":"idle"} talking={speaker==="mithu"}/></Place>
       {!map&&<Place x={249} y={182} w={73} h={73} vw={110} vh={110}><Chikki pose="idle" talking={speaker==="chikki"}/></Place>}
       <Place x={259} y={map?293:303} w={49} h={59} vw={72} vh={88}><Tinku beat="none" pose="idle"/></Place>

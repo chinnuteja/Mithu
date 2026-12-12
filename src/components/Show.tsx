@@ -16,7 +16,7 @@ import {VoiceRepair} from "./VoiceRepair";
 import {HelpSteps,type HelpStep} from "./HelpSteps";
 import {TeachPrompt} from "./TeachPrompt";
 import {questions} from "@/lib/lessonPrompts";
-import {combineExplanation,couldNotJudge,focusIdea,type Explanation,type IdeaId} from "@/lib/explainRubric";
+import {combineExplanation,couldNotJudge,focusIdea,isLegacyIdeaId,type Explanation,type LegacyIdeaId,type IdeaId} from "@/lib/explainRubric";
 type Estimate={idea:IdeaId;label:Explanation["label"];misconception:Explanation["misconception"]};
 import {observedShopMove,strongerAction,type ActionEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
 import {misconceptions,rubricFor} from "@/lib/explainRubric";
@@ -81,7 +81,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   const [thinking,setThinking]=useState(false);
   const [blockedCoin,setBlockedCoin]=useState<Coin|null>(null);
   const loop=useRef(createLoopBreaker());
-  const [teach,setTeach]=useState<{idea:IdeaId;previous?:Explanation;result?:Explanation}|null>(null);
+  const [teach,setTeach]=useState<{idea:LegacyIdeaId;previous?:Explanation;result?:Explanation}|null>(null);
   const estimates=useRef(new Map<IdeaId,Estimate>());
   const actions=useRef(new Map<IdeaId,ActionEvidence>());
   function record(ideas:IdeaId[],method:ActionEvidence){
@@ -340,8 +340,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
   }, [speaker]);
   const current=modes.find(m=>m.id===mode)!;
   const canTeach=touched&&(isShop?balanced(shop):experimentRecipe.goal(experiment));
+  const teachIdea=isLegacyIdeaId(adaptation?.idea)?adaptation.idea:focusIdea[scene];
   function beginTeaching(){
-    const idea=adaptation?.idea??focusIdea[scene];
+    const idea=teachIdea;
     if(!estimates.current.has(idea))estimates.current.set(idea,{idea,label:couldNotJudge.label,misconception:null});
     window.dispatchEvent(new Event("mithu-pause-voice"));say("p5-question-"+idea);setTeach({idea});
   }
@@ -357,7 +358,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     <CaptionChit cap={cap}/>
     {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
-    }}/>:canTeach&&<section className="notebook-picker"><p>{questions[adaptation?.idea??focusIdea[scene]][language]}</p><button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button></section>}
+    }}/>:canTeach&&<section className="notebook-picker"><p>{questions[teachIdea][language]}</p><button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button></section>}
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}

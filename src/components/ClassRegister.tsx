@@ -7,8 +7,9 @@ import {classRosterSchema,teacherAccessSchema,type ClassRoster,type TeacherAcces
 import {chapterSummary,columns,type Column} from "@/lib/classes/summary";
 import {misconceptions,type IdeaId} from "@/lib/explainRubric";
 import {topicCopy} from "@/lib/parentEvidence";
-import {packs,showCards} from "@/lib/theatre";
-import type {Scene} from "@/lib/propBox";
+import {allShowCards as showCards} from "@/lib/theatre";
+import {allPacks as packs} from "@/packs/library";
+import {isShowId,type ShowId as Scene} from "@/packs/ids";
 import "./theatre.css";
 import "./notebooks.css";
 
@@ -55,7 +56,7 @@ export function ClassRegister(){
       <button className="link-button" type="button" onClick={()=>{setStatus("");void refresh(access).catch(()=>setStatus("The register is temporarily unavailable."));}}>Refresh results</button>
     </div>
       <p>{roster===undefined?"Loading class…":roster.length+" joined notebooks"}</p>
-      <label>Chapter <select value={scene} onChange={event=>{setSelection(undefined);setScene(event.target.value==="water"?"water":"stall");}}>
+      <label>Chapter <select value={scene} onChange={event=>{setSelection(undefined);if(isShowId(event.target.value))setScene(event.target.value);}}>
         {(Object.keys(showCards) as Scene[]).map(key=><option key={key} value={key}>{showCards[key].book}</option>)}
       </select></label>
       <p>Each count uses the latest evidence. A child can appear in an action count and an explanation count.</p>

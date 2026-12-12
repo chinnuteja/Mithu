@@ -1,0 +1,362 @@
+[
+  {
+    "id": "talking-toys-navigation-1",
+    "pack": "talking-toys",
+    "scope": "cards",
+    "language": "en",
+    "category": "navigation",
+    "text": "open the toy show",
+    "expected": "show:talking-toys"
+  },
+  {
+    "id": "talking-toys-navigation-2",
+    "pack": "talking-toys",
+    "scope": "cards",
+    "language": "hi",
+    "category": "navigation",
+    "text": "खिलौने वाला शो",
+    "expected": "show:talking-toys"
+  },
+  {
+    "id": "talking-toys-navigation-3",
+    "pack": "talking-toys",
+    "scope": "cards",
+    "language": "kn",
+    "category": "navigation",
+    "text": "ಆಟಿಕೆಗಳು",
+    "expected": "show:talking-toys"
+  },
+  {
+    "id": "talking-toys-story-1",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "en",
+    "category": "story",
+    "text": "Drum says hello",
+    "expected": "recipe:say:greeting:Drum"
+  },
+  {
+    "id": "talking-toys-story-2",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "hi",
+    "category": "story",
+    "text": "ड्रम नमस्ते कहे",
+    "expected": "recipe:say:greeting:Drum"
+  },
+  {
+    "id": "talking-toys-story-3",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "kn",
+    "category": "story",
+    "text": "ಗಾಳಿಪಟ ಉತ್ತರಿಸಲಿ",
+    "expected": "recipe:say:reply:Kite"
+  },
+  {
+    "id": "talking-toys-story-4",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "en",
+    "category": "story",
+    "text": "Kite says hello",
+    "expected": "recipe:say:greeting:Kite"
+  },
+  {
+    "id": "talking-toys-story-5",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "hinglish",
+    "category": "story",
+    "text": "saath khelo",
+    "expected": "recipe:choose:play-together"
+  },
+  {
+    "id": "talking-toys-story-6",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "en",
+    "category": "story",
+    "text": "May I play too?",
+    "expected": "recipe:say:reply:Kite"
+  },
+  {
+    "id": "talking-toys-story-7",
+    "pack": "talking-toys",
+    "scope": "talking-toys",
+    "language": "en",
+    "category": "story",
+    "text": "Kite thanks Drum",
+    "expected": "recipe:say:closing:Kite"
+  },
+  {
+    "id": "taking-charge-of-waste-navigation-1",
+    "pack": "taking-charge-of-waste",
+    "scope": "cards",
+    "language": "en",
+    "category": "navigation",
+    "text": "open the waste show",
+    "expected": "show:taking-charge-of-waste"
+  },
+  {
+    "id": "taking-charge-of-waste-navigation-2",
+    "pack": "taking-charge-of-waste",
+    "scope": "cards",
+    "language": "hi",
+    "category": "navigation",
+    "text": "कचरा वाला",
+    "expected": "show:taking-charge-of-waste"
+  },
+  {
+    "id": "taking-charge-of-waste-navigation-3",
+    "pack": "taking-charge-of-waste",
+    "scope": "cards",
+    "language": "kn",
+    "category": "navigation",
+    "text": "ಕಸ",
+    "expected": "show:taking-charge-of-waste"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-1",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "en",
+    "category": "sorter",
+    "text": "put peel in compost",
+    "expected": "recipe:place:peel:compost"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-2",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "hi",
+    "category": "sorter",
+    "text": "छिलका खाद में",
+    "expected": "recipe:place:peel:compost"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-3",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "kn",
+    "category": "sorter",
+    "text": "ಕಾಗದ ಮರುಸಂಸ್ಕರಣೆಗೆ",
+    "expected": "recipe:place:paper:recycle"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-4",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "kn",
+    "category": "sorter",
+    "text": "ಬಾಟಲಿ ಮತ್ತೆ ಬಳಸು",
+    "expected": "recipe:place:jar:reuse"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-5",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "en",
+    "category": "sorter",
+    "text": "banana peel into recycling",
+    "expected": "recipe:place:peel:recycle"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-6",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "hinglish",
+    "category": "sorter",
+    "text": "jar dobara use karo",
+    "expected": "recipe:place:jar:reuse"
+  },
+  {
+    "id": "taking-charge-of-waste-sorter-7",
+    "pack": "taking-charge-of-waste",
+    "scope": "taking-charge-of-waste",
+    "language": "en",
+    "category": "sorter",
+    "text": "recycle paper",
+    "expected": "recipe:place:paper:recycle"
+  },
+  {
+    "id": "maps-and-locations-navigation-1",
+    "pack": "maps-and-locations",
+    "scope": "cards",
+    "language": "en",
+    "category": "navigation",
+    "text": "the map game please",
+    "expected": "show:maps-and-locations"
+  },
+  {
+    "id": "maps-and-locations-navigation-2",
+    "pack": "maps-and-locations",
+    "scope": "cards",
+    "language": "hi",
+    "category": "navigation",
+    "text": "नक्शा",
+    "expected": "show:maps-and-locations"
+  },
+  {
+    "id": "maps-and-locations-navigation-3",
+    "pack": "maps-and-locations",
+    "scope": "cards",
+    "language": "kn",
+    "category": "navigation",
+    "text": "ನಕ್ಷೆ",
+    "expected": "show:maps-and-locations"
+  },
+  {
+    "id": "maps-and-locations-journey-1",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "en",
+    "category": "journey",
+    "text": "go east two",
+    "expected": "recipe:walk:east:2"
+  },
+  {
+    "id": "maps-and-locations-journey-2",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "en",
+    "category": "journey",
+    "text": "go west four squares",
+    "expected": "recipe:walk:west:4"
+  },
+  {
+    "id": "maps-and-locations-journey-3",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "hi",
+    "category": "journey",
+    "text": "पूरब दो",
+    "expected": "recipe:walk:east:2"
+  },
+  {
+    "id": "maps-and-locations-journey-4",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "kn",
+    "category": "journey",
+    "text": "ದಕ್ಷಿಣಕ್ಕೆ ಎರಡು",
+    "expected": "recipe:walk:south:2"
+  },
+  {
+    "id": "maps-and-locations-journey-5",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "hinglish",
+    "category": "journey",
+    "text": "purab teen",
+    "expected": "recipe:walk:east:3"
+  },
+  {
+    "id": "maps-and-locations-journey-6",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "en",
+    "category": "journey",
+    "text": "walk north",
+    "expected": "recipe:walk:north:1"
+  },
+  {
+    "id": "maps-and-locations-journey-7",
+    "pack": "maps-and-locations",
+    "scope": "maps-and-locations",
+    "language": "en",
+    "category": "journey",
+    "text": "go down two",
+    "expected": "recipe:walk:south:2"
+  },
+  {
+    "id": "decision-of-the-panchayat-navigation-1",
+    "pack": "decision-of-the-panchayat",
+    "scope": "cards",
+    "language": "en",
+    "category": "navigation",
+    "text": "open the village council",
+    "expected": "show:decision-of-the-panchayat"
+  },
+  {
+    "id": "decision-of-the-panchayat-navigation-2",
+    "pack": "decision-of-the-panchayat",
+    "scope": "cards",
+    "language": "hi",
+    "category": "navigation",
+    "text": "पंचायत",
+    "expected": "show:decision-of-the-panchayat"
+  },
+  {
+    "id": "decision-of-the-panchayat-navigation-3",
+    "pack": "decision-of-the-panchayat",
+    "scope": "cards",
+    "language": "kn",
+    "category": "navigation",
+    "text": "ಪಂಚಾಯಿತಿ",
+    "expected": "show:decision-of-the-panchayat"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-1",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "en",
+    "category": "judge",
+    "text": "hear both",
+    "expected": "recipe:hear"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-2",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "hi",
+    "category": "judge",
+    "text": "दोनों को सुनो",
+    "expected": "recipe:hear"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-3",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "kn",
+    "category": "judge",
+    "text": "ಸರದಿಯಲ್ಲಿ ಬಳಸಿ",
+    "expected": "recipe:decide:take-turns"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-4",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "hinglish",
+    "category": "judge",
+    "text": "baari baari",
+    "expected": "recipe:decide:take-turns"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-5",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "en",
+    "category": "judge",
+    "text": "First speaker keeps it",
+    "expected": "recipe:decide:first-speaker"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-6",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "en",
+    "category": "judge",
+    "text": "because both get a turn",
+    "expected": "recipe:reason:both get a turn"
+  },
+  {
+    "id": "decision-of-the-panchayat-judge-7",
+    "pack": "decision-of-the-panchayat",
+    "scope": "decision-of-the-panchayat",
+    "language": "kn",
+    "category": "judge",
+    "text": "ಇಬ್ಬರಿಗೂ ಸರದಿ ಸಿಗುತ್ತದೆ",
+    "expected": "recipe:reason:both get a turn"
+  }
+]

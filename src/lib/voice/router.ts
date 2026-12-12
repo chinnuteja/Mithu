@@ -1,11 +1,16 @@
 import {z} from "zod";
 import {navigationCue,normaliseVoice,hasSpokenStop,type VoiceScope,type VoiceCue} from "./commands.ts";
 import {readNumbers} from "./numbers.ts";
+import {chapterMove} from "./chapterVoice.ts";
+import {isChapterId,showIds} from "../../packs/ids.ts";
+import {chapterPacks,allPacks} from "../../packs/library.ts";
+import type {ChapterMove} from "../../packs/chapterMoves.ts";
 import type {Cue} from "../theatreIntent";
 import type {Coin,Move} from "../../engine/shop";
 import type {SpokenLanguage} from "./languages";
 
 export type TurnCue=VoiceCue
+ | {action:"recipe";move:ChapterMove}
  | {action:"compound";moves:Move[]}
  | {action:"goal";direction:"give"|"take";amount:number}
  | {action:"ask";topic:"why"|"change"|"given"}
@@ -82,11 +87,15 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
   const t=normaliseVoice(raw);
   if(!t||t.length>280)return uncertain;
   const question=/^why\b|^how (?:much|many|did|does)\b|^what is\b|why is|\bkyu+n?\b|\bkitn[aei]\b|क्यों|कितना|कितने|ಯಾಕೆ|ಏಕೆ|ಎಷ್ಟು|yaake|eshtu/u;
+  if(isChapterId(ctx.scope)&&!question.test(t)){
+    const move=chapterMove(t,ctx.scope);
+    if(move)return decision("action",{action:"recipe",move});
+  }
   if(/what(?:'s| is) your name|who are you|sing (?:me )?(?:a )?song|tell (?:me )?a joke|hello|^hi$|^hey$|^namaste$|^नमस्कार$|^ನಮಸ್ಕಾರ$|gaana|गाना|ಹಾಡು/u.test(t))
     return decision("chat",{action:"chat"});
   if(ctx.scope==="stall"&&question.test(t)&&/change|money|given|hand|rup|paisa|chhut|छुट्ट|रुप|सिक्क|ಚಿಲ್ಲರೆ|ಹಣ|ರೂಪಾಯಿ/u.test(t))
     return decision("question",{action:"ask",topic:/gave|given|in (?:her|his|the) hand|दिया|ಕೊಟ್ಟ/u.test(t)?"given":"change"});
-  if((ctx.scope==="water"||ctx.scope==="stall")&&/^(teach mithu|explain to mithu|मिठू को समझाऊँ|ಮಿಥುವಿಗೆ ಹೇಳುತ್ತೇನೆ)$/u.test(t))return decision("mode",{action:"teach"});
+  if(ctx.scope!=="cards"&&ctx.scope!=="bow"&&/^(teach mithu|explain to mithu|मिठू को समझाऊँ|ಮಿಥುವಿಗೆ ಹೇಳುತ್ತೇನೆ)$/u.test(t))return decision("mode",{action:"teach"});
   if((ctx.scope==="water"||ctx.scope==="stall")&&question.test(t)){
     if(/^(why|kyun?|क्यों|ಯಾಕೆ|ಏಕೆ)$/u.test(t)||/spoon|water|drops?|wet|cold|stays? dry| vapou?r|change|price|paisa|chammach|पानी|गीला|बूंद|चम्मच|ನೀರು|ಹನಿ|ಚಮಚ|ತಣ್ಣ/u.test(t))
       return decision("question",{action:"ask",topic:"why"});
@@ -101,6 +110,7 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
   const option=repairSelection(t);if(option!==undefined)return decision("action",{action:"choose-repair",index:option});
   const nav=navigation(t,ctx.scope);if(nav)return nav;
   if(ctx.scope==="cards"||ctx.scope==="bow")return uncertain;
+  if(isChapterId(ctx.scope)&&question.test(t))return decision("question",{action:"ask",topic:"why"});
   const simple: [RegExp,Cue["action"]][]=[
     [/\bundo\b|pehle jaisa|पहले जैसा|पूर्ववत|ಹಿಂದಿನದು|ರದ್ದು/u,"undo"],
     [/\bagain\b|restart|reset|dobara|फिर से|ಮತ್ತೆ/u,"again"],
@@ -137,27 +147,32 @@ export function repairSelection(text:string){
 export function cueLabel(c:TurnCue):string {
   if(c.action==="give"||c.action==="take")return (c.action==="give"?"Give ₹":"Take back ₹")+c.amount;
   if(c.action==="cold"||c.action==="warm")return (c.action==="cold"?"Cold":"Warm")+" spoon";
-  if(c.action==="show")return c.scene==="stall"?"Guava Shop":"Magic Spoon";
+  if(c.action==="show")return allPacks[c.scene].title;
   return c.action;
 }
 
 /** A model can classify a bounded instruction. It cannot invent caption text or update state. */
 export const aiRouteSchema=z.strictObject({
   intent:z.enum(["action","mode","navigate","question","explain","chat","unclear"]),
-  recipeAction:z.enum(["give","take","cold","warm","undo","swap"]).nullable(),
+  recipeAction:z.enum(["give","take","cold","warm","undo","swap","control"]).nullable(),
   args:z.strictObject({amount:z.int().min(1).max(80).nullable(),
-    target:z.enum(["stall","water","watch","direct","play","help","why","finish","back","change","given","vapour","first","second"]).nullable()}),
+    target:z.enum([...showIds,"watch","direct","play","help","why","finish","back","change","given","vapour","first","second","greeting","reply","together","closing","peel","paper","jar","east","south","north","west","hear","fair","reason"]).nullable()}),
   confidence:z.number().min(0).max(1),
 });
 export type AiRoute=z.infer<typeof aiRouteSchema>;
 export function allowedActions(scope:VoiceScope){
   if(scope==="stall")return ["give","take","swap","undo"];
+  if(isChapterId(scope))return Object.keys(chapterPacks[scope].interactive?.controls??{});
   return scope==="water"?["cold","warm","undo"]:[];
 }
 export function adoptAi(result:AiRoute,ctx:VoiceContext,words:string):Decision{
   if(result.confidence<.8)return uncertain;
   const {intent,recipeAction,args}=result;
-  if(intent==="action"&&recipeAction&&allowedActions(ctx.scope).includes(recipeAction)){
+  if(intent==="action"&&recipeAction==="control"&&isChapterId(ctx.scope)&&args.target){
+    const control=chapterPacks[ctx.scope].interactive?.controls[args.target];
+    if(control)return decision(intent,{action:"recipe",move:control.move},"AI");
+  }
+  if(intent==="action"&&recipeAction&&recipeAction!=="control"&&allowedActions(ctx.scope).includes(recipeAction)){
     if(recipeAction==="give"||recipeAction==="take"){
       if(args.amount===null||!readNumbers(words).some(n=>n.value===args.amount))return uncertain;
       return decision(intent,coin(args.amount)?{action:recipeAction,amount:args.amount}:{action:"goal",direction:recipeAction,amount:args.amount},"AI");
@@ -166,8 +181,8 @@ export function adoptAi(result:AiRoute,ctx:VoiceContext,words:string):Decision{
   }
   if(intent==="navigate"){
     if(args.target==="back")return decision(intent,{action:"back"},"AI");
-    if((ctx.scope==="cards"||ctx.scope==="bow")&&(args.target==="stall"||args.target==="water"))
-      return decision(intent,{action:"show",scene:args.target},"AI");
+    if((ctx.scope==="cards"||ctx.scope==="bow")&&showIds.some(id=>id===args.target)&&args.target!==null)
+      return decision(intent,{action:"show",scene:args.target as typeof showIds[number]},"AI");
   }
   if(intent==="mode"&&(ctx.scope==="stall"||ctx.scope==="water")){
     if(args.target==="watch"||args.target==="direct"||args.target==="play"||args.target==="help"||args.target==="finish"||args.target==="why")

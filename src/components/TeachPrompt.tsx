@@ -1,4 +1,4 @@
-import type {IdeaId,Explanation} from "@/lib/explainRubric";
+import type {LegacyIdeaId as IdeaId,Explanation} from "@/lib/explainRubric";
 import {questions,followUps,thanks} from "@/lib/lessonPrompts";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 

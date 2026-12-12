@@ -1,6 +1,6 @@
 import {z} from "zod";
 import {ideaIdSchema,ideaIds,ideaOwners,misconceptionSchema,misconceptions,type IdeaId,type Misconception} from "./explainRubric.ts";
-import type {Scene} from "./propBox.ts";
+import {showIds,type ShowId as Scene} from "../packs/ids.ts";
 import type {Stall,Move} from "../engine/shop.ts";
 import {amountGiven,changeOwed} from "../engine/shop.ts";
 
@@ -15,7 +15,7 @@ export const evidenceSchema=z.strictObject({
   .refine(row=>!row.misconception||row.explanation==="not yet"&&Object.hasOwn(misconceptions[row.idea],row.misconception),"Misconception must belong to this idea");
 export type IdeaEvidence=z.infer<typeof evidenceSchema>;
 export const evidenceVisitSchema=z.strictObject({
-  id:z.uuid(), date:z.iso.datetime(), scene:z.enum(["stall","water"]),
+  id:z.uuid(), date:z.iso.datetime(), scene:z.enum(showIds),
   rows:z.array(evidenceSchema).max(3),
 }).refine(visit=>visit.rows.every(row=>ideaOwners[row.idea]===visit.scene)&&new Set(visit.rows.map(row=>row.idea)).size===visit.rows.length,
   "Visit must contain unique ideas from its show");

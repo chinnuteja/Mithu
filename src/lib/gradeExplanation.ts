@@ -5,7 +5,7 @@ import {liveGraderThrottle,type GraderThrottle} from "./live/graderRate.ts";
 import {normaliseVoice} from "./voice/commands.ts";
 import {sensitiveTurn,type VoiceContext} from "./voice/router.ts";
 import {couldNotJudge,misconceptionSchema,misconceptions,rubricFor,type Explanation,type IdeaId} from "./explainRubric.ts";
-import type {Scene} from "./propBox.ts";
+import type {ShowId as Scene} from "../packs/ids.ts";
 
 export const gradeSchema=z.strictObject({
   understandableAndOnTopic:z.boolean(),

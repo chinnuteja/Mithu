@@ -1,0 +1,636 @@
+{
+  "version": 1,
+  "status": "draft — needs teacher review and child testing",
+  "interactive": {
+    "labels": {
+      "watering-can": "The watering can",
+      "garden-bench": "The garden bench",
+      "take-turns": "Take turns",
+      "first-speaker": "First speaker keeps it"
+    },
+    "controls": {
+      "hear": {
+        "label": "Hear both neighbours",
+        "move": {
+          "action": "hear"
+        }
+      },
+      "fair": {
+        "label": "Take turns",
+        "move": {
+          "action": "decide",
+          "option": "take-turns"
+        }
+      },
+      "first": {
+        "label": "First speaker keeps it",
+        "move": {
+          "action": "decide",
+          "option": "first-speaker"
+        }
+      },
+      "reason": {
+        "label": "Because both get a turn",
+        "move": {
+          "action": "reason",
+          "reason": "both get a turn"
+        }
+      }
+    },
+    "aliases": [
+      "panchayat show",
+      "panchayat",
+      "the decision",
+      "village council",
+      "पंचायत",
+      "ಪಂಚಾಯಿತಿ"
+    ],
+    "teach": {
+      "idea": "support-verdict",
+      "question": "decision-of-the-panchayat-question",
+      "followUp": "decision-of-the-panchayat-follow"
+    },
+    "dinner": {
+      "en": "Two people need the same thing. What would you ask each one before deciding?",
+      "hi": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+      "kn": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?"
+    }
+  },
+  "id": "decision-of-the-panchayat",
+  "board": "NCERT",
+  "class": 5,
+  "subject": "English",
+  "title": "The Decision of the Panchayat",
+  "tagline": "Hear two neighbours, then give a reason",
+  "book": "Santoor",
+  "chapter": {
+    "number": 8,
+    "title": "The Decision of the Panchayat",
+    "link": "https://ncert.nic.in/textbook/pdf/eesa108.pdf"
+  },
+  "recipe": {
+    "id": "judge",
+    "config": {
+      "cases": [
+        {
+          "id": "watering-can",
+          "options": [
+            "take-turns",
+            "first-speaker"
+          ],
+          "correct": "take-turns",
+          "reasons": [
+            "both get a turn"
+          ]
+        },
+        {
+          "id": "garden-bench",
+          "options": [
+            "take-turns",
+            "first-speaker"
+          ],
+          "correct": "take-turns",
+          "reasons": [
+            "both get a turn"
+          ]
+        }
+      ]
+    }
+  },
+  "difficulty": [
+    "intro",
+    "practice",
+    "challenge"
+  ],
+  "ideas": [
+    {
+      "id": "hear-case",
+      "statement": "Listen to both people before deciding.",
+      "evidenceActions": [
+        "hear"
+      ],
+      "explanationKeyPoints": [
+        "Each person has a different account.",
+        "Both accounts matter before deciding."
+      ],
+      "proof": [
+        {
+          "action": "hear"
+        }
+      ]
+    },
+    {
+      "id": "choose-fairly",
+      "statement": "Make a choice that considers both people.",
+      "evidenceActions": [
+        "decide"
+      ],
+      "explanationKeyPoints": [
+        "Taking turns lets both people use the shared object.",
+        "Being the first speaker does not make someone more deserving."
+      ],
+      "proof": [
+        {
+          "action": "hear"
+        },
+        {
+          "action": "decide",
+          "option": "take-turns"
+        }
+      ]
+    },
+    {
+      "id": "support-verdict",
+      "statement": "Give a reason that connects the evidence to the decision.",
+      "evidenceActions": [
+        "reason"
+      ],
+      "explanationKeyPoints": [
+        "The decision is to take turns.",
+        "It is fair because both people need a turn with the shared object."
+      ],
+      "proof": [
+        {
+          "action": "hear"
+        },
+        {
+          "action": "decide",
+          "option": "take-turns"
+        },
+        {
+          "action": "reason",
+          "reason": "both get a turn"
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "description": "Mithu tries to decide for the first speaker before hearing both neighbours.",
+      "setup": [],
+      "action": {
+        "action": "decide",
+        "option": "first-speaker"
+      },
+      "expected": "blocked"
+    }
+  ],
+  "lines": {
+    "decision-of-the-panchayat-opening": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "You’re chairing a neighbourhood meeting. Hear both people before choosing and giving a reason.",
+          "ttsText": "You’re chairing a neighbourhood meeting. Hear both people before choosing and giving a reason.",
+          "audio": "/theatre/decision-of-the-panchayat-opening-v4-en.mp3",
+          "durationMs": 5570
+        },
+        "hi": {
+          "text": "आप पड़ोस की बैठक की अध्यक्षता कर रहे हैं। चुनने और कारण बताने से पहले दोनों लोगों की सुनें।",
+          "review": "needs fluent review",
+          "ttsText": "आप पड़ोस की बैठक की अध्यक्षता कर रहे हैं। चुनने और कारण बताने से पहले दोनों लोगों की सुनें।",
+          "audio": "/theatre/decision-of-the-panchayat-opening-v4-hi.mp3",
+          "durationMs": 6530
+        },
+        "kn": {
+          "text": "ನೀವು ನೆರೆಹೊರೆಯ ಸಭೆಯ ಅಧ್ಯಕ್ಷತೆ ವಹಿಸುತ್ತಿದ್ದೀರಿ. ಆಯ್ಕೆ ಮಾಡುವ ಮತ್ತು ಕಾರಣ ನೀಡುವ ಮೊದಲು ಇಬ್ಬರ ಮಾತನ್ನು ಕೇಳಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ನೀವು ನೆರೆಹೊರೆಯ ಸಭೆಯ ಅಧ್ಯಕ್ಷತೆ ವಹಿಸುತ್ತಿದ್ದೀರಿ. ಆಯ್ಕೆ ಮಾಡುವ ಮತ್ತು ಕಾರಣ ನೀಡುವ ಮೊದಲು ಇಬ್ಬರ ಮಾತನ್ನು ಕೇಳಿ.",
+          "audio": "/theatre/decision-of-the-panchayat-opening-v4-kn.mp3",
+          "durationMs": 7970
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-mixup": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "I’ll decide as soon as the first neighbour speaks. Is that enough?",
+          "ttsText": "I’ll decide as soon as the first neighbour speaks. Is that enough?",
+          "audio": "/theatre/decision-of-the-panchayat-mixup-v4-en.mp3",
+          "durationMs": 5290
+        },
+        "hi": {
+          "text": "पहला पड़ोसी बोलते ही मैं फैसला कर दूंगा। क्या यह काफी है?",
+          "review": "needs fluent review",
+          "ttsText": "पहला पड़ोसी बोलते ही मैं फैसला कर दूंगा। क्या यह काफी है?",
+          "audio": "/theatre/decision-of-the-panchayat-mixup-v4-hi.mp3",
+          "durationMs": 4760
+        },
+        "kn": {
+          "text": "ಮೊದಲ ನೆರೆಹೊರೆಯವರು ಮಾತನಾಡಿದ ತಕ್ಷಣ ನಾನು ನಿರ್ಧರಿಸುತ್ತೇನೆ. ಅದು ಸಾಕೇ?",
+          "review": "needs fluent review",
+          "ttsText": "ಮೊದಲ ನೆರೆಹೊರೆಯವರು ಮಾತನಾಡಿದ ತಕ್ಷಣ ನಾನು ನಿರ್ಧರಿಸುತ್ತೇನೆ. ಅದು ಸಾಕೇ?",
+          "audio": "/theatre/decision-of-the-panchayat-mixup-v4-kn.mp3",
+          "durationMs": 5140
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-first": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "I need my turn before school so I can help at home afterwards.",
+          "ttsText": "I need my turn before school so I can help at home afterwards.",
+          "audio": "/theatre/decision-of-the-panchayat-first-v4-en.mp3",
+          "durationMs": 4760
+        },
+        "hi": {
+          "text": "मुझे स्कूल से पहले अपनी बारी चाहिए ताकि मैं बाद में घर पर मदद कर सकूं।",
+          "review": "needs fluent review",
+          "ttsText": "मुझे स्कूल से पहले अपनी बारी चाहिए ताकि मैं बाद में घर पर मदद कर सकूं।",
+          "audio": "/theatre/decision-of-the-panchayat-first-v4-hi.mp3",
+          "durationMs": 5960
+        },
+        "kn": {
+          "text": "ಶಾಲೆಗೆ ಹೋಗುವ ಮೊದಲು ನನಗೆ ನನ್ನ ಸರದಿ ಬೇಕು, ಇದರಿಂದ ನಾನು ನಂತರ ಮನೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಹುದು.",
+          "review": "needs fluent review",
+          "ttsText": "ಶಾಲೆಗೆ ಹೋಗುವ ಮೊದಲು ನನಗೆ ನನ್ನ ಸರದಿ ಬೇಕು, ಇದರಿಂದ ನಾನು ನಂತರ ಮನೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಹುದು.",
+          "audio": "/theatre/decision-of-the-panchayat-first-v4-kn.mp3",
+          "durationMs": 6850
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-second": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "I need a turn too. I can wait until after school if I know I’ll get one.",
+          "ttsText": "I need a turn too. I can wait until after school if I know I’ll get one.",
+          "audio": "/theatre/decision-of-the-panchayat-second-v4-en.mp3",
+          "durationMs": 4930
+        },
+        "hi": {
+          "text": "मुझे भी एक बारी चाहिए। अगर मुझे पता हो कि मुझे मौका मिलेगा, तो मैं स्कूल के बाद तक इंतज़ार कर सकता हूँ।",
+          "review": "needs fluent review",
+          "ttsText": "मुझे भी एक बारी चाहिए। अगर मुझे पता हो कि मुझे मौका मिलेगा, तो मैं स्कूल के बाद तक इंतज़ार कर सकता हूँ।",
+          "audio": "/theatre/decision-of-the-panchayat-second-v4-hi.mp3",
+          "durationMs": 6610
+        },
+        "kn": {
+          "text": "ನನಗೂ ಒಂದು ಸರದಿ ಬೇಕು. ನನಗೆ ಅವಕಾಶ ಸಿಗುತ್ತದೆ ಎಂದು தெரிந்தರೆ ನಾನು ಶಾಲೆಯ ನಂತರದವರೆಗೆ ಕಾಯಬಹುದು.",
+          "review": "needs fluent review",
+          "ttsText": "ನನಗೂ ಒಂದು ಸರದಿ ಬೇಕು. ನನಗೆ ಅವಕಾಶ ಸಿಗುತ್ತದೆ ಎಂದು தெரிந்தರೆ ನಾನು ಶಾಲೆಯ ನಂತರದವರೆಗೆ ಕಾಯಬಹುದು.",
+          "audio": "/theatre/decision-of-the-panchayat-second-v4-kn.mp3",
+          "durationMs": 7810
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-finish": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "You gave a reason for your choice. Both people could plan their turn.",
+          "ttsText": "You gave a reason for your choice. Both people could plan their turn.",
+          "audio": "/theatre/decision-of-the-panchayat-finish-v4-en.mp3",
+          "durationMs": 4130
+        },
+        "hi": {
+          "text": "आपने अपनी पसंद का कारण बताया। दोनों लोग अपनी बारी की योजना बना सकते थे।",
+          "review": "needs fluent review",
+          "ttsText": "आपने अपनी पसंद का कारण बताया। दोनों लोग अपनी बारी की योजना बना सकते थे।",
+          "audio": "/theatre/decision-of-the-panchayat-finish-v4-hi.mp3",
+          "durationMs": 5330
+        },
+        "kn": {
+          "text": "ನಿಮ್ಮ ಆಯ್ಕೆಗೆ ನೀವು ಕಾರಣ ನೀಡಿದ್ದೀರಿ. ಇಬ್ಬರೂ ತಮ್ಮ ಸರದಿಯನ್ನು ಯೋಜಿಸಬಹುದು.",
+          "review": "needs fluent review",
+          "ttsText": "ನಿಮ್ಮ ಆಯ್ಕೆಗೆ ನೀವು ಕಾರಣ ನೀಡಿದ್ದೀರಿ. ಇಬ್ಬರೂ ತಮ್ಮ ಸರದಿಯನ್ನು ಯೋಜಿಸಬಹುದು.",
+          "audio": "/theatre/decision-of-the-panchayat-finish-v4-kn.mp3",
+          "durationMs": 5000
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-why": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Hear both people before deciding. Give a reason that connects their needs to your choice.",
+          "ttsText": "Hear both people before deciding. Give a reason that connects their needs to your choice.",
+          "audio": "/theatre/decision-of-the-panchayat-why-v4-en.mp3",
+          "durationMs": 5240
+        },
+        "hi": {
+          "text": "फैसला करने से पहले दोनों लोगों की सुनें। ऐसा कारण दें जो उनकी ज़रूरतों को आपके चयन से जोड़े।",
+          "review": "needs fluent review",
+          "ttsText": "फैसला करने से पहले दोनों लोगों की सुनें। ऐसा कारण दें जो उनकी ज़रूरतों को आपके चयन से जोड़े।",
+          "audio": "/theatre/decision-of-the-panchayat-why-v4-hi.mp3",
+          "durationMs": 6610
+        },
+        "kn": {
+          "text": "ನಿರ್ಧರಿಸುವ ಮೊದಲು ಇಬ್ಬರ ಮಾತನ್ನು ಕೇಳಿ. ಅವರ ಅಗತ್ಯಗಳನ್ನು ನಿಮ್ಮ ಆಯ್ಕೆಯೊಂದಿಗೆ ಜೋಡಿಸುವ ಕಾರಣವನ್ನು ನೀಡಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ನಿರ್ಧರಿಸುವ ಮೊದಲು ಇಬ್ಬರ ಮಾತನ್ನು ಕೇಳಿ. ಅವರ ಅಗತ್ಯಗಳನ್ನು ನಿಮ್ಮ ಆಯ್ಕೆಯೊಂದಿಗೆ ಜೋಡಿಸುವ ಕಾರಣವನ್ನು ನೀಡಿ.",
+          "audio": "/theatre/decision-of-the-panchayat-why-v4-kn.mp3",
+          "durationMs": 7090
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-question": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Why did you decide to let the neighbours take turns?",
+          "ttsText": "Why did you decide to let the neighbours take turns?",
+          "audio": "/theatre/decision-of-the-panchayat-question-v4-en.mp3",
+          "durationMs": 3390
+        },
+        "hi": {
+          "text": "आपने पड़ोसियों को बारी-बारी से मौका देने का फैसला क्यों किया?",
+          "review": "needs fluent review",
+          "ttsText": "आपने पड़ोसियों को बारी-बारी से मौका देने का फैसला क्यों किया?",
+          "audio": "/theatre/decision-of-the-panchayat-question-v4-hi.mp3",
+          "durationMs": 4400
+        },
+        "kn": {
+          "text": "ನೆರೆಹೊರೆಯವರಿಗೆ ಸರದಿಯಲ್ಲಿ ಅವಕಾಶ ನೀಡಲು ನೀವು ಏಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ನೆರೆಹೊರೆಯವರಿಗೆ ಸರದಿಯಲ್ಲಿ ಅವಕಾಶ ನೀಡಲು ನೀವು ಏಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?",
+          "audio": "/theatre/decision-of-the-panchayat-question-v4-kn.mp3",
+          "durationMs": 4780
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-follow": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "What did you hear that made turns a fair choice?",
+          "ttsText": "What did you hear that made turns a fair choice?",
+          "audio": "/theatre/decision-of-the-panchayat-follow-v4-en.mp3",
+          "durationMs": 3270
+        },
+        "hi": {
+          "text": "आपने ऐसा क्या सुना जिससे बारी देना एक निष्पक्ष विकल्प बन गया?",
+          "review": "needs fluent review",
+          "ttsText": "आपने ऐसा क्या सुना जिससे बारी देना एक निष्पक्ष विकल्प बन गया?",
+          "audio": "/theatre/decision-of-the-panchayat-follow-v4-hi.mp3",
+          "durationMs": 4690
+        },
+        "kn": {
+          "text": "ಸರದಿಯನ್ನು ನ್ಯಾಯಯುತ ಆಯ್ಕೆಯನ್ನಾಗಿ ಮಾಡಲು ನೀವು ಏನು ಕೇಳಿಸಿಕೊಂಡಿದ್ದೀರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ಸರದಿಯನ್ನು ನ್ಯಾಯಯುತ ಆಯ್ಕೆಯನ್ನಾಗಿ ಮಾಡಲು ನೀವು ಏನು ಕೇಳಿಸಿಕೊಂಡಿದ್ದೀರಿ?",
+          "audio": "/theatre/decision-of-the-panchayat-follow-v4-kn.mp3",
+          "durationMs": 5140
+        }
+      },
+      "missing": []
+    },
+    "decision-of-the-panchayat-home": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Two people need the same thing. What would you ask each one before deciding?",
+          "ttsText": "Two people need the same thing. What would you ask each one before deciding?",
+          "audio": "/theatre/decision-of-the-panchayat-home-v4-en.mp3",
+          "durationMs": 4610
+        },
+        "hi": {
+          "text": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+          "review": "needs fluent review",
+          "ttsText": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+          "audio": "/theatre/decision-of-the-panchayat-home-v4-hi.mp3",
+          "durationMs": 4610
+        },
+        "kn": {
+          "text": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?",
+          "audio": "/theatre/decision-of-the-panchayat-home-v4-kn.mp3",
+          "durationMs": 5000
+        }
+      },
+      "missing": []
+    }
+  },
+  "watch": {
+    "gapMs": 600,
+    "steps": [
+      {
+        "line": "decision-of-the-panchayat-opening",
+        "moves": []
+      },
+      {
+        "line": "decision-of-the-panchayat-first",
+        "moves": [
+          {
+            "action": "hear"
+          }
+        ]
+      },
+      {
+        "line": "decision-of-the-panchayat-second",
+        "moves": [
+          {
+            "action": "decide",
+            "option": "take-turns"
+          },
+          {
+            "action": "reason",
+            "reason": "both get a turn"
+          },
+          {
+            "action": "hear"
+          },
+          {
+            "action": "decide",
+            "option": "take-turns"
+          },
+          {
+            "action": "reason",
+            "reason": "both get a turn"
+          }
+        ]
+      },
+      {
+        "line": "decision-of-the-panchayat-finish",
+        "moves": []
+      }
+    ]
+  },
+  "why": {
+    "simple": "Hear both people before deciding. Give a reason that connects their needs to your choice.",
+    "deeper": "An account tells what a person says happened or what they need. A reason explains why that information matters to a decision.",
+    "line": "decision-of-the-panchayat-why"
+  },
+  "approvedFacts": [
+    "Hear both people before deciding. Give a reason that connects their needs to your choice.",
+    "An account tells what a person says happened or what they need. A reason explains why that information matters to a decision.",
+    "Identify claims and reasons",
+    "listen to different accounts",
+    "give a fair decision using relevant information"
+  ],
+  "help": {
+    "fromZero": [
+      "decision-of-the-panchayat-first",
+      "decision-of-the-panchayat-second"
+    ],
+    "moves": [
+      {
+        "action": "hear"
+      },
+      {
+        "action": "decide",
+        "option": "take-turns"
+      },
+      {
+        "action": "reason",
+        "reason": "both get a turn"
+      },
+      {
+        "action": "hear"
+      },
+      {
+        "action": "decide",
+        "option": "take-turns"
+      },
+      {
+        "action": "reason",
+        "reason": "both get a turn"
+      }
+    ],
+    "answerLine": "decision-of-the-panchayat-finish"
+  },
+  "explainQuestions": [
+    "Why did you decide to let the neighbours take turns?",
+    "What did you hear that made turns a fair choice?"
+  ],
+  "variantParameters": [
+    "case"
+  ],
+  "parent": {
+    "recordings": {
+      "independent": {
+        "hi": "decision-of-the-panchayat-home",
+        "kn": "decision-of-the-panchayat-home"
+      },
+      "together": {
+        "hi": "decision-of-the-panchayat-home",
+        "kn": "decision-of-the-panchayat-home"
+      },
+      "watched": {
+        "hi": "decision-of-the-panchayat-home",
+        "kn": "decision-of-the-panchayat-home"
+      },
+      "unclear": {
+        "hi": "decision-of-the-panchayat-home",
+        "kn": "decision-of-the-panchayat-home"
+      }
+    },
+    "prompt": {
+      "hi": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+      "kn": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?"
+    }
+  },
+  "teacher": {
+    "rows": [
+      {
+        "idea": "Listen to both people before deciding.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Make a choice that considers both people.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Give a reason that connects the evidence to the decision.",
+        "unchecked": "No evidence yet"
+      }
+    ],
+    "tip": "Let two classmates speak about a made-up shared resource. Ask a third to restate both sides before giving a reason."
+  },
+  "voiceHints": {
+    "en": {
+      "hear": [
+        "hear both",
+        "hear both neighbours",
+        "listen to both"
+      ],
+      "fair": [
+        "take turns",
+        "let them take turns",
+        "share by turns"
+      ],
+      "first": [
+        "first speaker keeps it",
+        "give it to the first speaker"
+      ],
+      "reason": [
+        "both get a turn",
+        "because both get a turn",
+        "they both get a turn"
+      ]
+    },
+    "hi": {
+      "hear": [
+        "dono ko suno",
+        "दोनों को सुनो"
+      ],
+      "fair": [
+        "baari baari",
+        "बारी बारी"
+      ],
+      "first": [
+        "pehle wale ko do",
+        "पहले वाले को दो"
+      ],
+      "reason": [
+        "dono ki baari aati hai",
+        "दोनों को बारी मिले"
+      ]
+    },
+    "kn": {
+      "hear": [
+        "ಇಬ್ಬರನ್ನೂ ಕೇಳು"
+      ],
+      "fair": [
+        "ಸರದಿಯಲ್ಲಿ ಬಳಸಿ"
+      ],
+      "first": [
+        "ಮೊದಲು ಮಾತಾಡಿದವರಿಗೆ ಕೊಡು"
+      ],
+      "reason": [
+        "ಇಬ್ಬರಿಗೂ ಸರದಿ ಸಿಗುತ್ತದೆ"
+      ]
+    }
+  },
+  "art": {
+    "set": "judge",
+    "assets": [
+      "src/components/theatre/ChapterProps.tsx"
+    ],
+    "neededForMoreVariants": []
+  },
+  "presentation": {
+    "intro": [
+      "decision-of-the-panchayat-opening"
+    ],
+    "theoryLine": "decision-of-the-panchayat-mixup"
+  }
+}

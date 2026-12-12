@@ -1,7 +1,7 @@
 // Author the first wave through the internal Studio and capture the authoring flow.
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
-import {mkdir} from "node:fs/promises";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||"playwright");
 const base=process.argv[2]||"http://localhost:3160";
@@ -44,7 +44,22 @@ try{
       await page.getByRole("region",{name:"Stage preview"}).scrollIntoViewIfNeeded();
       await page.screenshot({path:join(out,"02-studio-preview-validation.png"),fullPage:true});
     }
-    if(!process.env.STUDIO_PREVIEW_ONLY){
+    if(process.env.STUDIO_POLISH){
+      if(draft.source==="AI draft"){
+        const file=join("content","packs",draft.pack.id,"pack.json");
+        const authored=JSON.parse(await readFile(file,"utf8"));
+        // The original English wording is the hand-edited source of truth for numbers and character turns.
+        for(const [id,line] of Object.entries(authored.lines)){
+          const generated=draft.pack.lines[id];
+          for(const language of ["hi","kn"]){
+            if(!line.translations[language]&&generated?.translations[language])
+              line.translations[language]=generated.translations[language];
+          }
+          line.missing=["en","hi","kn"].filter(language=>!line.translations[language]);
+        }
+        await writeFile(file,JSON.stringify(authored,null,2)+"\n");
+      }
+    }else if(!process.env.STUDIO_PREVIEW_ONLY){
       const written=await ship("export","Export");
       assert.equal(written.path,"content/packs/"+draft.pack.id+"/pack.json",JSON.stringify(written));
     }

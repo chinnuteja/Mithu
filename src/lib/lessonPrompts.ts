@@ -1,4 +1,4 @@
-import type {IdeaId} from "./explainRubric.ts";
+import type {LegacyIdeaId as IdeaId} from "./explainRubric.ts";
 import type {SpokenLanguage} from "./voice/languages.ts";
 
 type Copy=Record<SpokenLanguage,string>;

@@ -2290,5 +2290,437 @@
       }
     },
     "missing": []
+  },
+  "p5-topic-match-speaker": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Matching a line to its speaker",
+        "ttsText": "Matching a line to its speaker",
+        "audio": "/theatre/p5-topic-match-speaker-v4-en.mp3",
+        "durationMs": 2050
+      },
+      "hi": {
+        "text": "बात सही पात्र से कहलवाना",
+        "ttsText": "बात सही पात्र से कहलवाना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-match-speaker-v4-hi.mp3",
+        "durationMs": 2210
+      },
+      "kn": {
+        "text": "ಸಾಲನ್ನು ಸರಿಯಾದ ಪಾತ್ರಕ್ಕೆ ಜೋಡಿಸುವುದು",
+        "ttsText": "ಸಾಲನ್ನು ಸರಿಯಾದ ಪಾತ್ರಕ್ಕೆ ಜೋಡಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-match-speaker-v4-kn.mp3",
+        "durationMs": 2770
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-sequence-talk": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Greeting and replying in order",
+        "ttsText": "Greeting and replying in order",
+        "audio": "/theatre/p5-topic-sequence-talk-v4-en.mp3",
+        "durationMs": 2530
+      },
+      "hi": {
+        "text": "पहले नमस्ते और फिर जवाब",
+        "ttsText": "पहले नमस्ते और फिर जवाब",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-sequence-talk-v4-hi.mp3",
+        "durationMs": 2930
+      },
+      "kn": {
+        "text": "ಮೊದಲು ವಂದನೆ ಬಳಿಕ ಉತ್ತರ",
+        "ttsText": "ಮೊದಲು ವಂದನೆ ಬಳಿಕ ಉತ್ತರ",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-sequence-talk-v4-kn.mp3",
+        "durationMs": 2600
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-choose-consequence": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Choosing what happens next",
+        "ttsText": "Choosing what happens next",
+        "audio": "/theatre/p5-topic-choose-consequence-v4-en.mp3",
+        "durationMs": 2210
+      },
+      "hi": {
+        "text": "आगे क्या होगा चुनना",
+        "ttsText": "आगे क्या होगा चुनना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-choose-consequence-v4-hi.mp3",
+        "durationMs": 2360
+      },
+      "kn": {
+        "text": "ಮುಂದೇನು ಆಗುತ್ತದೆ ಎಂದು ಆರಿಸುವುದು",
+        "ttsText": "ಮುಂದೇನು ಆಗುತ್ತದೆ ಎಂದು ಆರಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-choose-consequence-v4-kn.mp3",
+        "durationMs": 3080
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-apply-rule": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Recognising the kind of waste",
+        "ttsText": "Recognising the kind of waste",
+        "audio": "/theatre/p5-topic-apply-rule-v4-en.mp3",
+        "durationMs": 2120
+      },
+      "hi": {
+        "text": "कचरे का प्रकार पहचानना",
+        "ttsText": "कचरे का प्रकार पहचानना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-apply-rule-v4-hi.mp3",
+        "durationMs": 2050
+      },
+      "kn": {
+        "text": "ಕಸದ ಬಗೆಯನ್ನು ಗುರುತಿಸುವುದು",
+        "ttsText": "ಕಸದ ಬಗೆಯನ್ನು ಗುರುತಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-apply-rule-v4-kn.mp3",
+        "durationMs": 2050
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-separate-at-source": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Separating waste as it is thrown away",
+        "ttsText": "Separating waste as it is thrown away",
+        "audio": "/theatre/p5-topic-separate-at-source-v4-en.mp3",
+        "durationMs": 2690
+      },
+      "hi": {
+        "text": "कचरा फेंकते समय उसे अलग करना",
+        "ttsText": "कचरा फेंकते समय उसे अलग करना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-separate-at-source-v4-hi.mp3",
+        "durationMs": 2690
+      },
+      "kn": {
+        "text": "ಕಸ ಹಾಕುವಾಗಲೇ ಬೇರ್ಪಡಿಸುವುದು",
+        "ttsText": "ಕಸ ಹಾಕುವಾಗಲೇ ಬೇರ್ಪಡಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-separate-at-source-v4-kn.mp3",
+        "durationMs": 2690
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-reduce-reuse": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Finding another use for an object",
+        "ttsText": "Finding another use for an object",
+        "audio": "/theatre/p5-topic-reduce-reuse-v4-en.mp3",
+        "durationMs": 2450
+      },
+      "hi": {
+        "text": "किसी चीज़ को फिर इस्तेमाल करना",
+        "ttsText": "किसी चीज़ को फिर इस्तेमाल करना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-reduce-reuse-v4-hi.mp3",
+        "durationMs": 2290
+      },
+      "kn": {
+        "text": "ವಸ್ತುವನ್ನು ಮತ್ತೆ ಬಳಸುವುದು",
+        "ttsText": "ವಸ್ತುವನ್ನು ಮತ್ತೆ ಬಳಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-reduce-reuse-v4-kn.mp3",
+        "durationMs": 2210
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-direct-route": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Giving a compass direction",
+        "ttsText": "Giving a compass direction",
+        "audio": "/theatre/p5-topic-direct-route-v4-en.mp3",
+        "durationMs": 1970
+      },
+      "hi": {
+        "text": "दिशा बताना",
+        "ttsText": "दिशा बताना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-direct-route-v4-hi.mp3",
+        "durationMs": 1160
+      },
+      "kn": {
+        "text": "ದಿಕ್ಕನ್ನು ಹೇಳುವುದು",
+        "ttsText": "ದಿಕ್ಕನ್ನು ಹೇಳುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-direct-route-v4-kn.mp3",
+        "durationMs": 1490
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-count-distance": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Counting squares to measure distance",
+        "ttsText": "Counting squares to measure distance",
+        "audio": "/theatre/p5-topic-count-distance-v4-en.mp3",
+        "durationMs": 2690
+      },
+      "hi": {
+        "text": "दूरी के लिए खाने गिनना",
+        "ttsText": "दूरी के लिए खाने गिनना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-count-distance-v4-hi.mp3",
+        "durationMs": 1970
+      },
+      "kn": {
+        "text": "ದೂರ ಅಳೆಯಲು ಚೌಕಗಳನ್ನು ಎಣಿಸುವುದು",
+        "ttsText": "ದೂರ ಅಳೆಯಲು ಚೌಕಗಳನ್ನು ಎಣಿಸುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-count-distance-v4-kn.mp3",
+        "durationMs": 2840
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-reach-place": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Following a route to the destination",
+        "ttsText": "Following a route to the destination",
+        "audio": "/theatre/p5-topic-reach-place-v4-en.mp3",
+        "durationMs": 2290
+      },
+      "hi": {
+        "text": "रास्ते से मंज़िल तक पहुँचना",
+        "ttsText": "रास्ते से मंज़िल तक पहुँचना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-reach-place-v4-hi.mp3",
+        "durationMs": 2290
+      },
+      "kn": {
+        "text": "ದಾರಿಯಲ್ಲಿ ಗಮ್ಯಸ್ಥಾನ ತಲುಪುವುದು",
+        "ttsText": "ದಾರಿಯಲ್ಲಿ ಗಮ್ಯಸ್ಥಾನ ತಲುಪುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-reach-place-v4-kn.mp3",
+        "durationMs": 2450
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-hear-case": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Listening to both accounts",
+        "ttsText": "Listening to both accounts",
+        "audio": "/theatre/p5-topic-hear-case-v4-en.mp3",
+        "durationMs": 1810
+      },
+      "hi": {
+        "text": "दोनों की बात सुनना",
+        "ttsText": "दोनों की बात सुनना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-hear-case-v4-hi.mp3",
+        "durationMs": 1730
+      },
+      "kn": {
+        "text": "ಇಬ್ಬರ ಮಾತನ್ನೂ ಕೇಳುವುದು",
+        "ttsText": "ಇಬ್ಬರ ಮಾತನ್ನೂ ಕೇಳುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-hear-case-v4-kn.mp3",
+        "durationMs": 2050
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-choose-fairly": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Considering both people in a decision",
+        "ttsText": "Considering both people in a decision",
+        "audio": "/theatre/p5-topic-choose-fairly-v4-en.mp3",
+        "durationMs": 2290
+      },
+      "hi": {
+        "text": "फैसले में दोनों का ध्यान रखना",
+        "ttsText": "फैसले में दोनों का ध्यान रखना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-choose-fairly-v4-hi.mp3",
+        "durationMs": 2450
+      },
+      "kn": {
+        "text": "ತೀರ್ಮಾನದಲ್ಲಿ ಇಬ್ಬರ ಅಗತ್ಯವನ್ನು ನೋಡುವುದು",
+        "ttsText": "ತೀರ್ಮಾನದಲ್ಲಿ ಇಬ್ಬರ ಅಗತ್ಯವನ್ನು ನೋಡುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-choose-fairly-v4-kn.mp3",
+        "durationMs": 3080
+      }
+    },
+    "missing": []
+  },
+  "p5-topic-support-verdict": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Giving a reason for a fair decision",
+        "ttsText": "Giving a reason for a fair decision",
+        "audio": "/theatre/p5-topic-support-verdict-v4-en.mp3",
+        "durationMs": 2210
+      },
+      "hi": {
+        "text": "निष्पक्ष फैसले का कारण देना",
+        "ttsText": "निष्पक्ष फैसले का कारण देना",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-support-verdict-v4-hi.mp3",
+        "durationMs": 2690
+      },
+      "kn": {
+        "text": "ನ್ಯಾಯವಾದ ನಿರ್ಧಾರಕ್ಕೆ ಕಾರಣ ನೀಡುವುದು",
+        "ttsText": "ನ್ಯಾಯವಾದ ನಿರ್ಧಾರಕ್ಕೆ ಕಾರಣ ನೀಡುವುದು",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-topic-support-verdict-v4-kn.mp3",
+        "durationMs": 3010
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-talking-toys": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Start a conversation as two toys. Who speaks first, and what would the other toy say?",
+        "ttsText": "Start a conversation as two toys. Who speaks first, and what would the other toy say?",
+        "audio": "/theatre/p5-dinner-talking-toys-v4-en.mp3",
+        "durationMs": 6130
+      },
+      "hi": {
+        "text": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+        "ttsText": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-talking-toys-v4-hi.mp3",
+        "durationMs": 5170
+      },
+      "kn": {
+        "text": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?",
+        "ttsText": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-talking-toys-v4-kn.mp3",
+        "durationMs": 6530
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-taking-charge-of-waste": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Pick a clean empty container. What could the family use it for again?",
+        "ttsText": "Pick a clean empty container. What could the family use it for again?",
+        "audio": "/theatre/p5-dinner-taking-charge-of-waste-v4-en.mp3",
+        "durationMs": 4130
+      },
+      "hi": {
+        "text": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+        "ttsText": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-taking-charge-of-waste-v4-hi.mp3",
+        "durationMs": 4130
+      },
+      "kn": {
+        "text": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?",
+        "ttsText": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-taking-charge-of-waste-v4-kn.mp3",
+        "durationMs": 5170
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-maps-and-locations": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Draw a tiny grid map to a shop. How many squares and which direction would you go first?",
+        "ttsText": "Draw a tiny grid map to a shop. How many squares and which direction would you go first?",
+        "audio": "/theatre/p5-dinner-maps-and-locations-v4-en.mp3",
+        "durationMs": 5480
+      },
+      "hi": {
+        "text": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+        "ttsText": "दुकान तक एक छोटा नक्शा बनाएँ। पहले किस दिशा में कितने खाने चलेंगे?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-maps-and-locations-v4-hi.mp3",
+        "durationMs": 4450
+      },
+      "kn": {
+        "text": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?",
+        "ttsText": "ಅಂಗಡಿಗೆ ಒಂದು ಚಿಕ್ಕ ಜಾಲನಕ್ಷೆ ಬಿಡಿಸಿ. ಮೊದಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಎಷ್ಟು ಚೌಕ ನಡೆಯುತ್ತೀರಿ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-maps-and-locations-v4-kn.mp3",
+        "durationMs": 6050
+      }
+    },
+    "missing": []
+  },
+  "p5-dinner-decision-of-the-panchayat": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Two people need the same thing. What would you ask each one before deciding?",
+        "ttsText": "Two people need the same thing. What would you ask each one before deciding?",
+        "audio": "/theatre/p5-dinner-decision-of-the-panchayat-v4-en.mp3",
+        "durationMs": 4520
+      },
+      "hi": {
+        "text": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+        "ttsText": "दो लोगों को एक ही चीज़ चाहिए। फैसला करने से पहले आप दोनों से क्या पूछेंगे?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-decision-of-the-panchayat-v4-hi.mp3",
+        "durationMs": 5170
+      },
+      "kn": {
+        "text": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?",
+        "ttsText": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕಿದೆ. ತೀರ್ಮಾನಕ್ಕೂ ಮೊದಲು ಇಬ್ಬರನ್ನೂ ಏನು ಕೇಳುತ್ತೀರಿ?",
+        "review": "needs fluent review",
+        "audio": "/theatre/p5-dinner-decision-of-the-panchayat-v4-kn.mp3",
+        "durationMs": 5170
+      }
+    },
+    "missing": []
   }
 }

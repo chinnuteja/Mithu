@@ -8,6 +8,8 @@ import {shopRecipe,startShop,type Deal,type Role,type Stall} from "@/engine/shop
 import {experimentRecipe,type ExperimentState,type Setup} from "@/engine/experiment";
 import type {DemoCall} from "./types";
 import type {Scene} from "./propBox";
+import {allPacks,chapterPacks} from "@/packs/library";
+import type {ShowId} from "@/packs/ids";
 
 export const packs:Record<Scene,ChapterPack>={stall:packSchema.parse(guava),water:packSchema.parse(spoon)};
 const salesPack=packs.stall, spoonsPack=packs.water;
@@ -28,6 +30,7 @@ export function line(id:string){
 export const showCards={
   stall:showCard(salesPack),water:showCard(spoonsPack),
 };
+export const allShowCards=Object.fromEntries(Object.entries(allPacks).map(([id,pack])=>[id,showCard(pack)])) as Record<ShowId,ReturnType<typeof showCard>>;
 function showCard(pack:ChapterPack){
   return {title:pack.title,tagline:pack.tagline,subject:`Class ${pack.class} · ${pack.subject}`,
     book:`${pack.book} – ${pack.chapter.title}`,chapter:pack.chapter,url:pack.chapter.link};
@@ -83,7 +86,7 @@ function spoonFrames(pack:ChapterPack){
 const shopWatch=shopFrames(salesPack),spoonWatch=spoonFrames(spoonsPack);
 export function shopFrame(index:number){return shopWatch[index]??defaultShop(salesPack,"ordinary","Mithu");}
 export function experimentFrame(index:number){return spoonWatch[index]??defaultExperiment(spoonsPack);}
-const localisedLibrary:Record<string,ChapterPack["lines"][string]>={...prompts as Record<string,ChapterPack["lines"][string]>,...salesPack.lines,...spoonsPack.lines};
+const localisedLibrary:Record<string,ChapterPack["lines"][string]>={...prompts as Record<string,ChapterPack["lines"][string]>,...salesPack.lines,...spoonsPack.lines,...Object.assign({},...Object.values(chapterPacks).map(pack=>pack.lines))};
 
 export function spokenLine(id:string,language:SpokenLanguage){
   const entry=localisedLibrary[id];

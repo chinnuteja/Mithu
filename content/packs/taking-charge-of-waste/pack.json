@@ -1,0 +1,623 @@
+{
+  "version": 1,
+  "status": "draft — needs teacher review and child testing",
+  "interactive": {
+    "labels": {
+      "peel": "Banana peel",
+      "paper": "Clean paper",
+      "jar": "Clean jar",
+      "compost": "Compost",
+      "recycle": "Recycle",
+      "reuse": "Use again"
+    },
+    "controls": {
+      "peel": {
+        "label": "Peel into compost",
+        "move": {
+          "action": "place",
+          "item": "peel",
+          "group": "compost"
+        }
+      },
+      "paper": {
+        "label": "Paper into recycling",
+        "move": {
+          "action": "place",
+          "item": "paper",
+          "group": "recycle"
+        }
+      },
+      "jar": {
+        "label": "Use the jar again",
+        "move": {
+          "action": "place",
+          "item": "jar",
+          "group": "reuse"
+        }
+      }
+    },
+    "aliases": [
+      "waste show",
+      "sorting waste",
+      "waste",
+      "recycling",
+      "kachra",
+      "कचरा",
+      "ಕಸ"
+    ],
+    "teach": {
+      "idea": "reduce-reuse",
+      "question": "taking-charge-of-waste-question",
+      "followUp": "taking-charge-of-waste-follow"
+    },
+    "dinner": {
+      "en": "Pick a clean empty container. What could the family use it for again?",
+      "hi": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+      "kn": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?"
+    }
+  },
+  "id": "taking-charge-of-waste",
+  "board": "NCERT",
+  "class": 3,
+  "subject": "EVS",
+  "title": "Taking Charge of Waste",
+  "tagline": "Give the peel, paper and jar a next place",
+  "book": "Our Wondrous World",
+  "chapter": {
+    "number": 12,
+    "title": "Taking Charge of Waste",
+    "link": "https://ncert.nic.in/textbook/pdf/ceev112.pdf"
+  },
+  "recipe": {
+    "id": "sorter",
+    "config": {
+      "rule": "kitchen",
+      "alternateRules": [
+        "lunchbox",
+        "after-party"
+      ],
+      "groups": [
+        "compost",
+        "recycle",
+        "reuse"
+      ],
+      "items": [
+        {
+          "id": "peel",
+          "attributes": {
+            "kitchen": "compost",
+            "lunchbox": "compost",
+            "after-party": "compost"
+          }
+        },
+        {
+          "id": "paper",
+          "attributes": {
+            "kitchen": "recycle",
+            "lunchbox": "recycle",
+            "after-party": "recycle"
+          }
+        },
+        {
+          "id": "jar",
+          "attributes": {
+            "kitchen": "reuse",
+            "lunchbox": "reuse",
+            "after-party": "reuse"
+          }
+        }
+      ]
+    }
+  },
+  "difficulty": [
+    "intro",
+    "practice",
+    "challenge"
+  ],
+  "ideas": [
+    {
+      "id": "apply-rule",
+      "statement": "Recognise which kind of waste you are holding.",
+      "evidenceActions": [
+        "place"
+      ],
+      "explanationKeyPoints": [
+        "The peel came from food.",
+        "A peel can go to compost in this show."
+      ],
+      "proof": [
+        {
+          "action": "place",
+          "item": "peel",
+          "group": "compost"
+        }
+      ]
+    },
+    {
+      "id": "separate-at-source",
+      "statement": "Keep different materials apart where they are thrown away.",
+      "evidenceActions": [
+        "place"
+      ],
+      "explanationKeyPoints": [
+        "Sort different materials into separate places.",
+        "Keeping food scraps away from dry paper helps keep paper clean."
+      ],
+      "proof": [
+        {
+          "action": "place",
+          "item": "peel",
+          "group": "compost"
+        },
+        {
+          "action": "place",
+          "item": "paper",
+          "group": "recycle"
+        }
+      ]
+    },
+    {
+      "id": "reduce-reuse",
+      "statement": "Try reusing a useful object before throwing it away.",
+      "evidenceActions": [
+        "place"
+      ],
+      "explanationKeyPoints": [
+        "The jar can be used again.",
+        "Reusing an object avoids turning it into waste right away."
+      ],
+      "proof": [
+        {
+          "action": "place",
+          "item": "jar",
+          "group": "reuse"
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "description": "Mithu tries to put the food peel with the dry paper.",
+      "setup": [],
+      "action": {
+        "action": "place",
+        "item": "peel",
+        "group": "recycle"
+      },
+      "expected": "blocked"
+    }
+  ],
+  "lines": {
+    "taking-charge-of-waste-opening": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "After a snack, we have a banana peel, clean paper and an empty clean jar. Let’s give each a next place.",
+          "ttsText": "After a snack, we have a banana peel, clean paper and an empty clean jar. Let’s give each a next place.",
+          "audio": "/theatre/taking-charge-of-waste-opening-v4-en.mp3",
+          "durationMs": 7570
+        },
+        "hi": {
+          "text": "नाश्ते के बाद, हमारे पास केले का छिलका, साफ कागज और एक खाली साफ जार है। आइए हर एक को अगली सही जगह दें।",
+          "review": "needs fluent review",
+          "ttsText": "नाश्ते के बाद, हमारे पास केले का छिलका, साफ कागज और एक खाली साफ जार है। आइए हर एक को अगली सही जगह दें।",
+          "audio": "/theatre/taking-charge-of-waste-opening-v4-hi.mp3",
+          "durationMs": 8450
+        },
+        "kn": {
+          "text": "ತಿಂಡಿಯ ನಂತರ, ನಮ್ಮ ಬಳಿ ಬಾಳೆಹಣ್ಣಿನ ಸಿಪ್ಪೆ, ಸ್ವಚ್ಛವಾದ ಕಾಗದ ಮತ್ತು ಖಾಲಿ ಸ್ವಚ್ಛವಾದ ಜಾಡಿ ಇದೆ. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಮುಂದಿನ ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ನೀಡೋಣ.",
+          "review": "needs fluent review",
+          "ttsText": "ತಿಂಡಿಯ ನಂತರ, ನಮ್ಮ ಬಳಿ ಬಾಳೆಹಣ್ಣಿನ ಸಿಪ್ಪೆ, ಸ್ವಚ್ಛವಾದ ಕಾಗದ ಮತ್ತು ಖಾಲಿ ಸ್ವಚ್ಛವಾದ ಜಾಡಿ ಇದೆ. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಮುಂದಿನ ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ನೀಡೋಣ.",
+          "audio": "/theatre/taking-charge-of-waste-opening-v4-kn.mp3",
+          "durationMs": 10040
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-mixup": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Paper bin for the banana peel. I’m sure! Will you check my plan?",
+          "ttsText": "Paper bin for the banana peel. I’m sure! Will you check my plan?",
+          "audio": "/theatre/taking-charge-of-waste-mixup-v4-en.mp3",
+          "durationMs": 5450
+        },
+        "hi": {
+          "text": "केले के छिलके के लिए कागज का डिब्बा। मुझे यकीन है! क्या आप मेरी योजना जाँचेंगे?",
+          "review": "needs fluent review",
+          "ttsText": "केले के छिलके के लिए कागज का डिब्बा। मुझे यकीन है! क्या आप मेरी योजना जाँचेंगे?",
+          "audio": "/theatre/taking-charge-of-waste-mixup-v4-hi.mp3",
+          "durationMs": 6050
+        },
+        "kn": {
+          "text": "ಬಾಳೆಹಣ್ಣಿನ ಸಿಪ್ಪೆಗೆ ಕಾಗದದ ಡಬ್ಬಿ. ನನಗೆ ಖಚಿತವಿದೆ! ನನ್ನ ಯೋಜನೆಯನ್ನು ನೀವು ಪರಿಶೀಲಿಸುತ್ತೀರಾ?",
+          "review": "needs fluent review",
+          "ttsText": "ಬಾಳೆಹಣ್ಣಿನ ಸಿಪ್ಪೆಗೆ ಕಾಗದದ ಡಬ್ಬಿ. ನನಗೆ ಖಚಿತವಿದೆ! ನನ್ನ ಯೋಜನೆಯನ್ನು ನೀವು ಪರಿಶೀಲಿಸುತ್ತೀರಾ?",
+          "audio": "/theatre/taking-charge-of-waste-mixup-v4-kn.mp3",
+          "durationMs": 7610
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-first": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Food scraps go to our compost basket.",
+          "ttsText": "Food scraps go to our compost basket.",
+          "audio": "/theatre/taking-charge-of-waste-first-v4-en.mp3",
+          "durationMs": 3010
+        },
+        "hi": {
+          "text": "खाने के बचे हुए टुकड़े हमारी खाद टोकरी में जाते हैं.",
+          "review": "needs fluent review",
+          "ttsText": "खाने के बचे हुए टुकड़े हमारी खाद टोकरी में जाते हैं.",
+          "audio": "/theatre/taking-charge-of-waste-first-v4-hi.mp3",
+          "durationMs": 3250
+        },
+        "kn": {
+          "text": "ಉಳಿದ ಆಹಾರದ ತುಣುಕುಗಳು ನಮ್ಮ ಗೊಬ್ಬರದ ಬುಟ್ಟಿಗೆ ಹೋಗುತ್ತವೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಉಳಿದ ಆಹಾರದ ತುಣುಕುಗಳು ನಮ್ಮ ಗೊಬ್ಬರದ ಬುಟ್ಟಿಗೆ ಹೋಗುತ್ತವೆ.",
+          "audio": "/theatre/taking-charge-of-waste-first-v4-kn.mp3",
+          "durationMs": 3970
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-second": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Keep the clean paper dry for recycling. The clean jar can hold things again.",
+          "ttsText": "Keep the clean paper dry for recycling. The clean jar can hold things again.",
+          "audio": "/theatre/taking-charge-of-waste-second-v4-en.mp3",
+          "durationMs": 4850
+        },
+        "hi": {
+          "text": "रीसाइक्लिंग के लिए साफ कागज को सूखा रखें। साफ जार फिर से चीजें रख सकता है।",
+          "review": "needs fluent review",
+          "ttsText": "रीसाइक्लिंग के लिए साफ कागज को सूखा रखें। साफ जार फिर से चीजें रख सकता है।",
+          "audio": "/theatre/taking-charge-of-waste-second-v4-hi.mp3",
+          "durationMs": 5480
+        },
+        "kn": {
+          "text": "ಮರುಬಳಕೆಗಾಗಿ ಸ್ವಚ್ಛವಾದ ಕಾಗದವನ್ನು ಒಣಗಿಸಿಡಿ. ಸ್ವಚ್ಛವಾದ ಜಾಡಿಯಲ್ಲಿ ಮತ್ತೆ ವಸ್ತುಗಳನ್ನು ಇಡಬಹುದು.",
+          "review": "needs fluent review",
+          "ttsText": "ಮರುಬಳಕೆಗಾಗಿ ಸ್ವಚ್ಛವಾದ ಕಾಗದವನ್ನು ಒಣಗಿಸಿಡಿ. ಸ್ವಚ್ಛವಾದ ಜಾಡಿಯಲ್ಲಿ ಮತ್ತೆ ವಸ್ತುಗಳನ್ನು ಇಡಬಹುದು.",
+          "audio": "/theatre/taking-charge-of-waste-second-v4-kn.mp3",
+          "durationMs": 6850
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-finish": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "The three objects have different next places. We can reuse the jar instead of throwing it away.",
+          "ttsText": "The three objects have different next places. We can reuse the jar instead of throwing it away.",
+          "audio": "/theatre/taking-charge-of-waste-finish-v4-en.mp3",
+          "durationMs": 5720
+        },
+        "hi": {
+          "text": "तीन वस्तुओं की अलग-अलग अगली जगहें हैं। हम जार को फेंकने के बजाय उसका पुन उपयोग कर सकते हैं।",
+          "review": "needs fluent review",
+          "ttsText": "तीन वस्तुओं की अलग-अलग अगली जगहें हैं। हम जार को फेंकने के बजाय उसका पुन उपयोग कर सकते हैं।",
+          "audio": "/theatre/taking-charge-of-waste-finish-v4-hi.mp3",
+          "durationMs": 6440
+        },
+        "kn": {
+          "text": "ಮೂರು ವಸ್ತುಗಳಿಗೆ ಬೇರೆ ಬೇರೆ ಮುಂದಿನ ಸ್ಥಳಗಳಿವೆ. ನಾವು ಜಾಡಿಯನ್ನು ಎಸೆಯುವ ಬದಲಿಗೆ ಮರುಬಳಕೆ ಮಾಡಬಹುದು.",
+          "review": "needs fluent review",
+          "ttsText": "ಮೂರು ವಸ್ತುಗಳಿಗೆ ಬೇರೆ ಬೇರೆ ಮುಂದಿನ ಸ್ಥಳಗಳಿವೆ. ನಾವು ಜಾಡಿಯನ್ನು ಎಸೆಯುವ ಬದಲಿಗೆ ಮರುಬಳಕೆ ಮಾಡಬಹುದು.",
+          "audio": "/theatre/taking-charge-of-waste-finish-v4-kn.mp3",
+          "durationMs": 7570
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-why": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Separate food scraps from dry materials. Reuse a clean jar when it still has a job.",
+          "ttsText": "Separate food scraps from dry materials. Reuse a clean jar when it still has a job.",
+          "audio": "/theatre/taking-charge-of-waste-why-v4-en.mp3",
+          "durationMs": 5410
+        },
+        "hi": {
+          "text": "खाने के बचे हुए टुकड़ों को सूखी सामग्री से अलग करें। जब साफ जार का कोई काम बाकी हो तो उसका पुनः उपयोग करें।",
+          "review": "needs fluent review",
+          "ttsText": "खाने के बचे हुए टुकड़ों को सूखी सामग्री से अलग करें। जब साफ जार का कोई काम बाकी हो तो उसका पुनः उपयोग करें।",
+          "audio": "/theatre/taking-charge-of-waste-why-v4-hi.mp3",
+          "durationMs": 7880
+        },
+        "kn": {
+          "text": "ಆಹಾರದ ತುಣುಕುಗಳನ್ನು ಒಣ ವಸ್ತುಗಳಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ. ಸ್ವಚ್ಛವಾದ ಜಾಡಿಗೆ ಇನ್ನೂ ಕೆಲಸವಿದ್ದಾಗ ಅದನ್ನು ಮರುಬಳಕೆ ಮಾಡಿ.",
+          "review": "needs fluent review",
+          "ttsText": "ಆಹಾರದ ತುಣುಕುಗಳನ್ನು ಒಣ ವಸ್ತುಗಳಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ. ಸ್ವಚ್ಛವಾದ ಜಾಡಿಗೆ ಇನ್ನೂ ಕೆಲಸವಿದ್ದಾಗ ಅದನ್ನು ಮರುಬಳಕೆ ಮಾಡಿ.",
+          "audio": "/theatre/taking-charge-of-waste-why-v4-kn.mp3",
+          "durationMs": 7730
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-question": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Why did you give the clean jar another job?",
+          "ttsText": "Why did you give the clean jar another job?",
+          "audio": "/theatre/taking-charge-of-waste-question-v4-en.mp3",
+          "durationMs": 3250
+        },
+        "hi": {
+          "text": "आपने साफ जार को दूसरा काम क्यों दिया?",
+          "review": "needs fluent review",
+          "ttsText": "आपने साफ जार को दूसरा काम क्यों दिया?",
+          "audio": "/theatre/taking-charge-of-waste-question-v4-hi.mp3",
+          "durationMs": 3340
+        },
+        "kn": {
+          "text": "ನೀವು ಸ್ವಚ್ಛವಾದ ಜಾಡಿಗೆ ಮತ್ತೊಂದು ಕೆಲಸವನ್ನು ಏಕೆ ನೀಡಿದ್ದೀರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ನೀವು ಸ್ವಚ್ಛವಾದ ಜಾಡಿಗೆ ಮತ್ತೊಂದು ಕೆಲಸವನ್ನು ಏಕೆ ನೀಡಿದ್ದೀರಿ?",
+          "audio": "/theatre/taking-charge-of-waste-question-v4-kn.mp3",
+          "durationMs": 4850
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-follow": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "How does using it again change what goes into the bin?",
+          "ttsText": "How does using it again change what goes into the bin?",
+          "audio": "/theatre/taking-charge-of-waste-follow-v4-en.mp3",
+          "durationMs": 3730
+        },
+        "hi": {
+          "text": "इसे दोबारा इस्तेमाल करने से डिब्बे में जाने वाली चीज़ें कैसे बदल जाती हैं?",
+          "review": "needs fluent review",
+          "ttsText": "इसे दोबारा इस्तेमाल करने से डिब्बे में जाने वाली चीज़ें कैसे बदल जाती हैं?",
+          "audio": "/theatre/taking-charge-of-waste-follow-v4-hi.mp3",
+          "durationMs": 5410
+        },
+        "kn": {
+          "text": "ಇದನ್ನು ಮತ್ತೆ ಬಳಸುವುದರಿಂದ ಡಬ್ಬಿಗೆ ಹೋಗುವ ವಸ್ತುಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ?",
+          "review": "needs fluent review",
+          "ttsText": "ಇದನ್ನು ಮತ್ತೆ ಬಳಸುವುದರಿಂದ ಡಬ್ಬಿಗೆ ಹೋಗುವ ವಸ್ತುಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ?",
+          "audio": "/theatre/taking-charge-of-waste-follow-v4-kn.mp3",
+          "durationMs": 5210
+        }
+      },
+      "missing": []
+    },
+    "taking-charge-of-waste-home": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Pick a clean empty container. What could the family use it for again?",
+          "ttsText": "Pick a clean empty container. What could the family use it for again?",
+          "audio": "/theatre/taking-charge-of-waste-home-v4-en.mp3",
+          "durationMs": 3890
+        },
+        "hi": {
+          "text": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+          "review": "needs fluent review",
+          "ttsText": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+          "audio": "/theatre/taking-charge-of-waste-home-v4-hi.mp3",
+          "durationMs": 4210
+        },
+        "kn": {
+          "text": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?",
+          "review": "needs fluent review",
+          "ttsText": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?",
+          "audio": "/theatre/taking-charge-of-waste-home-v4-kn.mp3",
+          "durationMs": 5170
+        }
+      },
+      "missing": []
+    }
+  },
+  "watch": {
+    "gapMs": 600,
+    "steps": [
+      {
+        "line": "taking-charge-of-waste-opening",
+        "moves": []
+      },
+      {
+        "line": "taking-charge-of-waste-first",
+        "moves": [
+          {
+            "action": "place",
+            "item": "peel",
+            "group": "compost"
+          }
+        ]
+      },
+      {
+        "line": "taking-charge-of-waste-second",
+        "moves": [
+          {
+            "action": "place",
+            "item": "paper",
+            "group": "recycle"
+          },
+          {
+            "action": "place",
+            "item": "jar",
+            "group": "reuse"
+          }
+        ]
+      },
+      {
+        "line": "taking-charge-of-waste-finish",
+        "moves": []
+      }
+    ]
+  },
+  "why": {
+    "simple": "Separate food scraps from dry materials. Reuse a clean jar when it still has a job.",
+    "deeper": "Reducing is using less in the first place. Reusing keeps a useful object in use for longer.",
+    "line": "taking-charge-of-waste-why"
+  },
+  "approvedFacts": [
+    "Separate food scraps from dry materials. Reuse a clean jar when it still has a job.",
+    "Reducing is using less in the first place. Reusing keeps a useful object in use for longer.",
+    "Recognise kinds of waste",
+    "separate waste at the source",
+    "consider reducing and reusing before disposal"
+  ],
+  "help": {
+    "fromZero": [
+      "taking-charge-of-waste-first",
+      "taking-charge-of-waste-second"
+    ],
+    "moves": [
+      {
+        "action": "place",
+        "item": "peel",
+        "group": "compost"
+      },
+      {
+        "action": "place",
+        "item": "paper",
+        "group": "recycle"
+      },
+      {
+        "action": "place",
+        "item": "jar",
+        "group": "reuse"
+      }
+    ],
+    "answerLine": "taking-charge-of-waste-finish"
+  },
+  "explainQuestions": [
+    "Why did you give the clean jar another job?",
+    "How does using it again change what goes into the bin?"
+  ],
+  "variantParameters": [
+    "rule"
+  ],
+  "parent": {
+    "recordings": {
+      "independent": {
+        "hi": "taking-charge-of-waste-home",
+        "kn": "taking-charge-of-waste-home"
+      },
+      "together": {
+        "hi": "taking-charge-of-waste-home",
+        "kn": "taking-charge-of-waste-home"
+      },
+      "watched": {
+        "hi": "taking-charge-of-waste-home",
+        "kn": "taking-charge-of-waste-home"
+      },
+      "unclear": {
+        "hi": "taking-charge-of-waste-home",
+        "kn": "taking-charge-of-waste-home"
+      }
+    },
+    "prompt": {
+      "hi": "कोई साफ़ खाली डिब्बा चुनें। परिवार उसे फिर किस काम में ला सकता है?",
+      "kn": "ಸ್ವಚ್ಛ ಖಾಲಿ ಪಾತ್ರೆಯನ್ನು ಆರಿಸಿ. ಮನೆಯಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಯಾವುದಕ್ಕೆ ಬಳಸಬಹುದು?"
+    }
+  },
+  "teacher": {
+    "rows": [
+      {
+        "idea": "Recognise which kind of waste you are holding.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Keep different materials apart where they are thrown away.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Try reusing a useful object before throwing it away.",
+        "unchecked": "No evidence yet"
+      }
+    ],
+    "tip": "Sort pictures of waste at each desk before combining them. Ask where a clean container could be used again."
+  },
+  "voiceHints": {
+    "en": {
+      "peel": [
+        "peel into compost",
+        "put peel in compost",
+        "banana peel compost"
+      ],
+      "paper": [
+        "paper into recycling",
+        "recycle paper",
+        "put paper in recycle"
+      ],
+      "jar": [
+        "use the jar again",
+        "reuse jar",
+        "keep the jar"
+      ]
+    },
+    "hi": {
+      "peel": [
+        "chhilka compost",
+        "छिलका खाद में"
+      ],
+      "paper": [
+        "paper recycle karo",
+        "कागज़ रीसायकल"
+      ],
+      "jar": [
+        "jar dobara use karo",
+        "जार फिर इस्तेमाल"
+      ]
+    },
+    "kn": {
+      "peel": [
+        "ಸಿಪ್ಪೆ ಗೊಬ್ಬರಕ್ಕೆ"
+      ],
+      "paper": [
+        "ಕಾಗದ ಮರುಸಂಸ್ಕರಣೆಗೆ"
+      ],
+      "jar": [
+        "ಬಾಟಲಿ ಮತ್ತೆ ಬಳಸು"
+      ]
+    }
+  },
+  "art": {
+    "set": "sorter",
+    "assets": [
+      "src/components/theatre/ChapterProps.tsx"
+    ],
+    "neededForMoreVariants": []
+  },
+  "presentation": {
+    "intro": [
+      "taking-charge-of-waste-opening"
+    ],
+    "theoryLine": "taking-charge-of-waste-mixup"
+  }
+}

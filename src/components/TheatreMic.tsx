@@ -6,7 +6,8 @@ import templates from "@/data/keywordTemplates.json";
 import type {VoiceScope} from "@/lib/voice/commands";
 import {routeLocal,type Decision,type Repair,type TurnCue,type VoiceContext} from "@/lib/voice/router";
 import {createMoveIds} from "@/lib/voice/turns";
-import {packs} from "@/lib/theatre";
+import {allPacks} from "@/packs/library";
+import {isShowId} from "@/packs/ids";
 import {type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/voice/journal";
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
@@ -141,7 +142,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
       if(!live)void deviceSpeech(language,opened.track,()=>open,words=>{
         if(!open)return;
         ids.next();
-        const hints=scene==="water"||scene==="stall"?packs[scene].voiceHints:undefined;
+        const hints=isShowId(scene)?allPacks[scene].voiceHints:undefined;
         const start=performance.now(),decision=routeLocal(words,{scope:scene,language,hints});
         if(latest.current.explain&&decision.cue?.action!=="stop")latest.current.onGrade?.(couldNotJudge);
         else deliver(decision,{sttMs:0,understandingMs:Math.round(performance.now()-start)},start,0);

@@ -1,7 +1,8 @@
 import type {EvidenceVisit,ActionEvidence} from "./evidence.ts";
 import type {IdeaId} from "./explainRubric.ts";
 import type {SpokenLanguage} from "./voice/languages.ts";
-import type {Scene} from "./propBox.ts";
+import type {ShowId as Scene} from "../packs/ids.ts";
+import {chapterPacks} from "../packs/library.ts";
 
 type Copy=Record<SpokenLanguage,string>;
 export const topicCopy:Record<IdeaId,Copy>={
@@ -11,6 +12,18 @@ export const topicCopy:Record<IdeaId,Copy>={
   "change-temperature":{en:"Comparing warm and cold spoons",hi:"गर्म और ठंडे चम्मच की तुलना",kn:"ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವುದು"},
   "notice-droplets":{en:"Noticing where drops appear",hi:"बूँदें कहाँ दिखीं, यह देखना",kn:"ಹನಿಗಳು ಎಲ್ಲಿ ಕಾಣಿಸಿದವು ಎಂದು ಗಮನಿಸುವುದು"},
   "fair-comparison":{en:"Making the spoon test fair",hi:"दोनों चम्मचों की सही तुलना करना",kn:"ಎರಡೂ ಚಮಚಗಳನ್ನು ಒಂದೇ ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಪರೀಕ್ಷಿಸುವುದು"},
+  "match-speaker":{en:"Matching a line to its speaker",hi:"बात सही पात्र से कहलवाना",kn:"ಸಾಲನ್ನು ಸರಿಯಾದ ಪಾತ್ರಕ್ಕೆ ಜೋಡಿಸುವುದು"},
+  "sequence-talk":{en:"Greeting and replying in order",hi:"पहले नमस्ते और फिर जवाब",kn:"ಮೊದಲು ವಂದನೆ ಬಳಿಕ ಉತ್ತರ"},
+  "choose-consequence":{en:"Choosing what happens next",hi:"आगे क्या होगा चुनना",kn:"ಮುಂದೇನು ಆಗುತ್ತದೆ ಎಂದು ಆರಿಸುವುದು"},
+  "apply-rule":{en:"Recognising the kind of waste",hi:"कचरे का प्रकार पहचानना",kn:"ಕಸದ ಬಗೆಯನ್ನು ಗುರುತಿಸುವುದು"},
+  "separate-at-source":{en:"Separating waste as it is thrown away",hi:"कचरा फेंकते समय उसे अलग करना",kn:"ಕಸ ಹಾಕುವಾಗಲೇ ಬೇರ್ಪಡಿಸುವುದು"},
+  "reduce-reuse":{en:"Finding another use for an object",hi:"किसी चीज़ को फिर इस्तेमाल करना",kn:"ವಸ್ತುವನ್ನು ಮತ್ತೆ ಬಳಸುವುದು"},
+  "direct-route":{en:"Giving a compass direction",hi:"दिशा बताना",kn:"ದಿಕ್ಕನ್ನು ಹೇಳುವುದು"},
+  "count-distance":{en:"Counting squares to measure distance",hi:"दूरी के लिए खाने गिनना",kn:"ದೂರ ಅಳೆಯಲು ಚೌಕಗಳನ್ನು ಎಣಿಸುವುದು"},
+  "reach-place":{en:"Following a route to the destination",hi:"रास्ते से मंज़िल तक पहुँचना",kn:"ದಾರಿಯಲ್ಲಿ ಗಮ್ಯಸ್ಥಾನ ತಲುಪುವುದು"},
+  "hear-case":{en:"Listening to both accounts",hi:"दोनों की बात सुनना",kn:"ಇಬ್ಬರ ಮಾತನ್ನೂ ಕೇಳುವುದು"},
+  "choose-fairly":{en:"Considering both people in a decision",hi:"फैसले में दोनों का ध्यान रखना",kn:"ತೀರ್ಮಾನದಲ್ಲಿ ಇಬ್ಬರ ಅಗತ್ಯವನ್ನು ನೋಡುವುದು"},
+  "support-verdict":{en:"Giving a reason for a fair decision",hi:"निष्पक्ष फैसले का कारण देना",kn:"ನ್ಯಾಯವಾದ ನಿರ್ಧಾರಕ್ಕೆ ಕಾರಣ ನೀಡುವುದು"},
 };
 type NoteStatus=ActionEvidence|"said"|"not yet"|"couldn't judge"|"no evidence";
 export const statusCopy:Record<NoteStatus,Copy>={
@@ -23,6 +36,7 @@ export const statusCopy:Record<NoteStatus,Copy>={
   "no evidence":{en:"There is no evidence for an idea in this visit yet.",hi:"इस बार किसी बात का नतीजा दर्ज नहीं हुआ।",kn:"ಈ ಭೇಟಿಯಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರದ ಫಲಿತಾಂಶ ದಾಖಲಾಗಿಲ್ಲ."},
 };
 export const dinnerCopy:Record<Scene,Copy>={
+  ...Object.fromEntries(Object.entries(chapterPacks).map(([id,pack])=>[id,pack.interactive!.dinner])) as Record<keyof typeof chapterPacks,Copy>,
   stall:{en:"At dinner, ask: if a snack costs eight rupees and you hand over ten, what comes back, and why?",
     hi:"खाने के समय पूछें: अगर नाश्ता आठ रुपये का है और दस रुपये दिए, तो कितने रुपये वापस मिलेंगे और क्यों?",
     kn:"ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ತಿಂಡಿಯ ಬೆಲೆ ಎಂಟು ರೂಪಾಯಿ, ಹತ್ತು ಕೊಟ್ಟರೆ ಎಷ್ಟು ಚಿಲ್ಲರೆ ಬರುತ್ತದೆ? ಏಕೆ?"},

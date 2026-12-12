@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFile, writeFile, access } from "node:fs/promises";
+import { readFile, writeFile, access, readdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
 import {voiceNoteCopy} from "../src/lib/parentEvidence.ts";
@@ -30,7 +30,7 @@ export async function localiseTheatre() {
   if (!process.env.SARVAM_API_KEY) throw new Error("Set SARVAM_API_KEY before running voice generation.");
   const json = async path => JSON.parse(await readFile(path,"utf8"));
   const save = async (path,value) => writeFile(path,JSON.stringify(value,null,2)+"\n");
-  const paths = ["content/packs/guava-shop/pack.json","content/packs/magic-spoon/pack.json"];
+  const paths=(await readdir("content/packs",{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>"content/packs/"+entry.name+"/pack.json");
   const packs = await Promise.all(paths.map(json));
   const promptsPath="src/data/voicePrompts.json";
   const prompts = await json(promptsPath);

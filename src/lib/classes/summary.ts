@@ -1,5 +1,5 @@
-import {ideaIds,ideaOwners,type IdeaId,type Misconception} from "../explainRubric.ts";
-import type {Scene} from "../propBox.ts";
+import {ideaIds,ideaOwners,misconceptions,type Misconception} from "../explainRubric.ts";
+import type {ShowId as Scene} from "../../packs/ids.ts";
 import type {ClassRoster} from "./contract.ts";
 import {notebookName} from "../profiles.ts";
 
@@ -26,13 +26,6 @@ export function chapterSummary(roster:ClassRoster,scene:Scene){
     }
   }
   const mostCommon=[...detected].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
-  const idea=mostCommon?rows.find(row=>ideaForMistake(row.idea,mostCommon[0]))?.idea:undefined;
+  const idea=mostCommon?rows.find(row=>Object.hasOwn(misconceptions[row.idea],mostCommon[0]))?.idea:undefined;
   return {rows,mostCommon,idea};
 }
-
-const mistakeIdea:Record<Misconception,IdeaId[]>={
-  "wrong-direction":["move-coin"],"return-whole-note":["exact-change"],"add-price":["exact-change"],
-  "keep-too-much":["notice-excess"],"leaky-spoon":["notice-droplets"],"heat-makes-drops":["notice-droplets"],
-  "different-conditions":["change-temperature","fair-comparison"],
-};
-function ideaForMistake(idea:IdeaId,mistake:Misconception){return mistakeIdea[mistake].includes(idea);}

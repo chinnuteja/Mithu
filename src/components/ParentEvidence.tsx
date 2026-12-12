@@ -9,7 +9,7 @@ import {classPost,readMembership,saveMembership,syncEvidence} from "@/lib/classe
 import {membershipSchema,type Membership} from "@/lib/classes/contract";
 import {parentNote} from "@/lib/parentEvidence";
 import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
-import {lineAudio,showCards} from "@/lib/theatre";
+import {lineAudio,allShowCards as showCards} from "@/lib/theatre";
 import {stage} from "@/lib/stageSession";
 import {speakOnDevice} from "@/lib/localSpeech";
 import "./theatre.css";

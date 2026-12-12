@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "status": "draft — needs teacher review and child testing",
+  "interactive": {
+    "labels": {
+      "drum": "Drum",
+      "kite": "Kite",
+      "greeting": "Hello, Kite!",
+      "reply": "May I play too?",
+      "closing": "Let’s make a show."
+    },
+    "controls": {
+      "greeting": {
+        "label": "Drum says hello",
+        "move": {
+          "action": "say",
+          "line": "greeting",
+          "speaker": "Drum"
+        }
+      },
+      "reply": {
+        "label": "Kite replies",
+        "move": {
+          "action": "say",
+          "line": "reply",
+          "speaker": "Kite"
+        }
+      },
+      "together": {
+        "label": "Play together",
+        "move": {
+          "action": "choose",
+          "choice": "play-together"
+        }
+      },
+      "closing": {
+        "label": "Kite thanks Drum",
+        "move": {
+          "action": "say",
+          "line": "closing",
+          "speaker": "Kite"
+        }
+      }
+    },
+    "aliases": [
+      "toy show",
+      "talking toy",
+      "toys",
+      "khilaune",
+      "खिलौने",
+      "ಆಟಿಕೆಗಳು"
+    ],
+    "teach": {
+      "idea": "sequence-talk",
+      "question": "talking-toys-question",
+      "followUp": "talking-toys-follow"
+    },
+    "dinner": {
+      "en": "Start a conversation as two toys. Who speaks first, and what would the other toy say?",
+      "hi": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+      "kn": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?"
+    }
+  },
+  "id": "talking-toys",
+  "board": "NCERT",
+  "class": 3,
+  "subject": "English",
+  "title": "Talking Toys",
+  "tagline": "Give each toy a turn to speak",
+  "book": "Santoor",
+  "chapter": {
+    "number": 5,
+    "title": "Talking Toys",
+    "link": "https://ncert.nic.in/textbook/pdf/cesa105.pdf"
+  },
+  "recipe": {
+    "id": "story",
+    "config": {
+      "first": "meeting",
+      "alternateEntrances": [
+        "meeting",
+        "arrival"
+      ],
+      "scenes": [
+        {
+          "id": "meeting",
+          "lines": [
+            {
+              "id": "greeting",
+              "speaker": "Drum"
+            },
+            {
+              "id": "reply",
+              "speaker": "Kite"
+            }
+          ],
+          "choices": {
+            "play-together": "together"
+          }
+        },
+        {
+          "id": "arrival",
+          "lines": [
+            {
+              "id": "greeting",
+              "speaker": "Drum"
+            },
+            {
+              "id": "reply",
+              "speaker": "Kite"
+            }
+          ],
+          "choices": {
+            "play-together": "together"
+          }
+        },
+        {
+          "id": "together",
+          "lines": [
+            {
+              "id": "closing",
+              "speaker": "Kite"
+            }
+          ],
+          "choices": {}
+        }
+      ]
+    }
+  },
+  "difficulty": [
+    "intro",
+    "practice",
+    "challenge"
+  ],
+  "ideas": [
+    {
+      "id": "match-speaker",
+      "statement": "Give the line to the toy whose turn it is.",
+      "evidenceActions": [
+        "say"
+      ],
+      "explanationKeyPoints": [
+        "Drum spoke the first line.",
+        "Kite had the reply."
+      ],
+      "proof": [
+        {
+          "action": "say",
+          "line": "greeting",
+          "speaker": "Drum"
+        }
+      ]
+    },
+    {
+      "id": "sequence-talk",
+      "statement": "A greeting can start an exchange before a reply.",
+      "evidenceActions": [
+        "say"
+      ],
+      "explanationKeyPoints": [
+        "The first toy greeted the second.",
+        "The second toy replied after the greeting."
+      ],
+      "proof": [
+        {
+          "action": "say",
+          "line": "greeting",
+          "speaker": "Drum"
+        },
+        {
+          "action": "say",
+          "line": "reply",
+          "speaker": "Kite"
+        }
+      ]
+    },
+    {
+      "id": "choose-consequence",
+      "statement": "Choose an ending that responds to what the toys said.",
+      "evidenceActions": [
+        "choose"
+      ],
+      "explanationKeyPoints": [
+        "Kite asked to play.",
+        "The choice let the toys play together."
+      ],
+      "proof": [
+        {
+          "action": "say",
+          "line": "greeting",
+          "speaker": "Drum"
+        },
+        {
+          "action": "say",
+          "line": "reply",
+          "speaker": "Kite"
+        },
+        {
+          "action": "choose",
+          "choice": "play-together"
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "description": "Mithu gives Drum’s greeting to Kite before Drum has spoken.",
+      "setup": [],
+      "action": {
+        "action": "say",
+        "line": "greeting",
+        "speaker": "Kite"
+      },
+      "expected": "blocked"
+    }
+  ],
+  "lines": {
+    "talking-toys-opening": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "At the window, Drum and Kite are getting ready for a play. Drum wants to welcome Kite.",
+          "ttsText": "At the window, Drum and Kite are getting ready for a play. Drum wants to welcome Kite.",
+          "audio": "/theatre/talking-toys-opening-v4-en.mp3",
+          "durationMs": 5570
+        },
+        "hi": {
+          "text": "खिड़की पर, ड्रम और काइट नाटक की तैयारी कर रहे हैं। ड्रम काइट का स्वागत करना चाहता है।",
+          "review": "needs fluent review",
+          "ttsText": "खिड़की पर, ड्रम और काइट नाटक की तैयारी कर रहे हैं। ड्रम काइट का स्वागत करना चाहता है।",
+          "audio": "/theatre/talking-toys-opening-v4-hi.mp3",
+          "durationMs": 6130
+        },
+        "kn": {
+          "text": "ಕಿಟಕಿಯ ಬಳಿ, ಡ್ರಮ್ ಮತ್ತು ಕೈಟ್ ನಾಟಕಕ್ಕೆ ಸಿದ್ಧತೆ ನಡೆಸುತ್ತಿವೆ. ಡ್ರಮ್ ಕೈಟ್ ಅನ್ನು ಸ್ವಾಗತಿಸಲು ಬಯಸುತ್ತದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಕಿಟಕಿಯ ಬಳಿ, ಡ್ರಮ್ ಮತ್ತು ಕೈಟ್ ನಾಟಕಕ್ಕೆ ಸಿದ್ಧತೆ ನಡೆಸುತ್ತಿವೆ. ಡ್ರಮ್ ಕೈಟ್ ಅನ್ನು ಸ್ವಾಗತಿಸಲು ಬಯಸುತ್ತದೆ.",
+          "audio": "/theatre/talking-toys-opening-v4-kn.mp3",
+          "durationMs": 7330
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-mixup": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "I’ll let Kite say the welcome. Wait, whose turn was it?",
+          "ttsText": "I’ll let Kite say the welcome. Wait, whose turn was it?",
+          "audio": "/theatre/talking-toys-mixup-v4-en.mp3",
+          "durationMs": 4930
+        },
+        "hi": {
+          "text": "मैं काइट को स्वागत करने देता हूँ। अरे, किसकी बारी थी?",
+          "review": "needs fluent review",
+          "ttsText": "मैं काइट को स्वागत करने देता हूँ। अरे, किसकी बारी थी?",
+          "audio": "/theatre/talking-toys-mixup-v4-hi.mp3",
+          "durationMs": 4210
+        },
+        "kn": {
+          "text": "ನಾನು ಕೈಟ್‌ಗೆ ಸ್ವಾಗತಿಸಲು ಬಿಡುತ್ತೇನೆ. ಇರಿ, ಯಾರ পালাವಾಗಿತ್ತು?",
+          "review": "needs fluent review",
+          "ttsText": "ನಾನು ಕೈಟ್‌ಗೆ ಸ್ವಾಗತಿಸಲು ಬಿಡುತ್ತೇನೆ. ಇರಿ, ಯಾರ পালাವಾಗಿತ್ತು?",
+          "audio": "/theatre/talking-toys-mixup-v4-kn.mp3",
+          "durationMs": 5650
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-first": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Drum’s line: Hello, Kite! Welcome to our play.",
+          "ttsText": "Drum’s line: Hello, Kite! Welcome to our play.",
+          "audio": "/theatre/talking-toys-first-v4-en.mp3",
+          "durationMs": 3650
+        },
+        "hi": {
+          "text": "ड्रम का संवाद: नमस्ते, काइट! हमारे नाटक में आपका स्वागत है।",
+          "review": "needs fluent review",
+          "ttsText": "ड्रम का संवाद: नमस्ते, काइट! हमारे नाटक में आपका स्वागत है।",
+          "audio": "/theatre/talking-toys-first-v4-hi.mp3",
+          "durationMs": 4760
+        },
+        "kn": {
+          "text": "ಡ್ರಮ್‌ನ ಸಂಭಾಷಣೆ: ಹಲೋ, ಕೈಟ್! ನಮ್ಮ ನಾಟಕಕ್ಕೆ ಸ್ವಾಗತ.",
+          "review": "needs fluent review",
+          "ttsText": "ಡ್ರಮ್‌ನ ಸಂಭಾಷಣೆ: ಹಲೋ, ಕೈಟ್! ನಮ್ಮ ನಾಟಕಕ್ಕೆ ಸ್ವಾಗತ.",
+          "audio": "/theatre/talking-toys-first-v4-kn.mp3",
+          "durationMs": 4450
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-second": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Kite’s line: Hello, Drum. May I play too?",
+          "ttsText": "Kite’s line: Hello, Drum. May I play too?",
+          "audio": "/theatre/talking-toys-second-v4-en.mp3",
+          "durationMs": 3490
+        },
+        "hi": {
+          "text": "काइट का संवाद: नमस्ते, ड्रम। क्या मैं भी खेल सकता हूँ?",
+          "review": "needs fluent review",
+          "ttsText": "काइट का संवाद: नमस्ते, ड्रम। क्या मैं भी खेल सकता हूँ?",
+          "audio": "/theatre/talking-toys-second-v4-hi.mp3",
+          "durationMs": 4610
+        },
+        "kn": {
+          "text": "ಕೈಟ್‌ನ ಸಂಭಾಷಣೆ: ಹಲೋ, ಡ್ರಮ್. ನಾನು ಕೂಡ ಆಡಬಹುದೇ?",
+          "review": "needs fluent review",
+          "ttsText": "ಕೈಟ್‌ನ ಸಂಭಾಷಣೆ: ಹಲೋ, ಡ್ರಮ್. ನಾನು ಕೂಡ ಆಡಬಹುದೇ?",
+          "audio": "/theatre/talking-toys-second-v4-kn.mp3",
+          "durationMs": 4610
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-finish": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Kite’s line: Thanks! Let’s make a show together.",
+          "ttsText": "Kite’s line: Thanks! Let’s make a show together.",
+          "audio": "/theatre/talking-toys-finish-v4-en.mp3",
+          "durationMs": 3490
+        },
+        "hi": {
+          "text": "काइट का संवाद: शुक्रिया! चलो मिलकर एक शो बनाते हैं।",
+          "review": "needs fluent review",
+          "ttsText": "काइट का संवाद: शुक्रिया! चलो मिलकर एक शो बनाते हैं।",
+          "audio": "/theatre/talking-toys-finish-v4-hi.mp3",
+          "durationMs": 4210
+        },
+        "kn": {
+          "text": "ಕೈಟ್‌ನ ಸಂಭಾಷಣೆ: ಧನ್ಯವಾದಗಳು! ಒಟ್ಟಿಗೆ ಒಂದು ಪ್ರದರ್ಶನ ಮಾಡೋಣ.",
+          "review": "needs fluent review",
+          "ttsText": "ಕೈಟ್‌ನ ಸಂಭಾಷಣೆ: ಧನ್ಯವಾದಗಳು! ಒಟ್ಟಿಗೆ ಒಂದು ಪ್ರದರ್ಶನ ಮಾಡೋಣ.",
+          "audio": "/theatre/talking-toys-finish-v4-kn.mp3",
+          "durationMs": 4610
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-why": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "A greeting opens a conversation. A reply answers the other speaker.",
+          "ttsText": "A greeting opens a conversation. A reply answers the other speaker.",
+          "audio": "/theatre/talking-toys-why-v4-en.mp3",
+          "durationMs": 4520
+        },
+        "hi": {
+          "text": "एक अभिवादन बातचीत की शुरुआत करता है। एक जवाब दूसरे वक्ता को उत्तर देता है।",
+          "review": "needs fluent review",
+          "ttsText": "एक अभिवादन बातचीत की शुरुआत करता है। एक जवाब दूसरे वक्ता को उत्तर देता है।",
+          "audio": "/theatre/talking-toys-why-v4-hi.mp3",
+          "durationMs": 5810
+        },
+        "kn": {
+          "text": "ಒಂದು ಶುಭಾಶಯವು ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ. ಪ್ರತಿಕ್ರಿಯೆಯು ಇನ್ನೊಬ್ಬ ಮಾತನಾಡುವವರಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ.",
+          "review": "needs fluent review",
+          "ttsText": "ಒಂದು ಶುಭಾಶಯವು ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ. ಪ್ರತಿಕ್ರಿಯೆಯು ಇನ್ನೊಬ್ಬ ಮಾತನಾಡುವವರಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ.",
+          "audio": "/theatre/talking-toys-why-v4-kn.mp3",
+          "durationMs": 7090
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-question": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Why did you let Drum speak before Kite?",
+          "ttsText": "Why did you let Drum speak before Kite?",
+          "audio": "/theatre/talking-toys-question-v4-en.mp3",
+          "durationMs": 2790
+        },
+        "hi": {
+          "text": "आपने ड्रम को काइट से पहले क्यों बोलने दिया?",
+          "review": "needs fluent review",
+          "ttsText": "आपने ड्रम को काइट से पहले क्यों बोलने दिया?",
+          "audio": "/theatre/talking-toys-question-v4-hi.mp3",
+          "durationMs": 2980
+        },
+        "kn": {
+          "text": "ನೀವು ಕೈಟ್‌ಗಿಂತ ಮೊದಲು ಡ್ರಮ್‌ಗೆ ಮಾತನಾಡಲುೇಕೆ ಬಿಟ್ಟಿರಿ?",
+          "review": "needs fluent review",
+          "ttsText": "ನೀವು ಕೈಟ್‌ಗಿಂತ ಮೊದಲು ಡ್ರಮ್‌ಗೆ ಮಾತನಾಡಲುೇಕೆ ಬಿಟ್ಟಿರಿ?",
+          "audio": "/theatre/talking-toys-question-v4-kn.mp3",
+          "durationMs": 3770
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-follow": {
+      "speaker": "mithu",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "What did Kite’s reply have to do with Drum’s greeting?",
+          "ttsText": "What did Kite’s reply have to do with Drum’s greeting?",
+          "audio": "/theatre/talking-toys-follow-v4-en.mp3",
+          "durationMs": 4300
+        },
+        "hi": {
+          "text": "काइट के जवाब का ड्रम के अभिवादन से क्या संबंध था?",
+          "review": "needs fluent review",
+          "ttsText": "काइट के जवाब का ड्रम के अभिवादन से क्या संबंध था?",
+          "audio": "/theatre/talking-toys-follow-v4-hi.mp3",
+          "durationMs": 3870
+        },
+        "kn": {
+          "text": "ಕೈಟ್‌ನ ಪ್ರತಿಕ್ರಿಯೆಗೂ ಡ್ರಮ್‌ನ ಶುಭಾಶಯಕ್ಕೂ ಏನು ಸಂಬಂಧವಿತ್ತು?",
+          "review": "needs fluent review",
+          "ttsText": "ಕೈಟ್‌ನ ಪ್ರತಿಕ್ರಿಯೆಗೂ ಡ್ರಮ್‌ನ ಶುಭಾಶಯಕ್ಕೂ ಏನು ಸಂಬಂಧವಿತ್ತು?",
+          "audio": "/theatre/talking-toys-follow-v4-kn.mp3",
+          "durationMs": 4330
+        }
+      },
+      "missing": []
+    },
+    "talking-toys-home": {
+      "speaker": "chikki",
+      "durationMs": 4200,
+      "draft": true,
+      "translations": {
+        "en": {
+          "text": "Start a conversation as two toys. Who speaks first, and what would the other toy say?",
+          "ttsText": "Start a conversation as two toys. Who speaks first, and what would the other toy say?",
+          "audio": "/theatre/talking-toys-home-v4-en.mp3",
+          "durationMs": 5570
+        },
+        "hi": {
+          "text": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+          "review": "needs fluent review",
+          "ttsText": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+          "audio": "/theatre/talking-toys-home-v4-hi.mp3",
+          "durationMs": 5090
+        },
+        "kn": {
+          "text": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?",
+          "review": "needs fluent review",
+          "ttsText": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?",
+          "audio": "/theatre/talking-toys-home-v4-kn.mp3",
+          "durationMs": 6290
+        }
+      },
+      "missing": []
+    }
+  },
+  "watch": {
+    "gapMs": 600,
+    "steps": [
+      {
+        "line": "talking-toys-opening",
+        "moves": []
+      },
+      {
+        "line": "talking-toys-first",
+        "moves": [
+          {
+            "action": "say",
+            "line": "greeting",
+            "speaker": "Drum"
+          }
+        ]
+      },
+      {
+        "line": "talking-toys-second",
+        "moves": [
+          {
+            "action": "say",
+            "line": "reply",
+            "speaker": "Kite"
+          },
+          {
+            "action": "choose",
+            "choice": "play-together"
+          },
+          {
+            "action": "say",
+            "line": "closing",
+            "speaker": "Kite"
+          }
+        ]
+      },
+      {
+        "line": "talking-toys-finish",
+        "moves": []
+      }
+    ]
+  },
+  "why": {
+    "simple": "A greeting opens a conversation. A reply answers the other speaker.",
+    "deeper": "Listen to what the first character says, then give the reply to the character who heard it.",
+    "line": "talking-toys-why"
+  },
+  "approvedFacts": [
+    "A greeting opens a conversation. A reply answers the other speaker.",
+    "Listen to what the first character says, then give the reply to the character who heard it.",
+    "Match speakers to lines",
+    "distinguish voices or character roles",
+    "sequence talk during a shared event"
+  ],
+  "help": {
+    "fromZero": [
+      "talking-toys-first",
+      "talking-toys-second"
+    ],
+    "moves": [
+      {
+        "action": "say",
+        "line": "greeting",
+        "speaker": "Drum"
+      },
+      {
+        "action": "say",
+        "line": "reply",
+        "speaker": "Kite"
+      },
+      {
+        "action": "choose",
+        "choice": "play-together"
+      },
+      {
+        "action": "say",
+        "line": "closing",
+        "speaker": "Kite"
+      }
+    ],
+    "answerLine": "talking-toys-finish"
+  },
+  "explainQuestions": [
+    "Why did you let Drum speak before Kite?",
+    "What did Kite’s reply have to do with Drum’s greeting?"
+  ],
+  "variantParameters": [
+    "entrance"
+  ],
+  "parent": {
+    "recordings": {
+      "independent": {
+        "hi": "talking-toys-home",
+        "kn": "talking-toys-home"
+      },
+      "together": {
+        "hi": "talking-toys-home",
+        "kn": "talking-toys-home"
+      },
+      "watched": {
+        "hi": "talking-toys-home",
+        "kn": "talking-toys-home"
+      },
+      "unclear": {
+        "hi": "talking-toys-home",
+        "kn": "talking-toys-home"
+      }
+    },
+    "prompt": {
+      "hi": "दो खिलौनों की तरह बात शुरू करें। पहले कौन बोलेगा और दूसरा क्या कहेगा?",
+      "kn": "ಎರಡು ಆಟಿಕೆಗಳಂತೆ ಮಾತನಾಡಿ. ಮೊದಲು ಯಾರು ಮಾತಾಡುತ್ತಾರೆ? ಇನ್ನೊಂದು ಆಟಿಕೆ ಏನು ಹೇಳುತ್ತದೆ?"
+    }
+  },
+  "teacher": {
+    "rows": [
+      {
+        "idea": "Give the line to the toy whose turn it is.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "A greeting can start an exchange before a reply.",
+        "unchecked": "No evidence yet"
+      },
+      {
+        "idea": "Choose an ending that responds to what the toys said.",
+        "unchecked": "No evidence yet"
+      }
+    ],
+    "tip": "Let pairs use toys or paper puppets. Ask a listener to identify the greeting and the reply."
+  },
+  "voiceHints": {
+    "en": {
+      "greeting": [
+        "drum says hello",
+        "hello kite",
+        "drum speaks"
+      ],
+      "reply": [
+        "kite replies",
+        "may i play too",
+        "kite speaks"
+      ],
+      "together": [
+        "play together",
+        "let them play"
+      ],
+      "closing": [
+        "kite thanks drum",
+        "thank you drum",
+        "let's make a show"
+      ]
+    },
+    "hi": {
+      "greeting": [
+        "drum hello bole",
+        "ड्रम नमस्ते कहे"
+      ],
+      "reply": [
+        "kite jawab de",
+        "पतंग जवाब दे"
+      ],
+      "together": [
+        "saath khelo",
+        "साथ खेलो"
+      ],
+      "closing": [
+        "kite shukriya bole",
+        "पतंग शुक्रिया कहे"
+      ]
+    },
+    "kn": {
+      "greeting": [
+        "ಡ್ರಮ್ ನಮಸ್ಕಾರ ಹೇಳಲಿ"
+      ],
+      "reply": [
+        "ಗಾಳಿಪಟ ಉತ್ತರಿಸಲಿ"
+      ],
+      "together": [
+        "ಒಟ್ಟಿಗೆ ಆಟ ಆಡೋಣ"
+      ],
+      "closing": [
+        "ಗಾಳಿಪಟ ಧನ್ಯವಾದ ಹೇಳಲಿ"
+      ]
+    }
+  },
+  "art": {
+    "set": "story",
+    "assets": [
+      "src/components/theatre/ChapterProps.tsx"
+    ],
+    "neededForMoreVariants": []
+  },
+  "presentation": {
+    "intro": [
+      "talking-toys-opening"
+    ],
+    "theoryLine": "talking-toys-mixup"
+  }
+}
