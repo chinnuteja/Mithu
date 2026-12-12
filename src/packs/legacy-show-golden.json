@@ -1,0 +1,174 @@
+{
+  "stall": [
+    {
+      "id": "market",
+      "en": "Curtain up! My Guava Shop is open. Is my moustache straight?",
+      "hi": "Parda uthao! Aaj meri Guava Shop khuli hai. Arey, meri moochh seedhi hai?",
+      "ms": 6390,
+      "audio": "/theatre/market.mp3",
+      "beat": null
+    },
+    {
+      "id": "price",
+      "en": "One guava costs thirteen. Here is my twenty-rupee note.",
+      "hi": "Ek amrood teraah ka. Yeh lo, bees rupaye.",
+      "ms": 3250,
+      "audio": "/theatre/price.mp3",
+      "beat": null
+    },
+    {
+      "id": "mistake",
+      "en": "Here’s your guava… and your whole note back!",
+      "hi": "Lo, tumhara amrood… aur tumhara poora note bhi!",
+      "ms": 3560,
+      "audio": "/theatre/mistake.mp3",
+      "beat": "note"
+    },
+    {
+      "id": "halt",
+      "en": "Hang on. How will the shop keep the price of the guava?",
+      "hi": "Ek minute. Phir amrood ke paise dukaan mein kaise rahenge?",
+      "ms": 3680,
+      "audio": "/theatre/halt.mp3",
+      "beat": null
+    },
+    {
+      "id": "five",
+      "en": "Keep the note. Slide a five into Chikki’s hand.",
+      "hi": "Note rakho. Chikki ke haath mein paanch ka sikka rakho.",
+      "ms": 4780,
+      "audio": "/theatre/five.mp3",
+      "beat": "give5"
+    },
+    {
+      "id": "count5",
+      "en": "Five in my hand. Are both little coins coming too?",
+      "hi": "Haath mein paanch. Dono chhote sikke bhi aa rahe hain?",
+      "ms": 3250,
+      "audio": "/theatre/count5.mp3",
+      "beat": null
+    },
+    {
+      "id": "pair",
+      "en": "Yes, one two-rupee coin, then another two.",
+      "hi": "Haan, do ka ek sikka. Aur do ka ek aur.",
+      "ms": 4880,
+      "audio": "/theatre/pair.mp3",
+      "beat": "pair"
+    },
+    {
+      "id": "count9",
+      "en": "That’s nine. My change is seven. Shall we undo a move?",
+      "hi": "Ye toh nau hain, mujhe saat chahiye. Ek chaal waapas lein?",
+      "ms": 3440,
+      "audio": "/theatre/count9.mp3",
+      "beat": null
+    },
+    {
+      "id": "back",
+      "en": "Take the last two back. Now count!",
+      "hi": "Do ka aakhiri sikka waapas lo. Ab gino!",
+      "ms": 3940,
+      "audio": "/theatre/back.mp3",
+      "beat": "take2"
+    },
+    {
+      "id": "seven",
+      "en": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!",
+      "hi": "Paanch aur do, saat! Teraah dukaan ke, saat mere. Amrood le chali!",
+      "ms": 5500,
+      "audio": "/theatre/seven.mp3",
+      "beat": "leave"
+    },
+    {
+      "id": "bow",
+      "en": "Even my moustache takes a bow. Curtain down!",
+      "hi": "Meri moochh bhi salaam karti hai. Parda girao!",
+      "ms": 3490,
+      "audio": "/theatre/bow.mp3",
+      "beat": null
+    }
+  ],
+  "water": [
+    {
+      "id": "sign",
+      "en": "My theatre sign! The corner beside the cold bottle is wet.",
+      "hi": "Mera rangmanch ka board! Thandi bottle ke paas kona geela hai.",
+      "ms": 3870,
+      "audio": "/theatre/sign.mp3",
+      "beat": null
+    },
+    {
+      "id": "leak",
+      "en": "The bottle is leaking! Tinku, fetch an umbrella!",
+      "hi": "Bottle tapak rahi hai! Tinku, chhatri lao!",
+      "ms": 3700,
+      "audio": "/theatre/leak.mp3",
+      "beat": null
+    },
+    {
+      "id": "test",
+      "en": "Two dry spoons. One cold, one warm. Put them nearby without touching the bottle.",
+      "hi": "Do sookhe chammach. Ek thanda, ek garam. Paas rakho, bottle ko chhuye bina.",
+      "ms": 6270,
+      "audio": "/theatre/test.mp3",
+      "beat": null
+    },
+    {
+      "id": "warm",
+      "en": "Same air, same time. The warm spoon stays dry.",
+      "hi": "Wahi hawa, utni hi der. Garam chammach ab bhi sookha.",
+      "ms": 4010,
+      "audio": "/theatre/warm.mp3",
+      "beat": "warm"
+    },
+    {
+      "id": "cold",
+      "en": "Put out the cold spoon too. Look, drops like little pearls!",
+      "hi": "Thanda chammach bhi rakho. Dekho, moti jaisi boondein!",
+      "ms": 4950,
+      "audio": "/theatre/cold.mp3",
+      "beat": "cold"
+    },
+    {
+      "id": "air",
+      "en": "Oh! Did the water come from the air around us?",
+      "hi": "Arre! Paani bottle ke andar se nahi… hawa se aaya?",
+      "ms": 3610,
+      "audio": "/theatre/air.mp3",
+      "beat": null
+    },
+    {
+      "id": "vapour",
+      "en": "There’s water vapour in the air. We can’t see it.",
+      "hi": "Hawa mein paani ki bhaap hai. Use dekh nahi sakte.",
+      "ms": 4520,
+      "audio": "/theatre/vapour.mp3",
+      "beat": "vapour"
+    },
+    {
+      "id": "cooling",
+      "en": "The vapour cooled near the cold spoon.",
+      "hi": "Thande chammach ke paas bhaap thandi hui.",
+      "ms": 3200,
+      "audio": "/theatre/cooling.mp3",
+      "beat": "cooling"
+    },
+    {
+      "id": "droplets",
+      "en": "Then tiny drops formed. Move my sign a little!",
+      "hi": "Phir chhoti boondein ban gayin. Mera board zara hata do!",
+      "ms": 4250,
+      "audio": "/theatre/droplets.mp3",
+      "beat": "droplets"
+    },
+    {
+      "id": "dry",
+      "en": "The sign can stay dry here. Curtain!",
+      "hi": "Board yahaan sookha rahega. Parda!",
+      "ms": 2530,
+      "audio": "/theatre/dry.mp3",
+      "beat": null
+    }
+  ]
+}

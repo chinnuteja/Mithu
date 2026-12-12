@@ -1,5 +1,5 @@
 "use client";
-import {memo,useLayoutEffect,useRef} from "react";
+import {memo,useLayoutEffect,useRef,type CSSProperties} from "react";
 import {coins,amountGiven,changeOwed,type Stall,type Coin as CoinValue} from "@/lib/stall";
 import type {Cue} from "@/lib/theatreIntent";
 import {Chikki,Mithu,Place,Tinku,type Look,type Pose,type TinkuBeat} from "./Cast";
@@ -213,12 +213,12 @@ function Tags({labels}:{labels:Partial<Record<"vapour"|"cooling"|"droplets",stri
       <text x={x+8} y={93} className="tag-words">{words.slice(cut).trim()}</text>
     </g>;})}</g>;
 }
-type SpoonProps={warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
-export const SpoonSet=memo(function SpoonSet({warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
+type SpoonProps={revealDelayMs:number;warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
+export const SpoonSet=memo(function SpoonSet({revealDelayMs,warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
   const xs={mithu:292,chikki:152,tinku:228};
   const cause=focus?{x:focus==="cold"?236:158}:undefined;
   const lean:Pose=focus?"point":thinking?"thinking":"idle";
-  return <div className="tt-stage">
+  return <div className="tt-stage" style={{"--spoon-observe-delay":revealDelayMs+"ms"} as CSSProperties}>
     <StageSvg h={H} label={`Magic Spoon. Warm spoon ${warm?"in its slot and dry":"not placed"}. Cold spoon ${cold?"in its slot with drops":"not placed"}.`}
       back={<><Tags labels={labels}/><Bottle/><Rail/>{stamp&&<g className="rote-stamp" aria-hidden="true" transform="rotate(-9 300 150)"><rect x={258} y={132} width={88} height={34} rx={4} fill="none" stroke={ink.vermilion} strokeWidth={2.4}/><text x={302} y={157} textAnchor="middle" className="stamp-text">रट्टा!</text></g>}</>}
       front={<WetScrap/>}>

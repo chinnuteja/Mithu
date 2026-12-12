@@ -197,6 +197,17 @@ async function main() {
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
   const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string}[];
+  const packPaths = ["content/packs/guava-shop/pack.json", "content/packs/magic-spoon/pack.json"];
+  const packs = await Promise.all(packPaths.map(async path => {
+    const data = JSON.parse(await readFile(path,"utf8")) as {lines:Record<string,{
+      speaker:keyof typeof VOICES; durationMs:number; translations:Record<string,{ttsText?:string;audio?:string}>;
+    }>};
+    for (const [id, line] of Object.entries(data.lines)) {
+      const recording = Object.values(line.translations).find(t => t.ttsText && t.audio);
+      if (recording?.ttsText) lines.push({id,voice:line.speaker,say:recording.ttsText});
+    }
+    return {path,data};
+  }));
   const lineIds = new Set(lines.map(({ id }) => id));
   const names = new Set([...call.turns.map(({ id }) => id), ...lineIds, "hindi", "kannada", "busy", "theatre", "counts", "keywords", "variants"]);
   if (selected?.some((name) => !names.has(name))) throw new Error("Unknown clip in --only. Use turn IDs, theatre line IDs, hindi, kannada, or busy.");
@@ -245,6 +256,10 @@ async function main() {
         console.log("Mixed theatre/" + line.id);
       }
       await writeFile("src/data/theatreDurations.json", JSON.stringify(lengths, null, 2) + "\n");
+      for (const {path,data} of packs) {
+        for (const [id,line] of Object.entries(data.lines)) line.durationMs = lengths[id] ?? line.durationMs;
+        await writeFile(path, JSON.stringify(data,null,2)+"\n");
+      }
       if (selected?.length === 1 || selected?.every((name) => lineIds.has(name))) {
         console.log(`Generated ${selected.length} theatre clips from ${characters} TTS characters (${MODEL}).`);
         return;

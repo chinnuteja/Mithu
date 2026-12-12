@@ -92,6 +92,7 @@ export const packSchema=z.strictObject({
   lines:z.record(id,line),
   watch:z.strictObject({gapMs:z.int().nonnegative(),targetMs:positive.optional(),steps:z.array(z.strictObject({
     line:id,beat:id.optional(),moves:z.array(direction).default([]),
+    effect:z.strictObject({focus:z.enum(["palm","warm","cold"]),sound:z.union([coin,z.literal("thunder")]).optional(),tin:z.enum(["tilt","thunder"]).optional()}).optional(),
   })).min(2)}),
   why:z.strictObject({simple:text,deeper:text,line:id}),
   approvedFacts:z.array(text).min(1),
@@ -105,7 +106,11 @@ export const packSchema=z.strictObject({
   ])).min(1),tip:text}),
   voiceHints:z.record(language,z.record(id,z.array(text).min(1))),
   art:z.strictObject({set:id,assets:z.array(artRef).min(1),neededForMoreVariants:z.array(text)}),
-  presentation:z.strictObject({intro:z.array(id).min(1),byVariant:z.record(id,z.array(id).min(1)).optional()}),
+  presentation:z.strictObject({
+    intro:z.array(id).min(1),byVariant:z.record(id,z.array(id).min(1)).optional(),
+    actionLines:z.record(id,id).optional(),thinking:z.array(id).optional(),theoryLine:id.optional(),
+    coinLines:z.array(z.strictObject({given:positive,due:positive,price:positive.optional(),paid:positive.optional(),unlessSeller:role.optional(),line:id})).optional(),
+  }),
 }).superRefine((p,ctx)=>{
   if(new Set(p.ideas.map(i=>i.id)).size!==p.ideas.length)ctx.addIssue({code:"custom",message:"Duplicate idea ID",path:["ideas"]});
   const sub=recipeSchemas[p.recipe.id];
@@ -118,7 +123,9 @@ export const packSchema=z.strictObject({
   for(const {a,path} of paths)if(!sub.action.safeParse(a).success)ctx.addIssue({code:"custom",path,message:"Action is invalid for "+p.recipe.id});
   if(p.help.config!==undefined&&!sub.config.safeParse(p.help.config).success)ctx.addIssue({code:"custom",path:["help","config"],message:"Help config is invalid for "+p.recipe.id});
   const refs=[...p.watch.steps.map(s=>s.line),...p.help.fromZero,p.why.line,...p.presentation.intro,
-    ...Object.values(p.presentation.byVariant??{}).flat(),...Object.values(p.parent.recordings).flatMap(x=>[x.hi,x.kn])];
+    ...Object.values(p.presentation.byVariant??{}).flat(),...Object.values(p.presentation.actionLines??{}),
+    ...p.presentation.thinking??[],...p.presentation.coinLines?.map(l=>l.line)??[],...Object.values(p.parent.recordings).flatMap(x=>[x.hi,x.kn])];
+  if(p.presentation.theoryLine)refs.push(p.presentation.theoryLine);
   if(p.help.answerLine)refs.push(p.help.answerLine);
   for(const ref of refs)if(!Object.hasOwn(p.lines,ref))ctx.addIssue({code:"custom",path:["lines",ref],message:"Missing referenced line"});
 });

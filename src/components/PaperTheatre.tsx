@@ -16,7 +16,7 @@ const GAG_AT=850, OPEN_MS=2150;
 type Page="closed"|"opening"|"cards"|"scene"|"bow";
 function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);}catch{return fallback;}}
 
-export function PaperTheatre({live,available}:{live:boolean;available:boolean}){
+export function PaperTheatre({live,available,variantSeed}:{live:boolean;available:boolean;variantSeed?:number}){
   const [page,setPage]=useState<Page>("closed");
   const [run,setRun]=useState(0);
   const [scene,setScene]=useState<Scene>("stall"),[pin,setPin]=useState<Pin|null>(null);
@@ -64,7 +64,7 @@ export function PaperTheatre({live,available}:{live:boolean;available:boolean}){
       </div>
     </div>}
     {page==="cards"&&<div className="under-stage"><button className="link-button" onClick={stop}>Close the book</button></div>}
-    {page==="scene"&&<Show key={run} scene={scene} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={live} onClose={end}/>}
+    {page==="scene"&&<Show key={run} scene={scene} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} watchFirst={variantSeed===undefined&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={live} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>

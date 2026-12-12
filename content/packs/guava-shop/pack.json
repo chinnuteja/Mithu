@@ -1,0 +1,792 @@
+{
+  "version": 1,
+  "board": "CBSE/NCERT",
+  "difficulty": [
+    "intro",
+    "practice",
+    "challenge"
+  ],
+  "parent": {
+    "recordings": {
+      "independent": {
+        "hi": "stall-independent-hi",
+        "kn": "stall-independent-kn"
+      },
+      "together": {
+        "hi": "stall-together-hi",
+        "kn": "stall-together-kn"
+      },
+      "watched": {
+        "hi": "stall-watched-hi",
+        "kn": "stall-watched-kn"
+      },
+      "unclear": {
+        "hi": "stall-unclear-hi",
+        "kn": "stall-unclear-kn"
+      }
+    },
+    "prompt": {
+      "hi": "खाने पर पूछें — दो रुपये और किस तरह लौटा सकते हो?",
+      "kn": "ಊಟದಾಗ ಕೇಳಿ — ಎರಡು ರೂಪಾಯಿಯನ್ನು ಇನ್ನೊಂದು ರೀತಿಯಲ್ಲಿ ಹೇಗೆ ಕೊಡಬಹುದು?"
+    }
+  },
+  "id": "guava-shop",
+  "class": 3,
+  "subject": "Maths",
+  "title": "Guava Shop",
+  "tagline": "Give the right change",
+  "book": "Maths Mela",
+  "chapter": {
+    "number": 12,
+    "title": "Give and Take",
+    "link": "https://ncert.nic.in/textbook/pdf/cemm112.pdf"
+  },
+  "recipe": {
+    "id": "shop",
+    "config": {
+      "deal": "ordinary",
+      "seller": "Mithu",
+      "price": 13,
+      "paid": 20,
+      "stock": 10,
+      "examples": [
+        {
+          "price": 13,
+          "paid": 20
+        },
+        {
+          "price": 8,
+          "paid": 10
+        },
+        {
+          "price": 12,
+          "paid": 20
+        },
+        {
+          "price": 15,
+          "paid": 20
+        },
+        {
+          "price": 13,
+          "paid": 50
+        },
+        {
+          "price": 17,
+          "paid": 50
+        }
+      ]
+    }
+  },
+  "ideas": [
+    {
+      "id": "move-coin",
+      "statement": "Give or take back a coin to change the amount in the hand.",
+      "explanationKeyPoints": [
+        "Name the value on the coin.",
+        "Where it moves changes who has that value."
+      ],
+      "proof": [
+        {
+          "action": "give",
+          "amount": 5
+        }
+      ],
+      "evidenceActions": [
+        "give",
+        "take"
+      ]
+    },
+    {
+      "id": "exact-change",
+      "statement": "Return what is left after paying the price.",
+      "explanationKeyPoints": [
+        "Subtract the price from the note.",
+        "Check by adding price and change."
+      ],
+      "proof": [
+        {
+          "action": "give",
+          "amount": 5
+        },
+        {
+          "action": "give",
+          "amount": 2
+        }
+      ],
+      "evidenceActions": [
+        "give",
+        "take",
+        "undo"
+      ]
+    },
+    {
+      "id": "notice-excess",
+      "statement": "If the change is too much, take back the extra.",
+      "explanationKeyPoints": [
+        "Compare the amount given with the amount due.",
+        "Taking back a coin reduces the amount given."
+      ],
+      "proof": [
+        {
+          "action": "give",
+          "amount": 5
+        },
+        {
+          "action": "give",
+          "amount": 2
+        },
+        {
+          "action": "give",
+          "amount": 2
+        }
+      ],
+      "evidenceActions": [
+        "give"
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "description": "Mithu offers one more ₹2 coin even though the hand already has exact change.",
+      "setup": [
+        {
+          "action": "give",
+          "amount": 5
+        },
+        {
+          "action": "give",
+          "amount": 2
+        }
+      ],
+      "action": {
+        "action": "give",
+        "amount": 2
+      },
+      "expected": "accepted"
+    }
+  ],
+  "lines": {
+    "market": {
+      "speaker": "mithu",
+      "durationMs": 6390,
+      "translations": {
+        "en": {
+          "text": "Curtain up! My Guava Shop is open. Is my moustache straight?"
+        },
+        "hi": {
+          "text": "Parda uthao! Aaj meri Guava Shop khuli hai. Arey, meri moochh seedhi hai?",
+          "ttsText": "पर्दा उठाओ! आज मेरी Guava Shop खुली है। अरे, मेरी मूँछ सीधी है?",
+          "audio": "/theatre/market.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "price": {
+      "speaker": "chikki",
+      "durationMs": 3250,
+      "translations": {
+        "en": {
+          "text": "One guava costs thirteen. Here is my twenty-rupee note."
+        },
+        "hi": {
+          "text": "Ek amrood teraah ka. Yeh lo, bees rupaye.",
+          "ttsText": "एक अमरूद तेरह का। ये लो, बीस रुपये।",
+          "audio": "/theatre/price.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "mistake": {
+      "speaker": "mithu",
+      "durationMs": 3560,
+      "translations": {
+        "en": {
+          "text": "Here’s your guava… and your whole note back!"
+        },
+        "hi": {
+          "text": "Lo, tumhara amrood… aur tumhara poora note bhi!",
+          "ttsText": "लो, तुम्हारा अमरूद… और तुम्हारा पूरा नोट भी!",
+          "audio": "/theatre/mistake.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "halt": {
+      "speaker": "chikki",
+      "durationMs": 3680,
+      "translations": {
+        "en": {
+          "text": "Hang on. How will the shop keep the price of the guava?"
+        },
+        "hi": {
+          "text": "Ek minute. Phir amrood ke paise dukaan mein kaise rahenge?",
+          "ttsText": "एक मिनट। फिर अमरूद के पैसे दुकान में कैसे रहेंगे?",
+          "audio": "/theatre/halt.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "five": {
+      "speaker": "child",
+      "durationMs": 4780,
+      "translations": {
+        "en": {
+          "text": "Keep the note. Slide a five into Chikki’s hand."
+        },
+        "hi": {
+          "text": "Note rakho. Chikki ke haath mein paanch ka sikka rakho.",
+          "ttsText": "नोट रखो। चिक्की के हाथ में पाँच का सिक्का रखो।",
+          "audio": "/theatre/five.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "count5": {
+      "speaker": "chikki",
+      "durationMs": 3250,
+      "translations": {
+        "en": {
+          "text": "Five in my hand. Are both little coins coming too?"
+        },
+        "hi": {
+          "text": "Haath mein paanch. Dono chhote sikke bhi aa rahe hain?",
+          "ttsText": "हाथ में पाँच। दोनों छोटे सिक्के भी आ रहे हैं?",
+          "audio": "/theatre/count5.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "pair": {
+      "speaker": "child",
+      "durationMs": 4880,
+      "translations": {
+        "en": {
+          "text": "Yes, one two-rupee coin, then another two."
+        },
+        "hi": {
+          "text": "Haan, do ka ek sikka. Aur do ka ek aur.",
+          "ttsText": "हाँ, दो का एक सिक्का। और दो का एक और।",
+          "audio": "/theatre/pair.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "count9": {
+      "speaker": "chikki",
+      "durationMs": 3440,
+      "translations": {
+        "en": {
+          "text": "That’s nine. My change is seven. Shall we undo a move?"
+        },
+        "hi": {
+          "text": "Ye toh nau hain, mujhe saat chahiye. Ek chaal waapas lein?",
+          "ttsText": "ये तो नौ हैं, मुझे सात चाहिए। एक चाल वापस लें?",
+          "audio": "/theatre/count9.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "back": {
+      "speaker": "child",
+      "durationMs": 3940,
+      "translations": {
+        "en": {
+          "text": "Take the last two back. Now count!"
+        },
+        "hi": {
+          "text": "Do ka aakhiri sikka waapas lo. Ab gino!",
+          "ttsText": "दो का आख़िरी सिक्का वापस लो। अब गिनो!",
+          "audio": "/theatre/back.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "seven": {
+      "speaker": "chikki",
+      "durationMs": 5500,
+      "translations": {
+        "en": {
+          "text": "Five and two, seven! Thirteen for the shop, seven for me. Off I go!"
+        },
+        "hi": {
+          "text": "Paanch aur do, saat! Teraah dukaan ke, saat mere. Amrood le chali!",
+          "ttsText": "पाँच और दो, सात! तेरह दुकान के, सात मेरे। अमरूद ले चली!",
+          "audio": "/theatre/seven.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "bow": {
+      "speaker": "mithu",
+      "durationMs": 3490,
+      "translations": {
+        "en": {
+          "text": "Even my moustache takes a bow. Curtain down!"
+        },
+        "hi": {
+          "text": "Meri moochh bhi salaam karti hai. Parda girao!",
+          "ttsText": "मेरी मूँछ भी सलाम करती है। पर्दा गिराओ!",
+          "audio": "/theatre/bow.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "mini": {
+      "speaker": "chikki",
+      "durationMs": 5120,
+      "translations": {
+        "en": {
+          "text": "Try the little shop. Price eight, note ten. Watch or slide a coin."
+        },
+        "hi": {
+          "text": "Chhoti dukaan kholein? Daam aath, note das ka. Dekho ya sikka chalao.",
+          "ttsText": "छोटी दुकान खोलें? दाम आठ, नोट दस का। देखो या सिक्का चलाओ।",
+          "audio": "/theatre/mini.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "smallwin": {
+      "speaker": "chikki",
+      "durationMs": 3850,
+      "translations": {
+        "en": {
+          "text": "Two back. Eight plus two makes ten. Open the big shop again?"
+        },
+        "hi": {
+          "text": "Do rupaye. Aath aur do, das! Badi dukaan phir kholein?",
+          "ttsText": "दो रुपये। आठ और दो, दस! बड़ी दुकान फिर खोलें?",
+          "audio": "/theatre/smallwin.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "whyshop": {
+      "speaker": "chikki",
+      "durationMs": 3850,
+      "translations": {
+        "en": {
+          "text": "Split the note in two. The shop keeps the price. The rest goes in the hand."
+        },
+        "hi": {
+          "text": "Note ke do hisse karo. Ek amrood ke liye, baaki haath mein.",
+          "ttsText": "नोट के दो हिस्से करो। एक अमरूद के लिए, बाकी हाथ में।",
+          "audio": "/theatre/whyshop.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "stall-independent-hi": {
+      "speaker": "hindi",
+      "durationMs": 3940,
+      "translations": {
+        "hi": {
+          "text": "आज का दृश्य: दुकान। बच्चे ने खुद सही छुट्टे लौटाए।",
+          "ttsText": "आज का दृश्य: दुकान। बच्चे ने खुद सही छुट्टे लौटाए।",
+          "audio": "/theatre/stall-independent-hi.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "kn"
+      ]
+    },
+    "stall-independent-kn": {
+      "speaker": "kannada",
+      "durationMs": 2910,
+      "translations": {
+        "kn": {
+          "text": "ಅಂಗಡಿಯಲ್ಲಿ ಮಗು ತಾನೇ ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಟ್ಟಿತು.",
+          "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಮಗು ತಾನೇ ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಕೊಟ್ಟಿತು.",
+          "audio": "/theatre/stall-independent-kn.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "hi"
+      ]
+    },
+    "stall-together-hi": {
+      "speaker": "hindi",
+      "durationMs": 3490,
+      "translations": {
+        "hi": {
+          "text": "आज का दृश्य: दुकान। आज साथ मिलकर खेला।",
+          "ttsText": "आज का दृश्य: दुकान। आज साथ मिलकर खेला।",
+          "audio": "/theatre/stall-together-hi.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "kn"
+      ]
+    },
+    "stall-together-kn": {
+      "speaker": "kannada",
+      "durationMs": 2410,
+      "translations": {
+        "kn": {
+          "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
+          "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಜೊತೆಯಾಗಿ ಆಡಿದರು.",
+          "audio": "/theatre/stall-together-kn.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "hi"
+      ]
+    },
+    "stall-watched-hi": {
+      "speaker": "hindi",
+      "durationMs": 3890,
+      "translations": {
+        "hi": {
+          "text": "आज का दृश्य: दुकान। आज बच्चे ने नाटक देखा।",
+          "ttsText": "आज का दृश्य: दुकान। आज बच्चे ने नाटक देखा।",
+          "audio": "/theatre/stall-watched-hi.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "kn"
+      ]
+    },
+    "stall-watched-kn": {
+      "speaker": "kannada",
+      "durationMs": 2860,
+      "translations": {
+        "kn": {
+          "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
+          "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ನಾಟಕ ವೀಕ್ಷಿಸಿತು.",
+          "audio": "/theatre/stall-watched-kn.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "hi"
+      ]
+    },
+    "stall-unclear-hi": {
+      "speaker": "hindi",
+      "durationMs": 6030,
+      "translations": {
+        "hi": {
+          "text": "आज का दृश्य: दुकान। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
+          "ttsText": "आज का दृश्य: दुकान। आज बच्चा मंच पर आया। समझ के बारे में अभी कहना मुश्किल है।",
+          "audio": "/theatre/stall-unclear-hi.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "kn"
+      ]
+    },
+    "stall-unclear-kn": {
+      "speaker": "kannada",
+      "durationMs": 5360,
+      "translations": {
+        "kn": {
+          "text": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
+          "ttsText": "ಅಂಗಡಿಯಲ್ಲಿ ಇಂದು ಮಗು ರಂಗಮಂದಿರಕ್ಕೆ ಬಂತು. ತಿಳುವಳಿಕೆ ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ.",
+          "audio": "/theatre/stall-unclear-kn.mp3"
+        }
+      },
+      "missing": [
+        "en",
+        "hi"
+      ]
+    },
+    "fiftysetup": {
+      "speaker": "chikki",
+      "durationMs": 3970,
+      "translations": {
+        "en": {
+          "text": "A thirteen-rupee guava. Today the customer has a fifty!"
+        },
+        "hi": {
+          "text": "Amrood teraah ka. Aaj graahak ke paas pachaas ka note hai!",
+          "ttsText": "अमरूद तेरह का। आज ग्राहक के पास पचास का नोट है!",
+          "audio": "/theatre/fiftysetup.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    },
+    "rolesetup": {
+      "speaker": "chikki",
+      "durationMs": 3850,
+      "translations": {
+        "en": {
+          "text": "A new shopkeeper! The price is thirteen, the note is twenty."
+        },
+        "hi": {
+          "text": "Naya dukandaar! Daam teraah, note bees ka.",
+          "ttsText": "नया दुकानदार! दाम तेरह, नोट बीस का।",
+          "audio": "/theatre/rolesetup.mp3"
+        }
+      },
+      "missing": [
+        "kn"
+      ]
+    }
+  },
+  "watch": {
+    "gapMs": 450,
+    "targetMs": 67000,
+    "steps": [
+      {
+        "line": "market",
+        "moves": []
+      },
+      {
+        "line": "price",
+        "moves": []
+      },
+      {
+        "line": "mistake",
+        "beat": "note",
+        "moves": []
+      },
+      {
+        "line": "halt",
+        "moves": []
+      },
+      {
+        "line": "five",
+        "beat": "give5",
+        "moves": [
+          {
+            "action": "give",
+            "amount": 5
+          }
+        ],
+        "effect": {
+          "sound": 5,
+          "focus": "palm",
+          "tin": "tilt"
+        }
+      },
+      {
+        "line": "count5",
+        "moves": []
+      },
+      {
+        "line": "pair",
+        "beat": "pair",
+        "moves": [
+          {
+            "action": "give",
+            "amount": 2
+          },
+          {
+            "action": "give",
+            "amount": 2
+          }
+        ],
+        "effect": {
+          "sound": 2,
+          "focus": "palm",
+          "tin": "tilt"
+        }
+      },
+      {
+        "line": "count9",
+        "moves": []
+      },
+      {
+        "line": "back",
+        "beat": "take2",
+        "moves": [
+          {
+            "action": "take",
+            "amount": 2
+          }
+        ],
+        "effect": {
+          "sound": 2,
+          "focus": "palm",
+          "tin": "tilt"
+        }
+      },
+      {
+        "line": "seven",
+        "beat": "leave",
+        "moves": []
+      },
+      {
+        "line": "bow",
+        "moves": []
+      }
+    ]
+  },
+  "why": {
+    "simple": "Keep the price and return the rest.",
+    "deeper": "The price and change add back to the note. Different combinations of coins can make the same change.",
+    "line": "whyshop"
+  },
+  "approvedFacts": [
+    "Change equals the amount paid minus the price when payment covers the price.",
+    "Coins of different denominations can have the same total."
+  ],
+  "help": {
+    "fromZero": [
+      "mini"
+    ],
+    "config": {
+      "deal": "small",
+      "seller": "Mithu",
+      "price": 8,
+      "paid": 10,
+      "stock": 10
+    },
+    "moves": [
+      {
+        "action": "give",
+        "amount": 2
+      }
+    ],
+    "answerLine": "smallwin"
+  },
+  "explainQuestions": [
+    "Why does Chikki get seven back?",
+    "Can you make the same change with different coins?"
+  ],
+  "variantParameters": [
+    "price",
+    "paid"
+  ],
+  "teacher": {
+    "rows": [
+      {
+        "idea": "Move a coin",
+        "evidence": "coins"
+      },
+      {
+        "idea": "Return exact change",
+        "evidence": "change"
+      }
+    ],
+    "tip": "Try another price with the same note. Let the child choose the coins."
+  },
+  "voiceHints": {
+    "en": {
+      "give": [
+        "give",
+        "now",
+        "add"
+      ],
+      "take": [
+        "take",
+        "back"
+      ],
+      "swap": [
+        "swap"
+      ]
+    },
+    "hi": {
+      "give": [
+        "दो",
+        "दे दो"
+      ],
+      "take": [
+        "वापस लो"
+      ],
+      "swap": [
+        "बदलो"
+      ]
+    },
+    "kn": {
+      "give": [
+        "ಕೊಡು"
+      ],
+      "take": [
+        "ಹಿಂದೆ ತೆಗೆದುಕೋ"
+      ],
+      "swap": [
+        "ಬದಲಾಯಿಸು"
+      ]
+    }
+  },
+  "art": {
+    "set": "guava-stall",
+    "assets": [
+      "src/components/theatre/Sets.tsx",
+      "src/components/theatre/paper.tsx",
+      "/theatre/grain.png"
+    ],
+    "neededForMoreVariants": [
+      "Bill art for denominations beyond ₹10, ₹20 and ₹50.",
+      "Additional denomination-specific coin art and matching labels.",
+      "Distinct product props for a multi-item basket."
+    ]
+  },
+  "presentation": {
+    "intro": [
+      "price",
+      "mistake"
+    ],
+    "byVariant": {
+      "fifty": [
+        "fiftysetup"
+      ],
+      "role": [
+        "rolesetup"
+      ]
+    },
+    "thinking": [
+      "whyshop",
+      "count9"
+    ],
+    "coinLines": [
+      {
+        "line": "count9",
+        "given": 9,
+        "due": 7
+      },
+      {
+        "given": 7,
+        "price": 13,
+        "paid": 20,
+        "line": "seven",
+        "due": 7,
+        "unlessSeller": "Chikki"
+      },
+      {
+        "line": "smallwin",
+        "price": 8,
+        "paid": 10,
+        "given": 2,
+        "due": 2
+      }
+    ]
+  }
+}

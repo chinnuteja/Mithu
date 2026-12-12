@@ -4,6 +4,7 @@ import type {Pin as PropPin} from "@/lib/propBox";
 import {Chikki,Mithu,MithuTail,Place,Tinku} from "./Cast";
 import {Cut,Note,Pin,Reg,Shade,Tape,ink} from "./paper";
 import {StageSvg,W,lipTop} from "./Stage";
+import {showCards} from "@/lib/theatre";
 
 export const propNames:Record<PropPin,string>={spoon:"Cold spoon",moustache:"Paper moustache",fifty:"₹50 note"};
 
@@ -46,7 +47,7 @@ function GuavaArt(){return <svg viewBox="0 0 90 70" aria-hidden="true"><ellipse 
 function SpoonArt(){return <svg viewBox="0 0 90 70" aria-hidden="true"><g transform="rotate(-30 45 35)"><path d="M10 37 Q10 22 28 22 Q46 22 46 37 Q46 52 28 52 Q10 52 10 37Z" fill="#A5C4D1" stroke={ink.pencil} strokeWidth={1.6}/><path d="M44 33 L86 31 Q90 35 86 39 L44 41Z" fill="#B9D3DD" stroke={ink.pencil} strokeWidth={1.4}/>{[[20,32],[30,38],[24,45]].map(([x,y])=><path key={y} d={`M${x} ${y-5} q-4 6 0 8 q4 -2 0 -8Z`} fill="#6EAFC4" stroke="#2F6886" strokeWidth={1}/>)}</g></svg>;}
 
 export type Scene="water"|"stall";
-const cardInfo={water:{title:"Magic Spoon",line:"Class 5 · EVS",tag:"Where do the drops come from?",art:<SpoonArt/>},stall:{title:"Guava Shop",line:"Class 3 · Maths",tag:"Give the right change",art:<GuavaArt/>}};
+const cardArt={water:<SpoonArt/>,stall:<GuavaArt/>};
 const STAGE_H=520;
 /** The open theatre with two Show Cards pinned to the rear wall and the Prop Box on the floor. */
 export function CardsStage({pins,onPick,onPlay,curtainDown=false,className=""}:{pins:PropPin[];onPick:(s:Scene)=>void;onPlay:(p:PropPin)=>void;curtainDown?:boolean;className?:string}){
@@ -61,8 +62,8 @@ export function CardsStage({pins,onPick,onPlay,curtainDown=false,className=""}:{
       </g>
     </StageSvg>
     <div className="show-cards">{(["water","stall"] as const).map(s=><button key={s} type="button" className={"show-card "+s} onClick={()=>onPick(s)}>
-      <span className="card-pin" aria-hidden="true"/>{cardInfo[s].art}
-      <span className="show-card-title">{cardInfo[s].title}</span><span className="show-card-class">{cardInfo[s].line}</span><small>{cardInfo[s].tag}</small>
+      <span className="card-pin" aria-hidden="true"/>{cardArt[s]}
+      <span className="show-card-title">{showCards[s].title}</span><span className="show-card-class">{showCards[s].subject}</span><small>{showCards[s].tagline}</small>
     </button>)}</div>
     <div className="floor-box"><PropBox pins={pins} onPlay={onPlay}/></div>
   </div>;

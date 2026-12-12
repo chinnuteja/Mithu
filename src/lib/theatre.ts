@@ -1,28 +1,79 @@
-import lines from "@/data/theatreLines.json";
-import durations from "@/data/theatreDurations.json";
+import guava from "../../content/packs/guava-shop/pack.json";
+import spoon from "../../content/packs/magic-spoon/pack.json";
+import shared from "@/data/theatreLines.json";
+import {packSchema,recipeSchemas,type ChapterPack} from "@/packs/schema";
+import {shopRecipe,startShop,type Deal,type Role,type Stall} from "@/engine/shop";
+import {experimentRecipe,type ExperimentState,type Setup} from "@/engine/experiment";
 import type {DemoCall} from "./types";
 import type {Scene} from "./propBox";
-import {move,startStall} from "./stall";
-export const scripts = {stall:lines.filter(l=>l.scene==="stall"),water:lines.filter(l=>l.scene==="water")};
-export const line=(id:string)=>lines.find(l=>l.id===id)!;
-const timings:Record<string,number>=durations;
-/** Show Cards. `tagline` is for children; `subject`, `book` and `url` are for grown-ups only. */
+
+export const packs:Record<Scene,ChapterPack>={stall:packSchema.parse(guava),water:packSchema.parse(spoon)};
+const salesPack=packs.stall, spoonsPack=packs.water;
+function readLine(id:string,entry: ChapterPack["lines"][string]){
+  const {hi,kn,en}=entry.translations;
+  return {id,voice:entry.speaker,hi:hi?.text??"",english:en?.text??"",en:en?.text??"",
+    say:hi?.ttsText??kn?.ttsText??"",audio:hi?.audio??kn?.audio,durationMs:entry.durationMs};
+}
+const library=new Map<string,Pick<ReturnType<typeof readLine>,"id"|"voice"|"hi"|"en"|"say"|"audio">>([
+  ...shared.map(l=>[l.id,{...l,voice:l.voice as ChapterPack["lines"][string]["speaker"],audio:"/theatre/"+l.id+".mp3"}] as const),
+  ...Object.values(packs).flatMap(p=>Object.entries(p.lines).map(([id,l])=>[id,readLine(id,l)] as const)),
+]);
+export function line(id:string){
+  const entry=library.get(id);
+  if(!entry)throw new Error("Unknown theatre line "+id);
+  return entry;
+}
 export const showCards={
-  stall:{title:"Guava Shop",tagline:"Give the right change",subject:"Class 3 · Maths",book:"Maths Mela – Give and Take",url:"https://ncert.nic.in/textbook/pdf/cemm112.pdf"},
-  water:{title:"Magic Spoon",tagline:"Where do the drops come from?",subject:"Class 5 · EVS",book:"Our Wondrous World – Water: The Essence of Life",url:"https://ncert.nic.in/textbook/pdf/eeev101.pdf"}
+  stall:showCard(salesPack),water:showCard(spoonsPack),
 };
+function showCard(pack:ChapterPack){
+  return {title:pack.title,tagline:pack.tagline,subject:`Class ${pack.class} · ${pack.subject}`,
+    book:`${pack.book} – ${pack.chapter.title}`,chapter:pack.chapter,url:pack.chapter.link};
+}
 function makeCall(scene:Scene):DemoCall {
-  const turns=scripts[scene].map(l=>({id:l.id,durationMs:timings[l.id]||4000,audioDurationMs:timings[l.id],audioSrc:"/theatre/"+l.id+".mp3",speaker:l.voice==="child"?"child" as const:"mithu" as const,hinglish:l.hi,english:l.en,effect:"none" as const,featherUpdates:[]}));
-  const gapMs=scene==="stall"?Math.max(450,Math.round((67000-turns.reduce((n,t)=>n+t.durationMs,0))/(turns.length-1))):650;
+  const pack=packs[scene];
+  const turns=pack.watch.steps.map(({line:id})=>{
+    const l=readLine(id,pack.lines[id]);
+    return {id,durationMs:l.durationMs,audioDurationMs:l.durationMs,audioSrc:l.audio,speaker:l.voice==="child"?"child" as const:"mithu" as const,hinglish:l.hi,english:l.en,effect:"none" as const,featherUpdates:[]};
+  });
+  const {targetMs,gapMs:padding}=pack.watch;
+  const gapMs=targetMs?Math.max(padding,Math.round((targetMs-turns.reduce((n,t)=>n+t.durationMs,0))/(turns.length-1))):padding;
   return {id:scene,chapterId:scene,gapMs,skipToTurnId:turns[0].id,openingNote:"",ideas:[],turns};
 }
 export const calls={stall:makeCall("stall"),water:makeCall("water")};
-export function shopFrame(index:number){
-  let s=startStall();
-  for(const l of scripts.stall.slice(0,index+1)){
-    if(l.beat==="give5")s=move(s,{action:"give",amount:5});
-    if(l.beat==="pair")for(const c of [2,2] as const)s=move(s,{action:"give",amount:c});
-    if(l.beat==="take2")s=move(s,{action:"take",amount:2});
-  }return s;
-}
+export const scripts={stall:salesPack.watch.steps.map(s=>({...s,id:s.line})),water:spoonsPack.watch.steps.map(s=>({...s,id:s.line}))};
 
+export function defaultShop(pack:ChapterPack,deal:Deal,role:Role,seed?:number):Stall {
+  if(pack.recipe.id!=="shop")return startShop({deal:"ordinary",seller:role,price:13,paid:20,stock:10});
+  const base={...pack.recipe.config,seller:role};
+  if(deal==="small")return startShop({...recipeSchemas.shop.config.parse(pack.help.config),seller:role});
+  if(deal==="fifty")return startShop({...base,deal,paid:50});
+  return startShop(seed===undefined?base:shopRecipe.variants(base,seed,"challenge"));
+}
+export function defaultExperiment(pack:ChapterPack,seed?:number){
+  const config=pack.recipe.id==="experiment"?pack.recipe.config:{air:"humid room",wetSetup:"cold" as const,observeMs:600};
+  return experimentRecipe.start(seed===undefined?config:experimentRecipe.variants(config,seed,"challenge"));
+}
+/** In the original show, the animated reveal is the observation interval. */
+export function placeForShow(state:ExperimentState,setup:Setup){
+  const placed=experimentRecipe.apply(state,{action:"place",setup}).state;
+  return experimentRecipe.apply(placed,{action:"wait",setup,ms:state.config.observeMs}).state;
+}
+function shopFrames(pack:ChapterPack){
+  let state=defaultShop(pack,"ordinary","Mithu");
+  return pack.watch.steps.map(step=>{
+    for(const a of step.moves)state=shopRecipe.apply(state,recipeSchemas.shop.action.parse(a)).state;
+    return state;
+  });
+}
+function spoonFrames(pack:ChapterPack){
+  let state=defaultExperiment(pack);
+  return pack.watch.steps.map(step=>{
+    for(const a of step.moves)state=experimentRecipe.apply(state,recipeSchemas.experiment.action.parse(a)).state;
+    return state;
+  });
+}
+const shopWatch=shopFrames(salesPack),spoonWatch=spoonFrames(spoonsPack);
+export function shopFrame(index:number){return shopWatch[index]??defaultShop(salesPack,"ordinary","Mithu");}
+export function experimentFrame(index:number){return spoonWatch[index]??defaultExperiment(spoonsPack);}
+export function lineAudio(id:string){return line(id).audio;}

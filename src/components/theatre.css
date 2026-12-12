@@ -58,7 +58,7 @@
 @keyframes spoon-in{0%{opacity:0;transform:translateY(-26px)}72%{opacity:1;transform:translateY(2px)}100%{transform:none}}
 .crayon,.droplet{transform-box:fill-box;transform-origin:center}
 .drops-off .crayon,.drops-off .droplet{opacity:0}
-.drops-on .crayon{animation:gather .9s .3s both}.drops-on .droplet{animation:drop-form .9s .3s both}
+.drops-on .crayon{animation:gather .9s calc(.3s + var(--spoon-observe-delay,0ms)) both}.drops-on .droplet{animation:drop-form .9s calc(.3s + var(--spoon-observe-delay,0ms)) both}
 @keyframes gather{0%{opacity:0;transform:none}15%,55%{opacity:1;transform:none}100%{opacity:0;transform:scale(.3)}}
 @keyframes drop-form{0%,50%{opacity:0;transform:scale(.2)}85%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
 .placard{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(22px) rotate(9deg);opacity:0;transition:transform 280ms var(--press),opacity 160ms}

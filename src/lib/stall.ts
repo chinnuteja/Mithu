@@ -1,4 +1,4 @@
-import {amountGiven,balanced,changeOwed,type Stall} from "../engine/shop.ts";
+import {amountGiven,changeOwed,type Stall} from "../engine/shop.ts";
 export {amountGiven,balanced,changeOwed,coins,move,startStall} from "../engine/shop.ts";
 export type {Coin,Deal,Move,Role,Stall} from "../engine/shop.ts";
 export function countLine(s: Stall) {
