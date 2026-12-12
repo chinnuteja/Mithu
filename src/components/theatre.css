@@ -48,30 +48,6 @@
 .hit.till-tab{flex-direction:row;font:700 17px var(--hand);color:var(--cream);background:#6E4626;border:1.5px dashed #E8C99A;border-radius:6px;box-shadow:none}
 .hit.till-tab[aria-pressed=true]{background:var(--vermilion)}
 
-/* Cast: still except blinks; pupils first, bodies ~120 ms later. */
-.cast .lid{transform:scaleY(0);animation:blink 4.7s infinite}
-.chikki .lid{animation-duration:5.6s;animation-delay:1.3s}.tinku .lid{animation-duration:6.4s;animation-delay:2.2s}
-@keyframes blink{0%,95.6%,100%{transform:scaleY(0)}97.6%{transform:scaleY(1)}}
-.cast .pupil{transition:transform 90ms ease-out}
-.cast .m-body,.cast .c-body,.cast .t-body{transition:transform 240ms var(--press) 120ms}
-.mithu.pose-lean .m-body{transform:rotate(5deg)}.chikki.pose-lean .c-body{transform:rotate(5deg)}
-.beak-pose,.mouth-pose{opacity:0}
-.mithu.mouth-closed .beak-closed,.mithu.mouth-narrow .beak-narrow,.mithu.mouth-open .beak-open{opacity:1}
-.chikki.mouth-closed .m-closed,.chikki.mouth-open .m-open,.chikki.mouth-round .m-round{opacity:1}
-.mithu.talking .beak-closed{animation:third-a .42s linear infinite}.mithu.talking .beak-narrow{animation:third-b .42s linear infinite}.mithu.talking .beak-open{animation:third-c .42s linear infinite}
-.chikki.talking .m-closed{animation:half-a .36s linear infinite}.chikki.talking .m-open{animation:half-b .36s linear infinite}
-@keyframes third-a{0%,33%{opacity:1}34%,100%{opacity:0}}@keyframes third-b{0%,33%{opacity:0}34%,66%{opacity:1}67%,100%{opacity:0}}@keyframes third-c{0%,66%{opacity:0}67%,100%{opacity:1}}
-@keyframes half-a{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes half-b{0%,49%{opacity:0}50%,100%{opacity:1}}
-.actor{transition:transform 320ms var(--press)}
-.leaving .cast{animation:leave 1.1s .3s var(--press) forwards}
-@keyframes leave{to{transform:translateX(-90px);opacity:0}}
-.beat-bell .t-lid{animation:lid-lift .5s var(--press)}.beat-bell .t-handle,.beat-tilt .t-handle{animation:handle-late .6s .12s var(--press)}
-.beat-thunder .t-lid{animation:rattle .42s linear}.beat-tilt .t-body{animation:tin-tilt .46s var(--press)}
-@keyframes lid-lift{40%{transform:rotate(-24deg)}100%{transform:none}}
-@keyframes rattle{20%{transform:rotate(-4deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}100%{transform:none}}
-@keyframes tin-tilt{35%{transform:rotate(-9deg)}100%{transform:none}}
-@keyframes handle-late{40%{transform:rotate(12deg)}75%{transform:rotate(-4deg)}100%{transform:none}}
-
 /* Props on the sets */
 .paper-note{transition:transform 300ms var(--press)}
 .paper-note.offering{transform:translate(204px,300px) rotate(-6deg)}
@@ -85,8 +61,8 @@
 .drops-on .crayon{animation:gather .9s .3s both}.drops-on .droplet{animation:drop-form .9s .3s both}
 @keyframes gather{0%{opacity:0;transform:none}15%,55%{opacity:1;transform:none}100%{opacity:0;transform:scale(.3)}}
 @keyframes drop-form{0%,50%{opacity:0;transform:scale(.2)}85%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
-.placard{transform-box:fill-box;transform-origin:50% 100%;transition:transform 280ms var(--press)}
-.placard.raised{transform:translate(-26px,-84px) rotate(-8deg)}
+.placard{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(22px) rotate(9deg);opacity:0;transition:transform 280ms var(--press),opacity 160ms}
+.placard.raised{transform:translate(-26px,-84px) rotate(-8deg);opacity:1}
 .rote-stamp{animation:stamp-in .24s var(--press) both;transform-box:fill-box;transform-origin:center}
 @keyframes stamp-in{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
 .curtain{transition:transform 420ms cubic-bezier(.5,0,.3,1)}
@@ -142,18 +118,21 @@
 .grownups-privacy{font-size:14px;color:#4F4538;margin:12px 0 0}
 
 /* Opening: closed book, the unfold (850 ms), then the curtain gag. */
-.theatre-box{position:relative;perspective:1100px;width:min(100%,calc((100svh - 130px) * .6923));margin:0 auto}
+.theatre-box{--stage-width:min(calc(100vw - 16px),440px,calc((100svh - 130px) * .6923));position:relative;perspective:1100px;width:var(--stage-width);margin:0 auto}
 .op-tilt{position:relative;transform-origin:50% 100%}
-.op-cover{position:relative;transform-origin:50% 100%;cursor:pointer}
-.theatre-box.is-opening .op-cover{position:absolute;inset:0;animation:cover-fall .45s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+.op-cover{position:relative;transform-origin:50% 96%;cursor:pointer;backface-visibility:hidden}
+.page-closed .theatre-wrap{min-height:calc(100svh - 16px);display:flex;flex-direction:column}
+.page-closed .theatre-box{margin:auto}
+.theatre-box.is-closed .book-svg{height:calc(var(--stage-width)*1.6322)}
+.theatre-box.is-opening .op-cover{position:absolute;inset:0;z-index:2;animation:cover-fall .45s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
 .corner-hit{position:absolute;right:0;bottom:0;width:44%;height:30%;border:0;background:transparent;border-radius:0 0 8px 60%;transition:transform 60ms}
 .corner-hit:active{transform:translate(2px,2px)}
 .corner-hint{position:absolute;right:30%;bottom:21%;font:700 16px var(--hand);color:var(--cream);transform:rotate(-8deg);pointer-events:none}
-.caught-tail{animation:tail-tug 4s 1.2s infinite}
+.caught-tail{animation:tail-tug 4s 1.2s infinite;transform-origin:0 0}
 @keyframes tail-tug{0%,86%,100%{transform:none}89%{transform:rotate(-8deg) translateX(-2px)}92%{transform:rotate(3deg)}95%{transform:rotate(-1deg)}}
 .theatre-box.is-opening .op-tilt{animation:tilt .85s cubic-bezier(.3,.7,.35,1) both}
 .theatre-box.is-opening .op-wall{transform-origin:50% 100%;animation:wall-rise .7s .1s cubic-bezier(.3,.7,.35,1) both}
-.brace-svg,.gag-svg{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}
+.brace-svg,.gag-svg{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}.gag-svg{overflow:hidden}
 .brace{animation:brace-unfold .3s .35s var(--press) both}
 .theatre-box.is-opening .opening-curtain{animation:lift-a .3s .55s cubic-bezier(.4,0,.2,1) both,lift-b .32s 1.45s cubic-bezier(.4,0,.2,1) forwards}
 .gag-mithu{animation:gag-pop .22s .9s var(--press) both,gag-out .3s 1.5s ease-in forwards}
@@ -162,9 +141,9 @@
 .gag-ruler{animation:ruler-lever .26s 1.34s var(--press) both}
 .theatre-box.is-opening .gag-hide,.theatre-box.is-opening .floor-box{animation:fade-in .3s 1.75s both}
 .theatre-box.is-opening .show-card{animation:card-pin .32s 1.72s var(--press) both}
-@keyframes tilt{from{transform:rotateX(28deg) scale(.94)}to{transform:none}}
-@keyframes wall-rise{from{transform:rotateX(70deg);opacity:.35}to{transform:none;opacity:1}}
-@keyframes cover-fall{from{transform:none;opacity:1}to{transform:rotateX(-86deg) translateY(12px);opacity:0}}
+@keyframes tilt{from{transform:translateY(max(0px,calc((100svh - 72px - var(--stage-width)*1.6322)/2 + var(--stage-width)*.1803)))}to{transform:none}}
+@keyframes wall-rise{from{transform:rotateX(70deg)}to{transform:none}}
+@keyframes cover-fall{from{transform:scaleY(1.13)}to{transform:rotateX(-90deg)}}
 @keyframes brace-unfold{from{transform:scaleX(0)}to{transform:none}}
 @keyframes lift-a{from{transform:none}to{transform:translateY(-252px)}}
 @keyframes lift-b{from{transform:translateY(-252px)}to{transform:translateY(-446px)}}

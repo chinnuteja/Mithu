@@ -1,0 +1,37 @@
+.cast-lab {
+  --press: cubic-bezier(.3,.7,.4,1);
+  width: min(1120px, calc(100% - 36px));
+  margin: 24px auto;
+  padding: 22px 30px 27px;
+  background: #f9edcf url(/theatre/grain.png);
+  color: #302f2a;
+  border: 2px solid #51483a;
+  box-shadow: 4px 7px 0 #664d37;
+  font-family: var(--font-mukta), sans-serif;
+}
+.cast-lab h1,.cast-lab h2 { margin: 0; font: 700 30px/1.1 var(--font-kalam), cursive; }
+.cast-lab h1 { font-size: 38px; }
+.cast-lab header p { margin: 3px 0 12px; color: #685645; }
+.hero-sheet, .expression-row { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; }
+.hero-sheet { grid-template-columns: repeat(3,minmax(0,1fr)); text-align: center; }
+.hero-sheet section, .expression-row figure {
+  border: 1px solid #d4be97;
+  background: #fff8e3;
+  border-radius: 3px 8px 3px 6px;
+}
+.hero-sheet h2 { padding-top: 7px; }
+.cast-lab figure { padding: 5px; margin: 0; }
+.cast-lab figure svg { display: block; width: 100%; height: 86px; overflow: visible; }
+.hero-sheet figure svg { height: 196px; }
+.cast-lab figcaption { text-align: center; text-transform: capitalize; font-size: 14px; white-space: nowrap; }
+.stage-lineup { display: flex; align-items: center; gap: 16px; justify-content: center; border-bottom: 1px dashed #bca679; }
+.stage-lineup svg { display: block; height: 138px; }
+.character-sheet { margin-top: 10px; }
+.character-sheet h2 { margin-bottom: 5px; font-size: 24px; }
+.expression-row + .expression-row { margin-top: 5px; }
+.shape svg * { fill: #302f2a !important; stroke: none !important; }
+.shape svg [data-part="ground-shadow"] { display: none; }
+.cast-lab .cast * { animation: none !important; transition: none !important; }
+.cast-lab .pose-bow .puppet-body { transform: rotate(21deg); }
+.cast-lab .pose-hop .puppet-body { transform: translateY(-9px) scale(.98,1.08); }
+.cast-lab .tinku.beat-bell .t-lid { transform: rotate(-19deg) translateY(-3px); }

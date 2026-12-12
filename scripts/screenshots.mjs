@@ -1,7 +1,8 @@
 // Phone screenshots (390×844) and behaviour checks for Mithu's Paper Theatre.
 // Usage: node scripts/screenshots.mjs [baseUrl] [outDir]
 // Env: PLAYWRIGHT_PATH (playwright package), BAS_WAV (optional WAV of a child saying "बस" for the spoken-stop check),
-//      SPOKEN_STOP_LIVE=1 to send that speech through /api/theatre (needs keys).
+//      SPOKEN_STOP_LIVE=1 to send that speech through /api/theatre (needs keys),
+//      CHANNEL for an installed Chrome or Edge instead of bundled Chromium.
 import {createRequire} from "node:module";
 import {mkdirSync} from "node:fs";
 import {join} from "node:path";
@@ -11,7 +12,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH || "playwright");
 const base=process.argv[2]??"http://localhost:3000", out=process.argv[3]??"docs/screens/phase2";
 mkdirSync(out,{recursive:true});
 const micArgs=["--autoplay-policy=no-user-gesture-required","--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"];
-const browser=await chromium.launch({args:micArgs});
+const browser=await chromium.launch({channel:process.env.CHANNEL||undefined,args:micArgs});
 const errors=[], results=[];
 const phone={viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true};
 const OPENED="mithu.theatre.opened.v1";
@@ -65,6 +66,10 @@ if(!only){
   await page.evaluate(()=>document.getAnimations().forEach(a=>a.play()));
   await page.waitForTimeout(2400);
   await shot(page,"04-opening-open.png");
+  await page.waitForFunction(() => {
+    const eye = document.querySelector(".cards-stage .mithu .lid");
+    return eye && new DOMMatrixReadOnly(getComputedStyle(eye).transform).d < .1;
+  });
   await shot(page,"05-show-cards.png");
   // Returning visitor: a tap goes straight to the open theatre.
   await page.reload();const t0=Date.now();
@@ -194,7 +199,7 @@ if(!only){
 await browser.close();
 // 11. Spoken "bas" through a fake mic file.
 if(process.env.BAS_WAV){
-  const spoken=await chromium.launch({args:[...micArgs,"--use-file-for-fake-audio-capture="+process.env.BAS_WAV]});
+  const spoken=await chromium.launch({channel:process.env.CHANNEL||undefined,args:[...micArgs,"--use-file-for-fake-audio-capture="+process.env.BAS_WAV]});
   const live=process.env.SPOKEN_STOP_LIVE==="1";
   const page=await newPage(spoken);
   const turns=[];page.on("response",r=>{if(r.url().endsWith("/api/theatre"))turns.push(r.status());});

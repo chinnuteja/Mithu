@@ -6,6 +6,7 @@ import {startStall,move,balanced,amountGiven,changeOwed,countLine,type Deal,type
 import {tinku} from "@/lib/sounds";
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import type {Cue} from "@/lib/theatreIntent";
+import mouthCues from "@/data/theatreMouthCues.json";
 import type {Scene,Visit} from "@/lib/propBox";
 import {TheatreMic} from "./TheatreMic";
 import {ShopSet,SpoonSet,type Beat,type Speaker} from "./theatre/Sets";
@@ -14,6 +15,7 @@ import {Face} from "./theatre/Screens";
 type Mode="watch"|"direct"|"play";
 type Idea="vapour"|"cooling"|"droplets";
 type Caption={id?:string;hi:string;en:string;who:string};
+const envelopes: Record<string, string> = mouthCues.clips;
 const caption=(id:string):Caption=>({id,hi:line(id).hi,en:line(id).en,who:line(id).voice});
 function numberClips(n:number){return n<=20||n%10===0?["number-"+n]:["number-"+(n-n%10),"number-"+(n%10)];}
 const modes=[
@@ -49,9 +51,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose}:{scene:Sc
   const [miniWatch,setMiniWatch]=useState(false);
   const [cause,setCause]=useState<{kind:"palm"|"cold"|"warm";n:number}|null>(null);
   const [beat,setBeat]=useState<Beat>({kind:"none",n:0});
+  const stageArt = useRef<HTMLDivElement>(null);
   const ended=useRef(false), sound=useRef<HTMLAudioElement|null>(null), soundId=useRef(0);
   // voiceOn follows the clip's own playing/pause events, so the beak moves only while sound plays.
-  function silence(){soundId.current++;if(sound.current){sound.current.onended=null;sound.current.pause();sound.current=null;}}
+  function silence(){stageArt.current?.removeAttribute("data-mouth");soundId.current++;if(sound.current){sound.current.onended=null;sound.current.pause();sound.current=null;}}
   function speak(ids:string[],followCaptions=false){silence();const id=soundId.current;
     function next(i:number){if(i>=ids.length || id!==soundId.current || ended.current)return;if(followCaptions)setManual(caption(ids[i]));const a=stage.clip(new Audio("/theatre/"+ids[i]+".mp3"));sound.current=a;
       a.onplaying=()=>setVoiceOn(true);a.onpause=()=>setVoiceOn(false);a.onended=()=>{setVoiceOn(false);next(i+1);};void a.play().catch(()=>setVoiceOn(false));}next(0);}
@@ -147,12 +150,36 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose}:{scene:Sc
   const cap=useMemo(()=>watching?caption(entryId):manual,[watching,entryId,manual]);
   const talking=watching?player.frame.speaking&&player.playing:voiceOn;
   const speaker=(talking?cap.who:null) as Speaker;
+  const scriptedAudio = watching ? entry.id : undefined;
+  const readMouth = useEffectEvent(() => {
+    const source = scriptedAudio
+      ? player.audioFor("/theatre/" + scriptedAudio + ".mp3")
+      : sound.current;
+    if (!source || source.paused || source.ended || source.readyState < 3) return "0";
+    const clip = source.currentSrc.split("/").at(-1) ?? "";
+    return envelopes[clip]?.[Math.floor(source.currentTime * 1000 / mouthCues.frameMs)] ?? "0";
+  });
+  useEffect(() => {
+    const puppetStage = stageArt.current;
+    if (!puppetStage || (speaker !== "mithu" && speaker !== "chikki")) return;
+    let frame = 0;
+    function sync() {
+      const mouth = readMouth();
+      if (puppetStage!.dataset.mouth !== mouth) puppetStage!.dataset.mouth = mouth;
+      frame = requestAnimationFrame(sync);
+    }
+    sync();
+    return () => {
+      cancelAnimationFrame(frame);
+      puppetStage.removeAttribute("data-mouth");
+    };
+  }, [speaker]);
   const current=modes.find(m=>m.id===mode)!;
   return <section className="show-sheet" aria-label={showCards[scene].title}>
-    <div className="scene-frame"><h1 className="marquee-title">{showCards[scene].title}</h1>
+    <div className="scene-frame" ref={stageArt}><h1 className="marquee-title">{showCards[scene].title}</h1>
     {scene==="stall"
-      ?<ShopSet shop={frameShop} note={watching?(index<2?"held":index===2?"offering":"kept"):touched?"kept":"offering"} leave={watching?index>=9:balanced(shop)} speaker={speaker} talking={talking} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
-      :<SpoonSet warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={cap.id==="leak"} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
+      ?<ShopSet shop={frameShop} note={watching?(index<2?"held":index===2?"offering":"kept"):touched?"kept":"offering"} leave={watching?index>=9:balanced(shop)} speaker={speaker} talking={talking} thinking={cap.id==="whyshop"||cap.id==="count9"} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
+      :<SpoonSet warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={cap.id==="whywater"||cap.id==="air"} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={cap.id==="leak"} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
     <CaptionChit cap={cap}/>
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>

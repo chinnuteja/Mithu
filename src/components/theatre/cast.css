@@ -1,0 +1,76 @@
+/* Pupils lead; only transform and opacity move the paper. */
+.cast .lid { transform: scaleY(0); animation: blink 4.7s infinite; }
+.chikki .lid { animation-duration: 5.6s; animation-delay: 1.3s; }
+.tinku .lid { animation-duration: 6.4s; animation-delay: 2.2s; }
+@keyframes blink { 0%, 95.6%, 100% { transform: scaleY(0); } 97.6% { transform: scaleY(1); } }
+.cast .pupil { transition: transform 90ms ease-out; }
+.cast .puppet-body, .cast [data-part="head"], .cast [data-part="wing"], .cast .c-ear,
+.cast .c-arms { transition: transform 240ms var(--press) 120ms; }
+.cast .m-brows, .cast .c-brows { transition: transform 115ms ease-out; }
+.mithu.pose-lean .m-body, .chikki.pose-lean .c-body { transform: rotate(5deg); }
+.m-wing-extended { opacity: 0; }
+.mithu.pose-point .m-wing-extended { opacity: 1; transition: opacity 80ms 120ms; }
+.mithu.pose-point .m-wing-folded { opacity: 0; transition: opacity 80ms 120ms; }
+.mithu.pose-point .m-wing { transform: rotate(-11deg); }
+.chikki.pose-point .c-arms { transform: rotate(-20deg) translateX(7px); }
+.chikki .c-arms.reaching { transform: translate(4px, 6px); }
+.chikki.mood-happy .c-ear-left, .chikki.mood-surprised .c-ear-left { transform: rotate(-12deg) translateY(-3px); }
+.chikki.mood-happy .c-ear-right, .chikki.mood-surprised .c-ear-right { transform: rotate(13deg) translateY(-3px); }
+.chikki .c-brows { transform-box: fill-box; transform-origin: center; }
+.chikki.mood-confused .c-brows { transform: rotate(5deg) translateY(1px); }
+.chikki.mood-surprised .c-brows { transform: translateY(-4px); }
+.chikki.mood-proud .c-brows, .chikki.mood-happy .c-brows { transform: translateY(-2px); }
+.chikki.mood-thinking .c-brows { transform: rotate(-5deg) translateY(1px); }
+.mithu.pose-thinking .m-head, .chikki.pose-thinking .c-head { transform: rotate(-9deg); }
+.chikki.pose-thinking .c-arms { transform: rotate(13deg) translateY(-4px); }
+.mithu.mood-proud .m-head, .chikki.mood-proud .c-head { transform: rotate(-6deg); }
+.mithu.mood-confused .m-head { transform: rotate(6deg); }
+.tinku.pose-point .t-body { transform: rotate(11deg); }
+.tinku.pose-thinking .t-body, .tinku.mood-thinking .t-body { transform: rotate(-6deg); }
+.tinku.mood-confused .t-body { transform: rotate(5deg); }
+.tinku.mood-proud .t-body { transform: scaleY(1.07); }
+.tinku.mood-happy .t-lid { transform: rotate(-12deg); }
+.tinku.mood-surprised .t-lid { transform: translateY(-7px) rotate(-15deg); }
+.tinku.mood-thinking .t-lid { transform: rotate(-8deg); }
+.tinku.mood-confused .t-lid { transform: rotate(5deg); }
+.cast.pose-hop .puppet-body { animation: puppet-hop .46s 120ms var(--press) both; }
+@keyframes puppet-hop {
+  18% { transform: scale(1.07,.89); }
+  42% { transform: translateY(-13px) scale(.97,1.05); }
+  77% { transform: scale(1.04,.95); }
+  100% { transform: none; }
+}
+.mithu.mouth-narrow .m-jaw { transform: rotate(12deg); }
+.mithu.mouth-open .m-jaw { transform: rotate(26deg); }
+.mouth-pose { opacity: 0; }
+.chikki.mouth-closed .m-closed, .chikki.mouth-open .m-open, .chikki.mouth-round .m-round { opacity: 1; }
+.chikki.mood-happy.mouth-closed:not(.talking) .m-closed { opacity: 0; }
+.chikki.mood-happy.mouth-closed:not(.talking) .m-smile { opacity: 1; }
+/* Sample the outgoing clip's envelope at its actual playback position. */
+.scene-frame[data-mouth="1"] .mithu.talking .m-jaw { transform: rotate(12deg); }
+.scene-frame[data-mouth="2"] .mithu.talking .m-jaw { transform: rotate(26deg); }
+.scene-frame[data-mouth] .chikki.talking .mouth-pose { opacity: 0; }
+.scene-frame[data-mouth="0"] .chikki.talking .m-closed,
+.scene-frame[data-mouth="1"] .chikki.talking .m-open,
+.scene-frame[data-mouth="2"] .chikki.talking .m-round { opacity: 1; }
+.actor { transition: transform 320ms var(--press); }
+.leaving .cast { animation: leave 1.1s .3s var(--press) forwards; }
+@keyframes leave {
+  0%, 42% { transform: none; opacity: 1; }
+  100% { transform: translateX(-14px); opacity: 0; }
+}
+.beat-bell .t-lid { animation: lid-lift .5s var(--press); }
+.beat-bell .t-handle, .beat-tilt .t-handle { animation: handle-late .6s .12s var(--press); }
+.beat-thunder .t-lid { animation: rattle .42s linear; }
+.beat-tilt .t-body { animation: tin-tilt .46s var(--press); }
+@keyframes lid-lift { 40% { transform: translateY(-4px) rotate(-24deg); } 100% { transform: none; } }
+@keyframes rattle { 20% { transform: rotate(-4deg); } 40% { transform: rotate(3deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes tin-tilt { 35% { transform: rotate(-9deg) scale(1.05,.94); } 100% { transform: none; } }
+@keyframes handle-late { 40% { transform: rotate(12deg); } 75% { transform: rotate(-4deg); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .theatre-desk .cast, .theatre-desk .cast * { animation: none !important; transition: none !important; }
+  .cast.pose-hop .puppet-body { transform: scaleY(1.04); }
+  .cast.beat-bell .t-lid { transform: rotate(-10deg); }
+  .cast.beat-thunder .t-lid { transform: rotate(-5deg); }
+}

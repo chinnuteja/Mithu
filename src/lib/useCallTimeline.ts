@@ -148,9 +148,12 @@ export function useCallTimeline(call: DemoCall) {
   /** Pause every prepared clip right now, without waiting for a render. */
   const silence = useCallback(() => { for (const a of preparedRef.current.values()) a.pause(); setVoiceDucking(false); }, []);
 
+  const audioFor = useCallback((src: string) => preparedRef.current.get(src), []);
+
   return {
     timeline,
     frame,
+    audioFor,
     elapsed: state.elapsed,
     playing: state.playing,
     speed: state.speed,

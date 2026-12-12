@@ -42,8 +42,8 @@ function coinSpots(shop:Stall){
     const inPurse=shop.purse.flatMap((v,i)=>v===c?[i]:[]);
     for(let id=0;id<10;id++){
       if(id<shop.till[c]){spots.push({key:c+"-"+id,value:c,x:slotX[c],y:444-id*2.4,order:id});continue;}
-      const p=inPurse[9-id]??0,row=Math.min(Math.floor(p/4),3);
-      spots.push({key:c+"-"+id,value:c,x:228+(p%4)*38+(Math.floor(p/4)>3?6:0),y:446-row*20,order:100+(3-row)*10+(p%4)});
+      const p=inPurse[9-id]??0, row=Math.min(Math.floor(p/4),3);
+      spots.push({key:c+"-"+id,value:c,x:[248,280,219,313][p%4]+(Math.floor(p/4)>3?4:0),y:440-row*7,order:100+(3-row)*10+(p%4)});
     }
   }
   return spots.sort((a,b)=>a.order-b.order);
@@ -95,16 +95,16 @@ const Till=memo(function Till(){
     <Tape x={70} y={392} w={36} h={10} r={-3}/>
   </g>;
 });
-const Palm=memo(function Palm({who}:{who:string}){
+/** A thin paper tray. The receiving puppet's paws overlap its back edge. */
+const ReceivingTray=memo(function ReceivingTray(){
   return <g aria-hidden="true">
-    <Cut d="M204 468 Q194 432 212 414 Q224 402 250 404 L318 400 Q332 386 340 398 Q352 410 348 440 Q346 462 336 470Z" fill="#E7C39A"/>
-    <path d="M318 400 Q326 394 334 402 M300 401 Q306 392 316 399" stroke={ink.pencil} strokeWidth={1} fill="none" opacity={.6}/>
-    <path d="M212 414 Q200 404 206 394 Q214 386 224 404" fill="#E7C39A" stroke={ink.pencil} strokeWidth={1.3}/>
-    <path d="M232 450 Q270 438 320 448" stroke="#B98A63" strokeWidth={1} fill="none" opacity={.7}/>
-    <text x={276} y={LIP+31} textAnchor="middle" className="lip-label">{who}’s hand</text>
+    <Cut d="M211 414 Q275 409 341 415 L339 459 Q278 473 208 460 Q204 436 211 414Z" fill="#B79161" dx={2} dy={3}/>
+    <path d="M214 417 Q277 414 337 419 L333 452 Q267 460 213 453Z" fill="#705743"/>
+    <path d="M208 454 Q263 468 339 454 L339 460 Q269 474 208 461Z" fill="#DBB67B"/>
+    <path d="M217 419 Q275 415 331 421L330 424Q271 419 218 423Z" fill="#A08263"/>
   </g>;
 });
-/** Chikki stands on a paper crate so the customer is seen above the palm. */
+/** Chikki stands at the stage edge with the change tray within reach. */
 const Crate=memo(function Crate(){
   return <g aria-hidden="true"><Cut d="M262 388 L342 386 L344 432 L260 434Z" fill="#C9A06A"/><path d="M262 400 L342 398 M263 418 L343 416 M290 388 L289 433 M316 387 L316 432" stroke={ink.woodDark} strokeWidth={1} opacity={.6}/><Tape x={300} y={392} w={22} h={8} r={8}/></g>;
 });
@@ -112,21 +112,33 @@ const YouHand=memo(function YouHand(){
   return <g aria-hidden="true" transform="translate(96 150) scale(.9)"><Cut d="M37 153 l-3 -29 q0 -11 7 -7 l5 9 -2 -39 q4 -7 8 -1 l4 33 0 -48 q4 -8 9 -1 l2 46 4 -32 q5 -6 7 1 l-1 39 6 -19 q5 -4 7 3 l-7 44Z" fill="#E1B487"/><text x={100} y={104} className="svg-hand">You!</text></g>;
 });
 
-type ShopProps={shop:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
-export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
+type ShopProps={shop:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
+export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,thinking,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
   const seller=shop.seller, customer=seller==="Chikki"?"Mithu":"Chikki";
-  const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:232,y:226,w:116,h:203,flip:true}:{x:-6,y:150,w:90,h:158,flip:false};
-  const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:254,y:296,w:96,h:96,flip:true};
+  const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:224,y:226,w:116,h:203,flip:true}:{x:12,y:150,w:92,h:161,flip:false};
+  const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:223,y:320,w:105,h:105,flip:true};
   const xs={mithu:mithuAt.x+mithuAt.w/2,chikki:chikkiAt.x+chikkiAt.w/2,tinku:229};
   const cause=coinFocus?{x:280,look:"down" as Look}:undefined;
   const custPose:Pose=coinFocus&&!leave?"lean":"idle";
   const label=`Guava Shop. Price ₹${shop.price}, paid ₹${shop.paid}, ₹${amountGiven(shop)} in ${customer}’s hand, change due ₹${changeOwed(shop)}. Seller: ${seller}.`;
+  const mithu = <Place className={"actor"+(seller==="Chikki"&&leave?" leaving":"")} {...mithuAt} vw={120} vh={210}>
+    <Mithu flip={mithuAt.flip} moustache={seller==="Mithu"} talking={talking&&speaker==="mithu"}
+      look={eyes("mithu",speaker,talking,xs,cause)}
+      pose={thinking?"thinking":seller==="Chikki"?custPose:coinFocus?"point":"idle"}
+      expression={leave?"proud":thinking?"thinking":"neutral"}/>
+  </Place>;
+  const chikki = <Place className={"actor"+(seller!=="Chikki"&&leave?" leaving":"")} {...chikkiAt} vw={110} vh={110}>
+    <Chikki flip={chikkiAt.flip} talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)}
+      pose={seller==="Chikki"?"idle":custPose} expression={seller!=="Chikki"&&leave?"happy":"neutral"}
+      reaching={seller!=="Chikki"}/>
+  </Place>;
   return <div className="tt-stage">
-    <StageSvg h={H} label={label} back={<><Awning/>{seller==="You"&&<YouHand/>}{seller!=="Chikki"&&<Crate/>}</>} front={<><Till/><Palm who={customer}/>{coinSpots(shop).map(s=><Coin key={s.key} value={s.value} x={s.x} y={s.y}/>)}</>}>
-      <Place className={"actor"+(seller!=="Mithu"&&leave?" leaving":"")} {...mithuAt} vw={120} vh={210}><Mithu flip={mithuAt.flip} moustache={seller==="Mithu"} talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={seller!=="Mithu"?custPose:"idle"}/></Place>
-      <Place className={"actor"+(seller!=="Chikki"&&leave?" leaving":"")} {...chikkiAt} vw={110} vh={110}><Chikki flip={chikkiAt.flip} talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={seller==="Chikki"?"idle":custPose}/></Place>
+    <StageSvg h={H} label={label} back={<><Awning/>{seller==="You"&&<YouHand/>}{seller!=="Chikki"&&<Crate/>}</>} front={<><Till/><text x={276} y={LIP+31} textAnchor="middle" className="lip-label">{customer}’s hand</text>{coinSpots(shop).map(s=><Coin key={s.key} value={s.value} x={s.x} y={s.y}/>)}</>}>
+      {seller==="Chikki"?chikki:mithu}
       <Counter price={shop.price}/>
-      <Place key={tinku.n} x={200} y={214} w={58} h={71} vw={72} vh={88}><Tinku beat={tinku.kind} look={eyes("tinku",speaker,talking,xs,cause)}/></Place>
+      <ReceivingTray/>
+      {seller==="Chikki"?mithu:chikki}
+      <Place key={tinku.n} x={199} y={212} w={61} h={74} vw={72} vh={88}><Tinku beat={tinku.kind} look={eyes("tinku",speaker,talking,xs,cause)} pose={thinking?"thinking":"idle"}/></Place>
       <g className={"paper-note "+note} aria-hidden="true"><Note value={shop.paid}/></g>
     </StageSvg>
     <Hit x={14} y={LIP+1} w={170} h={48} stageH={H} className="tab till-tab" pressed={take} onClick={()=>setTake(!take)}>{take?"↶ Take back":"→ Give"}</Hit>
@@ -150,13 +162,12 @@ const Bottle=memo(function Bottle(){
     {[[86,330],[90,352],[84,376],[92,396]].map(([x,y])=><path key={y} d={`M${x} ${y} q-3 5 0 6 q3 -1 0 -6Z`} fill="#7FB3C8" stroke="#3E7590" strokeWidth={.8}/>)}
   </g>;
 });
-const Sign=memo(function Sign(){
+/** A damp scrap by the bottle sets up the leak theory. Its corner is the clue. */
+const WetScrap=memo(function WetScrap(){
   return <g aria-hidden="true">
-    <Cut d="M12 404 L122 398 L126 448 L14 452Z" fill="#F2D27A"/>
-    <text x={66} y={433} textAnchor="middle" className="svg-hand sign-text">Theatre</text>
-    <path d="M100 399 Q116 400 122 398 L124 424 Q110 420 100 399Z" fill="#8DB8C9" opacity={.55}/>
-    <path d="M118 426 q-2 6 0 9 M110 424 q-1 5 1 7" stroke="#3E7590" strokeWidth={1.4} fill="none"/>
-    <Tape x={20} y={396} w={30} h={9} r={-8}/>
+    <Cut d="M29 414 Q59 408 98 416 L109 437 Q66 444 35 439Z" fill="#EEE5CE"/>
+    <path d="M74 414 Q88 412 98 416 L109 437 Q99 438 85 438 Q87 430 74 414Z" fill="#96B2B8"/>
+    <path d="M98 418 Q102 424 102 430 Q96 428 94 423Z" fill="#C7D5D3"/>
   </g>;
 });
 const Rail=memo(function Rail(){
@@ -202,24 +213,24 @@ function Tags({labels}:{labels:Partial<Record<"vapour"|"cooling"|"droplets",stri
       <text x={x+8} y={93} className="tag-words">{words.slice(cut).trim()}</text>
     </g>;})}</g>;
 }
-type SpoonProps={warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
-export const SpoonSet=memo(function SpoonSet({warm,cold,labels,speaker,talking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
-  const xs={mithu:317,chikki:158,tinku:228};
+type SpoonProps={warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
+export const SpoonSet=memo(function SpoonSet({warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
+  const xs={mithu:292,chikki:152,tinku:228};
   const cause=focus?{x:focus==="cold"?236:158}:undefined;
-  const lean:Pose=focus?"lean":"idle";
+  const lean:Pose=focus?"point":thinking?"thinking":"idle";
   return <div className="tt-stage">
     <StageSvg h={H} label={`Magic Spoon. Warm spoon ${warm?"in its slot and dry":"not placed"}. Cold spoon ${cold?"in its slot with drops":"not placed"}.`}
       back={<><Tags labels={labels}/><Bottle/><Rail/>{stamp&&<g className="rote-stamp" aria-hidden="true" transform="rotate(-9 300 150)"><rect x={258} y={132} width={88} height={34} rx={4} fill="none" stroke={ink.vermilion} strokeWidth={2.4}/><text x={302} y={157} textAnchor="middle" className="stamp-text">रट्टा!</text></g>}</>}
-      front={<Sign/>}>
+      front={<WetScrap/>}>
       <Spoon x={158} on={warm} cold={false} drops={false}/>
       <Spoon x={236} on={cold} cold drops={cold}/>
-      <Place className="actor" x={112} y={342} w={92} h={92} vw={110} vh={110}><Chikki talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={lean}/></Place>
-      <Place key={tinku.n} x={200} y={362} w={56} h={68} vw={72} vh={88}><Tinku beat={tinku.kind} look={cause?"up":"child"}/></Place>
-      <Place className="actor" x={262} y={232} w={110} h={193} vw={120} vh={210} flip><Mithu flip talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={lean} mouth={leak?"open":"closed"}/></Place>
+      <Place className="actor" x={112} y={342} w={92} h={92} vw={110} vh={110}><Chikki talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={lean} expression={cold&&warm?"happy":"neutral"}/></Place>
+      <Place key={tinku.n} x={201} y={369} w={51} h={62} vw={72} vh={88}><Tinku beat={tinku.kind} look={cause?"up":"child"} pose={thinking&&!focus?"thinking":"idle"}/></Place>
+      <Place className="actor" x={241} y={273} w={101} h={177} vw={120} vh={210} flip><Mithu flip talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={focus==="cold"?"hop":lean} expression={leak?"proud":focus==="cold"?"surprised":thinking?"thinking":"neutral"}/></Place>
       <g className={"placard"+(leak?" raised":"")} aria-hidden="true">
-        <path d="M318 330 L316 420" stroke={ink.woodDark} strokeWidth={3}/>
-        <Cut d="M282 312 L352 308 L354 340 L284 344Z" fill={ink.cream}/>
-        <text x={318} y={334} textAnchor="middle" className="placard-text">LEAK!</text>
+        <path d="M309 330 L307 420" stroke={ink.woodDark} strokeWidth={3}/>
+        <Cut d="M276 312 L342 308 L344 340 L278 344Z" fill={ink.cream}/>
+        <text x={309} y={334} textAnchor="middle" className="placard-text">LEAK!</text>
       </g>
       <Reg x={W-30} y={FLOOR+20}/>
     </StageSvg>
