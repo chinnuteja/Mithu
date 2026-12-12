@@ -1,9 +1,21 @@
 /** New speech, a tap or cleanup invalidates the previous result and any scheduled move. */
 export function createMoveIds() {
   let current=0;
+  const cancelled=new Set<()=>void>();
+  function invalidate(){
+    current++;
+    for(const dispose of [...cancelled]){cancelled.delete(dispose);dispose();}
+  }
   return {
-    next(){const id=++current;return {id,valid:()=>id===current};},
-    invalidate(){current++;},
+    next(){
+      invalidate();
+      const id=current;
+      return {id,valid:()=>id===current,onCancel:(dispose:()=>void)=>{
+        if(id!==current){dispose();return ()=>{};}
+        cancelled.add(dispose);return ()=>cancelled.delete(dispose);
+      }};
+    },
+    invalidate,
   };
 }
 

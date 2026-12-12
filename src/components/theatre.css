@@ -31,6 +31,8 @@
 .voice-front .mic-button,.bow-panel .mic-button{min-width:150px;min-height:52px;align-self:center}
 
 .voice-repair{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px auto;padding:8px;background:var(--cream) var(--grain);border:1.5px solid var(--pencil);border-radius:8px}
+.empty-slot{fill:none;stroke:#FFF2D3;stroke-width:3;stroke-dasharray:6 4;pointer-events:none}
+.mic-button.thinking .mic-dot{outline:3px dashed #FFF2D3;outline-offset:2px}
 .voice-repair strong{flex-basis:100%;font:700 17px var(--hand);text-align:center}
 .voice-repair button{display:flex;gap:5px;align-items:center;min-height:48px;padding:5px 12px;background:#FFFBEB;border:1.5px solid var(--pencil);border-radius:6px}
 

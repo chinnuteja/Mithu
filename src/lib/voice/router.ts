@@ -76,7 +76,17 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
     return decision("chat",{action:"chat"});
   if(ctx.scope==="stall"&&question.test(t)&&/change|money|given|hand|rup|paisa|छुट्ट|रुप|सिक्क|ಚಿಲ್ಲರೆ|ಹಣ|ರೂಪಾಯಿ/u.test(t))
     return decision("question",{action:"ask",topic:/gave|given|in (?:her|his|the) hand|दिया|ಕೊಟ್ಟ/u.test(t)?"given":"change"});
-  if((ctx.scope==="water"||ctx.scope==="stall")&&question.test(t))return decision("question",{action:"ask",topic:"why"});
+  if((ctx.scope==="water"||ctx.scope==="stall")&&question.test(t)){
+    if(/^(why|kyun?|क्यों|ಯಾಕೆ|ಏಕೆ)$/u.test(t)||/spoon|water|drops?|wet|cold|stays? dry| vapou?r|change|price|paisa|chammach|पानी|गीला|बूंद|चम्मच|ನೀರು|ಹನಿ|ಚಮಚ|ತಣ್ಣ/u.test(t))
+      return decision("question",{action:"ask",topic:"why"});
+    return decision("chat",{action:"chat"});
+  }
+  if(ctx.scope==="cards"){
+    const parts=t.split(/\bor\b|या|ಅಥವಾ/u);
+    if(parts.length===2){const a=navigationCue(parts[0],ctx.scope),b=navigationCue(parts[1],ctx.scope);
+      if(a?.action==="show"&&b?.action==="show"&&a.scene!==b.scene)return repair(a,b);
+    }
+  }
   const option=repairSelection(t);if(option!==undefined)return decision("action",{action:"choose-repair",index:option});
   const nav=navigation(t,ctx.scope);if(nav)return nav;
   if(ctx.scope==="cards"||ctx.scope==="bow")return uncertain;

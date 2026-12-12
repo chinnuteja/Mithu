@@ -12,6 +12,7 @@ import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
 
 
+const END_SILENCE_MS=560, TURN_DEADLINE_MS=4_000;
 type Status="off"|"opening"|"on"|"unavailable"|"busy";
 type Reply={status:number;cue?:TurnCue|null;decision?:Decision;token?:string};
 async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
@@ -24,17 +25,19 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,language="en",autoOpen=false}:{
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,language="en",autoOpen=false}:{
   scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>void;onMiss:()=>void;onRepair?:(repair:Repair)=>void;
+  onThinking?:(thinking:boolean)=>void;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
 }){
   const [status,setStatus]=useState<Status>("off");
   const [localWords,setLocalWords]=useState(false);
+  const [thinking,setThinking]=useState(false);
   const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
   const backupIds=useRef(createMoveIds());
   const ids=moveIds??backupIds.current;
-  const latest=useRef({onCue,onMiss,onRepair,position});
-  useLayoutEffect(()=>{latest.current={onCue,onMiss,onRepair,position}},[onCue,onMiss,onRepair,position]);
+  const latest=useRef({onCue,onMiss,onRepair,onThinking,position});
+  useLayoutEffect(()=>{latest.current={onCue,onMiss,onRepair,onThinking,position}},[onCue,onMiss,onRepair,onThinking,position]);
   useEffect(()=>{
     const hidden=()=>{if(document.visibilityState==="hidden")shut.current?.();};
     const leave=()=>shut.current?.();
@@ -48,7 +51,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,lan
   /** Each live scene asks once, so it counts toward MAX_SESSIONS_PER_DAY like a legacy call. */
   async function startLiveScene(isOpen:()=>boolean){
     if(token.current)return true;
-    const r=await stage.request(signal=>post({action:"start",scene},signal));
+    const r=await stage.request(signal=>post({action:"start",scene},AbortSignal.any([signal,AbortSignal.timeout(TURN_DEADLINE_MS)])));
     if(!isOpen())return false;
     if(r.ok&&r.value.token){token.current=r.value.token;return true;}
     setStatus(r.ok&&r.value.status===429?"busy":"unavailable");return false;
@@ -72,7 +75,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,lan
     try{
       if(live&&!(await startLiveScene(()=>open))){if(open){open=false;offStage();shut.current=null;}return;}
       context=new AudioContext({sampleRate:16000});await context.resume();if(!open)return;
-      detector=new VoiceDetector(context.sampleRate);
+      detector=new VoiceDetector(context.sampleRate,END_SILENCE_MS/1000);
       const opened=await openMic(context,chunk=>{
         if(!open)return;
         let heard=false;
@@ -84,8 +87,19 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,lan
         const wav=detector.push(chunk,false).wav;if(!wav)return;
         turn?.abort();const move=ids.next();
         const mine=new AbortController();turn=mine;
+        setThinking(true);latest.current.onThinking?.(true);
+        const deadline=setTimeout(()=>{
+          if(!open||!move.valid()||turn!==mine)return;
+          cancel();latest.current.onMiss();
+        },TURN_DEADLINE_MS-END_SILENCE_MS);
+        const unsubscribe=move.onCancel(cancel);
+        function finish(){
+          clearTimeout(deadline);unsubscribe();
+          if(turn===mine){turn=undefined;setThinking(false);latest.current.onThinking?.(false);}
+        }
+        function cancel(){mine.abort();finish();}
         void stage.request(signal=>post({scene,language,voiceProtocol:"4",position:JSON.stringify(latest.current.position??{}),token:token.current!,file:new Blob([wav],{type:"audio/wav"})},AbortSignal.any([signal,mine.signal]))).then(r=>{
-          if(turn===mine)turn=undefined;
+          finish();
           // A reply that arrives after the mic closed or the stage ended does nothing.
           if(!open||!move.valid()||mine.signal.aborted||(!r.ok&&r.stale))return;
           const cue=r.ok?r.value.cue:undefined;
@@ -112,9 +126,9 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,moveIds,position,lan
 
   const label={off:"Mic",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Mic resting"}[status];
   const hint=status==="on"?(live||localWords?"Talk, or say “Bas”":"Say “Bas” or tap a prop"):status==="unavailable"?"Tap the props":status==="busy"?"Try again tomorrow":"Tap to talk";
-  return <button type="button" className={"mic-button "+status} onClick={toggle} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
+  return <button type="button" className={"mic-button "+status+(thinking?" thinking":"")} onClick={toggle} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
     <span className="mic-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill={status==="on"?"currentColor":"none"}/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>{status!=="on"&&status!=="opening"&&<path d="M4 4l16 16" opacity={status==="off"?0:1}/>}</svg></span>
-    <span className="mic-text"><b>{label}</b><small role={status==="unavailable"||status==="busy"?"status":undefined}>{hint}</small></span>
+    <span className="mic-text"><b>{label}</b><small role={thinking||status==="unavailable"||status==="busy"?"status":undefined}>{thinking?"Chikki is thinking…":hint}</small></span>
   </button>;
 }
 /** Memoised so the per-frame timeline clock in the Show never re-renders the mic. */

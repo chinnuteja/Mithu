@@ -11,7 +11,7 @@ export class VoiceDetector {
   private floor = 0.004;
   speaking = false;
 
-  constructor(readonly rate: number) {}
+  constructor(readonly rate: number,private readonly silenceSeconds=1.5) {}
 
   reset() {
     this.tail = [];
@@ -51,7 +51,7 @@ export class VoiceDetector {
     if (loud || hold && level > 0.002) this.voiced += chunk.length;
     this.quiet = loud ? 0 : this.quiet + chunk.length;
     if (hold && loud) this.speaking = true;
-    if (this.length >= MAX_TURN_SECONDS * this.rate || !hold && this.quiet >= this.rate * 1.5) {
+    if (this.length >= MAX_TURN_SECONDS * this.rate || !hold && this.quiet >= this.rate * this.silenceSeconds) {
       // Leave a short tail for transcription, not the whole listening pause.
       if (!hold) {
         while (this.quiet > this.rate * 0.2 && this.turn.length > 1) {

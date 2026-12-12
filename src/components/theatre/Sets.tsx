@@ -112,8 +112,8 @@ const YouHand=memo(function YouHand(){
   return <g aria-hidden="true" transform="translate(96 150) scale(.9)"><Cut d="M37 153 l-3 -29 q0 -11 7 -7 l5 9 -2 -39 q4 -7 8 -1 l4 33 0 -48 q4 -8 9 -1 l2 46 4 -32 q5 -6 7 1 l-1 39 6 -19 q5 -4 7 3 l-7 44Z" fill="#E1B487"/><text x={100} y={104} className="svg-hand">You!</text></g>;
 });
 
-type ShopProps={shop:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
-export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,thinking,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
+type ShopProps={shop:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
+export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
   const seller=shop.seller, customer=seller==="Chikki"?"Mithu":"Chikki";
   const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:224,y:226,w:116,h:203,flip:true}:{x:12,y:150,w:92,h:161,flip:false};
   const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:223,y:320,w:105,h:105,flip:true};
@@ -133,7 +133,7 @@ export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,thin
       reaching={seller!=="Chikki"}/>
   </Place>;
   return <div className="tt-stage">
-    <StageSvg h={H} label={label} back={<><Awning/>{seller==="You"&&<YouHand/>}{seller!=="Chikki"&&<Crate/>}</>} front={<><Till/><text x={276} y={LIP+31} textAnchor="middle" className="lip-label">{customer}’s hand</text>{coinSpots(shop).map(s=><Coin key={s.key} value={s.value} x={s.x} y={s.y}/>)}</>}>
+    <StageSvg h={H} label={label} back={<><Awning/>{seller==="You"&&<YouHand/>}{seller!=="Chikki"&&<Crate/>}</>} front={<><Till/>{blockedCoin&&<rect x={slotX[blockedCoin]-25} y={404} width={50} height={61} rx={7} className="empty-slot" aria-hidden="true"/>}<text x={276} y={LIP+31} textAnchor="middle" className="lip-label">{customer}’s hand</text>{coinSpots(shop).map(s=><Coin key={s.key} value={s.value} x={s.x} y={s.y}/>)}</>}>
       {seller==="Chikki"?chikki:mithu}
       <Counter price={shop.price}/>
       <ReceivingTray/>
