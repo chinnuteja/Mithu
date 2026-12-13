@@ -231,11 +231,13 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   }
   function transfer(moves:Move[]|undefined):TurnOutcome{
     const result=applyShopInstruction(frameShop,moves);
+    const before=amountGiven(frameShop),owed=changeOwed(frameShop);
+    const plan=moves?.map(move=>"amount" in move?`${move.action==="take"?"Take back":"Give"} ₹${move.amount}`:move.action)??[];
     if(!result.ok){
       if(result.blockedMove&&"amount" in result.blockedMove)markBlocked(result.blockedMove.amount);
       else say(result.blockedMove?"voice-dry-till":"voice-missing-coin");
       offerAfterBlock("move-coin");repeatPosition(frameShop);
-      return {layer:"rule-blocked",change:result.reason};
+      return {layer:"rule-blocked",change:result.reason,shop:{before,after:before,owed,plan,evidence:[]}};
     }
     const {state,steps,earned}=result;
     const last=steps[steps.length-1].move;
@@ -256,7 +258,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
         },180*(index+1)));
       });
     }
-    return {change:last.action==="swap"?state.seller+" runs the shop.":"₹"+amountGiven(state)+" in the hand."};
+    const after=amountGiven(state);
+    return {change:last.action==="swap"?state.seller+" runs the shop.":
+      after>owed?`₹${after} in the hand. Excess change.`:`₹${after} in the hand.`,
+      shop:{before,after,owed,plan,evidence:earned.map(idea=>`${idea} (${actionMode})`)}};
   }
   function markBlocked(amount:Coin){
     setBlockedCoin(amount);stage.later(()=>setBlockedCoin(null),1500);say("voice-dry-till");

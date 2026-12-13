@@ -65,12 +65,12 @@ export async function POST(request:Request) {
       const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
         language:isSpokenLanguage(language)?language:undefined},config,signal);
       signal.throwIfAborted();
-      return reply({grade,trace:{sttMs,understandingMs:Math.round(performance.now()-routingStart)}});
+      return reply({grade,trace:{source:config.mock?"fixture":"sarvam",...(config.mock?{}:{sttMs}),understandingMs:Math.round(performance.now()-routingStart)}});
     }
     const decision=await understand(words,{scope:scene,language:isSpokenLanguage(language)?language:undefined,
       hints,state:readPosition(form?.get("position"))},config,signal,capabilities.modelRouting);
     signal.throwIfAborted();
-    const trace={sttMs,understandingMs:Math.round(performance.now()-routingStart)};
+    const trace={source:config.mock?"fixture":"sarvam",...(config.mock?{}:{sttMs}),understandingMs:Math.round(performance.now()-routingStart)};
     return reply(form?.get("voiceProtocol")==="4"?{cue:decision.cue??null,decision,trace}:{cue:decision.cue??null});
   } catch(error){
     if(request.signal.aborted)return reply({error:"ended"},410);

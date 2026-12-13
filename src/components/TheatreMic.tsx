@@ -17,7 +17,7 @@ import {couldNotJudge,explanationSchema,LIVE_EXPLANATION_DEADLINE_MS,LIVE_DIRECT
 
 const END_SILENCE_MS=560, TURN_DEADLINE_MS=LIVE_DIRECTION_DEADLINE_MS;
 type Status="off"|"opening"|"on"|"unavailable"|"busy"|"denied"|"expired"|"network";
-function requestFailure(code?:number):Status{
+function requestFailure(code?:number):"busy"|"expired"|"network"|"unavailable"{
   if(code===429)return "busy";
   if(code===410)return "expired";
   return code===undefined||!navigator.onLine?"network":"unavailable";
@@ -64,7 +64,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
     const r=await stage.request(signal=>post({action:"start",scene},AbortSignal.any([signal,AbortSignal.timeout(TURN_DEADLINE_MS)])));
     if(!isOpen())return false;
     if(r.ok&&r.value.token){token.current=r.value.token;return true;}
-    setStatus(requestFailure(r.ok?r.value.status:undefined));return false;
+    const failure=requestFailure(r.ok?r.value.status:undefined);
+    journal?.observe({outcome:failure});setStatus(failure);return false;
   }
 
   async function toggle(){
@@ -94,11 +95,14 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
       else latest.current.onMiss(timedOut);
       if(cue?.action==="stop")return;
       const now=performance.now();
+      journal?.observe({outcome:timedOut?"timed-out":outcome?.layer==="rule-blocked"?"rule-blocked":cue?"heard":"repair"});
       journal?.add({
+        source:trace?.source,engine:isShowId(scene)?allPacks[scene].recipe.id:undefined,
+        shop:outcome?.shop,
         layer:outcome?.layer??decision.layer,intent:decision.intent,
-        action:cue?("amount" in cue?cue.action+" ₹"+cue.amount:cue.action):repair?"offer two choices":"retry",
+        action:cue?("amount" in cue?(cue.action==="goal"?cue.direction:cue.action)+" ₹"+cue.amount:cue.action):repair?"offer two choices":"retry",
         change:outcome?.change??(repair?"Offered two choices.":cue?"Dispatched "+cue.action+".":"Show stayed where it was."),
-        timing:{speechEndToRequestMs:speechTail,sttMs:trace?.sttMs??0,understandingMs:trace?.understandingMs??0,
+        timing:{speechEndToRequestMs:live?speechTail:undefined,sttMs:trace?.sttMs,understandingMs:trace?.understandingMs,
           stageMs:Math.round(now-dispatched),totalMs:Math.round(now-requestAt+speechTail)},
       });
     }
@@ -124,7 +128,11 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         setThinking(true);latest.current.onThinking?.(true);
         const deadline=setTimeout(()=>{
           if(!open||!move.valid()||turn!==mine)return;
-          cancel();if(target)latest.current.onGrade?.(couldNotJudge);else deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
+          cancel();
+          if(target){
+            journal?.observe({outcome:"timed-out"});
+            latest.current.onGrade?.(couldNotJudge);
+          }else deliver({intent:"unclear",layer:"repair"},undefined,requestAt,END_SILENCE_MS,true);
         },(target?LIVE_EXPLANATION_DEADLINE_MS:TURN_DEADLINE_MS)-END_SILENCE_MS);
         const unsubscribe=move.onCancel(cancel);
         function finish(){
@@ -139,7 +147,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
           const response=r.ok?r.value:undefined;
           if(!response||response.status===410||response.status===429){
             if(response?.status===410)token.current=null;
-            close(requestFailure(response?.status));
+            const failure=requestFailure(response?.status);
+            journal?.observe({outcome:failure});close(failure);
             if(target)latest.current.onGrade?.(couldNotJudge);
             else latest.current.onMiss();
             return;
@@ -147,7 +156,15 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
           const decision=response?.decision??(response?.cue?{intent:"action" as const,layer:"local" as const,cue:response.cue}:{intent:"unclear" as const,layer:"repair" as const});
           if(target&&decision.cue?.action!=="stop"){
             const checked=explanationSchema.safeParse(response?.grade);
-            latest.current.onGrade?.(checked.success?checked.data:couldNotJudge);
+            const grade=checked.success?checked.data:couldNotJudge;
+            journal?.observe({outcome:grade.label==="couldn't judge"?"unchecked":"graded"});
+            journal?.add({
+              source:response?.trace?.source,engine:isShowId(scene)?allPacks[scene].recipe.id:undefined,
+              layer:"grading",intent:"explain",action:"Explanation check",change:grade.label,
+              timing:{speechEndToRequestMs:END_SILENCE_MS,sttMs:response?.trace?.sttMs,
+                understandingMs:response?.trace?.understandingMs,totalMs:Math.round(performance.now()-requestAt+END_SILENCE_MS)},
+            });
+            latest.current.onGrade?.(grade);
           }else deliver(decision,response?.trace,requestAt,END_SILENCE_MS);
         });
       });
@@ -159,14 +176,15 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         const hints=isShowId(scene)?allPacks[scene].voiceHints:undefined;
         const start=performance.now(),decision=routeLocal(words,{scope:scene,language,hints});
         if(latest.current.explain&&decision.cue?.action!=="stop")latest.current.onGrade?.(couldNotJudge);
-        else deliver(decision,{sttMs:0,understandingMs:Math.round(performance.now()-start)},start,0);
+        else deliver(decision,{source:"device",understandingMs:Math.round(performance.now()-start)},start,0);
       }).then(abort=>{
         if(!open){abort?.();return;}
         abortLocal=abort;setLocalWords(Boolean(abort));
       }).catch(()=>{});
     }catch(error){
       if(open){
-        close(error instanceof DOMException&&(error.name==="NotAllowedError"||error.name==="SecurityError")?"denied":"unavailable");
+        const failure=error instanceof DOMException&&(error.name==="NotAllowedError"||error.name==="SecurityError")?"denied":"unavailable";
+        journal?.observe({outcome:failure});close(failure);
         latest.current.onMiss();
       }
     }

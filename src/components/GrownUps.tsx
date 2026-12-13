@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useRef,useState,useSyncExternalStore} from "react";
 import {showIds} from "@/packs/ids";
 import {allShowCards as showCards} from "@/lib/theatre";
 import {stage} from "@/lib/stageSession";
@@ -13,6 +13,7 @@ import type {SpokenLanguage} from "@/lib/voice/languages";
 /** Everything adult-facing sits behind one small corner button, away from the child's screen. */
 export function GrownUps({live,capabilities,limit,onLimit,onOpen,language,onLanguage,journal}:{journal:VoiceJournal;language:SpokenLanguage;onLanguage:(language:SpokenLanguage)=>void;live:boolean;capabilities:ReturnType<typeof theatreCapabilities>;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
   const [open,setOpen]=useState(false);
+  const status=useSyncExternalStore(journal.subscribe,journal.status,()=>undefined);
   const button=useRef<HTMLButtonElement>(null);
   useEffect(()=>{if(!open)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape"){journal.clear();setOpen(false);button.current?.focus();}};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[open,journal]);
   const leave=()=>stage.endStage("navigate");
@@ -32,7 +33,8 @@ export function GrownUps({live,capabilities,limit,onLimit,onOpen,language,onLang
       <ul>{showIds.map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">Chapter {showCards[s].chapter.number} · {showCards[s].book} ↗</a></li>)}</ul>
       <p className="grownups-privacy">Mithu does not save raw audio or transcripts. {live&&!capabilities.mock?"Live audio is sent to Sarvam for transcription. ":""}
       {live&&!capabilities.mock&&(capabilities.modelRouting||capabilities.grading)?"The configured model provider may receive transcripts for the enabled features.":""}</p>
-      <p>Voice mode {live?(capabilities.mock?"simulated fixture":"Sarvam configured"):"device or touch"}. Explanation checks {live&&capabilities.grading?"enabled":"off"}.</p>
+      <p>Voice mode {live?(capabilities.mock?"simulated fixture":"Sarvam configured"):"device or touch"}. Explanation checks {live&&capabilities.grading?"enabled":"off"}. Model routing {live&&capabilities.modelRouting?"enabled":"off"}.</p>
+      <p role="status">Latest observed voice outcome {status?status.outcome.replaceAll("-"," "):"none yet"}.</p>
     </div></div>}
   </>;
 }
