@@ -12,7 +12,7 @@ Status at `phase4-ok`. **No children have used Mithu yet.** Everything below com
 | Synthetic speech clips | 30 text-to-speech clips through Sarvam STT, then the router | 29/30 | Phase 5 run, before this week's router changes; not re-run |
 | Synthetic speech clips | 2 Windows TTS clips (“give her five”, “bas”) through the STT-only server | 2/2 | Phase 4 deployment check |
 | Simulations | 6 packs × 200 seeds × 4 player types | 4,800 runs, 0 dead ends, 0 invariant violations | `npm run packs:simulate` |
-| Automated tests | Unit and route tests (engines, router, evidence, providers, class store) | 174 pass | `npm test` |
+| Automated tests | Unit and route tests (engines, router, evidence, providers, class store) | 177 pass | `npm test` |
 | Automated tests | Phone-sized browser checks: demo path, off-script speech, provider failure and network off | 7/7 | `npm run demo:check` |
 
 ## Not proven

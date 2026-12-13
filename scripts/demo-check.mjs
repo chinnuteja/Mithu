@@ -227,7 +227,7 @@ await scenario("(b) Off-script probes: "+holds.length+" no-move inputs, a two-wa
 });
 
 // ---------------------------------------------------------------- (c)
-await scenario("(c1) Speech-to-text failing (network off at the server, no LLM key): honest retry, touch still works",async()=>{
+await scenario("(c1) Speech-to-text failing (network off at the server, no LLM key): honest retry, touch finishes the sale and Teach Mithu appears",async()=>{
   const status=await (await fetch(voice.url+"/api/status")).json();
   assert.deepEqual([status.transcription,status.modelRouting,status.grading,status.mock],[true,false,false,false]);
   const p=await phone(voice.url);
@@ -245,9 +245,9 @@ await scenario("(c1) Speech-to-text failing (network off at the server, no LLM k
   await p.page.getByRole("group",{name:"Tap choices"}).waitFor();
   await p.button("Give ₹5").click();await p.button("Give ₹2").click();
   await p.page.getByRole("img",{name:/₹7 in Chikki’s hand/}).waitFor();
-  await p.wait(800);
-  // Observation, not a pass condition: after two missed turns, taps do not clear the "Tap choices" panel.
-  if(!(await p.button("Teach Mithu").isVisible()))notes.push("After two missed voice turns, correct change by touch leaves the “Tap choices” panel up and Teach Mithu hidden (Help or a heard voice turn clears it).");
+  // Tapping the props after two missed turns clears the tap-choices panel, so Teach Mithu can appear.
+  await p.page.getByRole("group",{name:"Tap choices"}).waitFor({state:"detached"});
+  await p.button("Teach Mithu").waitFor();
   await p.button("Stop / Bas").click();
   await p.button("Open the book").waitFor();
   await p.released();

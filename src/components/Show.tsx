@@ -13,6 +13,7 @@ import type {Cue} from "@/lib/theatreIntent";
 import type {Repair,TurnCue} from "@/lib/voice/router";
 import {createLoopBreaker,createMoveIds} from "@/lib/voice/turns";
 import {VoiceRepair} from "./VoiceRepair";
+import {afterAction,afterMiss,showsRepairPanel} from "@/lib/voice/repairPanel";
 import {HelpSteps,type HelpStep} from "./HelpSteps";
 import {TeachPrompt} from "./TeachPrompt";
 import {compareCups,nextCustomer} from "@/lib/secondTry";
@@ -292,10 +293,11 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   }
   // Stable handles for the memoised sets, so they never re-render just because the clock ticked.
   const cueRef=useRef(cue);useLayoutEffect(()=>{cueRef.current=cue;});
-  const act=useCallback((c:Cue)=>cueRef.current(c),[]);
+  // A tap on a prop is a completed action: it clears the voice-help panel, as a heard direction does.
+  const act=useCallback((c:Cue)=>{const cleared=afterAction();setRepair(cleared.repair);setMisses(cleared.misses);return cueRef.current(c);},[]);
   const ring=useCallback(()=>{tinku("bell");setBeat(b=>({kind:"bell",n:b.n+1}));},[]);
   const missRef=useRef<(timedOut?:boolean)=>void>(()=>{});
-  useLayoutEffect(()=>{missRef.current=(timedOut)=>{setRepair(null);setUnheard(true);setMisses(m=>timedOut?2:m+1);if(mode==="watch")manualMode("direct");say("voice-miss");};});
+  useLayoutEffect(()=>{missRef.current=(timedOut)=>{setRepair(null);setUnheard(true);setMisses(m=>afterMiss({misses:m,repair:null},timedOut).misses);if(mode==="watch")manualMode("direct");say("voice-miss");};});
   const onMiss=useCallback((timedOut?:boolean)=>missRef.current(timedOut),[]);
   function heard(direction:TurnCue):TurnOutcome|void{
     if(direction.action==="choose-repair"){
@@ -423,7 +425,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
     <div className="flagship-dialogue">
     {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} grading={grading} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
-    }} onTry={startSecondTry}/>:repair||misses>=2?<VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})} label={second?.kind==="cups"?cue=>cue.action==="cold"?"Cold cup":cue.action==="warm"?"Warm cup":undefined:undefined}/>:help&&!canTeach?<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>:<>
+    }} onTry={startSecondTry}/>:showsRepairPanel({misses,repair})?<VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})} label={second?.kind==="cups"?cue=>cue.action==="cold"?"Cold cup":cue.action==="warm"?"Warm cup":undefined:undefined}/>:help&&!canTeach?<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>:<>
       <CaptionChit cap={cap}/>
       {canTeach&&<button type="button" className="action-ticket" onClick={beginTeaching}>Teach Mithu <span aria-hidden="true">→</span></button>}
       {second?.kind==="cups"&&!second.result&&<div className="cup-choices">

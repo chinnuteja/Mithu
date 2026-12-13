@@ -24,7 +24,7 @@ export default function InsidePage(){
     ["23/23","Off-script probes that must not move anything: “don’t give five”, “give five, no, two”, “give 2.5”, “paanch mat do”.","Authored test fixtures · release check"],
     ["29/30","Synthetic voice clips through Sarvam speech-to-text, then the router.","Synthetic speech clips · earlier run, before this week’s voice-safety changes"],
     [n(simulation.runs),`Simulated playthroughs of all ${simulation.packs} shows: ${n(simulation.goals)} reached the goal, ${simulation.deadEnds} dead ends, ${simulation.violations} rule violations.`,"Simulations · run for this build"],
-    ["174 + 7","Automated tests, plus 7 phone-sized browser checks of the demo path, off-script speech and voice failures.","Automated tests · release check"],
+    ["177 + 7","Automated tests, plus 7 phone-sized browser checks of the demo path, off-script speech and voice failures.","Automated tests · release check"],
     [`151/${explanationFixtures}`,"Explanation checks agreed with the label a person gave. This feature is off in this build.","Authored test fixtures · one model run"],
   ];
   return <main className="theatre-report"><article className="report-paper adult-report inside-page">

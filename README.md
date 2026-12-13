@@ -22,7 +22,7 @@ Speech goes to Sarvam speech-to-text. A local rules-based router turns it into a
 | Authored test fixtures | 345/345 spoken-direction transcripts routed correctly in five language styles; 23/23 adversarial off-script probes held or acted as expected |
 | Synthetic speech clips | 29/30 text-to-speech clips through Sarvam STT (earlier run, before this week’s router changes) |
 | Simulations | 4,800 playthroughs of the six packs, 0 dead ends, 0 rule violations |
-| Automated tests | 174 unit and route tests; 7 phone-sized browser checks (`npm run demo:check`) |
+| Automated tests | 177 unit and route tests; 7 phone-sized browser checks (`npm run demo:check`) |
 
 Details and the full method are in [docs/RISKS-AND-EVALUATION.md](docs/RISKS-AND-EVALUATION.md).
 
