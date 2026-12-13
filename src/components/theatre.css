@@ -386,3 +386,15 @@ button.box-prop:active{transform:translateY(2px)}
 .other-ticket b{display:block;font:700 15px/1.1 var(--body);color:var(--pencil)}
 .other-ticket small{display:block;font:600 13px/1.1 var(--body);color:var(--vermilion)}
 .other-ticket .other-go{font-size:18px;color:var(--vermilion)}
+
+/* Story arc: a paper card pinned over the stage for the right answer, a reveal or the finale. */
+.scene-frame{position:relative}
+.story-banner{position:absolute;z-index:6;left:50%;top:13%;transform:translateX(-50%) rotate(-1.5deg);display:grid;justify-items:center;gap:2px;
+  min-width:min(78%,300px);max-width:90%;padding:10px 16px 12px;background:#fff6d8 var(--grain);border:2px solid var(--pencil);border-radius:4px 10px 5px 8px;
+  box-shadow:4px 5px 0 #4a2f1b88;text-align:center;animation:banner-pop .38s cubic-bezier(.2,1.4,.4,1) both}
+.story-banner strong{font:700 clamp(22px,7vw,32px)/1.1 var(--hand);color:#284f41}
+.story-banner span{font:700 15px/1.2 var(--body);color:var(--vermilion)}
+.story-banner.finale{top:9%}
+.story-banner .action-ticket{margin-top:6px}
+@keyframes banner-pop{from{opacity:0;transform:translateX(-50%) scale(.7) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.story-banner{animation:none}}

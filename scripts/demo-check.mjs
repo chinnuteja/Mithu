@@ -25,6 +25,7 @@ import {prepareBuild,root,startServer} from "./standalone.mjs";
 const src=file=>import(pathToFileURL(join(root,"src",file)).href);
 const {routeLocal}=await src("lib/voice/router.ts");
 const {allPacks}=await src("packs/library.ts");
+const {explainMentions}=await src("lib/storyFlow.ts");
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||"playwright");
 
 const build=!process.argv.includes("--no-build");
@@ -88,6 +89,13 @@ async function phone(base,{fixture=false}={}){
     const next=queue.shift();
     assert.ok(next,"Unexpected mic turn");
     const scene=field("scene"),position=field("position");
+    // A story explanation returns only which ideas were mentioned, exactly as the server does. Never the words.
+    if(field("hear")==="explain"){
+      const sale=position?JSON.parse(position):{},stop=routeLocal(next.words,{scope:scene,language:"en"});
+      served++;
+      if(stop.cue?.action==="stop")return route.fulfill({json:{cue:stop.cue,trace:{source:"fixture",understandingMs:0}}});
+      return route.fulfill({json:{heard:next.words.trim().length>0,mentions:explainMentions(scene,next.words,{price:sale.price,paid:sale.paid}),trace:{source:"fixture",understandingMs:0}}});
+    }
     const decision=routeLocal(next.words,{scope:scene,language:next.language??field("language")??"en",
       hints:allPacks[scene]?.voiceHints,state:position?JSON.parse(position):undefined});
     served++;
@@ -106,6 +114,10 @@ async function phone(base,{fixture=false}={}){
       await wait(1100);
     },
     async tone(){await page.evaluate(()=>window.speakTone());},
+    // Story beats are spoken lines with real clip lengths, so they get a generous wait.
+    line:(text,timeout=30_000)=>page.getByText(text,{exact:false}).first().waitFor({timeout}),
+    mood:(who,mood)=>page.locator(`.cast.${who}.mood-${mood}`).first().waitFor({timeout:15_000}),
+    receipt:async()=>(await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.endsWith("idea-evidence.v1")).flatMap(([,value])=>JSON.parse(value)))).at(-1)?.receipt,
     mic:async()=>{await button("Turn the mic on").click();await button("Mic on. Tap to turn the mic off.").waitFor();},
     micOn:()=>button("Mic on. Tap to turn the mic off.").isVisible(),
     released:async()=>{await page.waitForFunction(()=>window.micTracks().length>0&&window.micTracks().every(s=>s==="ended"),null,{timeout:5000});},
@@ -139,7 +151,7 @@ async function scenario(name,run){
 const clean=p=>{assert.ok(!p.errors.length,"Browser errors: "+p.errors.join(" | "));assert.ok(!p.failedLocal.length,"Local requests failed: "+[...new Set(p.failedLocal)].join(" | "));};
 
 // ---------------------------------------------------------------- (a)
-await scenario("(a) Guava Shop by voice, Teach Mithu, second try, Bow Time",async()=>{
+await scenario("(a) Guava Shop by voice: too much and fixed, Teach Mithu out loud, second try, Mithu's slip, finale",async()=>{
   const p=await phone(voice.url,{fixture:true});
   await p.page.goto(voice.url+"/?mode=live");
   assert.equal(await p.page.getByRole("textbox").count(),0,"No typing needed to start");
@@ -150,24 +162,35 @@ await scenario("(a) Guava Shop by voice, Teach Mithu, second try, Bow Time",asyn
   assert.equal(await shelf.getByText(/Draft preview/).count(),4,"Four drafts");
   await p.page.keyboard.press("Escape");await shelf.waitFor({state:"hidden"});
   await p.choose("Guava Shop");await p.layout();
+  await p.line("How much should I give back?");
   await p.mic();
   await p.say("give her nine");
   await p.page.getByRole("img",{name:/₹9 in Chikki’s hand/}).waitFor();
-  assert.equal(await p.button("Teach Mithu").isVisible(),false,"₹9 is not a finished sale");
+  await p.line("I lost money from my shop!");await p.mood("mithu","sad");
+  assert.equal(await p.page.locator(".m-tears").count()>0,true,"Mithu cries a little");
+  assert.equal(await p.page.getByText("Exactly right!").count(),0,"₹9 is not a finished sale");
+  await p.line("Can you fix it?");
   await p.say("take back two");
   await p.page.getByRole("img",{name:/₹7 in Chikki’s hand/}).waitFor();
-  await p.button("Teach Mithu").click();
-  await p.released();
-  await p.page.getByText("Tell someone how you checked",{exact:false}).waitFor();
-  assert.ok(await p.button("Turn the mic on").isDisabled(),"Mic stays off for an ungraded explanation");
-  await p.button("Let Mithu try").click();
-  await p.page.getByRole("heading",{name:"Mithu’s second try"}).waitFor();
+  await p.line("₹20 − ₹13 = ₹7");await p.mood("chikki","happy");
+  assert.equal(await p.button("Teach Mithu").count(),0,"Teach Mithu needs no button");
+  await p.line("how did you know it was seven?");
+  await p.say("twenty minus thirteen is seven");
+  await p.line("twenty minus thirteen is seven! I get it!");
+  await p.page.getByRole("heading",{name:"Mithu’s second try"}).waitFor({timeout:30_000});
   await p.page.getByRole("img",{name:/Price ₹15, paid ₹20, ₹0/}).waitFor();
   await p.layout();
-  await p.mic();
+  await p.line("What change should I give back?");
   await p.say("give five");
-  await p.page.getByText("₹20 − ₹15 = ₹5",{exact:true}).waitFor();
-  await p.button("Bow Time").click();
+  await p.line("₹20 − ₹15 = ₹5");await p.line("You taught me that!");
+  await p.page.getByRole("heading",{name:"Mithu tries alone"}).waitFor({timeout:30_000});
+  await p.page.getByRole("img",{name:/Price ₹17, paid ₹20, ₹5 in/}).waitFor({timeout:30_000});
+  await p.line("is that right?");await p.mood("chikki","upset");
+  await p.layout();
+  await p.say("take back two");
+  await p.line("₹20 − ₹17 = ₹3");await p.line("Thank you, teacher!");
+  await p.line("You helped Mithu with 3 customers!");
+  await p.button("Back to Show Cards").waitFor({timeout:30_000});
   await p.released();
   const settled=(await p.visits()).length,tracks=(await p.tracks()).length;
   await p.wait(1500);
@@ -175,7 +198,13 @@ await scenario("(a) Guava Shop by voice, Teach Mithu, second try, Bow Time",asyn
   assert.equal((await p.tracks()).length,tracks,"The mic does not reopen by itself");
   const shop=(await p.visits()).at(-1);
   assert.ok(shop.rows.some(row=>row.idea==="exact-change"&&row.action==="alone"),"Exact change credited after give nine, take back two");
-  assert.ok(!shop.rows.some(row=>row.explanation),"No explanation result without grading");
+  assert.ok(!shop.rows.some(row=>row.explanation),"No explanation grade without a model");
+  const receipt=await p.receipt();
+  assert.equal(receipt?.first?.fixed,true,"Give nine then take back two is a correction, not a first-try success");
+  assert.equal(receipt?.second?.fixed,undefined,"The second sale was right first time");
+  assert.deepEqual([receipt?.third?.price,receipt?.third?.change],[17,3],"Mithu's slip was caught and fixed");
+  assert.deepEqual(receipt?.explained,{heard:true,mentions:["price","payment","change","subtract"]},"Only the mentioned ideas are kept");
+  assert.ok(!JSON.stringify(await p.page.evaluate(()=>({...localStorage}))).includes("minus thirteen"),"The spoken words are not stored");
   clean(p);await p.close();
 });
 
@@ -194,7 +223,7 @@ await scenario("(b) Off-script probes: "+holds.length+" no-move inputs, a two-wa
   for(const [words,language] of holds){
     await p.say(words,language);
     assert.equal(await p.stage(),start,`“${words}” must not move anything`);
-    assert.equal(await p.button("Teach Mithu").isVisible(),false,`“${words}” must not finish the sale`);
+    assert.equal(await p.page.getByText("Exactly right!").count(),0,`“${words}” must not finish the sale`);
     assert.equal((await p.visits()).length,visits,`“${words}” must not record evidence`);
     assert.ok(await p.micOn(),`Mic stays open after “${words}”`);
   }
@@ -227,7 +256,7 @@ await scenario("(b) Off-script probes: "+holds.length+" no-move inputs, a two-wa
 });
 
 // ---------------------------------------------------------------- (c)
-await scenario("(c1) Speech-to-text failing (network off at the server, no LLM key): honest retry, touch finishes the sale and Teach Mithu appears",async()=>{
+await scenario("(c1) Speech-to-text failing (network off at the server, no LLM key): honest retry, touch finishes the sale and Mithu asks to be taught",async()=>{
   const status=await (await fetch(voice.url+"/api/status")).json();
   assert.deepEqual([status.transcription,status.modelRouting,status.grading,status.mock],[true,false,false,false]);
   const p=await phone(voice.url);
@@ -245,9 +274,9 @@ await scenario("(c1) Speech-to-text failing (network off at the server, no LLM k
   await p.page.getByRole("group",{name:"Tap choices"}).waitFor();
   await p.button("Give ₹5").click();await p.button("Give ₹2").click();
   await p.page.getByRole("img",{name:/₹7 in Chikki’s hand/}).waitFor();
-  // Tapping the props after two missed turns clears the tap-choices panel, so Teach Mithu can appear.
+  // Tapping the props after two missed turns clears the tap-choices panel, so the story carries on.
   await p.page.getByRole("group",{name:"Tap choices"}).waitFor({state:"detached"});
-  await p.button("Teach Mithu").waitFor();
+  await p.line("₹20 − ₹13 = ₹7");await p.line("how did you know it was seven?");
   await p.button("Stop / Bas").click();
   await p.button("Open the book").waitFor();
   await p.released();
@@ -313,6 +342,128 @@ await scenario("(c5) No keys and network off: Watch plays to Bow Time, touch pla
   clean(p);await p.close();
   results.watch={labels:labels.size,audio:audio.length};
 });
+
+// ---------------------------------------------------------------- (d) story arcs
+const timings={};
+await scenario("(d1) Guava Shop, a confident child by voice from start to Bow Time (timed)",async()=>{
+  const p=await phone(voice.url,{fixture:true});
+  await p.page.goto(voice.url+"/?mode=live");
+  await p.open();await p.choose("Guava Shop");
+  const started=Date.now();
+  await p.mic();
+  await p.say("give seven");
+  await p.line("₹20 − ₹13 = ₹7");
+  await p.line("how did you know it was seven?");
+  await p.say("I kept thirteen for the guava and gave back the rest");
+  await p.line("I keep the price, and give back the rest! I get it!");
+  await p.page.getByRole("img",{name:/Price ₹15, paid ₹20, ₹0/}).waitFor({timeout:30_000});
+  await p.say("give five");
+  await p.line("You taught me that!");
+  await p.line("is that right?",45_000);
+  await p.say("three");
+  await p.line("₹20 − ₹17 = ₹3");
+  await p.button("Back to Show Cards").waitFor({timeout:40_000});
+  timings.shop=Date.now()-started;
+  await p.released();
+  const receipt=await p.receipt();
+  assert.equal(receipt?.first?.fixed,undefined,"Give seven is a first-try success");
+  assert.equal(receipt?.third?.change,3,"“Three” corrected Mithu's ₹5 to ₹3");
+  assert.deepEqual(receipt?.explained?.mentions,["price","keep"]);
+  clean(p);await p.close();
+});
+await scenario("(d2) Guava Shop: too little, Chikki is upset, the child gives more; a mumbled explanation gets one retry",async()=>{
+  const p=await phone(voice.url,{fixture:true});
+  await p.page.goto(voice.url+"/?mode=live");
+  await p.open();await p.choose("Guava Shop");await p.mic();
+  await p.say("give five");
+  await p.page.getByRole("img",{name:/₹5 in Chikki’s hand/}).waitFor();
+  await p.line("I paid twenty rupees for a thirteen rupee guava!",20_000);await p.mood("chikki","upset");
+  assert.equal(await p.page.getByText("Exactly right!").count(),0,"₹5 is not a finished sale");
+  await p.say("now two");
+  await p.line("₹20 − ₹13 = ₹7");
+  await p.line("how did you know it was seven?");
+  await p.say("I don't know");
+  await p.line("Can you say it again?");
+  await p.say("banana");
+  await p.line("That's okay! I'll watch you carefully");
+  await p.page.getByRole("img",{name:/Price ₹15, paid ₹20, ₹0/}).waitFor({timeout:30_000});
+  await p.button("Stop / Bas").click();
+  await p.button("Open the book").waitFor();await p.released();
+  const receipt=await p.receipt();
+  assert.equal(receipt?.first?.fixed,true,"Five then two after Chikki's reminder is a correction");
+  assert.deepEqual(receipt?.explained,{heard:true,mentions:[]},"Heard, but no key ideas: recorded as such, never as a grade");
+  clean(p);await p.close();
+});
+await scenario("(d3) Stop during Teach Mithu: the mic is released and nothing more happens",async()=>{
+  const p=await phone(voice.url,{fixture:true});
+  await p.page.goto(voice.url+"/?mode=live");
+  await p.open();await p.choose("Guava Shop");
+  await p.button("Give ₹5").click();await p.button("Give ₹2").click();
+  await p.line("how did you know it was seven?");
+  await p.button("Mic on. Tap to turn the mic off.").waitFor({timeout:15_000});
+  assert.ok(await p.page.getByText("Speak now!").count(),"The open mic is shown as listening");
+  await p.button("Stop / Bas").click();
+  await p.button("Open the book").waitFor();await p.released();
+  const visits=(await p.visits()).length,tracks=(await p.tracks()).length;
+  await p.wait(9000);
+  assert.equal((await p.visits()).length,visits,"Nothing recorded after Stop");
+  assert.equal((await p.tracks()).length,tracks,"The mic does not reopen");
+  clean(p);await p.close();
+});
+await scenario("(d4) Magic Spoon by voice: both spoons, Teach Mithu, a right prediction, Mithu's slip caught, Bow Time (timed)",async()=>{
+  const p=await phone(voice.url,{fixture:true});
+  await p.page.goto(voice.url+"/?mode=live");
+  await p.open();await p.choose("Magic Spoon");
+  const started=Date.now();
+  await p.line("Which spoon shall we try first?");
+  await p.mic();
+  await p.say("put the cold spoon");
+  await p.line("Now try the other spoon");
+  await p.say("warm spoon");
+  await p.line("Drops only on the cold spoon!");
+  await p.line("Why did drops come only on the cold spoon?");
+  await p.say("the cold spoon takes water from the air");
+  await p.line("the water comes out of the air! I get it!");
+  await p.page.getByRole("img",{name:/Two empty cups/}).waitFor({timeout:30_000});
+  await p.say("cold cup");
+  await p.line("You were right!");
+  await p.line("The warm cup will get drops!",40_000);
+  await p.say("no the cold cup");
+  await p.line("Thank you, teacher!");
+  await p.line("You found where the water came from!");
+  await p.button("Back to Show Cards").waitFor({timeout:30_000});
+  timings.spoon=Date.now()-started;
+  await p.released();
+  const receipt=await p.receipt();
+  assert.deepEqual([receipt?.prediction,receipt?.wet],["cold","cold"],"The round-two prediction is the one recorded");
+  assert.deepEqual(receipt?.explained?.mentions,["cold","air","drops"]);
+  clean(p);await p.close();
+});
+await scenario("(d5) Magic Spoon by touch: a wrong prediction is looked at kindly; agreeing with Mithu's slip shows the real result",async()=>{
+  const p=await phone(voice.url,{fixture:true});
+  await p.page.goto(voice.url+"/?mode=live");
+  await p.open();await p.choose("Magic Spoon");
+  await p.button("Warm spoon").click();
+  await p.line("Now try the other spoon");
+  await p.button("Cold spoon").click();
+  await p.line("Why did drops come only on the cold spoon?");
+  // The child never touched Talk: the mic opens by itself, visibly, once Mithu has asked.
+  await p.button("Mic on. Tap to turn the mic off.").waitFor({timeout:20_000});
+  await p.say("because it is cold");
+  await p.line("The cold makes the drops! I get it!");
+  await p.page.getByRole("img",{name:/Two empty cups/}).waitFor({timeout:30_000});
+  await p.button("Predict warm cup").click();
+  await p.line("Let’s look!");await p.line("Drops on the cold cup!");
+  await p.line("The warm cup will get drops!",40_000);
+  await p.button("Predict warm cup").click();
+  await p.line("It was the cold cup. I'll remember that!");
+  await p.button("Back to Show Cards").waitFor({timeout:30_000});
+  await p.released();
+  const receipt=await p.receipt();
+  assert.deepEqual([receipt?.prediction,receipt?.wet],["warm","cold"],"The wrong prediction is recorded honestly");
+  clean(p);await p.close();
+});
+for(const [show,ms] of Object.entries(timings))console.log(`Confident run, ${show==="shop"?"Guava Shop":"Magic Spoon"}: ${(ms/1000).toFixed(0)} s from choosing the show to Bow Time (answers given at once)`);
 
 await browser.close();
 await Promise.all([voice.stop(),keyless.stop()]);
