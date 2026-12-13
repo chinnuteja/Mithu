@@ -368,3 +368,15 @@ button.box-prop:active{transform:translateY(2px)}
   .flagship-show .caption-chit{min-height:52px;padding-block:5px}
 }
 @media(prefers-reduced-motion:reduce){.page-closed .caught-tail{animation:none}}
+
+/* Kids turn pass: who is talking and whose turn it is. */
+.flagship-dialogue>.caption-chit.speaking{outline:3px solid #F2C45A;outline-offset:2px}
+.caption-chit .turn-cue{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:4px 0 0;padding:3px 8px;border-radius:4px;font:600 14px/1.2 var(--body);background:#fff6d8;border:1.5px dashed #B98A1E}
+.caption-chit .turn-cue b{font:800 14px var(--body);color:var(--vermilion)}
+.caption-chit .turn-cue.actor,.caption-chit .turn-cue.thinking,.caption-chit .turn-cue.wait{background:transparent;border-style:dotted;color:#4B463C}
+.caption-chit .turn-cue.actor b,.caption-chit .turn-cue.thinking b,.caption-chit .turn-cue.wait b{color:#4B463C}
+.turn-marker{flex:none;width:16px;height:16px;background:#F2C45A;border:1.5px solid var(--pencil);clip-path:polygon(0 0,100% 0,50% 100%);}
+.turn-cue.child .turn-marker{animation:turn-bob 1.2s ease-in-out infinite}
+.turn-cue.actor .turn-marker{transform:rotate(180deg)}
+@keyframes turn-bob{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.turn-cue.child .turn-marker{animation:none}}

@@ -28,6 +28,7 @@ import type {Scene,Visit} from "@/lib/propBox";
 import {TheatreMic} from "./TheatreMic";
 import {ShopSet,SpoonSet,type Beat,type Speaker} from "./theatre/Sets";
 import {Face} from "./theatre/Screens";
+import {turnCue,type MicState,type TurnCueView} from "@/lib/turnCue";
 
 type Mode="watch"|"direct"|"play";
 type Idea=LabelIdea;
@@ -49,9 +50,17 @@ const modes=[
 const speakers:Record<string,string>={child:"Kid",director:"You",mithu:"Mithu",chikki:"Chikki"};
 
 /** The paper chit pinned under the stage. Memoised: it only changes when the line changes. */
-const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
-  return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
+const CaptionChit=memo(function CaptionChit({cap,speaking=false,turn}:{cap:Caption;speaking?:boolean;turn?:TurnCueView}){
+  return <div className={"caption-chit"+(speaking?" speaking":"")} data-turn={turn?.kind}><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div aria-live="polite"><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div>
+    {turn&&<p className={"turn-cue "+turn.kind} role="status"><span className="turn-marker" aria-hidden="true"/><b>{turn.text}</b>{turn.detail&&<span> {turn.detail}</span>}</p>}</div>;
 });
+/** Child-facing questions that replace the chit line while it is the child's move. Sentence shapes only, never answers. */
+const prompts={
+  shopFirst:{who:"mithu",hi:"How much should I give back?",en:""},
+  shopSecond:{who:"mithu",hi:"My turn! A new customer. What change should I give back?",en:""},
+  spoonFirst:{who:"mithu",hi:"Which spoon shall we try first?",en:""},
+  cups:{who:"mithu",hi:"Which cup will get drops outside?",en:""},
+} satisfies Record<string,Caption>;
 
 export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal,adaptation}:{scene:Scene;adaptation?:Adaptation;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;grading:boolean;onClose:(v:Visit,how:StageEndReason,rows:IdeaEvidence[],receipt?:VisitReceipt)=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
@@ -75,6 +84,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   })};
   const [manual,setManual]=useState<Caption>(()=>variedShop?previewCaption:caption(intro[0],language));
   const [voiceOn,setVoiceOn]=useState(false);
+  const [micState,setMicState]=useState<MicState>({status:"off",directions:false,thinking:false});
   const [stamp,setStamp]=useState(false);
   const [take,setTake]=useState(false);
   const [assisted,setAssisted]=useState(watchFirst);
@@ -410,6 +420,18 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
     return {change:`Predicted ${prediction}. Drops on the ${wet} cup.`};
   }
   const secondDone=second?.kind==="shop"?second.done:!!second?.result;
+  const childMove=!watching&&!talking&&!teach;
+  const prompt=!childMove?undefined
+    :second?.kind==="shop"?(second.done||touched?undefined:prompts.shopSecond)
+    :second?.kind==="cups"?(second.result?undefined:prompts.cups)
+    :mode!=="direct"||touched?undefined
+    :isShop?(role==="Mithu"?prompts.shopFirst:undefined):prompts.spoonFirst;
+  const turn=watching||secondDone||canTeach?undefined:turnCue({
+    mic:{...micState,thinking},speaking:talking&&cap.who!=="child"&&cap.who!=="director"?speakers[cap.who]??null:null,
+    prop:isShop?"coin":second?.kind==="cups"?"cup":"spoon",
+    example:isShop?"Give …":second?.kind==="cups"?"Warm cup":"Warm spoon",
+  });
+  const turnView=turn&&second?.kind==="shop"&&turn.kind==="child"&&!touched?{...turn,text:"YOUR TURN —",detail:"Tell Mithu how much to give back. "+(turn.detail??"")}:turn;
   return <section className="show-sheet flagship-show" data-second-try={second?.kind} onClickCapture={event=>{
     moveIds.invalidate();
     if(!(event.target instanceof Element&&event.target.closest("[data-voice-repair-choice]")))setRepair(null);
@@ -426,7 +448,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
     {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} grading={grading} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
     }} onTry={startSecondTry}/>:showsRepairPanel({misses,repair})?<VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})} label={second?.kind==="cups"?cue=>cue.action==="cold"?"Cold cup":cue.action==="warm"?"Warm cup":undefined:undefined}/>:help&&!canTeach?<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>:<>
-      <CaptionChit cap={cap}/>
+      <CaptionChit cap={prompt??cap} speaking={talking} turn={turnView}/>
       {canTeach&&<button type="button" className="action-ticket" onClick={beginTeaching}>Teach Mithu <span aria-hidden="true">→</span></button>}
       {second?.kind==="cups"&&!second.result&&<div className="cup-choices">
         <button type="button" aria-label="Predict warm cup" onClick={()=>act({action:"warm"})}>Warm cup</button>
@@ -443,7 +465,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}
         position={isShop?{given:amountGiven(frameShop),owed:changeOwed(frameShop),paid:frameShop.paid,price:frameShop.price}:shownWet}
         grading={grading} explain={teach&&!teach.result?teach.idea:undefined} onGrade={grade}
-        onBeforeOpen={silence} onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
+        onBeforeOpen={silence} onStatus={state=>setMicState(m=>({...m,...state}))} onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
     {sheet&&<div className="sheet-backdrop" onClick={()=>setSheet(false)}><div className="mode-sheet" role="dialog" aria-modal="true" aria-label="Modes" onClick={e=>e.stopPropagation()}>

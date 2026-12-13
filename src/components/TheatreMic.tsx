@@ -33,9 +33,11 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,grading=false,onGrade,onBeforeOpen}:{
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,grading=false,onGrade,onBeforeOpen,onStatus}:{
   scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:(timedOut?:boolean)=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
+  /** Presentation only: reports the real mic state so the stage can show whose turn it is. */
+  onStatus?:(state:{status:Status;directions:boolean})=>void;
   journal?:VoiceJournal;
   explain?:IdeaId;grading?:boolean;onGrade?:(grade:Explanation)=>void;onBeforeOpen?:()=>void;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
@@ -43,6 +45,8 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
   const [status,setStatus]=useState<Status>("off");
   const [localWords,setLocalWords]=useState(false);
   const [thinking,setThinking]=useState(false);
+  const reportStatus=useEffectEvent((state:{status:Status;directions:boolean})=>onStatus?.(state));
+  useEffect(()=>{reportStatus({status,directions:live||localWords});},[status,live,localWords]);
   const shut=useRef<(()=>void)|null>(null), token=useRef<string|null>(null);
   const backupIds=useRef(createMoveIds());
   const ids=moveIds??backupIds.current;
@@ -190,9 +194,10 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
     }
   }
 
-  const label={off:"Talk",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Voice busy",denied:"Mic blocked",expired:"Mic off",network:"Voice offline"}[status];
+  const tellSomeone=Boolean(explain&&!grading&&status==="off");
+  const label=tellSomeone?"Mic off":{off:"Talk",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Voice busy",denied:"Mic blocked",expired:"Mic off",network:"Voice offline"}[status];
   const hint=status==="on"?(live||localWords?"Talk, or say “Bas”":"Tap a prop or Stop"):
-    {off:explain&&!grading?"Speak out loud":"Mic off",opening:"Please wait",unavailable:"Tap the props",busy:"Tap a prop or retry",denied:"Check permission",expired:"Tap to reconnect",network:"Tap the props"}[status];
+    {off:explain&&!grading?"Tell someone beside you":"Mic off",opening:"Please wait",unavailable:"Tap the props",busy:"Tap a prop or retry",denied:"Check permission",expired:"Tap to reconnect",network:"Tap the props"}[status];
   const feedback=status!=="off"&&status!=="on"&&status!=="opening";
   return <button type="button" className={"mic-button "+status+(thinking?" thinking":"")} onClick={toggle} disabled={Boolean(explain&&!grading)} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
     <span className="mic-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill={status==="on"?"currentColor":"none"}/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>{status!=="on"&&status!=="opening"&&<path d="M4 4l16 16" opacity={status==="off"?0:1}/>}</svg></span>
