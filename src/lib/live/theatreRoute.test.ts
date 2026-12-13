@@ -28,3 +28,25 @@ describe("theatre scene starts",()=>{
     expect((await call({action:"start",scene:"home"})).status).toBe(400);
   });
 });
+
+describe("story explanations",()=>{
+  beforeEach(()=>{resetLiveMemory();vi.stubEnv("MOCK_LIVE","1");vi.stubEnv("MAX_SESSIONS_PER_DAY","5");});
+  afterEach(()=>{vi.unstubAllEnvs();resetLiveMemory();});
+  it("returns only whether something was said and which ideas it mentioned, with grading off",async()=>{
+    const start=await call({action:"start",scene:"water"});
+    const {token}=await start.json() as {token:string};
+    const reply=await call({scene:"water",token,hear:"explain",file:speech()});
+    expect(reply.status).toBe(200);
+    const body=await reply.json() as Record<string,unknown>;
+    expect(Object.keys(body).sort()).toEqual(["heard","mentions","trace"]);
+    expect(body.heard).toBe(true);
+    expect(body.mentions).toEqual(["cold"]);
+    expect(JSON.stringify(body)).not.toMatch(/spoon|put out/);
+  });
+  it("only counts this sale's numbers",async()=>{
+    const start=await call({action:"start",scene:"stall"},"10.0.0.9");
+    const {token}=await start.json() as {token:string};
+    const reply=await call({scene:"stall",token,hear:"explain",position:JSON.stringify({price:13,paid:20,given:7,owed:7}),file:speech()},"10.0.0.9");
+    expect(await reply.json()).toMatchObject({heard:true,mentions:[]});
+  });
+});
