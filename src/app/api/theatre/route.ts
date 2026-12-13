@@ -1,13 +1,13 @@
 import {z} from "zod";
-import {liveConfig} from "@/lib/live/config";
-import {admit,boundedForm,startTheatreScene,theatreSceneOpen} from "@/lib/live/server";
-import {transcribe} from "@/lib/live/providers";
+import {liveConfig,theatreCapabilities} from "@/lib/live/config";
+import {admitTheatreTurn,boundedForm,startTheatreScene,theatreSceneOpen} from "@/lib/live/server";
+import {ProviderError,transcribe} from "@/lib/live/providers";
 import {durationOfWav} from "@/lib/live/wav";
 import {allPacks} from "@/packs/library";
 import {isShowId} from "@/packs/ids";
 import {isSpokenLanguage} from "@/lib/voice/languages";
 import {understand} from "@/lib/voice/understand";
-import {ideaIdSchema,rubricFor,couldNotJudge,LIVE_EXPLANATION_DEADLINE_MS} from "@/lib/explainRubric";
+import {ideaIdSchema,rubricFor,couldNotJudge,LIVE_EXPLANATION_DEADLINE_MS,LIVE_DIRECTION_DEADLINE_MS} from "@/lib/explainRubric";
 import {gradeExplanation} from "@/lib/gradeExplanation";
 import {hasSpokenStop} from "@/lib/voice/commands";
 
@@ -24,8 +24,9 @@ function readPosition(input:FormDataEntryValue|null|undefined) {
 }
 
 export async function POST(request:Request) {
-  const config=liveConfig();
-  if(!config.configured&&!config.mock)return reply({error:"unavailable"},503);
+  const started=performance.now();
+  const config=liveConfig(),capabilities=theatreCapabilities(config);
+  if(!capabilities.transcription)return reply({error:"unavailable"},503);
   const origin=request.headers.get("origin");
   if(request.headers.get("sec-fetch-site")==="cross-site"||origin&&URL.parse(origin)?.host!==(request.headers.get("host")||new URL(request.url).host))
     return reply({error:"origin"},403);
@@ -36,30 +37,45 @@ export async function POST(request:Request) {
     const token=startTheatreScene(request,config,now);
     return token?reply({token}):reply({error:"limit"},429);
   }
-  if(!theatreSceneOpen(form?.get("token"),now))return reply({error:"ended"},410);
+  const token=form?.get("token");
+  if(typeof token!=="string"||!theatreSceneOpen(token,now))return reply({error:"ended"},410);
+  const requestedIdea=form?.get("explain");
+  const target=ideaIdSchema.safeParse(requestedIdea);
+  if(requestedIdea!==null&&(!target.success||!isShowId(scene)||!rubricFor(scene,target.data)))
+    return reply({error:"explanation"},400);
+  if(target.success&&!capabilities.grading)return reply({error:"grading-disabled"},409);
   const wav=form?.get("file");
   if(!(wav instanceof Blob)||!durationOfWav(await wav.arrayBuffer()))return reply({error:"audio"},400);
-  if(!admit(request,false,config,now))return reply({error:"busy"},429);
+  if(!admitTheatreTurn(request,token,config,now))return reply({error:"busy"},429);
 
   const hints=isShowId(scene)?allPacks[scene].voiceHints:undefined;
   const language=form?.get("language");
   const keyterms=[...new Set(["Mithu","Chikki","Tinku","bas","ruko","Guava Shop","Magic Spoon",
     ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
-  const target=ideaIdSchema.safeParse(form?.get("explain"));
+  const budget=target.success?LIVE_EXPLANATION_DEADLINE_MS:LIVE_DIRECTION_DEADLINE_MS;
+  const signal=AbortSignal.any([request.signal,AbortSignal.timeout(Math.max(0,Math.floor(budget-(performance.now()-started))))]);
   try {
-    const signal=AbortSignal.any([request.signal,AbortSignal.timeout(target.success?LIVE_EXPLANATION_DEADLINE_MS:12_000)]);
+    signal.throwIfAborted();
     const speechStart=performance.now();
     const words=config.mock?{water:"put out a cold spoon",stall:"give five",cards:"guava shop",bow:"me","talking-toys":"drum says hello","taking-charge-of-waste":"recycle paper","maps-and-locations":"east two","decision-of-the-panchayat":"hear both"}[scene]:
       await transcribe(config,wav,signal,keyterms);
+    signal.throwIfAborted();
     const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
     if(target.success&&isShowId(scene)&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
       const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
         language:isSpokenLanguage(language)?language:undefined},config,signal);
-      return reply({grade});
+      signal.throwIfAborted();
+      return reply({grade,trace:{sttMs,understandingMs:Math.round(performance.now()-routingStart)}});
     }
     const decision=await understand(words,{scope:scene,language:isSpokenLanguage(language)?language:undefined,
-      hints,state:readPosition(form?.get("position"))},config,signal);
+      hints,state:readPosition(form?.get("position"))},config,signal,capabilities.modelRouting);
+    signal.throwIfAborted();
     const trace={sttMs,understandingMs:Math.round(performance.now()-routingStart)};
     return reply(form?.get("voiceProtocol")==="4"?{cue:decision.cue??null,decision,trace}:{cue:decision.cue??null});
-  } catch {return reply({error:"unheard"},503);}
+  } catch(error){
+    if(request.signal.aborted)return reply({error:"ended"},410);
+    if(error instanceof ProviderError&&error.status===429)return reply({error:"busy"},429);
+    if(target.success)return reply({grade:couldNotJudge});
+    return reply({error:signal.aborted?"timed-out":"unheard"},signal.aborted?504:503);
+  }
 }

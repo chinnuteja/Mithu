@@ -12,11 +12,16 @@ import {type RecognitionTrace,type TurnOutcome,type VoiceJournal} from "@/lib/vo
 import {deviceSpeech} from "@/lib/voice/deviceSpeech";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import {stage} from "@/lib/stageSession";
-import {couldNotJudge,explanationSchema,LIVE_EXPLANATION_DEADLINE_MS,type Explanation,type IdeaId} from "@/lib/explainRubric";
+import {couldNotJudge,explanationSchema,LIVE_EXPLANATION_DEADLINE_MS,LIVE_DIRECTION_DEADLINE_MS,type Explanation,type IdeaId} from "@/lib/explainRubric";
 
 
-const END_SILENCE_MS=560, TURN_DEADLINE_MS=4_000;
-type Status="off"|"opening"|"on"|"unavailable"|"busy";
+const END_SILENCE_MS=560, TURN_DEADLINE_MS=LIVE_DIRECTION_DEADLINE_MS;
+type Status="off"|"opening"|"on"|"unavailable"|"busy"|"denied"|"expired"|"network";
+function requestFailure(code?:number):Status{
+  if(code===429)return "busy";
+  if(code===410)return "expired";
+  return code===undefined||!navigator.onLine?"network":"unavailable";
+}
 type Reply={status:number;cue?:TurnCue|null;decision?:Decision;trace?:RecognitionTrace;grade?:Explanation;token?:string};
 async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<Reply>{
   const data=new FormData();for(const [k,v] of Object.entries(form))data.set(k,v);
@@ -28,11 +33,11 @@ async function post(form:Record<string,string|Blob>,signal:AbortSignal):Promise<
  * The scene's only mic. It lives inside the Show, so it can only open while a scene is on stage.
  * Turning it off, or any `endStage()`, stops the tracks, closes audio and drops server replies.
  */
-function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,onGrade,onBeforeOpen}:{
+function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,position,journal,language="en",autoOpen=false,explain,grading=false,onGrade,onBeforeOpen}:{
   scene:VoiceScope;live:boolean;onCue:(c:TurnCue)=>TurnOutcome|void;onMiss:(timedOut?:boolean)=>void;onRepair?:(repair:Repair)=>void;
   onThinking?:(thinking:boolean)=>void;
   journal?:VoiceJournal;
-  explain?:IdeaId;onGrade?:(grade:Explanation)=>void;onBeforeOpen?:()=>void;
+  explain?:IdeaId;grading?:boolean;onGrade?:(grade:Explanation)=>void;onBeforeOpen?:()=>void;
   moveIds?:ReturnType<typeof createMoveIds>;position?:VoiceContext["state"];language?:SpokenLanguage;autoOpen?:boolean;
 }){
   const [status,setStatus]=useState<Status>("off");
@@ -49,7 +54,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
     document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",leave);window.addEventListener("mithu-pause-voice",leave);
     return()=>{document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",leave);window.removeEventListener("mithu-pause-voice",leave);shut.current?.();};
   },[]);
-  const openOnce=useEffectEvent(()=>{if(!shut.current&&!document.hidden)void toggle();});
+  const openOnce=useEffectEvent(()=>{if(status!=="denied"&&!shut.current&&!document.hidden)void toggle();});
   useEffect(()=>{if(!autoOpen)return;const timer=setTimeout(openOnce,0);return()=>clearTimeout(timer);},[autoOpen]);
   useEffect(()=>()=>shut.current?.(),[language,scene]);
 
@@ -59,11 +64,12 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
     const r=await stage.request(signal=>post({action:"start",scene},AbortSignal.any([signal,AbortSignal.timeout(TURN_DEADLINE_MS)])));
     if(!isOpen())return false;
     if(r.ok&&r.value.token){token.current=r.value.token;return true;}
-    setStatus(r.ok&&r.value.status===429?"busy":"unavailable");return false;
+    setStatus(requestFailure(r.ok?r.value.status:undefined));return false;
   }
 
   async function toggle(){
     if(shut.current){shut.current();return;}
+    if(explain&&!grading)return;
     onBeforeOpen?.();
     let open=true,mic:Mic|undefined,context:AudioContext|undefined,turn:AbortController|undefined;
     let detector:VoiceDetector|undefined, ear=new KeywordEar(), abortLocal:(()=>void)|undefined;
@@ -99,6 +105,7 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
     shut.current=close;setStatus("opening");
     try{
       if(live&&!(await startLiveScene(()=>open))){if(open){open=false;offStage();shut.current=null;}return;}
+      if(!open)return;
       context=new AudioContext({sampleRate:16000});await context.resume();if(!open)return;
       detector=new VoiceDetector(context.sampleRate,END_SILENCE_MS/1000);
       const opened=await openMic(context,chunk=>{
@@ -130,6 +137,13 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
           // A reply that arrives after the mic closed or the stage ended does nothing.
           if(!open||!move.valid()||mine.signal.aborted||(!r.ok&&r.stale))return;
           const response=r.ok?r.value:undefined;
+          if(!response||response.status===410||response.status===429){
+            if(response?.status===410)token.current=null;
+            close(requestFailure(response?.status));
+            if(target)latest.current.onGrade?.(couldNotJudge);
+            else latest.current.onMiss();
+            return;
+          }
           const decision=response?.decision??(response?.cue?{intent:"action" as const,layer:"local" as const,cue:response.cue}:{intent:"unclear" as const,layer:"repair" as const});
           if(target&&decision.cue?.action!=="stop"){
             const checked=explanationSchema.safeParse(response?.grade);
@@ -150,14 +164,21 @@ function TheatreMicButton({scene,live,onCue,onMiss,onRepair,onThinking,moveIds,p
         if(!open){abort?.();return;}
         abortLocal=abort;setLocalWords(Boolean(abort));
       }).catch(()=>{});
-    }catch{if(open){close("unavailable");latest.current.onMiss();}}
+    }catch(error){
+      if(open){
+        close(error instanceof DOMException&&(error.name==="NotAllowedError"||error.name==="SecurityError")?"denied":"unavailable");
+        latest.current.onMiss();
+      }
+    }
   }
 
-  const label={off:"Mic",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Mic resting"}[status];
-  const hint=status==="on"?(live||localWords?"Talk, or say “Bas”":"Say “Bas” or tap a prop"):status==="unavailable"?"Tap the props":status==="busy"?"Try again tomorrow":"Tap to talk";
-  return <button type="button" className={"mic-button "+status+(thinking?" thinking":"")} onClick={toggle} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
+  const label={off:"Mic",opening:"Opening…",on:"Mic on",unavailable:"No mic",busy:"Voice busy",denied:"Mic blocked",expired:"Mic off",network:"Voice offline"}[status];
+  const hint=status==="on"?(live||localWords?"Talk, or say “Bas”":"Tap a prop or Stop"):
+    {off:explain&&!grading?"Speak out loud":"Tap to talk",opening:"Please wait",unavailable:"Tap the props",busy:"Tap a prop or retry",denied:"Check permission",expired:"Tap to reconnect",network:"Tap the props"}[status];
+  const feedback=status!=="off"&&status!=="on"&&status!=="opening";
+  return <button type="button" className={"mic-button "+status+(thinking?" thinking":"")} onClick={toggle} disabled={Boolean(explain&&!grading)} aria-pressed={status==="on"} aria-label={status==="on"?"Mic on. Tap to turn the mic off.":"Turn the mic on"}>
     <span className="mic-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill={status==="on"?"currentColor":"none"}/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>{status!=="on"&&status!=="opening"&&<path d="M4 4l16 16" opacity={status==="off"?0:1}/>}</svg></span>
-    <span className="mic-text"><b>{label}</b><small role={thinking||status==="unavailable"||status==="busy"?"status":undefined}>{thinking?(explain?"Mithu is checking…":"Chikki is thinking…"):hint}</small></span>
+    <span className="mic-text"><b>{label}</b><small role={thinking||feedback?"status":undefined}>{thinking?(explain?"Mithu is checking…":"Chikki is thinking…"):hint}</small></span>
   </button>;
 }
 /** Memoised so the per-frame timeline clock in the Show never re-renders the mic. */

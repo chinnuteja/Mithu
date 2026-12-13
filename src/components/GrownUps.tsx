@@ -6,11 +6,12 @@ import {allShowCards as showCards} from "@/lib/theatre";
 import {stage} from "@/lib/stageSession";
 import {LanguageChoices} from "./LanguageChoices";
 import {VoiceJournalView} from "./VoiceJournalView";
+import type {theatreCapabilities} from "@/lib/live/config";
 import type {VoiceJournal} from "@/lib/voice/journal";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 
 /** Everything adult-facing sits behind one small corner button, away from the child's screen. */
-export function GrownUps({live,available,limit,onLimit,onOpen,language,onLanguage,journal}:{journal:VoiceJournal;language:SpokenLanguage;onLanguage:(language:SpokenLanguage)=>void;live:boolean;available:boolean;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
+export function GrownUps({live,capabilities,limit,onLimit,onOpen,language,onLanguage,journal}:{journal:VoiceJournal;language:SpokenLanguage;onLanguage:(language:SpokenLanguage)=>void;live:boolean;capabilities:ReturnType<typeof theatreCapabilities>;limit?:number;onLimit?:(n:number)=>void;onOpen?:()=>void}){
   const [open,setOpen]=useState(false);
   const button=useRef<HTMLButtonElement>(null);
   useEffect(()=>{if(!open)return;const esc=(e:KeyboardEvent)=>{if(e.key==="Escape"){journal.clear();setOpen(false);button.current?.focus();}};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[open,journal]);
@@ -22,14 +23,16 @@ export function GrownUps({live,available,limit,onLimit,onOpen,language,onLanguag
       <nav className="grownups-links">
         <Link href="/parent" onClick={leave}>Parent voice note</Link>
         <Link href="/teacher" onClick={leave}>Teacher register</Link>
-        {available&&<Link href={live?"/?mode=offline":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
+        {capabilities.transcription&&<Link href={live?"/?mode=offline":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
       </nav>
       {limit!==undefined&&onLimit&&<label className="grownups-limit">Family time limit <select value={limit} onChange={e=>onLimit(Number(e.target.value))}>{[2,3,5].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>}
       <LanguageChoices language={language} choose={onLanguage}/>
       <VoiceJournalView journal={journal}/>
       <h3>Chapter sources (NCERT)</h3>
       <ul>{showIds.map(s=><li key={s}><b>{showCards[s].title}</b> · {showCards[s].subject}<br/><a href={showCards[s].url} target="_blank" rel="noreferrer">Chapter {showCards[s].chapter.number} · {showCards[s].book} ↗</a></li>)}</ul>
-      <p className="grownups-privacy">The mic is only on when the mic button says “Mic on”. Mithu never saves your child’s voice. With live voice on, speech goes to Sarvam to be understood and is not kept by Mithu.</p>
+      <p className="grownups-privacy">Mithu does not save raw audio or transcripts. {live&&!capabilities.mock?"Live audio is sent to Sarvam for transcription. ":""}
+      {live&&!capabilities.mock&&(capabilities.modelRouting||capabilities.grading)?"The configured model provider may receive transcripts for the enabled features.":""}</p>
+      <p>Voice mode {live?(capabilities.mock?"simulated fixture":"Sarvam configured"):"device or touch"}. Explanation checks {live&&capabilities.grading?"enabled":"off"}.</p>
     </div></div>}
   </>;
 }

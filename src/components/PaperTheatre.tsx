@@ -19,6 +19,7 @@ import {createMoveIds} from "@/lib/voice/turns";
 import {LanguageChoices} from "./LanguageChoices";
 import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
 import {lineAudio} from "@/lib/theatre";
+import type {theatreCapabilities} from "@/lib/live/config";
 import {GrownUps} from "./GrownUps";
 import {BowStage,Braces,CardsStage,ClosedBook,OpeningGag,PropArt,PropBox,propNames} from "./theatre/Screens";
 import {allShowCards as showCards} from "@/lib/theatre";
@@ -34,8 +35,9 @@ const GAG_AT=850, OPEN_MS=2150;
 type Page="closed"|"opening"|"cards"|"scene"|"bow"|"home";
 function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);}catch{return fallback;}}
 
-export function PaperTheatre({live,available,offline=false,variantSeed}:{live:boolean;available:boolean;offline?:boolean;variantSeed?:number}){
-  const apiVoice=available&&!offline;
+export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live:boolean;capabilities:ReturnType<typeof theatreCapabilities>;offline?:boolean;variantSeed?:number}){
+  const available=capabilities.transcription,apiVoice=available&&!offline;
+  const grading=apiVoice&&capabilities.grading;
   const [notebooks,setNotebooks]=useState<NotebookIndex>();
   const active=notebooks?.active;
   useEffect(()=>{const load=()=>setNotebooks(storage(readNotebooks,{active:null,notebooks:[]}));load();},[]);
@@ -158,7 +160,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     moveIds.invalidate();
     if(!(event.target instanceof Element&&event.target.closest("[data-voice-repair-choice]")))setFrontRepair(null);
   }}><div className="theatre-wrap">
-    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
+    <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} capabilities={capabilities} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">
         {theatreOpen&&<div className="op-wall"><CardsStage notebookClass={notebookClass} pins={box.pins} onPick={s=>start(s)} onPlay={p=>start(p==="spoon"?"water":"stall",p)} curtainDown={page==="opening"}/></div>}
@@ -176,8 +178,8 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
       <button className="link-button" onClick={stop}>Close the book</button>
     </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
     {page==="cards"&&<div className="book-foot"><button className="link-button" type="button" onClick={()=>perform(box.visit?.scene??"stall")}>Home Show</button></div>}
-    {page==="scene"&&isChapterId(scene)&&<ChapterShow key={run} scene={scene} language={language} limit={limit*60000} live={apiVoice} autoMic={resumeMic} moveIds={moveIds} journal={journal} adaptation={adaptation} onBack={()=>backToCards(true)} onBow={()=>{handoff.current=true;}} onClose={end}/>}
-    {page==="scene"&&!isChapterId(scene)&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&isChapterId(scene)&&<ChapterShow key={run} scene={scene} language={language} limit={limit*60000} live={apiVoice} grading={grading} autoMic={resumeMic} moveIds={moveIds} journal={journal} adaptation={adaptation} onBack={()=>backToCards(true)} onBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&!isChapterId(scene)&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} grading={grading} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>

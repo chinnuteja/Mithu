@@ -50,7 +50,7 @@ const CaptionChit=memo(function CaptionChit({cap}:{cap:Caption}){
   return <div className="caption-chit" aria-live="polite"><span className="chit-pin" aria-hidden="true"/><Face who={cap.who}/><div><b>{speakers[cap.who]??cap.who}</b><p>{cap.hi}</p>{cap.en&&<small>{cap.en}</small>}</div></div>;
 });
 
-export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal,adaptation}:{scene:Scene;adaptation?:Adaptation;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;onClose:(v:Visit,how:StageEndReason,rows:IdeaEvidence[])=>void}){
+export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal,adaptation}:{scene:Scene;adaptation?:Adaptation;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;grading:boolean;onClose:(v:Visit,how:StageEndReason,rows:IdeaEvidence[])=>void}){
   const pack=packs[scene], isShop=pack.recipe.id==="shop";
   const call=useMemo(()=>callFor(scene,language),[scene,language]);
   const player=useCallTimeline(call);
@@ -359,14 +359,14 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
       ?<ShopSet shop={shownShop} note={watching?(entry.beat==="note"?"offering":script.slice(0,index).some(s=>s.beat==="note")?"kept":"held"):touched?"kept":"offering"} leave={watching?script.slice(0,index+1).some(s=>s.beat==="leave"):balanced(shop)} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} blockedCoin={blockedCoin} coinFocus={seenCause?.kind==="palm"?seenCause.n:0} tinku={seenBeat} take={take} play={mode==="play"} small={shop.deal==="small"} watching={watching} act={act} ring={ring} setTake={setTake}/>
       :<SpoonSet revealDelayMs={Math.max(0,shownExperiment.config.observeMs-600)} warm={shownWet.warm} cold={shownWet.cold} labels={shownLabels} speaker={speaker} talking={talking} thinking={thinking||!!cap.id&&pack.presentation.thinking?.includes(cap.id)===true} focus={seenCause&&seenCause.kind!=="palm"?seenCause.kind:null} leak={actOut&&adaptation?.misconception==="leaky-spoon"||!!cap.id&&cap.id===pack.presentation.theoryLine} stamp={stamp} tinku={seenBeat} play={mode==="play"} act={act} ring={ring}/>}</div>
     <CaptionChit cap={cap}/>
-    {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
+    {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} grading={grading} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
     }}/>:canTeach&&<section className="notebook-picker"><p>{questions[teachIdea][language]}</p><button type="button" className="bar-button" onClick={beginTeaching}>Teach Mithu</button></section>}
     <div className="stage-bar">
       <button className="bar-button modes-button" aria-haspopup="dialog" aria-expanded={sheet} onClick={()=>setSheet(true)}><span aria-hidden="true" className="bar-icon">☰</span><span>{current.label}</span></button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} moveIds={moveIds} journal={journal}
         position={isShop?{given:amountGiven(frameShop),owed:changeOwed(frameShop),paid:frameShop.paid,price:frameShop.price}:shownWet}
-        explain={teach&&!teach.result?teach.idea:undefined} onGrade={grade}
+        grading={grading} explain={teach&&!teach.result?teach.idea:undefined} onGrade={grade}
         onBeforeOpen={silence} onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>

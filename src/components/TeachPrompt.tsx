@@ -2,8 +2,8 @@ import type {LegacyIdeaId as IdeaId,Explanation} from "@/lib/explainRubric";
 import {questions,followUps,thanks} from "@/lib/lessonPrompts";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 
-export function TeachPrompt({idea,language,previous,result,checking,onHear,onSkip,onClose}:{
-  idea:IdeaId;language:SpokenLanguage;previous?:Explanation;result?:Explanation;checking:boolean;onHear:()=>void;onSkip:()=>void;onClose:()=>void;
+export function TeachPrompt({idea,language,previous,result,checking,grading,onHear,onSkip,onClose}:{
+  idea:IdeaId;language:SpokenLanguage;previous?:Explanation;result?:Explanation;checking:boolean;grading:boolean;onHear:()=>void;onSkip:()=>void;onClose:()=>void;
 }) {
   const copy=result?(result.label==="said"?thanks.clear:thanks.thinking):previous?followUps[idea]:questions[idea];
   const message=copy[language];
@@ -15,7 +15,7 @@ export function TeachPrompt({idea,language,previous,result,checking,onHear,onSki
     {!result&&!checking&&<><button className="bar-button" type="button" onClick={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));
       onHear();
-    }}>Hear Mithu</button><small>Tap the mic when you’re ready to answer.</small></>}
+    }}>Hear Mithu</button><small>{grading?"Tap the mic when you’re ready to answer.":"Tell someone how you checked. Mithu can’t check your answer right now."}</small></>}
     <button className="link-button" type="button" onClick={result?onClose:onSkip}>{result?"Back to the stage":checking?"Keep playing":"Skip this question"}</button>
   </section>;
 }

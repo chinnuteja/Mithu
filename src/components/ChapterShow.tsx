@@ -23,8 +23,8 @@ import {VoiceRepair} from "./VoiceRepair";
 import "./chapterShow.css";
 
 type Help="offer"|"show"|"together"|"alone";
-export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,adaptation,onClose,onBack,onBow}:{
-  scene:ChapterId;language:SpokenLanguage;live:boolean;autoMic:boolean;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;
+export function ChapterShow({scene,language,live,grading,autoMic,journal,moveIds,limit,adaptation,onClose,onBack,onBow}:{
+  scene:ChapterId;language:SpokenLanguage;live:boolean;grading:boolean;autoMic:boolean;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;
   limit:number;adaptation?:Adaptation;onClose:(visit:Visit,reason:StageEndReason,rows:IdeaEvidence[])=>void;onBack:()=>void;onBow:()=>void;
 }){
   const pack=chapterPacks[scene], authored=pack.interactive!;
@@ -265,13 +265,14 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
       <h2>{previous&&!result?"Mithu has one more question":"Teach Mithu"}</h2>
       <p>{result?(result.label==="said"?"Now I can explain it. Thank you!":"Thanks for helping me think. We can come back to this."):
         pack.lines[previous?authored.teach.followUp:authored.teach.question]?.translations[language]?.text??authored.teach.question}</p>
+      {!grading&&!result&&<small>Tell someone how you checked. Mithu can’t check your answer right now.</small>}
       {checking&&<small role="status">Mithu is checking. You can keep playing.</small>}
       <button className="bar-button" type="button" onClick={closeTeach}>{result?"Back to the stage":"Keep playing"}</button>
     </section>:done&&<button className="bar-button" type="button" onClick={teach}>Teach Mithu</button>}
     <div className="stage-bar">
       <button className="bar-button" type="button" onClick={()=>setModeMenu(!modeMenu)} aria-expanded={modeMenu}>{watching?"Just watch":"I’ll do it"}</button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} journal={journal} moveIds={moveIds}
-        explain={teaching&&!result&&isIdeaId(idea)?idea:undefined} onGrade={grade} onThinking={setChecking} onBeforeOpen={silence}
+        grading={grading} explain={teaching&&!result&&isIdeaId(idea)?idea:undefined} onGrade={grade} onThinking={setChecking} onBeforeOpen={silence}
         onCue={command} onRepair={setRepair} onMiss={()=>{setRepair(null);setMessage("Try again, or tap a prop.");}}/>
       <button className="bar-button stop" type="button" onClick={()=>stage.endStage("stop")}>Stop / Bas</button>
     </div>

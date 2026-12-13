@@ -21,6 +21,7 @@ type Memory = {
   ips: Map<string, { until: number; turns: number; starts: number }>;
   /** Live theatre scenes: token → expiry. Each one was admitted as a start. */
   scenes?: Map<string, number>;
+  minute?: {until:number; requests:number; starts:number};
   day: number;
   daily: number;
 };
@@ -34,22 +35,31 @@ function send(payload: object, status = 200) {
 }
 
 function available(config: LiveConfig) {
-  return config.mock || config.configured && config.provider !== null;
+  return config.mock;
 }
+
+// The venue can put dozens of adults behind a single IP. Keep both shared and per-scene limits.
+const ipRequestsPerMinute=360, ipStartsPerMinute=80;
+const totalRequestsPerMinute=600, totalStartsPerMinute=120;
+const sceneRequestsPerMinute=24;
+const sceneTraffic=new Map<string,{until:number;requests:number}>();
 
 export function admit(request: Request, start: boolean, config: LiveConfig, now: number) {
   for (const [id, entry] of memory.sessions) if (now - entry.started > RETAIN_MS) memory.sessions.delete(id);
   for (const [ip, bucket] of memory.ips) if (bucket.until <= now) memory.ips.delete(ip);
-  for (const [token, until] of memory.scenes ??= new Map()) if (until <= now) memory.scenes.delete(token);
+  for (const [token, until] of memory.scenes ??= new Map()) if (until <= now) { memory.scenes.delete(token); sceneTraffic.delete(token); }
   const day = Math.floor(now / 86_400_000);
   if (day !== memory.day) { memory.day = day; memory.daily = 0; }
   // Use the closest forwarded hop. In production the trusted proxy must
   // overwrite the inbound forwarding header. The daily cap is also global.
   const ip = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim().slice(0, 80) || "local";
   const bucket = memory.ips.get(ip) ?? { until: now + 60_000, turns: 0, starts: 0 };
-  if (bucket.turns >= 50 || (start && (bucket.starts >= 8 || memory.daily >= config.dailyLimit))) return false;
-  bucket.turns++;
-  if (start) { bucket.starts++; memory.daily++; }
+  if(!memory.minute||memory.minute.until<=now)memory.minute={until:now+60_000,requests:0,starts:0};
+  const minute=memory.minute;
+  if(bucket.turns>=ipRequestsPerMinute||minute.requests>=totalRequestsPerMinute)return false;
+  if(start&&(bucket.starts>=ipStartsPerMinute||minute.starts>=totalStartsPerMinute||memory.daily>=config.dailyLimit))return false;
+  bucket.turns++;minute.requests++;
+  if(start){bucket.starts++;minute.starts++;memory.daily++;}
   memory.ips.set(ip, bucket);
   return true;
 }
@@ -67,9 +77,18 @@ export function theatreSceneOpen(token: unknown, now: number) {
   return until !== undefined && until > now;
 }
 
+export function admitTheatreTurn(request:Request,token:string,config:LiveConfig,now:number){
+  const previous=sceneTraffic.get(token);
+  const quota=previous&&previous.until>now?previous:{until:now+60_000,requests:0};
+  if(quota.requests>=sceneRequestsPerMinute||!admit(request,false,config,now))return false;
+  quota.requests++;
+  sceneTraffic.set(token,quota);
+  return true;
+}
+
 /** Test helper: forget all admissions. */
 export function resetLiveMemory() {
-  memory.sessions.clear(); memory.ips.clear(); memory.scenes?.clear(); memory.day = 0; memory.daily = 0;
+  memory.sessions.clear(); memory.ips.clear(); memory.scenes?.clear(); sceneTraffic.clear(); memory.minute=undefined; memory.day = 0; memory.daily = 0;
 }
 
 const fields = z.object({

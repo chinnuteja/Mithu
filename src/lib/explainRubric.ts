@@ -2,7 +2,8 @@ import {z} from "zod";
 import {allPacks} from "../packs/library.ts";
 import type {ShowId} from "../packs/ids.ts";
 
-export const LIVE_EXPLANATION_DEADLINE_MS=75_000;
+export const LIVE_EXPLANATION_DEADLINE_MS=8_000;
+export const LIVE_DIRECTION_DEADLINE_MS=4_000;
 
 export const legacyIdeaIds=["move-coin","exact-change","notice-excess","change-temperature","notice-droplets","fair-comparison"] as const;
 export type LegacyIdeaId=typeof legacyIdeaIds[number];
