@@ -47,6 +47,7 @@ try {
   const snap=async name=>{await width();await page.screenshot({path:join(out,name),fullPage:true});};
   const open=()=>button("Open the book").click();
   const choose=async title=>{
+    if(!await page.getByRole("dialog",{name:"More shows"}).isVisible())await button("More shows").click();
     await page.getByRole("button",{name:new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))}).click();
     await heading(title).waitFor();await width();
     assert.ok(await page.locator(".chapter-show .caption-chit div").last().evaluate(el=>el.clientWidth>200),"Caption text has room to wrap normally");
@@ -60,9 +61,11 @@ try {
   const micOn=async()=>{await button("Turn the mic on").click();await button("Mic on. Tap to turn the mic off.").waitFor();};
 
   await page.goto(base+"/?mode=live",{waitUntil:"networkidle"});
+  await button("Notebooks").click();
   await button("Pick leaf").click();
   await page.getByLabel("Class",{exact:true}).selectOption("5");
   await open();
+  await button("More shows").click();
   const first=page.getByRole("region",{name:"Class 5 shows"});
   const remaining=page.getByRole("region",{name:"Other shows"});
   assert.equal(await first.getByRole("button").count(),3);

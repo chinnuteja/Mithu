@@ -17,6 +17,10 @@ A small paper theatre on a phone where a child plays out this week’s school ch
 
 Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child can prepare a Home Show. Guava Shop and Magic Spoon also offer props for the **Prop Box**.
 
+Open the cover to play with a local notebook right away. The featured show follows the notebook’s class. **More shows** opens the full catalogue, and the **Notebooks** button on the cover manages marks and profiles.
+
+After Teach Mithu, **Let Mithu try** opens a second problem. Guava Shop starts with a new price. Magic Spoon asks for a prediction about two empty cups before revealing the result. Both use the original rule engines and work with touch and bundled character audio.
+
 ## How voice works
 
 - **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
@@ -67,6 +71,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 node scripts/screenshots.mjs http://localhost:3000                       # Playwright phone checks
 node scripts/screenshots-phase5.mjs http://localhost:3000               # Start the server with MOCK_LIVE=1
 node scripts/screenshots-phase6.mjs http://localhost:3000               # Six-show phone checks with MOCK_LIVE=1
+node scripts/screenshots-phase2-finale.mjs http://localhost:3000          # Phone flow and screenshots, with speech configured and grading off
 npm run eval:voice                                                        # Add -- --audio for real Sarvam STT
 npm run eval:explain                                                      # About 13 minutes at default pacing
 npm run eval:explain -- --core-only                                         # Core set only when tuning the prompt

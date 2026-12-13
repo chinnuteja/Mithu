@@ -6,6 +6,6 @@ export default async function Home({searchParams}:PageProps<"/">){
   const {mode,variant}=await searchParams;
   const seed=typeof variant==="string"&&/^\d{1,9}$/.test(variant)?Number(variant):undefined;
   const capabilities=theatreCapabilities(liveConfig()),available=capabilities.transcription;
-  return <PaperTheatre key={mode==="live"&&available?"live":mode==="offline"?"offline":"demo"} capabilities={capabilities} offline={mode==="offline"} variantSeed={seed} live={mode==="live"&&available}/>;
+  return <PaperTheatre key={mode==="live"&&available?"live":mode==="offline"?"offline":"demo"} capabilities={capabilities} offline={mode==="offline"} variantSeed={seed}/>;
 }
 

@@ -71,8 +71,8 @@ try {
   const drawer=page.getByRole("dialog",{name:"For grown-ups"});
 
   await page.goto(base+"/?mode=live",{waitUntil:"networkidle"});
-  await page.getByRole("button",{name:"Pick leaf",exact:true}).click();
   await page.getByRole("button",{name:"Open the book"}).click();
+  await page.getByRole("button",{name:"Language",exact:true}).click();
   const language=page.getByRole("region",{name:"Spoken language"});
   await capture("01-language-choice.png",language);
   await language.getByRole("button",{name:/English only|^English$/}).click();
@@ -110,7 +110,7 @@ try {
 
   await page.getByRole("button",{name:"Grown-ups"}).click();
   await drawer.getByText("How Mithu heard you",{exact:true}).click();
-  await capture("08-grown-ups-journal.png",drawer.getByText(/rule-blocked/));
+  await capture("08-grown-ups-journal.png",drawer.getByText("Blocked by the engine",{exact:false}));
   assert.ok((await trackStates()).every(state=>state==="ended"));
   await drawer.getByRole("button",{name:"Close",exact:true}).click();
   await page.getByRole("button",{name:"Grown-ups"}).click();
@@ -130,7 +130,7 @@ try {
   await speak("me",action({action:"role",role:"You"},"navigate"));
   await page.getByText("Next shopkeeper: you!",{exact:true}).waitFor();
   await speak("back",action({action:"back"},"navigate"));
-  await page.getByText(/Say “Guava Shop” or “Magic Spoon”/).waitFor();
+  await page.getByText("Say “Guava Shop” or tap the show.",{exact:true}).waitFor();
   await speak("stop",action({action:"stop"},"navigate"));
   await page.getByRole("button",{name:"Open the book"}).waitFor();
   assert.ok((await trackStates()).every(state=>state==="ended"));

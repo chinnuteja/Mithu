@@ -21,7 +21,7 @@ import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languag
 import {lineAudio} from "@/lib/theatre";
 import type {theatreCapabilities} from "@/lib/live/config";
 import {GrownUps} from "./GrownUps";
-import {BowStage,Braces,CardsStage,ClosedBook,OpeningGag,PropArt,PropBox,propNames} from "./theatre/Screens";
+import {BowStage,Braces,CardsStage,ShowCatalogue,ClosedBook,OpeningGag,PropArt,PropBox,propNames} from "./theatre/Screens";
 import {allShowCards as showCards} from "@/lib/theatre";
 import {loadPropBox,savePropBox,addToPropBox,type Pin,type PropBox as Box,type Visit} from "@/lib/propBox";
 import {stage,type StageEndReason} from "@/lib/stageSession";
@@ -35,7 +35,7 @@ const GAG_AT=850, OPEN_MS=2150;
 type Page="closed"|"opening"|"cards"|"scene"|"bow"|"home";
 function storage<T>(fn:(s:Storage)=>T,fallback:T):T{try{return fn(localStorage);}catch{return fallback;}}
 
-export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live:boolean;capabilities:ReturnType<typeof theatreCapabilities>;offline?:boolean;variantSeed?:number}){
+export function PaperTheatre({capabilities,offline=false,variantSeed}:{capabilities:ReturnType<typeof theatreCapabilities>;offline?:boolean;variantSeed?:number}){
   const available=capabilities.transcription,apiVoice=available&&!offline;
   const grading=apiVoice&&capabilities.grading;
   const [notebooks,setNotebooks]=useState<NotebookIndex>();
@@ -60,6 +60,8 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
   const prompted=useRef(false);
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [showLanguage,setShowLanguage]=useState(false);
+  const [showCatalogue,setShowCatalogue]=useState(false);
+  const [manageNotebooks,setManageNotebooks]=useState(false);
   const [run,setRun]=useState(0);
   const [adaptation,setAdaptation]=useState<Adaptation>();
   const [scene,setScene]=useState<ShowId>("stall"),[pin,setPin]=useState<Pin|null>(null);
@@ -79,9 +81,9 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
       if(next)playing.onended=next;
       void playing.play().catch(()=>{});
     }
-    if(showLanguage)say("language-welcome",()=>say("pick-show"));else say("pick-show");
+    say("pick-show");
     return ()=>{if(playing){playing.onended=null;playing.pause();}};
-  },[page,showLanguage,language]);
+  },[page,language]);
   useEffect(()=>{
     if(page!=="cards"&&page!=="bow")return;
     const exit=()=>{stage.endStage("hidden");journal.clear();setResumeMic(false);setPage("closed");};
@@ -94,10 +96,15 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
   function readLimit(){const n=storage(db=>Number(db.getItem(LIMIT_KEY)),0);if([2,3,5].includes(n))setLimit(n);}
   function chooseLimit(n:number){setLimit(n);storage(db=>db.setItem(LIMIT_KEY,String(n)),undefined);}
   function open(){
-    if(page!=="closed"||!active)return;
+    if(page!=="closed")return;
+    if(!active){
+      const index=notebooks??{active:null,notebooks:[]};
+      const notebook={id:crypto.randomUUID(),mark:"leaf" as const,nickname:""};
+      setNotebooks(storage(db=>addNotebook(db,index,notebook),{active:notebook.id,notebooks:[...index.notebooks,notebook]}));
+    }
     readLimit();setBox(profile(db=>loadPropBox(db),{pins:[]}));unlockAudio();
     const preference=profile(db=>readLanguage(db),{language:"en" as SpokenLanguage,chosen:false});
-    setLanguage(preference.language);setShowLanguage(!preference.chosen);
+    setLanguage(preference.language);setShowLanguage(false);setShowCatalogue(false);setManageNotebooks(false);
     const returning=storage(db=>db.getItem(OPENED_KEY)==="1",false);
     const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(returning||still){tinku("creak");setPage("cards");return;}
@@ -109,7 +116,7 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
     profile(db=>saveLanguage(db,next),undefined);setLanguage(next);setShowLanguage(false);
 
   }
-  function start(s:ShowId,p:Pin|null=null,fromVoice=false){setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
+  function start(s:ShowId,p:Pin|null=null,fromVoice=false){setShowCatalogue(false);setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
   function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[]){
     const evidence={id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows};
@@ -122,7 +129,7 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
     setResumeMic(handoff.current);handoff.current=false;setFrontMiss(false);setPage("bow");tinku("bell");
     const src=lineAudio("thanks",language);if(src)void stage.clip(new Audio(src)).play().catch(()=>{});
   }
-  function stop(){stage.endStage("stop");journal.clear();setResumeMic(false);setPage("closed");}
+  function stop(){stage.endStage("stop");journal.clear();setShowCatalogue(false);setResumeMic(false);setPage("closed");}
   function backToCards(fromVoice=false){stage.endStage("show-cards");setResumeMic(fromVoice);setFrontMiss(false);setPage("cards");}
   function keep(p:Pin){
     if(pinned||!((scene==="stall"&&p!=="spoon")||(scene==="water"&&p==="spoon")))return;
@@ -167,19 +174,33 @@ export function PaperTheatre({live,capabilities,offline=false,variantSeed}:{live
         {page==="opening"&&<><Braces/><OpeningGag/></>}
         {page!=="cards"&&<div className="op-cover" onClick={open}>
           <ClosedBook/>
-          {page==="closed"&&<><span className="corner-hint" aria-hidden="true">Tap the corner</span><button type="button" className="corner-hit" aria-label="Open the book" disabled={!active} onClick={e=>{e.stopPropagation();open();}}/></>}
+          {page==="closed"&&<><p className="book-invitation" aria-hidden="true">Psst. Help me put on a show.</p>
+            <button type="button" className="cover-open" aria-label="Open the book" onClick={e=>{e.stopPropagation();open();}}>
+              <span>Open the book <i aria-hidden="true">↗</i></span>
+            </button></>}
         </div>}
       </div>
     </div>}
-    {page==="closed"&&notebooks&&<NotebookPicker index={notebooks} choose={id=>{const next={...notebooks,active:id};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);journal.clear();}} setClass={nextClass=>{const next={...notebooks,notebooks:notebooks.notebooks.map(n=>n.id===active?{...n,class:nextClass}:n)};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);}} create={notebook=>setNotebooks(storage(db=>addNotebook(db,notebooks,notebook),{active:notebook.id,notebooks:[...notebooks.notebooks,notebook]}))}/>}
+    {page==="closed"&&<button type="button" className="notebook-settings" aria-expanded={manageNotebooks} onClick={()=>setManageNotebooks(!manageNotebooks)}>Notebooks</button>}
+    {page==="closed"&&manageNotebooks&&notebooks&&<NotebookPicker index={notebooks} choose={id=>{const next={...notebooks,active:id};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);journal.clear();}} setClass={nextClass=>{const next={...notebooks,notebooks:notebooks.notebooks.map(n=>n.id===active?{...n,class:nextClass}:n)};storage(db=>saveNotebooks(db,next),undefined);setNotebooks(next);}} create={notebook=>setNotebooks(storage(db=>addNotebook(db,notebooks,notebook),{active:notebook.id,notebooks:[...notebooks.notebooks,notebook]}))}/>}
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
-    {page==="cards"&&<><p className="voice-stage-tag">Say “Guava Shop” or “Magic Spoon”. You can say any show’s name.</p><div className="under-stage voice-front">
-      <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
-      <button className="link-button" onClick={stop}>Close the book</button>
-    </div><VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}</>}
-    {page==="cards"&&<div className="book-foot"><button className="link-button" type="button" onClick={()=>perform(box.visit?.scene??"stall")}>Home Show</button></div>}
+    {page==="cards"&&<>
+      <div className="playbill-dock">
+        <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
+        <div><p>Say “{notebookClass===5?"Magic Spoon":"Guava Shop"}” or tap the show.</p>
+          <button className="link-button" type="button" onClick={()=>{window.dispatchEvent(new Event("mithu-pause-voice"));setShowCatalogue(true);}}>More shows</button>
+        </div>
+      </div>
+      <VoiceRepair repair={frontRepair} attempts={0} onChoice={directFront}/>{frontMiss&&<p className="voice-stage-tag" role="status">Try saying a show’s name or tap its card.</p>}
+      <div className="playbill-links">
+        <button className="link-button" type="button" aria-expanded={showLanguage} onClick={()=>{window.dispatchEvent(new Event("mithu-pause-voice"));setShowLanguage(!showLanguage);}}>Language</button>
+        <button className="link-button" type="button" onClick={()=>perform(box.visit?.scene??"stall")}>Home Show</button>
+        <button className="link-button" type="button" onClick={stop}>Close the book</button>
+      </div>
+      {showCatalogue&&<ShowCatalogue notebookClass={notebookClass} onPick={id=>start(id)} onClose={()=>setShowCatalogue(false)}/>}
+    </>}
     {page==="scene"&&isChapterId(scene)&&<ChapterShow key={run} scene={scene} language={language} limit={limit*60000} live={apiVoice} grading={grading} autoMic={resumeMic} moveIds={moveIds} journal={journal} adaptation={adaptation} onBack={()=>backToCards(true)} onBow={()=>{handoff.current=true;}} onClose={end}/>}
-    {page==="scene"&&!isChapterId(scene)&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={variantSeed===undefined&&!adaptation&&!live&&!pin&&(scene==="water"||!box.role)} limitMs={limit*60000} live={apiVoice} grading={grading} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
+    {page==="scene"&&!isChapterId(scene)&&<Show key={run} scene={scene} language={language} variantSeed={variantSeed===undefined?undefined:variantSeed+run-1} role={nextRole} deal={pin==="fifty"?"fifty":"ordinary"} adaptation={adaptation} watchFirst={false} limitMs={limit*60000} live={apiVoice} grading={grading} moveIds={moveIds} journal={journal} autoMic={resumeMic} onBack={()=>backToCards(true)} onSpokenBow={()=>{handoff.current=true;}} onClose={end}/>}
     {page==="bow"&&<section className="bow-page" aria-label="Bow Time">
       <h1 className="show-title">Bow Time</h1>
       <BowStage title={showCards[scene].title}/>

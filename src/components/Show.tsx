@@ -199,7 +199,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
       return;
     }
     if(c.action==="why"){setAssisted(true);say(pack.why.line);return;}
-    if(c.action==="help"){beginHelp();return;}
+    if(c.action==="help"){setMisses(0);setRepair(null);beginHelp();return;}
     if(c.action==="again"){setSecond(null);setTeach(null);setHelp(null);setShop(defaultShop(pack,deal,role,seed,difficulty));setExperiment(defaultExperiment(pack,seed,difficulty));setTake(false);setMoved(false);setTouched(false);if(variedShop)setManual(previewCaption);else say(intro[0]);return;}
     if(second?.kind==="cups"){
       if(c.action==="warm"||c.action==="cold")return revealCups(c.action);
@@ -415,7 +415,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
     <div className="flagship-dialogue">
     {teach?<TeachPrompt idea={teach.idea} checking={thinking} language={language} grading={grading} previous={teach.previous} result={teach.result} onHear={()=>{if(!teach.result)say((teach.previous?"p5-follow-":"p5-question-")+teach.idea);}} onClose={()=>{silence();setTeach(null);}} onSkip={()=>{
       window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeach(null);
-    }} onTry={startSecondTry}/>:<>
+    }} onTry={startSecondTry}/>:repair||misses>=2?<VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})} label={second?.kind==="cups"?cue=>cue.action==="cold"?"Cold cup":cue.action==="warm"?"Warm cup":undefined:undefined}/>:help&&!canTeach?<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>:<>
       <CaptionChit cap={cap}/>
       {canTeach&&<button type="button" className="action-ticket" onClick={beginTeaching}>Teach Mithu <span aria-hidden="true">→</span></button>}
       {second?.kind==="cups"&&!second.result&&<div className="cup-choices">
@@ -436,8 +436,6 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
         onBeforeOpen={silence} onCue={heard} onMiss={onMiss} onThinking={setThinking} onRepair={options=>{setRepair(options);if(watching)manualMode("direct");say("voice-repair");}}/>
       <button className="bar-button stop" onClick={()=>close("stop")}><span aria-hidden="true" className="bar-icon">■</span><span>Stop / Bas</span></button>
     </div>
-    {help&&<HelpSteps step={help} scene={scene} advance={advanceHelp} dismiss={()=>{setHelp(null);blocked.current={idea:"",count:0};}}/>}
-    <VoiceRepair repair={misses<2?repair:null} attempts={misses} onChoice={heard} onHelp={()=>heard({action:"help"})}/>
     {sheet&&<div className="sheet-backdrop" onClick={()=>setSheet(false)}><div className="mode-sheet" role="dialog" aria-modal="true" aria-label="Modes" onClick={e=>e.stopPropagation()}>
       <div className="sheet-head"><h2>How do you want to play?</h2><button autoFocus aria-label="Close" onClick={()=>setSheet(false)}>✕</button></div>
       {modes.map(m=><button key={m.id} aria-pressed={mode===m.id} onClick={()=>{setSheet(false);cue({action:m.id});}}><b>{m.label}</b><small>{m.note}</small></button>)}

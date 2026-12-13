@@ -90,6 +90,7 @@ try{
   });
 
   await child.goto(base+"/?mode=live");
+  await button(child,"Notebooks").click();
   const picker=child.getByRole("region",{name:"Notebooks"});
   await capture(child,"01-profile-picker.png",picker);
   await createNotebook(child,"leaf","Golu");
@@ -169,6 +170,7 @@ try{
   await capture(child,"08-parent-evidence.png",heading(child,"Parent voice note"));
   await child.setViewportSize({width:360,height:740});await assertWidth(child,360);
   await child.getByRole("link",{name:/Paper Theatre/}).click();
+  await button(child,"Notebooks").click();
   await button(child,"Bun").click();
   await child.goto(base+"/parent");
   await child.getByText("After a show, its visits will appear here.",{exact:true}).waitFor();

@@ -42,21 +42,21 @@ async function expectEnded(page,path){
   assert(states.every(s=>s==="ended"),path+": mic track state "+states.join(","));
   results.push(path+": mic "+states.join(","));
 }
-/** Skip the first-run opening (returning visitor). */
-async function firstNotebook(page){
-  await page.getByRole("region",{name:"Notebooks"}).waitFor();
-  const leaf=page.getByRole("button",{name:"Pick leaf",exact:true});
-  if(await leaf.count())await leaf.click();
-}
 async function openBook(page,returning=true){
-  await firstNotebook(page);
   if(returning)await page.evaluate(k=>localStorage.setItem(k,"1"),OPENED);
   await page.getByRole("button",{name:"Open the book"}).click();
-  await page.getByRole("button",{name:/Magic Spoon/}).waitFor();
+  await page.getByRole("button",{name:"More shows",exact:true}).waitFor();
 }
-const pickShow=(page,title)=>page.getByRole("button",{name:new RegExp(title)}).click();
+async function pickShow(page,title){
+  const feature=page.getByRole("button",{name:new RegExp(title)}).first();
+  if(!await feature.isVisible())await page.getByRole("button",{name:"More shows",exact:true}).click();
+  await page.getByRole("button",{name:new RegExp(title)}).first().click();
+}
 async function freeze(page,ms){await page.evaluate(t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t;}),ms);}
-async function iDoIt(page){await page.getByRole("button",{name:/Just watch/}).click();await page.getByRole("button",{name:/I’ll do it/}).click();}
+async function watchShow(page){
+  await page.locator(".stage-bar .modes-button").click();
+  await page.getByRole("dialog",{name:"Modes"}).getByRole("button",{name:/Just watch/}).click();
+}
 const only=process.env.ONLY_SPOKEN==="1";
 if(!only){
 // 1. First visit: closed book, the opening (start / mid / open), Show Cards.
@@ -64,7 +64,6 @@ if(!only){
   const page=await newPage();
   await page.goto(base);await page.waitForTimeout(400);
   await shot(page,"01-closed-book.png");
-  await firstNotebook(page);
   await page.getByRole("button",{name:"Open the book"}).click();
   await page.waitForTimeout(40);
   await freeze(page,120);await shot(page,"02-opening-start.png");
@@ -88,7 +87,7 @@ if(!only){
 // 2. prefers-reduced-motion: closed → open with no tilt.
 {
   const page=await newPage(browser,{...phone,reducedMotion:"reduce"});
-  await page.goto(base);await firstNotebook(page);await page.getByRole("button",{name:"Open the book"}).click();
+  await page.goto(base);await page.getByRole("button",{name:"Open the book"}).click();
   await page.getByRole("button",{name:/Guava Shop/}).waitFor({timeout:600});
   const running=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==="running"&&a.effect?.getTiming().duration>50).length);
   assert.equal(running,0,"reduced motion should not run the opening");
@@ -101,7 +100,6 @@ if(!only){
   await page.goto(base);await openBook(page);
   await pickShow(page,"Guava Shop");await page.waitForTimeout(1200);
   await shot(page,"06-guava-shop-start.png");
-  await iDoIt(page);
   const small=await page.evaluate(()=>[...document.querySelectorAll(".stage-bar button,.hit")].map(b=>{const r=b.getBoundingClientRect();return {name:b.getAttribute("aria-label")||b.textContent.trim(),w:Math.round(r.width),h:Math.round(r.height),prop:!b.classList.contains("tab")&&b.classList.contains("hit")};}).filter(b=>b.w<48||b.h<48||(b.prop&&(b.w<52||b.h<52))));
   assert.deepEqual(small,[],"controls under 48 px, or prop targets under 52 px");
   await micOn(page);
@@ -124,7 +122,6 @@ if(!only){
 {
   const page=await newPage();
   await page.goto(base);await openBook(page);await pickShow(page,"Magic Spoon");await micOn(page);
-  await iDoIt(page);
   await page.getByRole("button",{name:"Warm spoon"}).click();await page.getByRole("button",{name:"Cold spoon"}).click();
   await page.waitForTimeout(1600);await shot(page,"08-magic-spoon-cold-spoon.png");
   await page.getByRole("button",{name:"Stop / Bas"}).click();
@@ -136,6 +133,7 @@ if(!only){
 {
   const page=await newPage();
   await page.goto(base);await openBook(page);await pickShow(page,"Guava Shop");await micOn(page);
+  await watchShow(page);
   await page.getByText("That’s nine.",{exact:false}).waitFor({timeout:90000});
   await page.getByRole("heading",{name:"Bow Time"}).waitFor({timeout:90000});
   await expectEnded(page,"Bow Time (Guava Shop played to the end)");
@@ -189,7 +187,7 @@ if(!only){
   await page.getByRole("button",{name:"Grown-ups"}).click();await wide("grown-ups");await page.getByRole("button",{name:"Close"}).click();
   await openBook(page);await wide("show cards");
   await pickShow(page,"Guava Shop");await page.waitForTimeout(500);await wide("guava shop");
-  await page.getByRole("button",{name:/Just watch/}).click();await wide("modes sheet");await page.getByRole("button",{name:/Bow Time/}).click();
+  await page.locator(".stage-bar .modes-button").click();await wide("modes sheet");await page.getByRole("button",{name:/Bow Time/}).click();
   await page.getByRole("heading",{name:"Bow Time"}).waitFor();await wide("bow time");
   await page.goto(base+"/teacher");await wide("teacher");await page.goto(base+"/parent");await wide("parent");
   results.push("No horizontal scroll at 360 px on any screen");

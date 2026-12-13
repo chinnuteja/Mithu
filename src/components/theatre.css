@@ -293,3 +293,78 @@ button.box-prop:active{transform:translateY(2px)}
 @keyframes result-unfold{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes droplet-appear{from{opacity:0;transform:scale(.55) translateY(-5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.flagship-show[data-second-try] .scene-frame,.second-result,.cup-drop{animation:none}}
+
+/* The cover and playbill keep the theatre's paper edges and leave one first choice. */
+.page-closed .theatre-wrap{min-height:calc(100svh - 16px);justify-content:center}
+.page-closed .theatre-nav{margin-bottom:auto}
+.page-closed .theatre-box{--stage-width:min(calc(100vw - 24px),404px,calc((100svh - 132px) * .6127));margin:2px auto 0}
+.page-closed .caught-tail{transform-origin:center;animation:peek-tail .54s .35s var(--press) 2 alternate}
+@keyframes peek-tail{from{transform:rotate(-4deg)}to{transform:rotate(9deg) translateX(-3px)}}
+.cover-open{position:absolute;inset:0;width:100%;border:0;background:transparent;border-radius:12px}
+.cover-open span{position:absolute;bottom:14%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  min-height:45px;padding:7px 17px;background:#ffedbe var(--grain);color:#243c32;border:1px solid #193a32;border-radius:6px 8px 6px 10px;
+  box-shadow:2px 4px 0 #172f29;rotate:-2deg;font:700 clamp(17px,5.2vw,21px)/1 var(--body)}
+.cover-open i{font:700 20px var(--body);color:#a34733}
+.cover-open:active span{translate:-50% 2px;box-shadow:1px 2px 0 #172f29}
+.book-invitation{position:absolute;left:23%;right:12%;top:59%;margin:0;text-align:center;white-space:normal;pointer-events:none;
+  color:#f6dfa9;text-shadow:0 1px 0 #18332e;font:700 clamp(15px,4.7vw,20px)/1.1 var(--hand);rotate:-1deg}
+.theatre-desk .notebook-settings{margin:4px auto auto;min-height:42px;padding:2px 13px;background:#fff0c9 var(--grain);border:1px solid #543923;
+  border-radius:8px;font:700 14px var(--body);box-shadow:2px 2px 0 #553b29}
+.page-cards .theatre-box,.page-opening .theatre-box{--stage-width:min(calc(100vw - 20px),420px,calc((100svh - 161px) * .6923))}
+.feature-playbill{position:absolute;z-index:2;inset:8% 12% auto;display:grid;justify-items:stretch;gap:5px}
+.feature-playbill>p{margin:0;text-align:center;font:700 clamp(12px,3.7vw,15px)/1.1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#663e2d}
+.theatre-desk .feature-ticket{transform:rotate(-1.5deg);width:100%;min-height:0;gap:2px;padding:8px 9px 9px;
+  color:#284f41;background:#fff1ce var(--grain);border:1.5px solid #4d4030}
+.feature-ticket:active{transform:translateY(2px) rotate(-1.5deg)}
+.feature-ticket .card-pin{top:-4px;width:11px;height:11px;margin-left:-5.5px}
+.feature-art{display:flex;width:47%;height:clamp(41px,10svh,83px);align-items:center;justify-content:center}
+.feature-ticket .feature-art svg{width:auto;height:100%;max-width:100%;margin:0}
+.feature-name{font:700 clamp(24px,8.2vw,42px)/1 var(--hand)}
+.feature-story{font:600 clamp(12px,3.5vw,16px)/1.14 var(--body);color:#4e382b}
+.feature-go{display:flex;gap:7px;align-items:center;margin-top:5px;padding:4px 8px;border-radius:5px;color:#fff5d8;background:#28594e;
+  font:700 clamp(12px,3.6vw,16px)/1.2 var(--body)}
+.playbill-dock{margin:10px auto 0;width:min(100%,390px);display:grid;grid-template-columns:minmax(100px,40%) 1fr;gap:10px;align-items:center}
+.playbill-dock>div{padding:4px 7px;background:#583921e6;border-radius:7px;color:#fff4d9;font:600 clamp(13px,3.8vw,16px)/1.15 var(--body)}
+.playbill-dock p{margin:0}
+.theatre-desk .playbill-dock .link-button{min-height:31px;padding:3px 0 0;font-size:14px;color:#fff2cf}
+.playbill-links{display:flex;justify-content:center;gap:2px;margin:3px auto 0;color:#fff4da;background:#583921e6;border-radius:8px;
+  width:min(100%,390px)}
+.theatre-desk .playbill-links .link-button{padding:1px 6px;min-height:44px;color:#fff4da;font-size:14px}
+.catalogue-sheet .six-show-cards{position:static;inset:auto;gap:12px}
+.catalogue-sheet .six-show-cards h2{font-size:17px}
+.catalogue-sheet .six-show-cards .show-card{min-height:104px;padding:7px 5px}
+.catalogue-sheet .show-card-title{font-size:clamp(12px,3.8vw,16px);overflow-wrap:normal}
+.catalogue-sheet .show-card-class{font-size:11px}
+.page-cards .language-slip{width:min(100%,390px);margin-inline:auto}
+.flagship-show .tt-stage{width:min(100%,365px,calc(max(245px,100svh - 259px) * .6923))}
+.flagship-show .voice-repair{width:100%;margin:0}
+.flagship-show .help-steps{margin:0}
+.theatre-desk .mic-button{justify-content:center;min-width:0;min-height:54px;padding:5px 8px;gap:6px;border-radius:11px;background:#fff4d7;color:#203b31;
+  border:1.5px solid #302f2a;box-shadow:2px 3px 0 #302f2a}
+.theatre-desk .mic-button.on{background:#265549;color:#fffbe9;box-shadow:2px 3px 0 #19372f}
+.theatre-desk .mic-button.thinking{background:#66501e;color:#fffbe9}
+.theatre-desk .mic-button:disabled{background:#e9dbc0;color:#534a3a;cursor:default}
+.theatre-desk .mic-dot{width:32px;height:32px;border-width:1px;border-color:#9b713c;background:#eee2be}
+.theatre-desk .mic-dot svg{width:17px;height:17px}
+.theatre-desk .mic-button.on .mic-dot{background:#14362e;border-color:#eaca78}
+.theatre-desk .mic-button.on .mic-dot::after{border-color:#eccc7f;inset:-4px;border-width:2px}
+.theatre-desk .mic-text{min-width:0}
+.theatre-desk .mic-text b{font-size:16px;line-height:1.05}
+.theatre-desk .mic-text small{white-space:normal;font-size:11.5px;font-weight:600;line-height:1.1}
+.theatre-desk .stage-bar{grid-template-columns:minmax(62px,1fr) minmax(103px,1.55fr) minmax(70px,1fr);width:min(100%,390px);gap:6px;padding:6px}
+.theatre-desk .stage-bar .stop{background:#87392e var(--grain);color:#fff5e2;border-color:#58291f}
+.theatre-desk .stage-bar .bar-button{min-height:54px;padding:3px 4px}
+.theatre-desk .stage-bar .mode-button{background:#fff2d3}
+.theatre-desk .stage-bar .bar-icon{font-size:14px}
+@media(max-width:520px){
+  .theatre-desk.page-scene{overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .page-scene .theatre-nav{min-height:48px;padding-block:2px}
+  .page-scene .stage-bar{z-index:8;position:fixed;bottom:calc(5px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    width:min(calc(100% - 14px),390px)}
+}
+@media(max-height:690px) and (max-width:420px){
+  .feature-playbill{inset:8% 10% auto}
+  .feature-art{height:48px}
+  .flagship-show .caption-chit{min-height:52px;padding-block:5px}
+}
+@media(prefers-reduced-motion:reduce){.page-closed .caught-tail{animation:none}}
