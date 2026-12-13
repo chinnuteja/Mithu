@@ -183,8 +183,9 @@ export const Mithu = memo(function Mithu({
           <path d="M97 57Q100 56 103 58L102 64L98 64Z" fill="#E7CA88"/>
         </g>}
         {expression === "sad" && <g data-part="tears" className="m-tears" aria-hidden="true">
-          <path className="tear" d="M60 60Q56 67 60 70Q64 67 60 60Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={.8}/>
-          <path className="tear late" d="M86 55Q83 61 86 64Q89 61 86 55Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={.8}/>
+          <path className="tear" d="M58 58Q51 69 58 74Q65 69 58 58Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={1}/>
+          <path className="tear late" d="M86 53Q81 62 86 66Q91 62 86 53Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={1}/>
+          <path className="tear later" d="M64 60Q59 68 64 72Q69 68 64 60Z" fill="#B5DDF3" stroke="#3E6F8C" strokeWidth={.8}/>
         </g>}
       </g>
     </g>
@@ -282,6 +283,9 @@ export const Chikki = memo(function Chikki({
         {expression === "upset"
           ? <path data-part="brows" className="c-brows upset" d="M52 28Q59 29 66 34L65 36Q58 32 53 31Z M74 35Q80 29 87 28L87 31Q81 32 75 37Z" fill="#69586E"/>
           : <path data-part="brows" className="c-brows" d="M52 32Q57 26 65 30L65 32Q58 30 53 34Z M75 31Q80 26 87 30L87 32Q80 30 76 33Z" fill="#69586E"/>}
+        {expression === "upset" && <g data-part="huff" className="c-huff" aria-hidden="true" stroke="#B0412F" strokeWidth={2.4} strokeLinecap="round" fill="none">
+          <path d="M92 18l8-7M97 27l11-3M88 12l2-10"/>
+        </g>}
         <g data-part="mouth">
           <path className="mouth-pose m-closed" d="M68 62Q75 67 82 61Q79 70 73 67Q69 66 68 62Z" fill="#583845"/>
           <path className="mouth-pose m-smile" d="M66 60Q75 67 84 59Q81 70 74 69Q68 67 66 60Z" fill="#583845"/>

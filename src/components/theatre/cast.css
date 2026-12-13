@@ -80,6 +80,9 @@
 .mithu.mood-sad .m-body { transform: scaleY(.97); }
 .m-tears .tear { animation: tear-fall 1.4s ease-in infinite; }
 .m-tears .tear.late { animation-delay: .6s; }
+.m-tears .tear.later { animation-delay: 1s; }
+.c-huff { animation: huff-pop .9s ease-in-out infinite alternate; transform-origin: 96px 18px; }
+@keyframes huff-pop { from { transform: scale(.85); opacity: .7; } to { transform: scale(1.1); opacity: 1; } }
 @keyframes tear-fall { 0% { transform: translateY(-3px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
 .chikki.mood-upset .c-head { transform: rotate(-4deg); }
 .chikki.mood-upset.mouth-closed:not(.talking) .m-closed { opacity: 0; }
@@ -88,5 +91,5 @@
 @keyframes huff { 50% { transform: translateY(-2px) scale(1.02,.98); } }
 @media (prefers-reduced-motion: reduce) {
   .m-tears .tear { animation: none; opacity: 1; transform: translateY(4px); }
-  .chikki.mood-upset.pose-idle .c-body { animation: none; }
+  .chikki.mood-upset.pose-idle .c-body, .c-huff { animation: none; }
 }

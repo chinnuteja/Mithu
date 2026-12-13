@@ -518,7 +518,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   }
   function listenForExplanation(){
     setStory({...storyNow.current,phase:"listen"});
-    setMoods({mithu:"thinking",mithuPose:"lean"});
+    setMoods({mithu:"neutral",mithuPose:"lean"});
     setHearKey(k=>k||1);
   }
   function heardExplanation(h:Heard){
@@ -584,9 +584,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   }
   function startCupSlip(){
     setStory({round:3,phase:"slip"});
-    setSecond({kind:"cups"});setMoods({mithu:"proud"});
+    setSecond({kind:"cups"});setMoods({mithu:"proud",mithuPose:"point"});
     sayThen(["flow-slip-cups"],()=>{
-      setStory({round:3,phase:"play"});setMoods({mithu:"proud",chikki:"upset"});
+      setStory({round:3,phase:"play"});setMoods({mithu:"proud",mithuPose:"point",chikki:"upset"});
       speak(["flow-slip-ask"],true);
     },200);
   }
