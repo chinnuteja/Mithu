@@ -25,6 +25,7 @@ export function GrownUps({live,capabilities,limit,onLimit,onOpen,language,onLang
         <Link href="/parent" onClick={leave}>Parent voice note</Link>
         <Link href="/parent#data-and-sharing" onClick={leave}>Data and sharing</Link>
         <Link href="/teacher" onClick={leave}>Teacher register</Link>
+        <Link href="/inside" onClick={leave}>Inside Mithu: how it works</Link>
         {capabilities.transcription&&<Link href={live?"/?mode=offline":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
       </nav>
       {limit!==undefined&&onLimit&&<label className="grownups-limit">Family time limit <select value={limit} onChange={e=>onLimit(Number(e.target.value))}>{[2,3,5].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>}
