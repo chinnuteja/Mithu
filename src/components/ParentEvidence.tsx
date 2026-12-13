@@ -3,10 +3,11 @@
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import {notebookName,notebookStorage,readNotebooks,type Notebook} from "@/lib/profiles";
-import {readEvidence,type EvidenceVisit} from "@/lib/evidence";
+import {readEvidence,type LocalEvidenceVisit} from "@/lib/evidence";
 import {loadPropBox} from "@/lib/propBox";
 import {classPost,readMembership,saveMembership,syncEvidence} from "@/lib/classes/client";
 import {membershipSchema,type Membership} from "@/lib/classes/contract";
+import {ParentReceipt} from "./ParentReceipt";
 import {parentNote} from "@/lib/parentEvidence";
 import {readLanguage,saveLanguage,type SpokenLanguage} from "@/lib/voice/languages";
 import {lineAudio,allShowCards as showCards} from "@/lib/theatre";
@@ -14,10 +15,11 @@ import {stage} from "@/lib/stageSession";
 import {speakOnDevice} from "@/lib/localSpeech";
 import "./theatre.css";
 import "./notebooks.css";
+import "./adultReports.css";
 
 export function ParentEvidence(){
   const [notebook,setNotebook]=useState<Notebook>();
-  const [visits,setVisits]=useState<EvidenceVisit[]>([]);
+  const [visits,setVisits]=useState<LocalEvidenceVisit[]>([]);
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [justWatched,setJustWatched]=useState(false);
   const [member,setMember]=useState<Membership>();
@@ -91,18 +93,18 @@ export function ParentEvidence(){
     finally{setBusy(false);}
   }
 
-  return <main className="theatre-report"><article className="report-paper evidence-page">
-    <Link href="/">← Mithu’s Paper Theatre</Link>
+  return <main className="theatre-report"><article className="report-paper evidence-page adult-report parent-report">
+    <Link className="report-back" href="/">← Mithu’s Paper Theatre</Link>
     <h1>Parent voice note</h1>
     {notebook&&<p className="kicker">{notebookName(notebook)}’s notebook</p>}
-    {latest&&note?<><h2>{showCards[latest.scene].title}</h2>
-      <div className="evidence-language" aria-label="Voice note language">
+    {latest&&note?<><ParentReceipt visit={latest} language={language} playedTitle={showCards[latest.scene].title} watched={justWatched}/>
+      <div className="note-controls"><div className="evidence-language" aria-label="Voice note language">
         {(["en","hi","kn"] as const).map((id,i)=><button key={id} type="button" aria-pressed={id===language} onClick={()=>changeLanguage(id)}>{["English","हिन्दी","ಕನ್ನಡ"][i]}</button>)}
       </div>
-      <button className="bar-button" onClick={playNote}>▶ Play voice note</button><p role="status">{audioStatus}</p>
-      {note.items.map(item=><p key={item.title}>{item.title&&<><strong>{item.title}</strong><br/></>}{item.text}</p>)}
-      <h3>Dinner question</h3><p>{note.dinner}</p>
-      <h3>Visit history</h3>
+      <button className="bar-button play-note" onClick={playNote}>▶ Play voice note</button></div>
+      {audioStatus&&<p role="status">{audioStatus}</p>}
+      <section className="dinner-note"><h3>Dinner question</h3><p>{note.dinner}</p></section>
+      <h3 className="report-minor">Visit history</h3>
       {visits.map(visit=><details key={visit.id}><summary>{new Date(visit.date).toLocaleDateString("en-IN")} · {showCards[visit.scene].title}</summary>
         {parentNote(visit,language,visit.id===latest.id&&justWatched).items.map(item=><p key={item.title}>{item.title} {item.text}</p>)}
       </details>)}

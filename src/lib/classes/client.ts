@@ -1,6 +1,6 @@
 import {z} from "zod";
 import {membershipSchema,teacherAccessSchema,type Membership} from "./contract.ts";
-import type {EvidenceVisit} from "../evidence.ts";
+import {classVisit,type LocalEvidenceVisit} from "../evidence.ts";
 import {notebookStorage} from "../profiles.ts";
 
 const membershipKey="class-membership.v1",teacherKey="mithu.teacher-access.v1",sentKey="class-sent.v1";
@@ -26,7 +26,7 @@ export async function classPost(body:object,keepalive=false){
   return parsed as unknown;
 }
 
-export async function syncEvidence(id:string,visits:EvidenceVisit[]){
+export async function syncEvidence(id:string,visits:LocalEvidenceVisit[]){
   const db=notebookStorage(localStorage,id);
   const membership=readMembership(db);
   if(!membership)return;
@@ -37,7 +37,7 @@ export async function syncEvidence(id:string,visits:EvidenceVisit[]){
   }catch{/* Server deduplication makes retries safe. */}
   const pending=visits.filter(visit=>!sent.has(visit.id));
   for(let n=0;n<pending.length;n+=16){
-    const batch=pending.slice(n,n+16);
+    const batch=pending.slice(n,n+16).map(classVisit);
     await classPost({action:"sync",membership,visits:batch},true);
     if(readMembership(db)?.id!==membership.id)return;
     for(const visit of batch)sent.add(visit.id);

@@ -14,21 +14,55 @@ export const evidenceSchema=z.strictObject({
 }).refine(row=>Boolean(row.action||row.explanation),"Missing idea evidence")
   .refine(row=>!row.misconception||row.explanation==="not yet"&&Object.hasOwn(misconceptions[row.idea],row.misconception),"Misconception must belong to this idea");
 export type IdeaEvidence=z.infer<typeof evidenceSchema>;
-export const evidenceVisitSchema=z.strictObject({
-  id:z.uuid(), date:z.iso.datetime(), scene:z.enum(showIds),
-  rows:z.array(evidenceSchema).max(3),
-}).refine(visit=>visit.rows.every(row=>ideaOwners[row.idea]===visit.scene)&&new Set(visit.rows.map(row=>row.idea)).size===visit.rows.length,
-  "Visit must contain unique ideas from its show");
+const visitShape={id:z.uuid(),date:z.iso.datetime(),scene:z.enum(showIds),rows:z.array(evidenceSchema).max(3)};
+function uniqueIdeas(visit:{scene:Scene;rows:IdeaEvidence[]}){
+  return visit.rows.every(row=>ideaOwners[row.idea]===visit.scene)&&new Set(visit.rows.map(row=>row.idea)).size===visit.rows.length;
+}
+export const evidenceVisitSchema=z.strictObject(visitShape).refine(uniqueIdeas,"Visit must contain unique ideas from its show");
 export type EvidenceVisit=z.infer<typeof evidenceVisitSchema>;
+
+const money=z.number().int().min(0).max(1000);
+const shopReceipt=z.strictObject({paid:money,price:money,change:money,action:z.enum(["alone","with help"])})
+  .refine(tx=>tx.price>0&&tx.paid-tx.price===tx.change,"A recorded sale must balance");
+const receiptSchema=z.discriminatedUnion("kind",[
+  z.strictObject({kind:z.literal("shop"),first:shopReceipt.optional(),second:shopReceipt.optional()})
+    .refine(receipt=>!!(receipt.first||receipt.second),"Missing completed transaction"),
+  z.strictObject({kind:z.literal("cups"),prediction:z.enum(["warm","cold"]),wet:z.enum(["warm","cold"])}),
+]);
+export type VisitReceipt=z.infer<typeof receiptSchema>;
+export const localVisitSchema=z.strictObject({...visitShape,receipt:receiptSchema.optional()})
+  .refine(uniqueIdeas,"Visit must contain unique ideas from its show")
+  .refine(visit=>!visit.receipt||
+    (visit.receipt.kind==="shop"?visit.scene==="stall"&&visit.rows.some(row=>row.idea==="exact-change"&&(row.action==="alone"||row.action==="with help")):
+      visit.scene==="water"&&visit.rows.some(row=>row.idea==="notice-droplets"&&row.action)),
+    "Receipt must match recorded action evidence");
+export type LocalEvidenceVisit=z.infer<typeof localVisitSchema>;
+/** The school gets idea outcomes. The parent’s worked examples stay on the notebook device. */
+export function classVisit({id,date,scene,rows}:LocalEvidenceVisit):EvidenceVisit {
+  return {id,date,scene,rows};
+}
 const key="idea-evidence.v1";
 
-export function readEvidence(db:Pick<Storage,"getItem">):EvidenceVisit[] {
-  try{return z.array(evidenceVisitSchema).parse(JSON.parse(db.getItem(key)??"[]"));}catch{return [];}
+export function readEvidence(db:Pick<Storage,"getItem">):LocalEvidenceVisit[] {
+  try{
+    const entries=z.array(z.unknown()).parse(JSON.parse(db.getItem(key)??"[]"));
+    return entries.flatMap(entry=>{
+      const result=localVisitSchema.safeParse(entry);
+      if(result.success)return [result.data];
+      if(entry&&typeof entry==="object"&&"receipt" in entry){
+        const {receipt:unused,...rest}=entry;
+        void unused;
+        const legacy=evidenceVisitSchema.safeParse(rest);
+        if(legacy.success)return [legacy.data];
+      }
+      return [];
+    });
+  }catch{return [];}
 }
 
-export function saveEvidence(db:Pick<Storage,"getItem"|"setItem">,visit:EvidenceVisit) {
+export function saveEvidence(db:Pick<Storage,"getItem"|"setItem">,visit:LocalEvidenceVisit) {
   const previous=readEvidence(db);
-  if(!previous.some(row=>row.id===visit.id))db.setItem(key,JSON.stringify([...previous,evidenceVisitSchema.parse(visit)]));
+  if(!previous.some(row=>row.id===visit.id))db.setItem(key,JSON.stringify([...previous,localVisitSchema.parse(visit)]));
 }
 
 const level:Record<ActionEvidence,number>={watched:0,"with help":1,alone:2};

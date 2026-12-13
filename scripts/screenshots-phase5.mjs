@@ -175,7 +175,7 @@ try{
   await child.goto(base+"/parent");
   await child.getByText("After a show, its visits will appear here.",{exact:true}).waitFor();
   await button(teacher,"Refresh results").click();
-  await teacher.getByText("1 joined notebooks",{exact:true}).waitFor();
+  await teacher.getByText("1 joined notebook",{exact:true}).waitFor();
   const exactIdea=teacher.locator("section").filter({has:heading(teacher,"Giving the right change")});
   await exactIdea.getByRole("button",{name:"1 not yet",exact:true}).click();
   const names=teacher.getByRole("region",{name:"Children in this count"});

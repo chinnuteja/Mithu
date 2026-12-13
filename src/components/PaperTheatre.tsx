@@ -9,7 +9,7 @@ import {HomeShow} from "./HomeShow";
 import {enterHomeShow} from "@/lib/homeShow";
 import {NotebookPicker} from "./NotebookPicker";
 import {syncEvidence} from "@/lib/classes/client";
-import {nextAdaptation,readEvidence,saveEvidence,type Adaptation,type IdeaEvidence} from "@/lib/evidence";
+import {nextAdaptation,readEvidence,saveEvidence,type Adaptation,type IdeaEvidence,type VisitReceipt} from "@/lib/evidence";
 import {addNotebook,notebookStorage,readNotebooks,saveNotebooks,type NotebookIndex} from "@/lib/profiles";
 import {TheatreMic} from "./TheatreMic";
 import {VoiceRepair} from "./VoiceRepair";
@@ -118,8 +118,8 @@ export function PaperTheatre({capabilities,offline=false,variantSeed}:{capabilit
   }
   function start(s:ShowId,p:Pin|null=null,fromVoice=false){setShowCatalogue(false);setShowLanguage(false);setResumeMic(fromVoice);setFrontMiss(false);stage.endStage("show-cards");unlockAudio();tinku("bell");setScene(s);setAdaptation(nextAdaptation(profile(readEvidence,[]),s,new Date().toISOString()));setPin(p??(s==="stall"&&box.pins.includes("fifty")?"fifty":null));setPinned(false);setShowChoice(true);setRun(r=>r+1);setPage("scene");}
   /** Every way off the stage lands here through endStage, including navigation and unmount. */
-  function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[]){
-    const evidence={id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows};
+  function end(v:Visit,how:StageEndReason,rows:IdeaEvidence[],receipt?:VisitReceipt){
+    const evidence={id:crypto.randomUUID(),date:new Date().toISOString(),scene:v.scene,rows,receipt};
     profile(db=>saveEvidence(db,evidence),undefined);
     if(active)void syncEvidence(active,profile(readEvidence,[evidence])).catch(()=>{});
     const latest=profile(db=>loadPropBox(db),box);
