@@ -7,3 +7,33 @@
 .studio-actions{display:flex;gap:.35rem;flex-wrap:wrap}.studio-result{background:#e7efdf;padding:.55rem}.studio-status{white-space:pre-wrap;overflow-wrap:anywhere}
 .chapter-preview .tt-stage{width:min(100%,350px)}.studio-json textarea{font:13px ui-monospace,monospace}
 @media(max-width:700px){.studio-inputs,.studio-layout{grid-template-columns:minmax(0,1fr)}}
+
+.studio{--studio-green:#28564b;--studio-gold:#d4b57c}
+.studio-heading,.studio-inputs,.studio-status,.studio-fit,.studio-layout{max-width:1040px;margin-inline:auto}
+.studio-heading h1{font:700 clamp(30px,7vw,50px)/1 var(--font-kalam),Georgia,serif;color:#193a31}
+.studio-heading p{margin:0 0 8px;color:#655437;font-weight:650;font-size:.8rem}
+.studio-fit{border-left:3px solid #955033;padding-left:8px;color:#695035;font-size:.91rem}
+.studio-status{margin-block:6px;min-height:0;font-size:.88rem}
+.studio-status:empty{display:none}
+.studio-layout{margin-top:9px;align-items:start}
+.studio-paper{box-shadow:2px 2px #a9875e2e}
+.studio-editor{grid-column:1/-1}
+.studio-eyebrow{font-size:.75rem;color:#745b37;margin:0;letter-spacing:.05em;font-weight:700}
+.readiness h2{color:var(--studio-green);font:700 25px/1.1 var(--font-kalam),Georgia,serif}
+.readiness h3{margin:0 0 6px;font-size:1rem}
+.readiness h4{margin:0 0 3px;color:#5f4a2e;font-size:.83rem}
+.readiness-group{border-top:1px dashed #bda173;margin-top:8px;padding-top:6px}
+.readiness-row{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e6d8b9}
+.readiness-row strong{display:block;font-size:.82rem}
+.readiness-row small{display:block;color:#61533f;font-size:.72rem;line-height:1.22}
+.readiness-row>span{flex:none;align-self:center;border:1px solid #d6bf99;background:#f5e4c0;padding:2px 5px;font-size:.72rem;font-weight:750;border-radius:5px}
+.readiness-row .passed{background:#dfebd5;color:#214e3f;border-color:#a3b8a0}
+.readiness .review-entry{font-size:.78rem}
+.review-entry label{display:flex;align-items:center;gap:6px;min-height:33px}
+@media(max-width:550px){
+  .studio{padding:8px}
+  .studio-inputs{grid-template-columns:minmax(0,3fr) minmax(0,2fr);padding:7px;gap:4px 6px}
+  .studio-inputs label{font-size:.82rem}
+  .studio-inputs select{font-size:.8rem;padding:3px}
+  .studio .studio-check,.studio button{min-height:36px;font-size:.83rem}
+}

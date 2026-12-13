@@ -16,6 +16,18 @@ export const waveChapters=[
   {title:"The Decision of the Panchayat",recipe:"judge",id:"decision-of-the-panchayat"},
 ] as const;
 
+export function compatibleStudioRecipe(chapterKey:string){
+  const chapter=chapters.find(item=>item.key===chapterKey);
+  return waveChapters.find(wave=>wave.title===chapter?.title)?.recipe;
+}
+
+export function ensureStudioAlignment(pack:ChapterPack){
+  const source=chapters.find(chapter=>chapter.class===pack.class&&chapter.book===pack.book&&
+    chapter.number===pack.chapter.number&&chapter.title===pack.chapter.title);
+  if(!source||compatibleStudioRecipe(source.key)!==pack.recipe.id)
+    throw new Error("Choose a chapter and its supported recipe. Mechanical checks cannot establish curriculum alignment.");
+}
+
 const direction=(direction:string,steps:number)=>({action:"walk",direction,steps});
 const say=(line:string,speaker:string)=>({action:"say",line,speaker});
 const choose=(choice:string)=>({action:"choose",choice});
@@ -163,6 +175,7 @@ const blueprints={
 export function studioSeed(chapterKey:string,recipe:StudioRecipe):ChapterPack {
   const chapter=chapters.find(c=>c.key===chapterKey);
   if(!chapter)throw new Error("Chapter not in the NCERT syllabus map");
+  if(compatibleStudioRecipe(chapterKey)!==recipe)throw new Error("This chapter and recipe do not have an authoring preset yet.");
   const b=blueprints[recipe],wave=waveChapters.find(w=>w.title===chapter.title&&w.recipe===recipe);
   const id=wave?.id??chapter.key+"-"+recipe;
   const line=(name:string)=>id+"-"+name;

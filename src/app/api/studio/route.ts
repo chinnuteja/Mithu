@@ -7,7 +7,7 @@ import {llm,ProviderError} from "@/lib/live/providers";
 import {studioEnabled} from "@/lib/studioAccess";
 import {packSchema} from "@/packs/schema";
 import {validatePack,simulatePack} from "@/packs/check";
-import {chapters,studioRecipes,studioSeed} from "@/packs/studioPresets";
+import {chapters,ensureStudioAlignment,studioRecipes,studioSeed} from "@/packs/studioPresets";
 
 export const runtime="nodejs";
 const requestSchema=z.discriminatedUnion("action",[
@@ -59,7 +59,9 @@ export async function POST(request:Request) {
         return Response.json({pack:base,source:"Authoring scaffold",warning:"The model could not produce a validated draft"+reason+"."});
       }
     }
-    const {pack,issues,missingTranslations}=validatePack(body.pack,existsSync);
+    const candidate=packSchema.parse(body.pack);
+    ensureStudioAlignment(candidate);
+    const {pack,issues,missingTranslations}=validatePack(candidate,existsSync);
     if(body.action==="validate")return Response.json({issues,missingTranslations});
     if(issues.length)return Response.json({issues,missingTranslations},{status:422});
     if(body.action==="simulate")return Response.json({simulation:simulatePack(pack,200)});
