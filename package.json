@@ -15,7 +15,8 @@
     "packs:simulate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/packs.mjs simulate",
     "eval:voice": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/eval-voice.mjs",
     "eval:explain": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/eval-explain.mjs",
-    "voices": "node scripts/generate-voices.ts"
+    "voices": "node scripts/generate-voices.ts",
+    "demo:check": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/demo-check.mjs"
   },
   "dependencies": {
     "framer-motion": "14.14.0",
