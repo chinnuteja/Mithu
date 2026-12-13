@@ -10,6 +10,7 @@ import {understand} from "@/lib/voice/understand";
 import {ideaIdSchema,rubricFor,couldNotJudge,LIVE_EXPLANATION_DEADLINE_MS,LIVE_DIRECTION_DEADLINE_MS} from "@/lib/explainRubric";
 import {gradeExplanation} from "@/lib/gradeExplanation";
 import {hasSpokenStop} from "@/lib/voice/commands";
+import {explainMentions} from "@/lib/storyFlow";
 
 const reply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 const position=z.strictObject({
@@ -44,6 +45,8 @@ export async function POST(request:Request) {
   if(requestedIdea!==null&&(!target.success||!isShowId(scene)||!rubricFor(scene,target.data)))
     return reply({error:"explanation"},400);
   if(target.success&&!capabilities.grading)return reply({error:"grading-disabled"},409);
+  // Story explanations: only which ideas were mentioned comes back, never the words. No model is used.
+  const hear=form?.get("hear")==="explain"&&(scene==="stall"||scene==="water")?scene:undefined;
   const wav=form?.get("file");
   if(!(wav instanceof Blob)||!durationOfWav(await wav.arrayBuffer()))return reply({error:"audio"},400);
   if(!admitTheatreTurn(request,token,config,now))return reply({error:"busy"},429);
@@ -52,7 +55,7 @@ export async function POST(request:Request) {
   const language=form?.get("language");
   const keyterms=[...new Set(["Mithu","Chikki","Tinku","bas","ruko","Guava Shop","Magic Spoon",
     ...Object.values(hints?.en??{}).flat(),...Object.values(hints?.hi??{}).flat(),...Object.values(hints?.kn??{}).flat()])];
-  const budget=target.success?LIVE_EXPLANATION_DEADLINE_MS:LIVE_DIRECTION_DEADLINE_MS;
+  const budget=target.success||hear?LIVE_EXPLANATION_DEADLINE_MS:LIVE_DIRECTION_DEADLINE_MS;
   const signal=AbortSignal.any([request.signal,AbortSignal.timeout(Math.max(0,Math.floor(budget-(performance.now()-started))))]);
   try {
     signal.throwIfAborted();
@@ -61,6 +64,12 @@ export async function POST(request:Request) {
       await transcribe(config,wav,signal,keyterms);
     signal.throwIfAborted();
     const sttMs=Math.round(performance.now()-speechStart),routingStart=performance.now();
+    if(hear){
+      const trace={source:config.mock?"fixture":"sarvam",...(config.mock?{}:{sttMs}),understandingMs:Math.round(performance.now()-routingStart)};
+      if(hasSpokenStop(words))return reply({cue:{action:"stop"},trace});
+      const sale=readPosition(form?.get("position"));
+      return reply({heard:words.trim().length>0,mentions:explainMentions(hear,words,{price:sale?.price,paid:sale?.paid}),trace});
+    }
     if(target.success&&isShowId(scene)&&rubricFor(scene,target.data)&&!hasSpokenStop(words)){
       const grade=config.mock?couldNotJudge:await gradeExplanation({scene,idea:target.data,utterance:words,state:readPosition(form?.get("position")),
         language:isSpokenLanguage(language)?language:undefined},config,signal);
@@ -76,6 +85,7 @@ export async function POST(request:Request) {
     if(request.signal.aborted)return reply({error:"ended"},410);
     if(error instanceof ProviderError&&error.status===429)return reply({error:"busy"},429);
     if(target.success)return reply({grade:couldNotJudge});
+    if(hear)return reply({heard:false,mentions:[]});
     return reply({error:signal.aborted?"timed-out":"unheard"},signal.aborted?504:503);
   }
 }
