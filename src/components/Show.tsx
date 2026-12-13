@@ -456,6 +456,7 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
       </div>}
       {secondDone&&<div className="second-result">
         <strong>{isShop?`₹${shop.paid} − ₹${shop.price} = ₹${amountGiven(shop)}`:"A cold surface can collect water from the air."}</strong>
+        {isShop&&<p className="second-cheer"><Face who="mithu"/> I kept the price and gave the rest back. I did it!</p>}
         <button className="action-ticket" type="button" onClick={()=>close("bow")}>Bow Time <span aria-hidden="true">→</span></button>
       </div>}
     </>}

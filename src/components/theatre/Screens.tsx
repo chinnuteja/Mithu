@@ -54,7 +54,7 @@ const cardArt={water:<SpoonArt/>,stall:<GuavaArt/>};
 const STAGE_H=520;
 /** The open theatre features one playbill, with keepsakes below the cast. */
 export function CardsStage({pins,onPick,onPlay,notebookClass=3,curtainDown=false,className=""}:{pins:PropPin[];onPick:(s:ShowId)=>void;onPlay:(p:PropPin)=>void;notebookClass?:3|5;curtainDown?:boolean;className?:string}){
-  const feature=notebookClass===5?"water":"stall";
+  const feature=notebookClass===5?"water":"stall", other=feature==="stall"?"water":"stall";
   return <div className={"tt-stage cards-stage "+className}>
     <StageSvg h={STAGE_H} label="Mithu’s Paper Theatre. Pick a show." curtain={curtainDown} curtainClass="opening-curtain">
       <Place className="actor gag-hide" x={16} y={299} w={88} h={153} vw={120} vh={210}><Mithu look="right"/></Place>
@@ -71,8 +71,13 @@ export function CardsStage({pins,onPick,onPlay,notebookClass=3,curtainDown=false
         <span className="card-pin" aria-hidden="true"/>
         <span className="feature-art">{cardArt[feature]}</span>
         <span className="feature-name">{showCards[feature].title}</span>
-        <span className="feature-story">{feature==="stall"?"Mithu just gave back the whole note.":"Mithu thinks the cold spoon is leaking."}</span>
-        <span className="feature-go">Catch his mistake <span aria-hidden="true">→</span></span>
+        <span className="feature-story">{feature==="stall"?"Chikki is buying guavas. Help Mithu give change.":"A wet corner! Mithu blames the bottle."}</span>
+        <span className="feature-go">{feature==="stall"?"Play shop":"Test two spoons"} <span aria-hidden="true">▶</span></span>
+      </button>
+      <button type="button" className="other-ticket show-card" tabIndex={curtainDown?-1:undefined} disabled={curtainDown} onClick={()=>onPick(other)}>
+        <span className="other-art" aria-hidden="true">{cardArt[other]}</span>
+        <span><b>{showCards[other].title}</b><small>{other==="stall"?"Play shop":"Test two spoons"}</small></span>
+        <span className="other-go" aria-hidden="true">▶</span>
       </button>
     </div>
     {pins.length>0&&<div className="floor-box"><PropBox pins={pins} onPlay={onPlay}/></div>}

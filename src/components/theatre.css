@@ -380,3 +380,11 @@ button.box-prop:active{transform:translateY(2px)}
 .turn-cue.actor .turn-marker{transform:rotate(180deg)}
 @keyframes turn-bob{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.turn-cue.child .turn-marker{animation:none}}
+.theatre-desk .other-ticket{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:8px;min-height:48px;padding:4px 10px;transform:rotate(1deg);background:var(--cream) var(--grain);border:1.5px solid var(--pencil);border-radius:4px 8px 5px 7px;box-shadow:2px 3px 0 #4a2f1b77;text-align:left;cursor:pointer}
+.other-ticket .other-art{display:block;width:44px;height:36px;overflow:hidden}
+.other-ticket .other-art svg{width:100%;height:100%}
+.other-ticket b{display:block;font:700 15px/1.1 var(--body);color:var(--pencil)}
+.other-ticket small{display:block;font:600 13px/1.1 var(--body);color:var(--vermilion)}
+.other-ticket .other-go{font-size:18px;color:var(--vermilion)}
+.second-cheer{display:flex;align-items:center;gap:6px;margin:2px 0;font:700 15px/1.2 var(--hand)}
+.second-cheer .face{width:26px;height:26px;flex:none}

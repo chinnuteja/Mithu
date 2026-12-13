@@ -52,12 +52,12 @@ export function PaperTheatre({capabilities,offline=false,variantSeed}:{capabilit
     send();window.addEventListener("online",send);return()=>window.removeEventListener("online",send);
   },[active,atHomeShow]);
   const [resumeMic,setResumeMic]=useState(false);
+  const [frontMic,setFrontMic]=useState<"speak"|"tap">("tap");
   const [frontMiss,setFrontMiss]=useState(false);
   const [frontRepair,setFrontRepair]=useState<Repair|null>(null);
   const handoff=useRef(false);
   const moveIds=useRef(createMoveIds()).current;
   const journal=useRef(createVoiceJournal()).current;
-  const prompted=useRef(false);
   const [language,setLanguage]=useState<SpokenLanguage>("en");
   const [showLanguage,setShowLanguage]=useState(false);
   const [showCatalogue,setShowCatalogue]=useState(false);
@@ -69,21 +69,7 @@ export function PaperTheatre({capabilities,offline=false,variantSeed}:{capabilit
   const [limit,setLimit]=useState(5),[showChoice,setShowChoice]=useState(true);
   const timers=useRef<number[]>([]);
   useEffect(()=>()=>{timers.current.forEach(clearTimeout);stage.endStage("unmount");},[]);
-  useEffect(()=>{
-    if(page!=="cards"||prompted.current)return;
-    prompted.current=true;
-    let playing:HTMLAudioElement|undefined;
-    const token=stage.claim();
-    function say(id:string,next?:()=>void){
-      const src=lineAudio(id,language);
-      if(!src||!token.live())return;
-      playing=stage.clip(new Audio(src));
-      if(next)playing.onended=next;
-      void playing.play().catch(()=>{});
-    }
-    say("pick-show");
-    return ()=>{if(playing){playing.onended=null;playing.pause();}};
-  },[page,language]);
+  // The old “Say Guava Shop or Magic Spoon” clip played while the mic was off; the picture tickets now lead.
   useEffect(()=>{
     if(page!=="cards"&&page!=="bow")return;
     const exit=()=>{stage.endStage("hidden");journal.clear();setResumeMic(false);setPage("closed");};
@@ -186,8 +172,8 @@ export function PaperTheatre({capabilities,offline=false,variantSeed}:{capabilit
     {page==="cards"&&showLanguage&&<LanguageChoices first language={language} choose={chooseLanguage}/>}
     {page==="cards"&&<>
       <div className="playbill-dock">
-        <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
-        <div><p>Say “{notebookClass===5?"Magic Spoon":"Guava Shop"}” or tap the show.</p>
+        <TheatreMic scene="cards" language={language} live={apiVoice} autoOpen={resumeMic} moveIds={moveIds} journal={journal} onStatus={m=>setFrontMic(m.status==="on"&&m.directions?"speak":"tap")} onCue={directFront} onMiss={missedFront} onRepair={repairFront}/>
+        <div><p>{frontMic==="speak"?"Say “Guava Shop” or “Magic Spoon”.":"Tap a picture to play. Or tap Talk."}</p>
           <button className="link-button" type="button" onClick={()=>{window.dispatchEvent(new Event("mithu-pause-voice"));setShowCatalogue(true);}}>More shows</button>
         </div>
       </div>
