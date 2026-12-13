@@ -386,5 +386,3 @@ button.box-prop:active{transform:translateY(2px)}
 .other-ticket b{display:block;font:700 15px/1.1 var(--body);color:var(--pencil)}
 .other-ticket small{display:block;font:600 13px/1.1 var(--body);color:var(--vermilion)}
 .other-ticket .other-go{font-size:18px;color:var(--vermilion)}
-.second-cheer{display:flex;align-items:center;gap:6px;margin:2px 0;font:700 15px/1.2 var(--hand)}
-.second-cheer .face{width:26px;height:26px;flex:none}
