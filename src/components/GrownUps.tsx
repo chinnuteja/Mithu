@@ -23,6 +23,7 @@ export function GrownUps({live,capabilities,limit,onLimit,onOpen,language,onLang
       <div className="sheet-head"><h2 id="grownups-title">For grown-ups</h2><button autoFocus aria-label="Close" onClick={()=>{journal.clear();setOpen(false);button.current?.focus();}}>✕</button></div>
       <nav className="grownups-links">
         <Link href="/parent" onClick={leave}>Parent voice note</Link>
+        <Link href="/parent#data-and-sharing" onClick={leave}>Data and sharing</Link>
         <Link href="/teacher" onClick={leave}>Teacher register</Link>
         {capabilities.transcription&&<Link href={live?"/?mode=offline":"/?mode=live"} onClick={leave}>{live?"Turn off live voice":"Try live voice"}</Link>}
       </nav>

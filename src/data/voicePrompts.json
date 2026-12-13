@@ -1,4 +1,28 @@
 {
+  "parent-ideas-heard": {
+    "speaker": "chikki",
+    "durationMs": 3500,
+    "translations": {
+      "en": {
+        "text": "Mithu heard both key ideas in the explanation.",
+        "ttsText": "Mithu heard both key ideas in the explanation.",
+        "audio": "/theatre/parent-ideas-heard-en.mp3"
+      },
+      "hi": {
+        "text": "मिठू को जवाब में दोनों मुख्य बातें सुनाई दीं।",
+        "ttsText": "मिठू को जवाब में दोनों मुख्य बातें सुनाई दीं।",
+        "audio": "/theatre/parent-ideas-heard-hi.mp3",
+        "review": "needs fluent review"
+      },
+      "kn": {
+        "text": "ವಿವರಣೆಯಲ್ಲಿ ಎರಡೂ ಮುಖ್ಯ ವಿಚಾರಗಳನ್ನು ಮಿಥು ಕೇಳಿತು.",
+        "ttsText": "ವಿವರಣೆಯಲ್ಲಿ ಎರಡೂ ಮುಖ್ಯ ವಿಚಾರಗಳನ್ನು ಮಿಥು ಕೇಳಿತು.",
+        "audio": "/theatre/parent-ideas-heard-kn.mp3",
+        "review": "needs fluent review"
+      }
+    },
+    "missing": []
+  },
   "language-welcome": {
     "speaker": "chikki",
     "durationMs": 3500,

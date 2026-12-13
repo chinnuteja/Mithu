@@ -11,6 +11,8 @@ export const classRequest=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("join"),code:classCodeSchema,notebook:notebookSchema}),
   z.strictObject({action:z.literal("sync"),membership:membershipSchema,visits:z.array(evidenceVisitSchema).max(20)}),
   z.strictObject({action:z.literal("read"),access:teacherAccessSchema}),
+  z.strictObject({action:z.literal("leave"),membership:membershipSchema}),
+  z.strictObject({action:z.literal("remove"),access:teacherAccessSchema,pupil:z.uuid()}),
 ]);
 export const classRosterSchema=z.array(z.strictObject({notebook:notebookSchema,visits:z.array(evidenceVisitSchema)}));
 export type TeacherAccess=z.infer<typeof teacherAccessSchema>;

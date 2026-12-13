@@ -44,12 +44,12 @@ export const dinnerCopy:Record<Scene,Copy>={
     hi:"खाने के समय पूछें: गर्म और ठंडे चम्मच की तुलना करते समय क्या एक जैसा रखोगे?",
     kn:"ಊಟದ ಹೊತ್ತಿನಲ್ಲಿ ಕೇಳಿ: ಬಿಸಿ ಮತ್ತು ತಣ್ಣನೆಯ ಚಮಚಗಳನ್ನು ಹೋಲಿಸುವಾಗ ಏನನ್ನು ಒಂದೇ ರೀತಿ ಇಡುತ್ತೀಯ?"},
 };
-const statusId=(status:NoteStatus)=>"p5-note-"+status.replaceAll(" ","-").replaceAll("'","");
+const statusId=(status:NoteStatus)=>status==="said"?"parent-ideas-heard":"p5-note-"+status.replaceAll(" ","-").replaceAll("'","");
 export function parentNote(visit:EvidenceVisit,language:SpokenLanguage,watched=false) {
   const items=visit.rows.flatMap(row=>{
     const outcomes=[row.action,row.explanation].filter((value):value is Exclude<NoteStatus,"no evidence">=>Boolean(value));
     return [{title:topicCopy[row.idea][language],text:outcomes.map(status=>statusCopy[status][language]).join(" "),
-      ids:["p5-topic-"+row.idea,...outcomes.map(status=>status==="said"?null:statusId(status))]}];
+      ids:["p5-topic-"+row.idea,...outcomes.map(statusId)]}];
   });
   if(!items.length){
     const status=watched?"watched":"no evidence";

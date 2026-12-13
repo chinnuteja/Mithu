@@ -43,6 +43,16 @@ export function addNotebook(db:StorageAccess,index:NotebookIndex,notebook:Notebo
   return next;
 }
 
+export function deleteNotebook(db:StorageAccess&Pick<Storage,"key"|"length">,id:string){
+  const index=readNotebooks(db);
+  const prefix="mithu.notebook."+id+".";
+  const keys=Array.from({length:db.length},(_,i)=>db.key(i)).filter((key):key is string=>!!key&&key.startsWith(prefix));
+  for(const key of keys)db.removeItem(key);
+  const notebooks=index.notebooks.filter(notebook=>notebook.id!==id);
+  const active=index.active===id?notebooks.at(-1)?.id??null:index.active;
+  saveNotebooks(db,{notebooks,active});
+}
+
 export function notebookName(notebook:Notebook) {
   return notebook.nickname || notebook.mark[0].toUpperCase()+notebook.mark.slice(1);
 }

@@ -39,6 +39,7 @@ export function openClasses(file:string) {
   const addPupil=db.prepare("INSERT INTO pupils VALUES (?,?,?,?,?)");
   const readPupil=db.prepare("SELECT secret_hash FROM pupils WHERE id=? AND code=?");
   const addVisit=db.prepare("INSERT OR IGNORE INTO visits VALUES (?,?,?,?)");
+  const deletePupil=db.prepare("DELETE FROM pupils WHERE id=? AND code=?");
   const addIdea=db.prepare("INSERT INTO ideas VALUES (?,?,?,?,?,?)");
   const readRoster=db.prepare(`
     SELECT p.id AS pupil, p.mark, p.nickname, v.id AS visit, v.date, v.scene, i.idea, i.action, i.explanation, i.misconception
@@ -73,6 +74,19 @@ export function openClasses(file:string) {
         }
         db.exec("COMMIT");return true;
       }catch(error){db.exec("ROLLBACK");throw error;}
+    },
+    leave(member:Membership){
+      const pupil=readPupil.get(member.id,member.code);
+      if(!pupil)return true;
+      if(!matches(pupil.secret_hash as string,member.secret))return false;
+      deletePupil.run(member.id,member.code);
+      return true;
+    },
+    remove(access:TeacherAccess,pupil:string){
+      const staff=readClass.get(access.code);
+      if(!matches(staff?.secret_hash as string|undefined,access.secret))return false;
+      deletePupil.run(pupil,access.code);
+      return true;
     },
     roster(access:TeacherAccess):ClassRoster|undefined{
       const row=readClass.get(access.code);

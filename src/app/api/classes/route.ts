@@ -37,6 +37,8 @@ export async function POST(request:Request) {
       return membership?reply({membership}):reply({error:"That class code was not found."},404);
     }
     if(cmd.action==="sync")return store.sync(cmd.membership,cmd.visits)?reply({ok:true}):reply({error:"Class connection expired."},403);
+    if(cmd.action==="leave")return store.leave(cmd.membership)?reply({ok:true}):reply({error:"This device cannot disconnect this notebook."},403);
+    if(cmd.action==="remove")return store.remove(cmd.access,cmd.pupil)?reply({ok:true}):reply({error:"This device cannot change this class."},403);
     const roster=store.roster(cmd.access);
     return roster?reply({roster}):reply({error:"This device cannot open that class."},403);
   }catch{return reply({error:"The class register is unavailable. Try again later."},503);}

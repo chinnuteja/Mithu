@@ -161,12 +161,13 @@ try{
   await child.getByText("Visit history",{exact:true}).waitFor();
   const section=child.getByRole("region",{name:"Connect to a class"});
   await section.getByRole("textbox").fill(code);
+  await section.getByRole("checkbox",{name:"Include earlier visits"}).check();
   await button(child,"Join class").click();
   await section.getByText("Joined and synced.",{exact:true}).waitFor();
   const audio=child.waitForResponse(r=>r.url().includes("/theatre/p5-")&&r.ok());
   await button(child,"▶ Play voice note").click();
   await audio;
-  assert.equal(await child.locator(".evidence-page details").count(),2,"Only the two actual visits appear");
+  assert.equal(await child.locator(".evidence-page > details:not(.privacy-note)").count(),2,"Only the two actual visits appear");
   await capture(child,"08-parent-evidence.png",heading(child,"Parent voice note"));
   await child.setViewportSize({width:360,height:740});await assertWidth(child,360);
   await child.getByRole("link",{name:/Paper Theatre/}).click();
