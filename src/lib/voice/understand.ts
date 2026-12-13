@@ -6,7 +6,7 @@ import {adoptAi,aiRouteSchema,allowedActions,routeLocal,type Decision,type Voice
 
 export async function understand(words:string,ctx:VoiceContext,config:LiveConfig,signal:AbortSignal,allowAi=true):Promise<Decision>{
   const local=routeLocal(words,ctx);
-  if(local.cue||local.repair||!allowAi||config.mock||!config.llmKey||!config.provider||words.length>280)return local;
+  if(local.cue||local.repair||local.terminal||!allowAi||config.mock||!config.llmKey||!config.provider||words.length>280)return local;
   const text=normaliseVoice(words);
   if(/^(?:m+|h+m+|u+h|u+m|er|ah)(?: (?:m+|h+m+|u+h|u+m|er|ah))*$/u.test(text))return local;
   const numbers=readNumbers(text);

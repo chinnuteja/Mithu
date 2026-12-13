@@ -1,6 +1,6 @@
 import {z} from "zod";
 import {navigationCue,normaliseVoice,hasSpokenStop,type VoiceScope,type VoiceCue} from "./commands.ts";
-import {readNumbers} from "./numbers.ts";
+import {asciiDigits,readNumbers} from "./numbers.ts";
 import {chapterMove} from "./chapterVoice.ts";
 import {isChapterId,showIds} from "../../packs/ids.ts";
 import {chapterPacks,allPacks} from "../../packs/library.ts";
@@ -17,13 +17,14 @@ export type TurnCue=VoiceCue
  | {action:"chat"|"redirect"|"teach"}
  | {action:"choose-repair";index:0|1};
 export type Repair={choices:[TurnCue,TurnCue]};
-export type Decision={intent:"action"|"mode"|"navigate"|"question"|"explain"|"chat"|"unclear";layer:"local"|"AI"|"repair";cue?:TurnCue;repair?:Repair};
+export type Decision={intent:"action"|"mode"|"navigate"|"question"|"explain"|"chat"|"unclear";layer:"local"|"AI"|"repair";cue?:TurnCue;repair?:Repair;terminal?:true};
 export type VoiceContext={
   scope:VoiceScope;language?:SpokenLanguage;hints?:Record<string,Record<string,string[]>>;state?:{given?:number;owed?:number;price?:number;paid?:number;warm?:boolean;cold?:boolean};
 };
 const coin=(n:number|undefined):n is Coin=>n===1||n===2||n===5;
 const decision=(intent:Decision["intent"],cue:TurnCue,layer:Decision["layer"]="local"):Decision=>({intent,cue,layer});
 const uncertain:Decision={intent:"unclear",layer:"repair"};
+const hold:Decision={...uncertain,terminal:true};
 const repair=(one:TurnCue,two:TurnCue):Decision=>({...uncertain,repair:{choices:[one,two]}});
 
 const give=/\b(give|add|pay|put|hand|return|slide|offer|pass|send|now|chhutta|chhutte|sikka|paisa|rupaye|dijiye|dena|dedo|de do|de|luta|lauta|do)\b|दे दो|देना|देना है|दो|दीजिए|डाल|सिक्का|रुपये|लौटा|ಕೊಡು|ಕೊಡಿ|ಹಾಕು|ಹಾಕಿ|ರೂಪಾಯಿ|ನಾಣ್ಯ|kodu|kodi/u;
@@ -43,6 +44,23 @@ function navigation(text:string,scope:VoiceScope){
   return decision(kind,c);
 }
 const alternatives=/(?:^|\s)(?:or|ya|या|ಅಥವಾ)(?=\s|$)/u;
+
+function guardedDirection(raw:string,t:string,scope:VoiceScope):Decision|undefined {
+  const words=asciiDigits(raw.normalize("NFKC"));
+  if(scope==="stall"&&/(?:[-−+]\s*₹?\s*\d|\d[.,]\d)/u.test(words))return hold;
+  if(scope==="stall"&&/^(?:give|hand|take|add|pay|put)\b.*\b(?:no|sorry|rather)\b/u.test(t)){
+    const values=readNumbers(t).map(n=>n.value);
+    if(values.length===2&&coin(values[0])&&coin(values[1])&&values[0]!==values[1]){
+      const action=take.test(t)?"take":"give";
+      return repair({action,amount:values[0]},{action,amount:values[1]});
+    }
+    return hold;
+  }
+  if(/(?:^| )(?:don't|dont|do not|never|not|instead|without|nahi|nahin|mat|मत|नहीं|ಬೇಡ|beda)(?: |$)/u.test(t))return hold;
+  if(/(?:^| )(?:ಮಾಡಬೇಡ|ಕೊಡಬೇಡ|ಹಾಕಬೇಡ|ಇಡಬೇಡ|ಕೊಡಬೇಡಿ|ಹಾಕಬೇಡಿ)(?: |$)/u.test(t))return hold;
+  if((scope==="stall"||scope==="water")&&/^(?:can i|could i|should i|may i|what if (?:i|we)|is it (?:ok|okay) if (?:i|we)) (?:give|take|add|pay|put|place|move|remove|hand|return)\b/u.test(t))return hold;
+  if(scope==="stall"&&/\b(?:coins?|rupee coins?|fives|twos|ones)\b/u.test(t)&&readNumbers(t).length>1&&!/\b(?:then|and|now)\b/u.test(t))return hold;
+}
 
 function moneyCue(t:string):Decision|undefined{
   const normalized=t.replace(/(?<=rupaye) do$|(?<=रुपये) दो$/u,"");
@@ -86,6 +104,16 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
   if(sensitiveTurn(raw))return decision("chat",{action:"redirect"});
   const t=normaliseVoice(raw);
   if(!t||t.length>280)return uncertain;
+  if(/^(?:i (?:don't|do not|dont) (?:understand|get it)|samajh nahi(?: aaya)?|समझ नहीं आया|ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ)$/u.test(t))
+    return decision("mode",{action:"help"});
+  if(/^(?:can you )?(?:explain (?:that|it) again|say that again)$/u.test(t)&&ctx.scope!=="cards"&&ctx.scope!=="bow")
+    return decision("question",{action:"ask",topic:"why"});
+  const guarded=guardedDirection(raw,t,ctx.scope);
+  if(guarded)return guarded;
+  if(ctx.scope==="stall"&&/^how much (?:have i (?:given|paid)|did i give)\b/u.test(t))
+    return decision("question",{action:"ask",topic:"given"});
+  if(ctx.scope==="stall"&&/^why\b/u.test(t))
+    return decision("question",{action:"ask",topic:"why"});
   const question=/^why\b|^how (?:much|many|did|does)\b|^what is\b|why is|\bkyu+n?\b|\bkitn[aei]\b|क्यों|कितना|कितने|ಯಾಕೆ|ಏಕೆ|ಎಷ್ಟು|yaake|eshtu/u;
   if(isChapterId(ctx.scope)&&!question.test(t)){
     const move=chapterMove(t,ctx.scope);
@@ -166,6 +194,8 @@ export function allowedActions(scope:VoiceScope){
   return scope==="water"?["cold","warm","undo"]:[];
 }
 export function adoptAi(result:AiRoute,ctx:VoiceContext,words:string):Decision{
+  const guarded=guardedDirection(words,normaliseVoice(words),ctx.scope);
+  if(guarded)return guarded;
   if(result.confidence<.8)return uncertain;
   const {intent,recipeAction,args}=result;
   if(intent==="action"&&recipeAction==="control"&&isChapterId(ctx.scope)&&args.target){

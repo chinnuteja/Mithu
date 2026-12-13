@@ -9,7 +9,7 @@ import type {Adaptation,IdeaEvidence,ActionEvidence} from "@/lib/evidence";
 import {isIdeaId,combineExplanation,couldNotJudge,type Explanation} from "@/lib/explainRubric";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import type {VoiceJournal,TurnOutcome} from "@/lib/voice/journal";
-import type {TurnCue} from "@/lib/voice/router";
+import type {Repair,TurnCue} from "@/lib/voice/router";
 import {createMoveIds} from "@/lib/voice/turns";
 import {stage,type StageEndReason} from "@/lib/stageSession";
 import type {Visit} from "@/lib/propBox";
@@ -19,6 +19,7 @@ const mouthEnvelopes:Record<string,string>=mouthCues.clips;
 import {ChapterSet} from "./theatre/ChapterProps";
 import {Face} from "./theatre/Screens";
 import {TheatreMic} from "./TheatreMic";
+import {VoiceRepair} from "./VoiceRepair";
 import "./chapterShow.css";
 
 type Help="offer"|"show"|"together"|"alone";
@@ -46,6 +47,7 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
   const [teaching,setTeaching]=useState(false);
   const [previous,setPrevious]=useState<Explanation>();
   const [result,setResult]=useState<Explanation>();
+  const [repair,setRepair]=useState<Repair|null>(null);
   const [checking,setChecking]=useState(false);
   const rows=useRef(new Map<string,IdeaEvidence>());
   const blocked=useRef({key:"",count:0});
@@ -214,6 +216,12 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
     window.dispatchEvent(new Event("mithu-pause-voice"));silence();setTeaching(false);
   }
   function command(cue:TurnCue):TurnOutcome|void {
+    if(cue.action==="choose-repair"){
+      const chosen=repair?.choices[cue.index];
+      if(chosen)return command(chosen);
+      return;
+    }
+    setRepair(null);
     if(cue.action==="recipe")return propose(cue.move);
     if(cue.action==="stop")stage.endStage("spoken-stop");
     else if(cue.action==="finish"){onBow();stage.endStage("bow");}
@@ -229,7 +237,9 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
   const line=pack.lines[caption];
   const spoken=line?.translations[language]?.text??line?.translations.en?.text;
   const controls=controlsFor(pack,view);
-  return <section aria-label={pack.title} className="show-sheet chapter-show">
+  return <section aria-label={pack.title} className="show-sheet chapter-show" onClickCapture={event=>{
+    if(!(event.target instanceof Element&&event.target.closest("[data-voice-repair-choice]")))setRepair(null);
+  }}>
     <h1 className="show-title">{pack.title}</h1>
     {adaptation&&<div className="notebook-picker"><strong>{adaptation.reason==="review"?"An idea to revisit":"A new try"}</strong><span>{pack.ideas.find(i=>i.id===adaptation.idea)?.statement}</span></div>}
     <div className="scene-frame" ref={art}><ChapterSet pack={pack} state={view} acting={acting} speaker={speaker}/></div>
@@ -262,9 +272,10 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
       <button className="bar-button" type="button" onClick={()=>setModeMenu(!modeMenu)} aria-expanded={modeMenu}>{watching?"Just watch":"I’ll do it"}</button>
       <TheatreMic scene={scene} language={language} live={live} autoOpen={autoMic} journal={journal} moveIds={moveIds}
         explain={teaching&&!result&&isIdeaId(idea)?idea:undefined} onGrade={grade} onThinking={setChecking} onBeforeOpen={silence}
-        onCue={command} onMiss={()=>setMessage("Try again, or tap a prop.")}/>
+        onCue={command} onRepair={setRepair} onMiss={()=>{setRepair(null);setMessage("Try again, or tap a prop.");}}/>
       <button className="bar-button stop" type="button" onClick={()=>stage.endStage("stop")}>Stop / Bas</button>
     </div>
+    <VoiceRepair repair={repair} attempts={0} onChoice={command}/>
     {modeMenu&&<div className="chapter-modes">
       <button type="button" onClick={()=>{setModeMenu(false);watch();}}>Just watch</button>
       <button type="button" onClick={()=>{setModeMenu(false);setWatching(false);setHelp(undefined);}}>I’ll do it</button>

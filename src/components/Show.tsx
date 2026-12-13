@@ -346,7 +346,10 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,onClose,variantSee
     if(!estimates.current.has(idea))estimates.current.set(idea,{idea,label:couldNotJudge.label,misconception:null});
     window.dispatchEvent(new Event("mithu-pause-voice"));say("p5-question-"+idea);setTeach({idea});
   }
-  return <section className="show-sheet" onClickCapture={()=>moveIds.invalidate()} aria-label={showCards[scene].title}>
+  return <section className="show-sheet" onClickCapture={event=>{
+    moveIds.invalidate();
+    if(!(event.target instanceof Element&&event.target.closest("[data-voice-repair-choice]")))setRepair(null);
+  }} aria-label={showCards[scene].title}>
     {adaptation&&<section className="notebook-picker" aria-label="Next visit"><h2>{adaptation.reason==="review"?"An idea to revisit":"A new try"}</h2>
       <p>{rubricFor(scene,adaptation.idea)?.statement}</p>
       {actOut&&story&&<><p><strong>Mithu tries an idea:</strong> {story} Can you show me what happens?</p><button type="button" className="link-button" onClick={()=>setActOut(false)}>Let’s test it</button></>}

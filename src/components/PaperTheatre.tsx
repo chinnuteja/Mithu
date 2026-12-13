@@ -144,7 +144,7 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
     else missedFront();
   }
   function sayFront(id:string){const src=lineAudio(id,language);if(src)void stage.clip(new Audio(src)).play().catch(()=>{});}
-  function missedFront(){setFrontMiss(true);sayFront("voice-miss");}
+  function missedFront(){setFrontRepair(null);setFrontMiss(true);sayFront("voice-miss");}
   function repairFront(options:Repair){setFrontRepair(options);sayFront("voice-repair");}
   const nextRole=box.role??"Mithu";
   const notebookClass=notebooks?.notebooks.find(book=>book.id===active)?.class??3;
@@ -154,7 +154,10 @@ export function PaperTheatre({live,available,offline=false,variantSeed}:{live:bo
   }
   if(page==="home"&&isChapterId(scene))return <ChapterHomeShow scene={scene} onExit={()=>setPage("cards")}/>;
   if(page==="home"&&!isChapterId(scene))return <HomeShow scene={scene} role={nextRole} keptNote={box.pins.includes("fifty")} onExit={()=>setPage("cards")}/>;
-  return <main className={"theatre-desk page-"+page} onClickCapture={()=>moveIds.invalidate()}><div className="theatre-wrap">
+  return <main className={"theatre-desk page-"+page} onClickCapture={event=>{
+    moveIds.invalidate();
+    if(!(event.target instanceof Element&&event.target.closest("[data-voice-repair-choice]")))setFrontRepair(null);
+  }}><div className="theatre-wrap">
     <header className="theatre-nav"><Link href="/" className="wordmark" onClick={()=>{if(page!=="closed")stop();}}>Mithu<span>’s</span></Link><GrownUps live={apiVoice} available={available} limit={page==="scene"?undefined:limit} onLimit={chooseLimit} onOpen={()=>{readLimit();window.dispatchEvent(new Event("mithu-pause-voice"));}} journal={journal} language={language} onLanguage={chooseLanguage}/></header>
     {(page==="closed"||theatreOpen)&&<div className={"theatre-box is-"+page}>
       <div className="op-tilt">

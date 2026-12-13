@@ -131,7 +131,7 @@ if(audio.length){
 }else report+="Audio evaluation needs a Sarvam API key and the `--audio` flag.\n\n";
 report+="## Misses\n\n### Local\n\n"+misses(local)+(live.length?"\n\n### Local and AI\n\n"+misses(live):"")+
   (audio.length?"\n\n### Synthetic speech\n\n"+misses(audio):"")+"\n";
-await writeFile("docs/voice-eval.md",report);
+if(!flags.has("--no-write"))await writeFile("docs/voice-eval.md",report);
 console.log("Local "+fraction(local)+(live.length?" · Local + AI "+fraction(live):"")+(audio.length?" · Synthetic STT "+fraction(audio):""));
 const command=["navigation","mode","coin","compound","goal","number","experiment","stop","story","sorter","journey","judge"];
 if(command.some(key=>{
