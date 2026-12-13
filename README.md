@@ -2,29 +2,36 @@
 
 # Mithu’s Paper Theatre
 
-A small paper theatre on a phone where a child plays out this week’s school chapter with three friends: **Mithu** the parrot, **Chikki** the mouse and **Tinku** the tin (Tinku never talks, he only makes sounds). The child can just watch the show, run it themselves by tapping props or speaking, play freely, or ask for help. Mithu has memorised the textbook but understands nothing, so if the child only says the book line he parrots it back and asks them to show it on stage. Afterwards a parent gets a short voice note in Hindi or Kannada, and a teacher sees what the child did.
+A child’s notebook opens into a small paper stage. The child directs a short play of this week’s Class 3 or Class 5 lesson by voice (English, Hindi with English, or Kannada with English) or by touch, and then teaches **Mithu**, a confidently wrong parrot. Parents and teachers see what the child actually did, idea by idea.
 
-## The six shows
+## Try it
 
-| Show | Chapter (NCERT) | What the child does |
-| --- | --- | --- |
-| **Guava Shop** | Class 3 Maths · *Maths Mela – Give and Take* | A guava costs ₹13 and Chikki pays with ₹20. The child gives back the right change with ₹1, ₹2 and ₹5 coins, then undoes moves or swaps who runs the shop. |
-| **Magic Spoon** | Class 5 EVS · *Water: The Essence of Life* | Put a warm spoon and a cold spoon in the same air. Drops form only on the cold one. The child explains why in their own words. |
-| **Talking Toys** | Class 3 English · *Santoor* | Direct two toy actors through a greeting and reply. |
-| **Taking Charge of Waste** | Class 3 EVS · *Our Wondrous World* | Sort a peel, paper and a jar into compost, recycling and reuse. |
-| **Maps and Locations** | Class 5 Maths · *Maths Mela* | Direct Chikki around a neighbourhood grid using directions and steps. |
-| **The Decision of the Panchayat** | Class 5 English · *Santoor* | Hear both sides of an original neighbourhood dispute, make a decision and give a reason. |
+1. Open the notebook and choose **Guava Shop**. A guava costs ₹13 and Chikki pays with ₹20. Give back ₹7: tap ₹5 and ₹2, or say “give five”, then “now two”. Saying “give nine” and then “take back two” works too; ₹9 is not counted as right.
+2. Choose **Teach Mithu** and explain out loud how you checked. With grading off, Mithu asks you to tell someone and records no grade.
+3. Choose **Let Mithu try**. A new customer pays ₹20 for a ₹15 guava. Give back ₹5, then **Bow Time**.
+4. Open **Grown-ups → Parent voice note** for the receipt: both deals, how much help was used and a dinner question. **Grown-ups → Inside Mithu** explains how it works.
 
-Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child can prepare a Home Show. Guava Shop and Magic Spoon also offer props for the **Prop Box**.
+## How it’s built
 
-Open the cover to play with a local notebook right away. The featured show follows the notebook’s class. **More shows** opens the full catalogue, and the **Notebooks** button on the cover manages marks and profiles.
+Speech goes to Sarvam speech-to-text. A local rules-based router turns it into a typed direction, and no AI model is needed. A pure rules engine decides whether the move is legal. The result is recorded as per-idea evidence for the parent and, if the family joins a class, the teacher. Six chapter packs drive the shows, and a validator and simulator check every pack. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), or open `/inside` in the app for the one-screen version with a live simulation.
 
-After Teach Mithu, **Let Mithu try** opens a second problem. Guava Shop starts with a new price. Magic Spoon asks for a prediction about two empty cups before revealing the result. Both use the original rule engines and work with touch and bundled character audio.
+## What’s measured
 
-## How voice works
+| Evidence type | Result |
+| --- | --- |
+| Authored test fixtures | 345/345 spoken-direction transcripts routed correctly in five language styles; 23/23 adversarial off-script probes held or acted as expected |
+| Synthetic speech clips | 29/30 text-to-speech clips through Sarvam STT (earlier run, before this week’s router changes) |
+| Simulations | 4,800 playthroughs of the six packs, 0 dead ends, 0 rule violations |
+| Automated tests | 174 unit and route tests; 7 phone-sized browser checks (`npm run demo:check`) |
 
-- **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
-- **With a Sarvam key:** live mic turns go to Sarvam speech-to-text and the local router handles spoken directions. Some scenes also offer two-choice clarification. Model routing and explanation checks are separate opt-in features for reviewed providers. A submitted explanation has an eight-second budget. An unavailable check is recorded as “couldn’t judge” only when an explanation was submitted.
+Details and the full method are in [docs/RISKS-AND-EVALUATION.md](docs/RISKS-AND-EVALUATION.md).
+
+## What’s not proven yet
+
+- **No children have tested Mithu.** Learning, enjoyment and recognition of real children’s speech are unmeasured.
+- 116 Hindi and Kannada lines need review by fluent speakers.
+- 4 of the 6 shows are drafts awaiting teacher review.
+- Explanation grading is off; its accuracy on children’s answers is unknown.
 
 ## Privacy
 
@@ -49,6 +56,39 @@ Open [localhost:3000](http://localhost:3000), pick a notebook mark, and open the
 
 The class SQLite file defaults to `.data/classes.sqlite`. Docker Compose mounts the `class_data` volume and sets `MITHU_CLASS_DB=/data/classes.sqlite`. Without a class code, a child’s notebook works locally.
 
+### Laptop fallback
+
+To demo without the deployed link or venue network, run the production build on a laptop with speech-to-text only:
+
+```sh
+npm run fallback              # build, then serve http://localhost:3000
+npm run fallback -- --no-build
+```
+
+It reads `SARVAM_API_KEY` from `.env` if present and forces model features, Studio and mock replies off. Class data goes to `.data/fallback-classes.sqlite`. With the network off, touch play, Watch and bundled voices keep working. See [docs/deploy.md](docs/deploy.md) for deployment, capacity and verification.
+
+## The six shows
+
+| Show | Chapter (NCERT) | What the child does |
+| --- | --- | --- |
+| **Guava Shop** | Class 3 Maths · *Maths Mela – Give and Take* | A guava costs ₹13 and Chikki pays with ₹20. The child gives back the right change with ₹1, ₹2 and ₹5 coins, then undoes moves or swaps who runs the shop. |
+| **Magic Spoon** | Class 5 EVS · *Water: The Essence of Life* | Put a warm spoon and a cold spoon in the same air. Drops form only on the cold one. The child explains why in their own words. |
+| **Talking Toys** | Class 3 English · *Santoor* | Direct two toy actors through a greeting and reply. |
+| **Taking Charge of Waste** | Class 3 EVS · *Our Wondrous World* | Sort a peel, paper and a jar into compost, recycling and reuse. |
+| **Maps and Locations** | Class 5 Maths · *Maths Mela* | Direct Chikki around a neighbourhood grid using directions and steps. |
+| **The Decision of the Panchayat** | Class 5 English · *Santoor* | Hear both sides of an original neighbourhood dispute, make a decision and give a reason. |
+
+Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child can prepare a Home Show. Guava Shop and Magic Spoon also offer props for the **Prop Box**.
+
+Open the cover to play with a local notebook right away. The featured show follows the notebook’s class. **More shows** opens the full catalogue, and the **Notebooks** button on the cover manages marks and profiles.
+
+After Teach Mithu, **Let Mithu try** opens a second problem. Guava Shop starts with a new price. Magic Spoon asks for a prediction about two empty cups before revealing the result. Both use the original rule engines and work with touch and bundled character audio.
+
+## How voice works
+
+- **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
+- **With a Sarvam key:** live mic turns go to Sarvam speech-to-text and the local router handles spoken directions. Some scenes also offer two-choice clarification. Model routing and explanation checks are separate opt-in features for reviewed providers. A submitted explanation has an eight-second budget. An unavailable check is recorded as “couldn’t judge” only when an explanation was submitted.
+
 ## Environment variables (optional)
 
 Copy `.env.example` to `.env` to turn on live voice.
@@ -62,12 +102,14 @@ Copy `.env.example` to `.env` to turn on live voice.
 | `MITHU_ENABLE_MODEL_ROUTING` and `MITHU_ENABLE_MODEL_GRADING` | Separate optional features. Both are off by default. The theatre does not accept the Gemini Developer API. |
 | `STUDIO_ENABLED=1` | Enables `/studio` and its API in a production build. Set only on an internal deployment. |
 
-Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica. See the [Phase 1 deployment guide](docs/deploy.md) for the container, SQLite volume and phone smoke test.
+Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica. See the [deployment guide](docs/deploy.md) for the container, SQLite volume and phone smoke test.
 
 ## Development
 
 ```sh
 npm run lint && npm run typecheck && npm test && npm run build
+npm run demo:check                                                        # Production build, 390 × 844: demo path, off-script speech, failures, network off
+npm run packs:validate && npm run packs:simulate
 node scripts/screenshots.mjs http://localhost:3000                       # Playwright phone checks
 node scripts/screenshots-phase5.mjs http://localhost:3000               # Start the server with MOCK_LIVE=1
 node scripts/screenshots-phase6.mjs http://localhost:3000               # Six-show phone checks with MOCK_LIVE=1
