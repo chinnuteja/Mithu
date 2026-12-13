@@ -67,5 +67,6 @@ try{
     console.log(title+" · "+draft.source+(draft.warning?" · "+draft.warning:""));
   }
   assert.deepEqual(problems,[]);
-  console.log("Studio draft, preview, validation, simulation and export checks passed.");
+  const exported=!process.env.STUDIO_POLISH&&!process.env.STUDIO_PREVIEW_ONLY;
+  console.log("Studio draft, preview, validation and simulation passed."+(exported?" Export passed.":""));
 }finally{await browser.close();}

@@ -17,6 +17,7 @@ import {tinku} from "@/lib/sounds";
 import mouthCues from "@/data/theatreMouthCues.json";
 const mouthEnvelopes:Record<string,string>=mouthCues.clips;
 import {ChapterSet} from "./theatre/ChapterProps";
+import {Face} from "./theatre/Screens";
 import {TheatreMic} from "./TheatreMic";
 import "./chapterShow.css";
 
@@ -232,13 +233,13 @@ export function ChapterShow({scene,language,live,autoMic,journal,moveIds,limit,a
     <h1 className="show-title">{pack.title}</h1>
     {adaptation&&<div className="notebook-picker"><strong>{adaptation.reason==="review"?"An idea to revisit":"A new try"}</strong><span>{pack.ideas.find(i=>i.id===adaptation.idea)?.statement}</span></div>}
     <div className="scene-frame" ref={art}><ChapterSet pack={pack} state={view} acting={acting} speaker={speaker}/></div>
-    <div className="caption-chit"><div><b>{line?.speaker==="mithu"?"Mithu":"Chikki"}</b><p>{spoken}</p>{language!=="en"&&line?.translations.en?.text!==spoken&&<small>{line?.translations.en?.text}</small>}</div></div>
+    <div className="caption-chit"><span className="chit-pin" aria-hidden="true"/><Face who={line?.speaker??"chikki"}/><div><b>{line?.speaker==="mithu"?"Mithu":"Chikki"}</b><p>{spoken}</p>{language!=="en"&&line?.translations.en?.text!==spoken&&<small>{line?.translations.en?.text}</small>}</div></div>
     <div className="chapter-actions" aria-label="Stage controls">
       {"placed" in view&&"groups" in view.config?<><div aria-label="Items">{view.config.items.filter(i=>!Object.hasOwn(view.placed,i.id)).map(item=>
         <button type="button" key={item.id} aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}>{authored.labels[item.id]??item.id}</button>)}</div>
         {selected&&<div aria-label="Groups">{view.config.groups.map(group=><button key={group} type="button" onClick={()=>propose({action:"place",item:selected,group})}>{authored.labels[group]??group}</button>)}</div>}</>:
         <>{controls.map(control=><button type="button" key={control.id} disabled={done} onClick={()=>propose(control.move.action==="walk"?{...control.move,steps}:control.move)}>{control.label}</button>)}
-        {"point" in view&&<label>Steps <select value={steps} onChange={event=>setSteps(Number(event.target.value))}>{[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label>}</>}
+        {"point" in view&&<label>Steps <select aria-label="Steps" value={steps} onChange={event=>setSteps(Number(event.target.value))}>{[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label>}</>}
     </div>
     {showWhy&&<details className="notebook-picker"><summary>A little more</summary><p>{pack.why.deeper}</p></details>}
     {message&&<p className="voice-stage-tag" role="status">{message}</p>}

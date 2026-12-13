@@ -4,14 +4,18 @@
 
 A small paper theatre on a phone where a child plays out this week’s school chapter with three friends: **Mithu** the parrot, **Chikki** the mouse and **Tinku** the tin (Tinku never talks, he only makes sounds). The child can just watch the show, run it themselves by tapping props or speaking, play freely, or ask for help. Mithu has memorised the textbook but understands nothing, so if the child only says the book line he parrots it back and asks them to show it on stage. Afterwards a parent gets a short voice note in Hindi or Kannada, and a teacher sees what the child did.
 
-## The two shows
+## The six shows
 
 | Show | Chapter (NCERT) | What the child does |
 | --- | --- | --- |
 | **Guava Shop** | Class 3 Maths · *Maths Mela – Give and Take* | A guava costs ₹13 and Chikki pays with ₹20. The child gives back the right change with ₹1, ₹2 and ₹5 coins, then undoes moves or swaps who runs the shop. |
 | **Magic Spoon** | Class 5 EVS · *Water: The Essence of Life* | Put a warm spoon and a cold spoon in the same air. Drops form only on the cold one. The child explains why in their own words. |
+| **Talking Toys** | Class 3 English · *Santoor* | Direct two toy actors through a greeting and reply. |
+| **Taking Charge of Waste** | Class 3 EVS · *Our Wondrous World* | Sort a peel, paper and a jar into compost, recycling and reuse. |
+| **Maps and Locations** | Class 5 Maths · *Maths Mela* | Direct Chikki around a neighbourhood grid using directions and steps. |
+| **The Decision of the Panchayat** | Class 5 English · *Santoor* | Hear both sides of an original neighbourhood dispute, make a decision and give a reason. |
 
-Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child picks a prop for their **Prop Box**.
+Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **Help me** and **Why?**. **Stop / Bas** ends the show at any time. At **Bow Time** the child can prepare a Home Show. Guava Shop and Magic Spoon also offer props for the **Prop Box**.
 
 ## How voice works
 
@@ -51,6 +55,7 @@ Copy `.env.example` to `.env` to turn on live voice.
 | `LLM_API_KEY`, `LLM_PROVIDER` | `gemini` (default), `anthropic` or `openai`. `LLM_MODEL` overrides the default model. |
 | `MAX_SESSIONS_PER_DAY` | Number of live starts allowed per day across the server process (default 50). Every live theatre scene start counts. |
 | `MOCK_LIVE=1` | Canned live replies for local testing without keys. |
+| `STUDIO_ENABLED=1` | Enables `/studio` and its API in a production build. Set only on an internal deployment. |
 
 Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica.
 
@@ -60,15 +65,18 @@ Real microphone access needs HTTPS or localhost. Rate limits are kept in memory,
 npm run lint && npm run typecheck && npm test && npm run build
 node scripts/screenshots.mjs http://localhost:3000                       # Playwright phone checks
 node scripts/screenshots-phase5.mjs http://localhost:3000               # Start the server with MOCK_LIVE=1
+node scripts/screenshots-phase6.mjs http://localhost:3000               # Six-show phone checks with MOCK_LIVE=1
 npm run eval:voice                                                        # Add -- --audio for real Sarvam STT
-npm run eval:explain                                                      # About 7 minutes at default pacing
+npm run eval:explain                                                      # About 13 minutes at default pacing
 npm run eval:explain -- --core-only                                         # Core set only when tuning the prompt
 npm run voices -- --only=five,leak,market                               # regenerate a few clips (needs SARVAM_API_KEY)
 ```
 
 ## Chapter packs
 
-Guava Shop and Magic Spoon load their scripted moves, voice references and report text from `content/packs`. The headless recipes also run in the pack validator and simulator.
+The six shows load scripted moves, voice references and report text from `content/packs`. Each notebook’s class appears first on Show Cards. The headless recipes also run in the pack validator and simulator.
+
+Open `/studio` in development to pick a chapter and recipe, draft its dialogue, edit the pack, and preview it on the stage. The Validate and Simulate actions run the same checks as the CLI. Export writes a new pack under `content/packs/<id>/` in a writable source checkout. Existing pack IDs can be downloaded for manual review.
 
 ```sh
 npm run packs:validate
@@ -79,8 +87,8 @@ See the [engine and authoring guide](docs/engine.md) and the [NCERT chapter shor
 
 ## Known limitations
 
-- There are two shows and two chapters. Parent voice notes are available in English, Hindi and Kannada.
-- Explanation grading requires live credentials. The [evaluation report](docs/explain-eval.md) records the provider quota limits encountered during verification.
+- The four new chapter packs are drafts awaiting teacher review and child testing. Hindi and Kannada dialogue drafts need fluent review. Parent voice notes are available in English, Hindi and Kannada.
+- Explanation grading requires live credentials. The [evaluation report](docs/explain-eval.md) reports agreement on agent-written test explanations.
 - The on-device “bas” detector compares sounds against a few recorded samples. It can miss real children’s voices, so the Stop button is always on screen. With live voice on, “bas” also goes through speech-to-text.
 - The voices are AI-generated (Sarvam Bulbul). Recognition of real children’s speech in noisy homes is still being validated.
 - The earlier water-cycle call is no longer linked from the app. Its samples remain at `/parent?sample=1` and `/teacher?sample=1`.

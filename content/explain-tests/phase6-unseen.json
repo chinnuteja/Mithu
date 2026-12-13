@@ -1,0 +1,162 @@
+[
+  {
+    "id": "talking-toys-11",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "said",
+    "text": "The Drum said welcome; after hearing it, Kite replied and asked to join the show."
+  },
+  {
+    "id": "talking-toys-12",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Kite ka jawab tha, lekin kiski greeting thi mujhe yaad nahi."
+  },
+  {
+    "id": "talking-toys-13",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "kn",
+    "label": "said",
+    "text": "ಡ್ರಮ್ ಮೊದಲು ವಂದಿಸಿತು. ಅದನ್ನು ಕೇಳಿದ ಗಾಳಿಪಟ ನಂತರ ಉತ್ತರ ಕೊಟ್ಟಿತು."
+  },
+  {
+    "id": "talking-toys-14",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "What's for dinner?"
+  },
+  {
+    "id": "talking-toys-15",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "hi",
+    "label": "said",
+    "text": "Drum ki greeting pehle thi. Uske baad Kite ne jawab diya."
+  },
+  {
+    "id": "taking-charge-of-waste-11",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "said",
+    "text": "I would put seeds in it and keep it. Reusing it means one less container in the rubbish right now."
+  },
+  {
+    "id": "taking-charge-of-waste-12",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "hi",
+    "label": "said",
+    "text": "Jar ko pen stand bana sakte hain. Phir woh abhi kachre mein nahin jaayega."
+  },
+  {
+    "id": "taking-charge-of-waste-13",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "kn",
+    "label": "not yet",
+    "text": "ಅದರಲ್ಲಿ ಬಟನ್‌ಗಳನ್ನು ಇಡಬಹುದು."
+  },
+  {
+    "id": "taking-charge-of-waste-14",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "Can I go home?"
+  },
+  {
+    "id": "taking-charge-of-waste-15",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Jar ko kele ke chhilke ke saath phenk do."
+  },
+  {
+    "id": "maps-and-locations-11",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "said",
+    "text": "Two steps toward the right and then two down got her to the square that the map marked as the destination."
+  },
+  {
+    "id": "maps-and-locations-12",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Do steps east aur do south chale, par flag wala square check nahi kiya."
+  },
+  {
+    "id": "maps-and-locations-13",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "kn",
+    "label": "said",
+    "text": "ಮೊದಲು ಎರಡು ಚೌಕ ಬಲಕ್ಕೆ, ನಂತರ ಎರಡು ಕೆಳಕ್ಕೆ. ಕೊನೆಯ ಚೌಕದಲ್ಲಿ ಧ್ವಜ ಇದೆಯೇ ಎಂದು ನೋಡಿದೆ."
+  },
+  {
+    "id": "maps-and-locations-14",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "My shoe is untied."
+  },
+  {
+    "id": "maps-and-locations-15",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "hi",
+    "label": "said",
+    "text": "Direction aur khaane gin kar chalaya. Do purab, do dakshin, aur jahan ruki wahin flag tha."
+  },
+  {
+    "id": "decision-of-the-panchayat-11",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "said",
+    "text": "Let both families have a turn. They both told us they needed it, and a turn each is a way for both to use it."
+  },
+  {
+    "id": "decision-of-the-panchayat-12",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Pehle wale ko do kyunki usne pehle bola."
+  },
+  {
+    "id": "decision-of-the-panchayat-13",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "kn",
+    "label": "said",
+    "text": "ಅವರಿಗೆ ಸರದಿ ಕೊಡಬೇಕು, ಏಕೆಂದರೆ ಇಬ್ಬರಿಗೂ ವಸ್ತು ಬೇಕು ಮತ್ತು ಆಗ ಇಬ್ಬರೂ ಬಳಸಬಹುದು."
+  },
+  {
+    "id": "decision-of-the-panchayat-14",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "I have blue socks."
+  },
+  {
+    "id": "decision-of-the-panchayat-15",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "hi",
+    "label": "said",
+    "text": "Maine turns choose kiye taki dono log wahi cheez istemaal kar sakein. Dono ko zaroorat hai."
+  }
+]

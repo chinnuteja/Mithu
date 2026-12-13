@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { liveConfig } from "../src/lib/live/config.ts";
 import { transcribe } from "../src/lib/live/providers.ts";
+import {allPacks} from "../src/packs/library.ts";
 import { routeLocal } from "../src/lib/voice/router.ts";
 import { understand } from "../src/lib/voice/understand.ts";
 import { KeywordEar,matchKeyword } from "../src/lib/keywordEar.ts";
@@ -19,13 +20,11 @@ const dir="content/voice-tests";
 const fixtures=(await Promise.all((await readdir(dir)).sort().filter(n=>n.endsWith(".json")).map(n=>read(join(dir,n))))).flat();
 if(fixtures.length<200 || new Set(fixtures.map(f=>f.id)).size!==fixtures.length)
   throw new Error("Expected at least 200 separately identified voice fixtures");
-const hints={
-  stall:(await read("content/packs/guava-shop/pack.json")).voiceHints,
-  water:(await read("content/packs/magic-spoon/pack.json")).voiceHints,
-};
+const hints=Object.fromEntries(Object.entries(allPacks).map(([scene,pack])=>[scene,pack.voiceHints]));
 const language=value=>value==="en"?"en":value==="kn"?"kn":"hi";
 function signature({cue,repair}){
   if(!cue)return repair?"repair":"unclear";
+  if(cue.action==="recipe")return "recipe:"+Object.values(cue.move).join(":");
   if(cue.action==="compound")return "compound:"+cue.moves.map(m=>m.action+m.amount).join(",");
   if(cue.action==="goal")return "goal:"+cue.direction+":"+cue.amount;
   const argument=cue.amount??cue.scene??cue.pin??cue.role??cue.language??cue.topic;
@@ -37,7 +36,7 @@ async function score(row,words=row.text,live=false){
   const start=performance.now();
   const decision=live?await understand(words,context,config,AbortSignal.timeout(8500)):routeLocal(words,context);
   const got=signature(decision);
-  return {...row,got,ok:got===row.expected,layer:decision.layer,ms:performance.now()-start};
+  return {...row,pack:row.pack??row.scope,got,ok:got===row.expected,layer:decision.layer,ms:performance.now()-start};
 }
 async function pool(items,workers,fn){
   const output=new Array(items.length);let cursor=0;
@@ -63,7 +62,7 @@ function table(rows,key){
     content.map(row=>"| "+row.join(" | ")+" |").join("\n");
 }
 function section(title,rows){
-  return "## "+title+" · "+fraction(rows)+"\n\n### By language\n\n"+table(rows,"language")+"\n\n### By category\n\n"+table(rows,"category")+"\n\n";
+  return "## "+title+" · "+fraction(rows)+"\n\n### By language\n\n"+table(rows,"language")+"\n\n### By category\n\n"+table(rows,"category")+"\n\n### By pack or shared scope\n\n"+table(rows,"pack")+"\n\n";
 }
 const local=await pool(fixtures,1,row=>score(row));
 const live=useAi?await pool(fixtures,4,row=>score(row,row.text,true)):[];
@@ -118,7 +117,7 @@ const audio=flags.has("--audio")&&config.sarvamKey?await syntheticSpeech(fixture
 if(flags.has("--audio")&&audio.length===0)throw new Error("Synthetic evaluation requires a Sarvam key");
 const misses=rows=>rows.filter(row=>!row.ok).map(row=>"- "+row.id+" · "+row.text+" → "+row.got+" (expected "+row.expected+")"+
   (row.words?" · STT/service: "+row.words:"")).join("\n")||"None.";
-let report="# Phase 4 voice evaluation\n\n"+fixtures.length+
+let report="# Voice routing evaluation\n\n"+fixtures.length+
   " authored transcript cases. The score requires the expected typed action, amount, order or repair result. All audio fixtures are synthetic.\n\n"+
   section("Local transcript router",local);
 if(live.length)report+=section("Local and AI routing",live);
@@ -134,7 +133,7 @@ report+="## Misses\n\n### Local\n\n"+misses(local)+(live.length?"\n\n### Local a
   (audio.length?"\n\n### Synthetic speech\n\n"+misses(audio):"")+"\n";
 await writeFile("docs/voice-eval.md",report);
 console.log("Local "+fraction(local)+(live.length?" · Local + AI "+fraction(live):"")+(audio.length?" · Synthetic STT "+fraction(audio):""));
-const command=["navigation","mode","coin","compound","goal","number","experiment","stop"];
+const command=["navigation","mode","coin","compound","goal","number","experiment","stop","story","sorter","journey","judge"];
 if(command.some(key=>{
  const set=local.filter(r=>r.category===key);return set.length===0||success(set)/set.length<.9;
 }))process.exitCode=1;

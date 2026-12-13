@@ -1,0 +1,322 @@
+[
+  {
+    "id": "talking-toys-1",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "said",
+    "text": "Drum greeted Kite first so Kite had something to answer. Then Kite asked to play."
+  },
+  {
+    "id": "talking-toys-2",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "not yet",
+    "text": "Drum was the one who said hello first."
+  },
+  {
+    "id": "talking-toys-3",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "not yet",
+    "text": "Kite should answer before Drum says hello."
+  },
+  {
+    "id": "talking-toys-4",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "drum"
+  },
+  {
+    "id": "talking-toys-5",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "hi",
+    "label": "said",
+    "text": "Pehle Drum ne hello bola, phir Kite ne uska jawab diya aur poochha ki woh khel sakti hai."
+  },
+  {
+    "id": "talking-toys-6",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Drum ne bas hello bola tha."
+  },
+  {
+    "id": "talking-toys-7",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "hi",
+    "label": "couldn't judge",
+    "text": "Mera eraser kahaan hai?"
+  },
+  {
+    "id": "talking-toys-8",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "kn",
+    "label": "said",
+    "text": "ಮೊದಲು ಡ್ರಮ್ ಗಾಳಿಪಟಕ್ಕೆ ನಮಸ್ಕಾರ ಹೇಳಿತು. ಅದಾದ ಮೇಲೆ ಗಾಳಿಪಟ ಉತ್ತರ ಕೊಟ್ಟಿತು."
+  },
+  {
+    "id": "talking-toys-9",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "kn",
+    "label": "not yet",
+    "text": "ಗಾಳಿಪಟ ಮೊದಲೇ ಉತ್ತರ ಹೇಳಬೇಕು, ಡ್ರಮ್ ಇನ್ನೂ ಮಾತಾಡದಿದ್ದರೂ."
+  },
+  {
+    "id": "talking-toys-10",
+    "scene": "talking-toys",
+    "idea": "sequence-talk",
+    "language": "kn",
+    "label": "couldn't judge",
+    "text": ""
+  },
+  {
+    "id": "taking-charge-of-waste-1",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "said",
+    "text": "We can put pencils in the clean jar. Then the jar gets used instead of going into the waste."
+  },
+  {
+    "id": "taking-charge-of-waste-2",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "not yet",
+    "text": "The jar could become a pencil pot."
+  },
+  {
+    "id": "taking-charge-of-waste-3",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "not yet",
+    "text": "Put it with the food scraps so we can use it."
+  },
+  {
+    "id": "taking-charge-of-waste-4",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "jar"
+  },
+  {
+    "id": "taking-charge-of-waste-5",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "hi",
+    "label": "said",
+    "text": "Safaai ke baad jar mein buttons rakh sakte hain, isliye abhi woh kachra nahi banega."
+  },
+  {
+    "id": "taking-charge-of-waste-6",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Jar mein paise rakh sakte hain."
+  },
+  {
+    "id": "taking-charge-of-waste-7",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "hi",
+    "label": "couldn't judge",
+    "text": "Mujhe football khelna hai."
+  },
+  {
+    "id": "taking-charge-of-waste-8",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "kn",
+    "label": "said",
+    "text": "ಸ್ವಚ್ಛ ಬಾಟಲಿಯಲ್ಲಿ ಪೆನ್ಸಿಲ್ ಇಡಬಹುದು. ಮತ್ತೆ ಉಪಯೋಗಿಸಿದರೆ ಈಗ ಅದನ್ನು ಕಸಕ್ಕೆ ಹಾಕಬೇಕಾಗಿಲ್ಲ."
+  },
+  {
+    "id": "taking-charge-of-waste-9",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "kn",
+    "label": "not yet",
+    "text": "ಅದನ್ನು ನಾವು ಹಾಗೆಯೇ ಕಸದ ಬುಟ್ಟಿಗೆ ಹಾಕಬೇಕು."
+  },
+  {
+    "id": "taking-charge-of-waste-10",
+    "scene": "taking-charge-of-waste",
+    "idea": "reduce-reuse",
+    "language": "kn",
+    "label": "couldn't judge",
+    "text": ""
+  },
+  {
+    "id": "maps-and-locations-1",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "said",
+    "text": "I went two squares east and two squares south, then checked Chikki was on the cell with the flag."
+  },
+  {
+    "id": "maps-and-locations-2",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "not yet",
+    "text": "I told her east, then south, without counting how far."
+  },
+  {
+    "id": "maps-and-locations-3",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "not yet",
+    "text": "I counted two east and two south. I didn't look for the flag at the end."
+  },
+  {
+    "id": "maps-and-locations-4",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "east"
+  },
+  {
+    "id": "maps-and-locations-5",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "hi",
+    "label": "said",
+    "text": "Do khaane purab, do dakshin. Phir dekha Chikki jhande wale khaane mein pahunchi."
+  },
+  {
+    "id": "maps-and-locations-6",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Bas right aur down bol diya, distance nahi gina."
+  },
+  {
+    "id": "maps-and-locations-7",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "hi",
+    "label": "couldn't judge",
+    "text": "Papa dukaan gaye hain."
+  },
+  {
+    "id": "maps-and-locations-8",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "kn",
+    "label": "said",
+    "text": "ಎರಡು ಚೌಕ ಪೂರ್ವಕ್ಕೆ ಮತ್ತೆ ಎರಡು ದಕ್ಷಿಣಕ್ಕೆ ಹೇಳಿದೆ. ಕೊನೆಯಲ್ಲಿ ಚಿಕ್ಕಿ ಧ್ವಜ ಇದ್ದ ಚೌಕದಲ್ಲಿದ್ದಳು."
+  },
+  {
+    "id": "maps-and-locations-9",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "kn",
+    "label": "not yet",
+    "text": "ಪೂರ್ವಕ್ಕೆ ಹೋಗು ಎಂದು ಹೇಳಿದೆ, ಎಷ್ಟು ದೂರ ಎಂದು ಹೇಳಲಿಲ್ಲ."
+  },
+  {
+    "id": "maps-and-locations-10",
+    "scene": "maps-and-locations",
+    "idea": "reach-place",
+    "language": "kn",
+    "label": "couldn't judge",
+    "text": ""
+  },
+  {
+    "id": "decision-of-the-panchayat-1",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "said",
+    "text": "I chose turns because both neighbours need the same thing, so each one should get time to use it."
+  },
+  {
+    "id": "decision-of-the-panchayat-2",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "not yet",
+    "text": "I said they should take turns."
+  },
+  {
+    "id": "decision-of-the-panchayat-3",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "not yet",
+    "text": "The first person should keep it because they got to speak first."
+  },
+  {
+    "id": "decision-of-the-panchayat-4",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "en",
+    "label": "couldn't judge",
+    "text": "turns"
+  },
+  {
+    "id": "decision-of-the-panchayat-5",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "hi",
+    "label": "said",
+    "text": "Dono ko cheez chahiye, isliye maine baari baari use karne ko kaha. Tab dono ka kaam ho sakta hai."
+  },
+  {
+    "id": "decision-of-the-panchayat-6",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "hi",
+    "label": "not yet",
+    "text": "Maine bola bas baari baari."
+  },
+  {
+    "id": "decision-of-the-panchayat-7",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "hi",
+    "label": "couldn't judge",
+    "text": "Mithu aaj melody sunao."
+  },
+  {
+    "id": "decision-of-the-panchayat-8",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "kn",
+    "label": "said",
+    "text": "ಇಬ್ಬರಿಗೂ ಒಂದೇ ವಸ್ತು ಬೇಕು. ಅದಕ್ಕಾಗಿ ಸರದಿಯಲ್ಲಿ ಬಳಸುವಂತೆ ತೀರ್ಮಾನಿಸಿದೆ. ಆಗ ಇಬ್ಬರಿಗೂ ಅವಕಾಶ ಸಿಗುತ್ತದೆ."
+  },
+  {
+    "id": "decision-of-the-panchayat-9",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "kn",
+    "label": "not yet",
+    "text": "ಮೊದಲು ಮಾತಾಡಿದವರಿಗೇ ಕೊಡಿ, ಅವರು ಮೊದಲು ಹೇಳಿದರು."
+  },
+  {
+    "id": "decision-of-the-panchayat-10",
+    "scene": "decision-of-the-panchayat",
+    "idea": "support-verdict",
+    "language": "kn",
+    "label": "couldn't judge",
+    "text": ""
+  }
+]
