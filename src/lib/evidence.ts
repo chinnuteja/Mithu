@@ -2,7 +2,7 @@ import {z} from "zod";
 import {ideaIdSchema,ideaIds,ideaOwners,misconceptionSchema,misconceptions,type IdeaId,type Misconception} from "./explainRubric.ts";
 import {showIds,type ShowId as Scene} from "../packs/ids.ts";
 import type {Stall,Move} from "../engine/shop.ts";
-import {amountGiven,changeOwed} from "../engine/shop.ts";
+import {amountGiven,balanced,changeOwed,shopRecipe} from "../engine/shop.ts";
 
 export const actionEvidenceSchema=z.enum(["alone","with help","watched"]);
 export type ActionEvidence=z.infer<typeof actionEvidenceSchema>;
@@ -41,6 +41,32 @@ export function observedShopMove(before:Stall,after:Stall,move:Move,engineIdeas:
   if(engineIdeas.includes("exact-change"))ideas.push("exact-change");
   if(move.action==="take"&&amountGiven(before)>changeOwed(before)&&amountGiven(after)<amountGiven(before))ideas.push("notice-excess");
   return ideas;
+}
+
+type ShopStep={state:Stall;move:Move};
+type ShopInstruction=
+  | {ok:true;state:Stall;steps:ShopStep[];earned:IdeaId[]}
+  | {ok:false;reason:string;blockedMove?:Move};
+
+export function applyShopInstruction(before:Stall,moves:readonly Move[]|undefined):ShopInstruction {
+  if(!moves?.length)return {ok:false,reason:"Available coins cannot make that transfer."};
+  let state=before,moved=false,took=false,exact=false;
+  const steps:ShopStep[]=[];
+  for(const move of moves){
+    const result=shopRecipe.apply(state,move);
+    if(!result.ok)return {ok:false,reason:result.reason,blockedMove:move};
+    moved||=result.evidence.some(event=>event.ideaId==="move-coin");
+    exact||=result.evidence.some(event=>event.ideaId==="exact-change");
+    took||=move.action==="take";
+    state=result.state;
+    steps.push({state,move});
+  }
+  const earned:IdeaId[]=[];
+  if(moved)earned.push("move-coin");
+  if(exact&&balanced(state)&&amountGiven(before)!==amountGiven(state))earned.push("exact-change");
+  if(took&&amountGiven(before)>changeOwed(before)&&amountGiven(state)<amountGiven(before))
+    earned.push("notice-excess");
+  return {ok:true,state,steps,earned};
 }
 
 export type Adaptation={idea:IdeaId;reason:"practice"|"review";seed:number;misconception?:Misconception};

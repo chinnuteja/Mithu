@@ -2,10 +2,14 @@ import type {LegacyIdeaId as IdeaId,Explanation} from "@/lib/explainRubric";
 import {questions,followUps,thanks} from "@/lib/lessonPrompts";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 
+const unableToCheck={en:"Mithu couldn’t check that explanation. You can keep playing.",
+  hi:"मिठू इस जवाब को जाँच नहीं पाया। तुम खेलते रह सकते हो।",
+  kn:"ಮಿಥುವಿಗೆ ಈ ವಿವರಣೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ಆಗಲಿಲ್ಲ. ಆಟ ಮುಂದುವರಿಸಬಹುದು."};
+
 export function TeachPrompt({idea,language,previous,result,checking,grading,onHear,onSkip,onClose}:{
   idea:IdeaId;language:SpokenLanguage;previous?:Explanation;result?:Explanation;checking:boolean;grading:boolean;onHear:()=>void;onSkip:()=>void;onClose:()=>void;
 }) {
-  const copy=result?(result.label==="said"?thanks.clear:thanks.thinking):previous?followUps[idea]:questions[idea];
+  const copy=result?(result.label==="said"?thanks.clear:result.label==="couldn't judge"?unableToCheck:thanks.thinking):previous?followUps[idea]:questions[idea];
   const message=copy[language];
   return <section className="notebook-picker teach-prompt" aria-label="Teach Mithu">
     <h2>{previous&&!result?"Mithu has one more question":"Teach Mithu"}</h2>

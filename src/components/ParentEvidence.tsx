@@ -61,7 +61,7 @@ export function ParentEvidence(){
     function play(index:number){
       if(!lease.live()||index>=ids.length)return;
       let src:string|undefined;
-      try{src=lineAudio(ids[index],language);}catch{/* Text stays available without audio. */}
+      try{const id=ids[index];if(id)src=lineAudio(id,language);}catch{/* Text stays available without audio. */}
       const fallback=()=>{
         if(!lease.live())return;
         if(!speakOnDevice(note!.items.map(i=>i.title+". "+i.text).join(" ")+note!.dinner,language))
@@ -72,7 +72,10 @@ export function ParentEvidence(){
       audio.onended=()=>play(index+1);
       void audio.play().catch(fallback);
     }
-    play(0);
+    if(ids.includes(null)){
+      if(!speakOnDevice(note.items.map(item=>item.title+". "+item.text).join(" ")+note.dinner,language))
+        setAudioStatus("This phone cannot play the note right now. Read it below.");
+    }else play(0);
   }
   async function join(){
     if(!notebook||busy)return;

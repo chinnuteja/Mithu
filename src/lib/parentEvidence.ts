@@ -30,9 +30,9 @@ export const statusCopy:Record<NoteStatus,Copy>={
   alone:{en:"Your child did this independently.",hi:"बच्चे ने यह काम खुद किया।",kn:"ಮಗು ಇದನ್ನು ತಾನೇ ಮಾಡಿತು."},
   "with help":{en:"Your child did this with help.",hi:"बच्चे ने यह काम मदद के साथ किया।",kn:"ಮಗು ಇದನ್ನು ಸಹಾಯದೊಂದಿಗೆ ಮಾಡಿತು."},
   watched:{en:"Your child watched this part.",hi:"बच्चे ने यह हिस्सा देखा।",kn:"ಮಗು ಈ ಭಾಗವನ್ನು ನೋಡಿತು."},
-  said:{en:"Your child explained the idea in their own words.",hi:"बच्चे ने यह बात अपने शब्दों में समझाई।",kn:"ಮಗು ಈ ವಿಚಾರವನ್ನು ತನ್ನ ಮಾತಿನಲ್ಲಿ ವಿವರಿಸಿತು."},
-  "not yet":{en:"The explanation is still taking shape.",hi:"बच्चा अभी इस बात को समझाने की कोशिश कर रहा है।",kn:"ಮಗು ಇನ್ನೂ ಈ ವಿಚಾರವನ್ನು ವಿವರಿಸಲು ಕಲಿಯುತ್ತಿದೆ."},
-  "couldn't judge":{en:"Mithu could not tell what the child understood from this answer.",hi:"इस जवाब से मिठू समझ नहीं पाया कि बच्चे ने कितना समझा।",kn:"ಈ ಉತ್ತರದಿಂದ ಮಗುವಿಗೆ ಎಷ್ಟು ಅರ್ಥವಾಯಿತೆಂದು ಮಿಥುವಿಗೆ ತಿಳಿಯಲಿಲ್ಲ."},
+  said:{en:"Mithu heard both key ideas in the explanation.",hi:"मिठू को जवाब में दोनों मुख्य बातें सुनाई दीं।",kn:"ವಿವರಣೆಯಲ್ಲಿ ಎರಡೂ ಮುಖ್ಯ ವಿಚಾರಗಳನ್ನು ಮಿಥು ಕೇಳಿತು."},
+  "not yet":{en:"Mithu heard an explanation but some ideas still need a check.",hi:"बच्चा अभी इस बात को समझाने की कोशिश कर रहा है।",kn:"ಮಗು ಇನ್ನೂ ಈ ವಿಚಾರವನ್ನು ವಿವರಿಸಲು ಕಲಿಯುತ್ತಿದೆ."},
+  "couldn't judge":{en:"Mithu couldn’t assess this explanation.",hi:"इस जवाब से मिठू समझ नहीं पाया कि बच्चे ने कितना समझा।",kn:"ಈ ಉತ್ತರದಿಂದ ಮಗುವಿಗೆ ಎಷ್ಟು ಅರ್ಥವಾಯಿತೆಂದು ಮಿಥುವಿಗೆ ತಿಳಿಯಲಿಲ್ಲ."},
   "no evidence":{en:"There is no evidence for an idea in this visit yet.",hi:"इस बार किसी बात का नतीजा दर्ज नहीं हुआ।",kn:"ಈ ಭೇಟಿಯಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರದ ಫಲಿತಾಂಶ ದಾಖಲಾಗಿಲ್ಲ."},
 };
 export const dinnerCopy:Record<Scene,Copy>={
@@ -49,7 +49,7 @@ export function parentNote(visit:EvidenceVisit,language:SpokenLanguage,watched=f
   const items=visit.rows.flatMap(row=>{
     const outcomes=[row.action,row.explanation].filter((value):value is Exclude<NoteStatus,"no evidence">=>Boolean(value));
     return [{title:topicCopy[row.idea][language],text:outcomes.map(status=>statusCopy[status][language]).join(" "),
-      ids:["p5-topic-"+row.idea,...outcomes.map(statusId)]}];
+      ids:["p5-topic-"+row.idea,...outcomes.map(status=>status==="said"?null:statusId(status))]}];
   });
   if(!items.length){
     const status=watched?"watched":"no evidence";

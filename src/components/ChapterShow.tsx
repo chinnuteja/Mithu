@@ -6,7 +6,7 @@ import {openPack} from "@/packs/check";
 import {controlsFor,moveLabel,type ChapterMove} from "@/packs/chapterMoves";
 import type {ChapterId} from "@/packs/ids";
 import type {Adaptation,IdeaEvidence,ActionEvidence} from "@/lib/evidence";
-import {isIdeaId,combineExplanation,couldNotJudge,type Explanation} from "@/lib/explainRubric";
+import {isIdeaId,combineExplanation,type Explanation} from "@/lib/explainRubric";
 import type {SpokenLanguage} from "@/lib/voice/languages";
 import type {VoiceJournal,TurnOutcome} from "@/lib/voice/journal";
 import type {Repair,TurnCue} from "@/lib/voice/router";
@@ -153,7 +153,7 @@ export function ChapterShow({scene,language,live,grading,autoMic,journal,moveIds
       setMessage(outcome.reason+". Try another move.");
       return {layer:"rule-blocked",change:outcome.reason};
     }
-    const method:ActionEvidence=help==="alone"?"alone":help==="together"||assisted?"with help":"alone";
+    const method:ActionEvidence=help==="together"||assisted?"with help":"alone";
     record(outcome.evidence.map(item=>item.ideaId),method);
     blocked.current={key:"",count:0};
     refresh(run.current);setSelected("");setMessage(moveLabel(pack,move));
@@ -164,7 +164,7 @@ export function ChapterShow({scene,language,live,grading,autoMic,journal,moveIds
     }
     if(help==="together"){
       replace(openPack(pack,{seed:(adaptation?.seed??0)+1,level:"practice"},pack.help.config??pack.recipe.config));
-      setHelp("alone");
+      setAssisted(false);setHelp("alone");
     }else if(run.current.goal()){
       setMessage("The scene is ready for its bow.");tinku("bell");
     }
@@ -203,13 +203,13 @@ export function ChapterShow({scene,language,live,grading,autoMic,journal,moveIds
     if(!teaching||result||!isIdeaId(idea))return;
     window.dispatchEvent(new Event("mithu-pause-voice"));
     const outcome=combineExplanation(previous,next);
-    rows.current.set(idea,{...rows.current.get(idea),idea,explanation:outcome.label,misconception:outcome.misconception??undefined});
+    if(outcome.label!=="couldn't judge"||!rows.current.get(idea)?.explanation)
+      rows.current.set(idea,{...rows.current.get(idea),idea,explanation:outcome.label,misconception:outcome.misconception??undefined});
     if(!previous&&outcome.label==="not yet"){setPrevious(outcome);say(authored.teach.followUp);}
     else setResult(outcome);
   };
   function teach(){
     if(!isIdeaId(idea))return;
-    if(!rows.current.get(idea)?.explanation)rows.current.set(idea,{...rows.current.get(idea),idea,explanation:couldNotJudge.label});
     window.dispatchEvent(new Event("mithu-pause-voice"));setPrevious(undefined);setResult(undefined);setTeaching(true);say(authored.teach.question);
   }
   function closeTeach(){
@@ -229,7 +229,7 @@ export function ChapterShow({scene,language,live,grading,autoMic,journal,moveIds
     else if(cue.action==="help")startHelp();
     else if(cue.action==="watch")watch();
     else if(cue.action==="again"){replace(openPack(pack));setHelp(undefined);setAssisted(false);setWatching(false);}
-    else if(cue.action==="direct"||cue.action==="play"){setWatching(false);setAssisted(cue.action==="play");}
+    else if(cue.action==="direct"||cue.action==="play"){setWatching(false);if(cue.action==="play")setAssisted(true);}
     else if(cue.action==="ask"||cue.action==="why")explainWhy();
     else if(cue.action==="teach"&&run.current.goal())teach();
     else if(cue.action==="chat"||cue.action==="redirect")setMessage("I’m here to help with this show. Let’s try a prop.");

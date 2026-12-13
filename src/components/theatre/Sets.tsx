@@ -1,6 +1,6 @@
 "use client";
 import {memo,useLayoutEffect,useRef,type CSSProperties} from "react";
-import {coins,amountGiven,changeOwed,type Stall,type Coin as CoinValue} from "@/lib/stall";
+import {coins,amountGiven,type Stall,type Coin as CoinValue} from "@/lib/stall";
 import type {Cue} from "@/lib/theatreIntent";
 import {Chikki,Mithu,Place,Tinku,type Look,type Pose,type TinkuBeat} from "./Cast";
 import {CoinFace,Cut,Note,Pin,Reg,Shade,Tape,ink} from "./paper";
@@ -112,15 +112,15 @@ const YouHand=memo(function YouHand(){
   return <g aria-hidden="true" transform="translate(96 150) scale(.9)"><Cut d="M37 153 l-3 -29 q0 -11 7 -7 l5 9 -2 -39 q4 -7 8 -1 l4 33 0 -48 q4 -8 9 -1 l2 46 4 -32 q5 -6 7 1 l-1 39 6 -19 q5 -4 7 3 l-7 44Z" fill="#E1B487"/><text x={100} y={104} className="svg-hand">You!</text></g>;
 });
 
-type ShopProps={shop:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
-export const ShopSet=memo(function ShopSet({shop,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
+type ShopProps={shop:Stall;logicalShop?:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
+export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
   const seller=shop.seller, customer=seller==="Chikki"?"Mithu":"Chikki";
   const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:224,y:226,w:116,h:203,flip:true}:{x:12,y:150,w:92,h:161,flip:false};
   const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:223,y:320,w:105,h:105,flip:true};
   const xs={mithu:mithuAt.x+mithuAt.w/2,chikki:chikkiAt.x+chikkiAt.w/2,tinku:229};
   const cause=coinFocus?{x:280,look:"down" as Look}:undefined;
   const custPose:Pose=coinFocus&&!leave?"lean":"idle";
-  const label=`Guava Shop. Price ₹${shop.price}, paid ₹${shop.paid}, ₹${amountGiven(shop)} in ${customer}’s hand, change due ₹${changeOwed(shop)}. Seller: ${seller}.`;
+  const label=`Guava Shop. Price ₹${shop.price}, paid ₹${shop.paid}, ₹${amountGiven(logicalShop)} in ${customer}’s hand. Seller: ${seller}.`;
   const mithu = <Place className={"actor"+(seller==="Chikki"&&leave?" leaving":"")} {...mithuAt} vw={120} vh={210}>
     <Mithu flip={mithuAt.flip} moustache={seller==="Mithu"} talking={talking&&speaker==="mithu"}
       look={eyes("mithu",speaker,talking,xs,cause)}
