@@ -60,6 +60,7 @@ const prompts={
   shopSecond:{who:"mithu",hi:"My turn! A new customer. What change should I give back?",en:""},
   spoonFirst:{who:"mithu",hi:"Which spoon shall we try first?",en:""},
   cups:{who:"mithu",hi:"Which cup will get drops outside?",en:""},
+  spoonOther:{who:"mithu",hi:"Now try the other spoon.",en:""},
 } satisfies Record<string,Caption>;
 
 export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,variantSeed,language,autoMic,onBack,onSpokenBow,moveIds,journal,adaptation}:{scene:Scene;adaptation?:Adaptation;journal:VoiceJournal;moveIds:ReturnType<typeof createMoveIds>;autoMic:boolean;onBack:()=>void;onSpokenBow:()=>void;language:SpokenLanguage;variantSeed?:number;role:Role;deal:Deal;watchFirst:boolean;limitMs:number;live:boolean;grading:boolean;onClose:(v:Visit,how:StageEndReason,rows:IdeaEvidence[],receipt?:VisitReceipt)=>void}){
@@ -363,6 +364,9 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
   const cap=useMemo(()=>watching?caption(entryId,language):manual,[watching,entryId,manual,language]);
   const talking=watching?player.frame.speaking&&player.playing:voiceOn;
   const speaker=(talking?cap.who:null) as Speaker;
+  // The child's question waits ~450 ms of quiet so it never flashes between two queued lines.
+  const [quiet,setQuiet]=useState(false);
+  useEffect(()=>{const t=window.setTimeout(()=>setQuiet(!talking),talking?0:450);return ()=>window.clearTimeout(t);},[talking]);
   const scriptedAudio = watching ? entry.id : undefined;
   const readMouth = useEffectEvent(() => {
     const source = scriptedAudio
@@ -420,16 +424,18 @@ export function Show({scene,role,deal,watchFirst,limitMs,live,grading,onClose,va
     return {change:`Predicted ${prediction}. Drops on the ${wet} cup.`};
   }
   const secondDone=second?.kind==="shop"?second.done:!!second?.result;
-  const childMove=!watching&&!talking&&!teach;
+  const childMove=!watching&&quiet&&!talking&&!teach;
   const prompt=!childMove?undefined
     :second?.kind==="shop"?(second.done||touched?undefined:prompts.shopSecond)
     :second?.kind==="cups"?(second.result?undefined:prompts.cups)
-    :mode!=="direct"||touched?undefined
-    :isShop?(role==="Mithu"?prompts.shopFirst:undefined):prompts.spoonFirst;
+    :mode!=="direct"?undefined
+    :isShop?(role==="Mithu"&&!touched?prompts.shopFirst:undefined)
+    :!experiment.setups.warm&&!experiment.setups.cold?prompts.spoonFirst
+    :!experiment.setups.warm!==!experiment.setups.cold&&!canTeach?prompts.spoonOther:undefined;
   const turn=watching||secondDone||canTeach?undefined:turnCue({
     mic:{...micState,thinking},speaking:talking&&cap.who!=="child"&&cap.who!=="director"?speakers[cap.who]??null:null,
     prop:isShop?"coin":second?.kind==="cups"?"cup":"spoon",
-    example:isShop?"Give …":second?.kind==="cups"?"Warm cup":"Warm spoon",
+    example:isShop?"Give …":second?.kind==="cups"?"Warm cup” or “Cold cup":"Warm spoon” or “Cold spoon",
   });
   const turnView=turn&&second?.kind==="shop"&&turn.kind==="child"&&!touched?{...turn,text:"YOUR TURN —",detail:"Tell Mithu how much to give back. "+(turn.detail??"")}:turn;
   return <section className="show-sheet flagship-show" data-second-try={second?.kind} onClickCapture={event=>{
