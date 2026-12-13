@@ -5,7 +5,7 @@ import "./cast.css";
 export type Look = "left" | "right" | "child" | "up" | "down";
 export type Mouth = "closed" | "narrow" | "open" | "round";
 export type Pose = "idle" | "lean" | "bow" | "hop" | "point" | "thinking";
-export type Expression = "neutral" | "happy" | "proud" | "confused" | "surprised" | "thinking";
+export type Expression = "neutral" | "happy" | "proud" | "confused" | "surprised" | "thinking" | "sad" | "upset";
 
 export const castBounds = { mithu: [120, 210], chikki: [110, 110], tinku: [72, 88] } as const;
 
@@ -102,6 +102,7 @@ const foot: CutShape = [
 const brows: Record<Expression, [number, number, number]> = {
   neutral: [0, 0, 0], happy: [-1, -1, -7], proud: [0, -2, -15],
   confused: [0, 2, 15], surprised: [0, -5, -8], thinking: [-1, 2, -11],
+  sad: [0, 2, 20], upset: [0, 3, 10],
 };
 
 /** 120 × 210. An oval crown, bean chest, and a hooked beak joined at the cheek. */
@@ -180,6 +181,10 @@ export const Mithu = memo(function Mithu({
         {moustache && <g data-part="moustache" transform="translate(0 2)">
           <path d="M75 63Q83 67 90 59Q95 55 99 60Q103 54 111 60Q116 65 119 61Q117 75 101 69Q92 74 84 69Q80 69 75 63Z" fill="#473631"/>
           <path d="M97 57Q100 56 103 58L102 64L98 64Z" fill="#E7CA88"/>
+        </g>}
+        {expression === "sad" && <g data-part="tears" className="m-tears" aria-hidden="true">
+          <path className="tear" d="M60 60Q56 67 60 70Q64 67 60 60Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={.8}/>
+          <path className="tear late" d="M86 55Q83 61 86 64Q89 61 86 55Z" fill="#8CC9EC" stroke="#3E6F8C" strokeWidth={.8}/>
         </g>}
       </g>
     </g>
@@ -274,12 +279,15 @@ export const Chikki = memo(function Chikki({
           <Eye cx={61} cy={43} r={9.6} look={eye} surface={mouse[0]} dark/>
           <Eye cx={82} cy={41} r={7.3} look={eye} surface={mouse[0]} dark/>
         </g>
-        <path data-part="brows" className="c-brows" d="M52 32Q57 26 65 30L65 32Q58 30 53 34Z M75 31Q80 26 87 30L87 32Q80 30 76 33Z" fill="#69586E"/>
+        {expression === "upset"
+          ? <path data-part="brows" className="c-brows upset" d="M52 28Q59 29 66 34L65 36Q58 32 53 31Z M74 35Q80 29 87 28L87 31Q81 32 75 37Z" fill="#69586E"/>
+          : <path data-part="brows" className="c-brows" d="M52 32Q57 26 65 30L65 32Q58 30 53 34Z M75 31Q80 26 87 30L87 32Q80 30 76 33Z" fill="#69586E"/>}
         <g data-part="mouth">
           <path className="mouth-pose m-closed" d="M68 62Q75 67 82 61Q79 70 73 67Q69 66 68 62Z" fill="#583845"/>
           <path className="mouth-pose m-smile" d="M66 60Q75 67 84 59Q81 70 74 69Q68 67 66 60Z" fill="#583845"/>
           <path className="mouth-pose m-open" d="M68 60Q75 63 82 60Q80 70 75 70Q70 70 68 60Z" fill="#583845"/>
           <ellipse className="mouth-pose m-round" cx={76} cy={65} rx={4} ry={4.4} fill="#583845"/>
+          <path className="mouth-pose m-frown" d="M67 67Q75 59 83 67Q80 65 75 64Q70 65 67 67Z" fill="#583845"/>
         </g>
         <g data-part="nose"><path d="M81 50Q87 47 93 50Q94 54 87 57Q82 56 81 50Z" fill="#9B5969"/>
           <path d="M82 50Q87 48 91 50Q91 53 87 55Q83 54 82 50Z" fill={pink[0]}/>

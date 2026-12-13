@@ -2,7 +2,7 @@
 import {memo,useLayoutEffect,useRef,type CSSProperties} from "react";
 import {coins,amountGiven,type Stall,type Coin as CoinValue} from "@/lib/stall";
 import type {Cue} from "@/lib/theatreIntent";
-import {Chikki,Mithu,Place,Tinku,type Look,type Pose,type TinkuBeat} from "./Cast";
+import {Chikki,Mithu,Place,Tinku,type Expression,type Look,type Pose,type TinkuBeat} from "./Cast";
 import {CoinFace,Cut,Note,Pin,Reg,Shade,Tape,ink} from "./paper";
 import {Hit,StageSvg,W,floorTop,lipTop} from "./Stage";
 
@@ -10,6 +10,8 @@ export const SCENE_H=520;
 const H=SCENE_H, LIP=lipTop(H), FLOOR=floorTop(H);
 export type Speaker="mithu"|"chikki"|"child"|"director"|null;
 export type Beat={kind:TinkuBeat;n:number};
+/** Story feelings set by the Show; when absent each set keeps its own defaults. */
+export type Moods={mithu?:Expression;chikki?:Expression;mithuPose?:Pose};
 const lookAt=(from:number,to:number):Look=>to<from-14?"left":to>from+14?"right":"child";
 /** Eyes go to whoever is talking (or to the child); the talker looks at the child. */
 function eyes(self:string,speaker:Speaker,talking:boolean,x:Record<string,number>,cause?:{x:number;look?:Look}):Look{
@@ -112,8 +114,8 @@ const YouHand=memo(function YouHand(){
   return <g aria-hidden="true" transform="translate(96 150) scale(.9)"><Cut d="M37 153 l-3 -29 q0 -11 7 -7 l5 9 -2 -39 q4 -7 8 -1 l4 33 0 -48 q4 -8 9 -1 l2 46 4 -32 q5 -6 7 1 l-1 39 6 -19 q5 -4 7 3 l-7 44Z" fill="#E1B487"/><text x={100} y={104} className="svg-hand">You!</text></g>;
 });
 
-type ShopProps={shop:Stall;logicalShop?:Stall;secondTry?:boolean;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
-export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,secondTry=false,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
+type ShopProps={shop:Stall;logicalShop?:Stall;secondTry?:boolean;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void;moods?:Moods};
+export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,secondTry=false,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake,moods}:ShopProps){
   const seller=shop.seller, customer=seller==="Chikki"?"Mithu":"Chikki";
   const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:224,y:226,w:116,h:203,flip:true}:{x:12,y:150,w:92,h:161,flip:false};
   const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:223,y:320,w:105,h:105,flip:true};
@@ -124,12 +126,12 @@ export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,secondTry=fals
   const mithu = <Place className={"actor"+(seller==="Chikki"&&leave?" leaving":"")} {...mithuAt} vw={120} vh={210}>
     <Mithu flip={mithuAt.flip} moustache={seller==="Mithu"} talking={talking&&speaker==="mithu"}
       look={eyes("mithu",speaker,talking,xs,cause)}
-      pose={thinking?"thinking":seller==="Chikki"?custPose:coinFocus?"point":"idle"}
-      expression={leave?"proud":thinking||secondTry?"thinking":"neutral"}/>
+      pose={moods?.mithuPose??(thinking?"thinking":seller==="Chikki"?custPose:coinFocus?"point":"idle")}
+      expression={moods?.mithu??(leave?"proud":thinking||secondTry?"thinking":"neutral")}/>
   </Place>;
   const chikki = <Place className={"actor"+(seller!=="Chikki"&&leave?" leaving":"")} {...chikkiAt} vw={110} vh={110}>
     <Chikki flip={chikkiAt.flip} talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)}
-      pose={seller==="Chikki"?"idle":custPose} expression={seller!=="Chikki"&&leave?"happy":"neutral"}
+      pose={seller==="Chikki"?"idle":custPose} expression={moods?.chikki??(seller!=="Chikki"&&leave?"happy":"neutral")}
       reaching={seller!=="Chikki"}/>
   </Place>;
   return <div className="tt-stage">
@@ -226,8 +228,8 @@ function PaperCup({x,cold,drops}:{x:number;cold:boolean;drops:boolean}){
   </g>;
 }
 
-type SpoonProps={cups?:{revealed:boolean;wet?:"warm"|"cold"};revealDelayMs:number;warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
-export const SpoonSet=memo(function SpoonSet({cups,revealDelayMs,warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
+type SpoonProps={cups?:{revealed:boolean;wet?:"warm"|"cold"};revealDelayMs:number;warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void;moods?:Moods};
+export const SpoonSet=memo(function SpoonSet({cups,revealDelayMs,warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring,moods}:SpoonProps){
   const xs={mithu:292,chikki:152,tinku:228};
   const cause=focus?{x:focus==="cold"?236:158}:undefined;
   const lean:Pose=focus?"point":thinking?"thinking":"idle";
@@ -236,9 +238,9 @@ export const SpoonSet=memo(function SpoonSet({cups,revealDelayMs,warm,cold,label
       back={<>{cups?<><text x={180} y={120} textAnchor="middle" className="cup-science">Same air · Same time</text><text x={117} y={191} textAnchor="middle" className="cup-temperature">Warm cup</text><text x={239} y={191} textAnchor="middle" className="cup-temperature">Cold cup</text></>:<><Tags labels={labels}/><Bottle/><Rail/></>}{stamp&&<g className="rote-stamp" aria-hidden="true" transform="rotate(-9 300 150)"><rect x={258} y={132} width={88} height={34} rx={4} fill="none" stroke={ink.vermilion} strokeWidth={2.4}/><text x={302} y={157} textAnchor="middle" className="stamp-text">रट्टा!</text></g>}</>}
       front={cups?undefined:<WetScrap/>}>
       {cups?<><PaperCup x={117} cold={false} drops={cups.revealed&&cups.wet==="warm"}/><PaperCup x={239} cold drops={cups.revealed&&cups.wet==="cold"}/></>:<><Spoon x={158} on={warm} cold={false} drops={false}/><Spoon x={236} on={cold} cold drops={cold}/></>}
-      <Place className="actor" x={112} y={342} w={92} h={92} vw={110} vh={110}><Chikki talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={lean} expression={cold&&warm?"happy":"neutral"}/></Place>
+      <Place className="actor" x={112} y={342} w={92} h={92} vw={110} vh={110}><Chikki talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={lean} expression={moods?.chikki??(cold&&warm?"happy":"neutral")}/></Place>
       <Place key={tinku.n} x={201} y={369} w={51} h={62} vw={72} vh={88}><Tinku beat={tinku.kind} look={cause?"up":"child"} pose={thinking&&!focus?"thinking":"idle"}/></Place>
-      <Place className="actor" x={241} y={273} w={101} h={177} vw={120} vh={210} flip><Mithu flip talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={focus==="cold"?"hop":lean} expression={leak?"proud":focus==="cold"?"surprised":thinking?"thinking":"neutral"}/></Place>
+      <Place className="actor" x={241} y={273} w={101} h={177} vw={120} vh={210} flip><Mithu flip talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={moods?.mithuPose??(focus==="cold"?"hop":lean)} expression={moods?.mithu??(leak?"proud":focus==="cold"?"surprised":thinking?"thinking":"neutral")}/></Place>
       <g className={"placard"+(leak?" raised":"")} aria-hidden="true">
         <path d="M309 330 L307 420" stroke={ink.woodDark} strokeWidth={3}/>
         <Cut d="M276 312 L342 308 L344 340 L278 344Z" fill={ink.cream}/>

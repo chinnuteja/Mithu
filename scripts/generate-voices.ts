@@ -98,7 +98,7 @@ async function translateReport(): Promise<string> {
     .replace(/ಮೀನಾ[ನರ]ನ್ನು/gu, "ಮೀನಾಳನ್ನು");
 }
 
-async function tts(text: string, voice: Voice, out: string) {
+async function tts(text: string, voice: Omit<Voice, "language"> & { language: string }, out: string) {
   const { audios } = await post<{ audios?: string[] }>("/text-to-speech", {
     text, model: MODEL, speaker: voice.speaker, language_code: voice.language,
     pace: voice.pace, temperature: voice.temperature, speech_sample_rate: RATE, output_audio_codec: "wav",

@@ -74,3 +74,19 @@
   .cast.beat-bell .t-lid { transform: rotate(-10deg); }
   .cast.beat-thunder .t-lid { transform: rotate(-5deg); }
 }
+
+/* Story feelings: a sad Mithu cries a little, an upset Chikki frowns. Short and gentle. */
+.mithu.mood-sad .m-head { transform: rotate(7deg) translateY(3px); }
+.mithu.mood-sad .m-body { transform: scaleY(.97); }
+.m-tears .tear { animation: tear-fall 1.4s ease-in infinite; }
+.m-tears .tear.late { animation-delay: .6s; }
+@keyframes tear-fall { 0% { transform: translateY(-3px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+.chikki.mood-upset .c-head { transform: rotate(-4deg); }
+.chikki.mood-upset.mouth-closed:not(.talking) .m-closed { opacity: 0; }
+.chikki.mood-upset.mouth-closed:not(.talking) .m-frown { opacity: 1; }
+.chikki.mood-upset.pose-idle .c-body { animation: huff 1.6s ease-in-out 2; }
+@keyframes huff { 50% { transform: translateY(-2px) scale(1.02,.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .m-tears .tear { animation: none; opacity: 1; transform: translateY(4px); }
+  .chikki.mood-upset.pose-idle .c-body { animation: none; }
+}
