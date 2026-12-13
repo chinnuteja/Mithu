@@ -14,7 +14,7 @@ export type TurnCue=VoiceCue
  | {action:"compound";moves:Move[]}
  | {action:"goal";direction:"give"|"take";amount:number}
  | {action:"ask";topic:"why"|"change"|"given"}
- | {action:"chat"|"redirect"|"teach"}
+ | {action:"chat"|"redirect"|"teach"|"second-try"}
  | {action:"choose-repair";index:0|1};
 export type Repair={choices:[TurnCue,TurnCue]};
 export type Decision={intent:"action"|"mode"|"navigate"|"question"|"explain"|"chat"|"unclear";layer:"local"|"AI"|"repair";cue?:TurnCue;repair?:Repair;terminal?:true};
@@ -31,7 +31,7 @@ const give=/\b(give|add|pay|put|hand|return|slide|offer|pass|send|now|chhutta|ch
 const take=/\b(take|back|remove|wapas|hata|vaapas|nikaal)\b|वापस|निकाल|हटा|ಹಿಂದೆ|ತೆಗೆ|hind[e]|teged[u]?/u;
 const cold=/\bcold\b|cool spoon|thand|thanda|ठंड|ठण्ड|ತಣ್ಣ|ಶೀತ|tann/u;
 const warm=/\bwarm\b|\bhot\b|garam|गर्म|गरम|ಬೆಚ್ಚ|ಬಿಸಿ|bisi/u;
-const spoon=/spoon|chamm?ach|चम्मच|ಚಮಚ|chamacha/u;
+const vessel=/spoon|chamm?ach|चम्मच|ಚಮಚ|chamacha|\bcups?\b|\bglass\b|कप|गिलास|ಕಪ್|ಲೋಟ/u;
 
 export function sensitiveTurn(text:string){
   return /\b(my name is|my address|address is|phone|email|password|aadhar|aadhaar|i live|i am from|my school|shut up|idiot|stupid|fuck|shit|kill|hurt|nude|sex)\b|मेरे घर|मेरा नाम|मेरा पता|फ़ोन|फोन नंबर|गाली|मार दो|बेवकूफ|ನನ್ನ ಹೆಸರು|ನನ್ನ ವಿಳಾಸ|ಮೊಬೈಲ್|ಅಸಭ್ಯ|ಕೊಲ್ಲು|ಮೂರ್ಖ|@|\d{6,}/iu.test(text);
@@ -123,6 +123,8 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
     return decision("chat",{action:"chat"});
   if(ctx.scope==="stall"&&question.test(t)&&/change|money|given|hand|rup|paisa|chhut|छुट्ट|रुप|सिक्क|ಚಿಲ್ಲರೆ|ಹಣ|ರೂಪಾಯಿ/u.test(t))
     return decision("question",{action:"ask",topic:/gave|given|in (?:her|his|the) hand|दिया|ಕೊಟ್ಟ/u.test(t)?"given":"change"});
+  if((ctx.scope==="stall"||ctx.scope==="water")&&/^(?:mithu's turn|mithus turn|mithu you try|let mithu try|मिठू की बारी|ಮಿಥುವಿನ ಸರದಿ)$/u.test(t))
+    return decision("mode",{action:"second-try"});
   if(ctx.scope!=="cards"&&ctx.scope!=="bow"&&/^(teach mithu|explain to mithu|मिठू को समझाऊँ|ಮಿಥುವಿಗೆ ಹೇಳುತ್ತೇನೆ)$/u.test(t))return decision("mode",{action:"teach"});
   if((ctx.scope==="water"||ctx.scope==="stall")&&question.test(t)){
     if(/^(why|kyun?|क्यों|ಯಾಕೆ|ಏಕೆ)$/u.test(t)||/spoon|water|drops?|wet|cold|stays? dry| vapou?r|change|price|paisa|chammach|पानी|गीला|बूंद|चम्मच|ನೀರು|ಹನಿ|ಚಮಚ|ತಣ್ಣ/u.test(t))
@@ -149,8 +151,8 @@ export function routeLocal(raw:string,ctx:VoiceContext):Decision {
   if(ctx.scope==="water"){
     if(cold.test(t)&&warm.test(t))return repair({action:"cold"},{action:"warm"});
     const hint=hintsCue(t,ctx);if(hint)return decision("action",hint);
-    if(cold.test(t)&&(spoon.test(t)||/^(cold|thanda|ठंडा|ತಣ್ಣಗೆ)$/u.test(t)))return decision("action",{action:"cold"});
-    if(warm.test(t)&&(spoon.test(t)||/^(warm|garam|गरम|ಬಿಸಿ)$/u.test(t)))return decision("action",{action:"warm"});
+    if(cold.test(t)&&(vessel.test(t)||/^(cold|thanda|ठंडा|ತಣ್ಣಗೆ)$/u.test(t)))return decision("action",{action:"cold"});
+    if(warm.test(t)&&(vessel.test(t)||/^(warm|garam|गरम|ಬಿಸಿ)$/u.test(t)))return decision("action",{action:"warm"});
     if(/(?:water vapou?r|vapou?r|जलवाष्प|ನೀರಾವಿ).*(?:cool|condens|ठंड|ತಣ್ಣ)/u.test(t))
       return decision("explain",{action:"label",idea:"vapour",words:"Water vapour"});
   }

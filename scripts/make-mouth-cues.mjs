@@ -1,14 +1,16 @@
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const ffmpeg = process.env.FFMPEG_PATH || require("ffmpeg-static");
 const rate = 8000;
 const window = 320; // 40 ms
-const clips = {};
+const prefix=process.argv[2];
+const output="src/data/theatreMouthCues.json";
+const clips=prefix?JSON.parse(readFileSync(output,"utf8")).clips:{};
 
-for (const file of readdirSync("public/theatre").filter(name => name.endsWith(".mp3")).sort()) {
+for (const file of readdirSync("public/theatre").filter(name => name.endsWith(".mp3")&&(!prefix||name.startsWith(prefix))).sort()) {
   const result = spawnSync(ffmpeg, [
     "-v", "error", "-i", "public/theatre/" + file, "-ac", "1", "-ar", String(rate), "-f", "s16le", "pipe:1",
   ]);
@@ -33,5 +35,5 @@ for (const file of readdirSync("public/theatre").filter(name => name.endsWith(".
   clips[file] = frames.join("") + "0";
 }
 
-writeFileSync("src/data/theatreMouthCues.json", JSON.stringify({ frameMs: window * 1000 / rate, clips }, null, 2) + "\n");
+writeFileSync(output, JSON.stringify({ frameMs: window * 1000 / rate, clips }, null, 2) + "\n");
 console.log("Wrote envelopes for " + Object.keys(clips).length + " theatre clips.");

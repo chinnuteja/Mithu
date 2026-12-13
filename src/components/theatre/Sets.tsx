@@ -112,8 +112,8 @@ const YouHand=memo(function YouHand(){
   return <g aria-hidden="true" transform="translate(96 150) scale(.9)"><Cut d="M37 153 l-3 -29 q0 -11 7 -7 l5 9 -2 -39 q4 -7 8 -1 l4 33 0 -48 q4 -8 9 -1 l2 46 4 -32 q5 -6 7 1 l-1 39 6 -19 q5 -4 7 3 l-7 44Z" fill="#E1B487"/><text x={100} y={104} className="svg-hand">You!</text></g>;
 });
 
-type ShopProps={shop:Stall;logicalShop?:Stall;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
-export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
+type ShopProps={shop:Stall;logicalShop?:Stall;secondTry?:boolean;note:"held"|"offering"|"kept";leave:boolean;speaker:Speaker;talking:boolean;thinking:boolean;blockedCoin:CoinValue|null;coinFocus:number;tinku:Beat;take:boolean;play:boolean;small:boolean;watching:boolean;act:(c:Cue)=>void;ring:()=>void;setTake:(t:boolean)=>void};
+export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,secondTry=false,note,leave,speaker,talking,thinking,blockedCoin,coinFocus,tinku,take,play,small,watching,act,ring,setTake}:ShopProps){
   const seller=shop.seller, customer=seller==="Chikki"?"Mithu":"Chikki";
   const mithuAt=seller==="Mithu"?{x:76,y:96,w:120,h:210,flip:false}:seller==="Chikki"?{x:224,y:226,w:116,h:203,flip:true}:{x:12,y:150,w:92,h:161,flip:false};
   const chikkiAt=seller==="Chikki"?{x:104,y:188,w:100,h:100,flip:false}:{x:223,y:320,w:105,h:105,flip:true};
@@ -125,7 +125,7 @@ export const ShopSet=memo(function ShopSet({shop,logicalShop=shop,note,leave,spe
     <Mithu flip={mithuAt.flip} moustache={seller==="Mithu"} talking={talking&&speaker==="mithu"}
       look={eyes("mithu",speaker,talking,xs,cause)}
       pose={thinking?"thinking":seller==="Chikki"?custPose:coinFocus?"point":"idle"}
-      expression={leave?"proud":thinking?"thinking":"neutral"}/>
+      expression={leave?"proud":thinking||secondTry?"thinking":"neutral"}/>
   </Place>;
   const chikki = <Place className={"actor"+(seller!=="Chikki"&&leave?" leaving":"")} {...chikkiAt} vw={110} vh={110}>
     <Chikki flip={chikkiAt.flip} talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)}
@@ -213,17 +213,29 @@ function Tags({labels}:{labels:Partial<Record<"vapour"|"cooling"|"droplets",stri
       <text x={x+8} y={93} className="tag-words">{words.slice(cut).trim()}</text>
     </g>;})}</g>;
 }
-type SpoonProps={revealDelayMs:number;warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
-export const SpoonSet=memo(function SpoonSet({revealDelayMs,warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
+function PaperCup({x,cold,drops}:{x:number;cold:boolean;drops:boolean}){
+  const body="M-31 0 Q0 9 31 0 L22 89 Q0 100 -22 89Z";
+  return <g transform={`translate(${x} 233)`} aria-hidden="true">
+    <Shade d={body} dx={5} dy={5}/>
+    <Cut d={body} fill={cold?"#99C6DA":"#E3A181"}/>
+    <ellipse cy={0} rx={31} ry={8} fill={cold?"#D6E9EB":"#F1D0AE"} stroke={ink.pencil} strokeWidth={1.4}/>
+    <path d="M-23 22 L-17 79 M-11 24 L-8 61" stroke="#FFFAE8" strokeWidth={2.5} opacity={.65} strokeLinecap="round"/>
+    {drops&&<g className="cup-drops">
+      {[[-13,41],[9,53],[-5,70],[13,80]].map(([dx,dy])=><path key={dy} className="cup-drop" d={`M${dx} ${dy} q-8 10 0 13 q8 -3 0 -13Z`} fill="#73B6D7" stroke="#286381" strokeWidth={1.3}/>)}
+    </g>}
+  </g>;
+}
+
+type SpoonProps={cups?:{revealed:boolean;wet?:"warm"|"cold"};revealDelayMs:number;warm:boolean;cold:boolean;labels:Partial<Record<"vapour"|"cooling"|"droplets",string>>;speaker:Speaker;talking:boolean;thinking:boolean;focus:"cold"|"warm"|null;leak:boolean;stamp:boolean;tinku:Beat;play:boolean;act:(c:Cue)=>void;ring:()=>void};
+export const SpoonSet=memo(function SpoonSet({cups,revealDelayMs,warm,cold,labels,speaker,talking,thinking,focus,leak,stamp,tinku,play,act,ring}:SpoonProps){
   const xs={mithu:292,chikki:152,tinku:228};
   const cause=focus?{x:focus==="cold"?236:158}:undefined;
   const lean:Pose=focus?"point":thinking?"thinking":"idle";
   return <div className="tt-stage" style={{"--spoon-observe-delay":revealDelayMs+"ms"} as CSSProperties}>
-    <StageSvg h={H} label={`Magic Spoon. Warm spoon ${warm?"in its slot and dry":"not placed"}. Cold spoon ${cold?"in its slot with drops":"not placed"}.`}
-      back={<><Tags labels={labels}/><Bottle/><Rail/>{stamp&&<g className="rote-stamp" aria-hidden="true" transform="rotate(-9 300 150)"><rect x={258} y={132} width={88} height={34} rx={4} fill="none" stroke={ink.vermilion} strokeWidth={2.4}/><text x={302} y={157} textAnchor="middle" className="stamp-text">रट्टा!</text></g>}</>}
-      front={<WetScrap/>}>
-      <Spoon x={158} on={warm} cold={false} drops={false}/>
-      <Spoon x={236} on={cold} cold drops={cold}/>
+    <StageSvg h={H} label={cups?(cups.revealed?`Cup comparison. Drops on the ${cups.wet} cup.`:"Two empty cups, one warm and one cold. No observations yet."):`Magic Spoon. Warm spoon ${warm?"in its slot and dry":"not placed"}. Cold spoon ${cold?"in its slot with drops":"not placed"}.`}
+      back={<>{cups?<><text x={180} y={120} textAnchor="middle" className="cup-science">Same air · Same time</text><text x={117} y={191} textAnchor="middle" className="cup-temperature">Warm cup</text><text x={239} y={191} textAnchor="middle" className="cup-temperature">Cold cup</text></>:<><Tags labels={labels}/><Bottle/><Rail/></>}{stamp&&<g className="rote-stamp" aria-hidden="true" transform="rotate(-9 300 150)"><rect x={258} y={132} width={88} height={34} rx={4} fill="none" stroke={ink.vermilion} strokeWidth={2.4}/><text x={302} y={157} textAnchor="middle" className="stamp-text">रट्टा!</text></g>}</>}
+      front={cups?undefined:<WetScrap/>}>
+      {cups?<><PaperCup x={117} cold={false} drops={cups.revealed&&cups.wet==="warm"}/><PaperCup x={239} cold drops={cups.revealed&&cups.wet==="cold"}/></>:<><Spoon x={158} on={warm} cold={false} drops={false}/><Spoon x={236} on={cold} cold drops={cold}/></>}
       <Place className="actor" x={112} y={342} w={92} h={92} vw={110} vh={110}><Chikki talking={talking&&speaker==="chikki"} look={eyes("chikki",speaker,talking,xs,cause)} pose={lean} expression={cold&&warm?"happy":"neutral"}/></Place>
       <Place key={tinku.n} x={201} y={369} w={51} h={62} vw={72} vh={88}><Tinku beat={tinku.kind} look={cause?"up":"child"} pose={thinking&&!focus?"thinking":"idle"}/></Place>
       <Place className="actor" x={241} y={273} w={101} h={177} vw={120} vh={210} flip><Mithu flip talking={talking&&speaker==="mithu"} look={eyes("mithu",speaker,talking,xs,cause)} pose={focus==="cold"?"hop":lean} expression={leak?"proud":focus==="cold"?"surprised":thinking?"thinking":"neutral"}/></Place>
@@ -234,10 +246,15 @@ export const SpoonSet=memo(function SpoonSet({revealDelayMs,warm,cold,labels,spe
       </g>
       <Reg x={W-30} y={FLOOR+20}/>
     </StageSvg>
+    {cups?!cups.revealed&&<>
+      <Hit x={78} y={200} w={78} h={132} stageH={H} label="Warm cup" onClick={()=>act({action:"warm"})}/>
+      <Hit x={199} y={200} w={79} h={132} stageH={H} label="Cold cup" onClick={()=>act({action:"cold"})}/>
+    </>:<>
     <Hit x={130} y={196} w={56} h={166} stageH={H} label="Warm spoon" onClick={()=>act({action:"warm"})}/>
     <Hit x={208} y={196} w={56} h={166} stageH={H} label="Cold spoon" onClick={()=>act({action:"cold"})}/>
     <Hit x={298} y={42} w={54} h={54} stageH={H} className="tab" label="Undo" onClick={()=>act({action:"undo"})}>↶</Hit>
     <Hit x={286} y={102} w={66} h={54} stageH={H} className="tab small-text" label="Say the book line" onClick={()=>act({action:"rote"})}>Book<small>line</small></Hit>
+    </>}
     {play&&<Hit x={196} y={354} w={64} h={78} stageH={H} label="Ring Tinku" onClick={ring}/>}
   </div>;
 });

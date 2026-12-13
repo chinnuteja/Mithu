@@ -265,3 +265,31 @@ button.box-prop:active{transform:translateY(2px)}
 .report-paper audio{max-width:100%}
 .report-paper button{background:#F6E7C3;border:1.5px solid #6d6253;border-radius:6px;box-shadow:1px 2px #a78b6a;padding:6px 12px;min-height:44px}
 .report-source{font-size:14px}.not-checked{font-weight:700;color:#6c5b49}.row-note{display:block;font-size:13px;color:#6c5b49}
+
+/* The second scene uses the same stage, with a fresh prop or customer. */
+.flagship-dialogue{width:min(100%,390px);margin-inline:auto;display:grid;gap:7px}
+.flagship-dialogue>.caption-chit{width:100%;min-height:61px;margin:0;transform:none}
+.flagship-dialogue .caption-chit p{font-size:clamp(15px,4.2vw,19px)}
+.dialogue-card{position:relative;background:#fff5d8 var(--grain);border:1.5px solid #5e4c32;border-radius:8px 12px 8px 11px;padding:9px 12px;box-shadow:2px 3px 0 #4a2f1b65}
+.dialogue-card h2{margin:0 0 2px;font:700 20px/1.13 var(--hand);color:#265148}
+.dialogue-card p{margin:0 0 3px;font:700 clamp(15px,4.2vw,18px)/1.24 var(--body)}
+.dialogue-card small{display:block;font:500 13px/1.2 var(--body);margin:3px 0;color:#554c3c}
+.dialogue-card .bar-button{display:inline-flex;min-height:34px;box-shadow:none;margin:3px 0;padding:3px 10px;border-width:1px}
+.teach-actions,.second-result,.cup-choices{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.teach-actions{flex-wrap:wrap}
+.theatre-desk .action-ticket{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 11px;border:1px solid #193a32;border-radius:6px 9px 6px 8px;background:#28594e;color:#fff6dd;font:700 16px/1 var(--body);box-shadow:2px 3px 0 #193a32}
+.action-ticket span{font-size:20px;line-height:1}
+.action-ticket:active{translate:1px 2px;box-shadow:1px 1px 0 #193a32}
+.second-result{padding:6px 9px;background:#f8e6b8 var(--grain);border:1px solid #72573a;border-radius:8px;animation:result-unfold .28s var(--press) both}
+.second-result strong{color:#294e45;font:700 clamp(14px,4vw,18px)/1.1 var(--body)}
+.second-result .action-ticket{min-height:38px;white-space:nowrap}
+.cup-choices>*{flex:1;background:#f7d8b9;border:1px solid #765542;border-radius:6px;min-height:40px;font-weight:700}
+.cup-choices>*+*{background:#d7edf1;border-color:#3c6777}
+.cup-science,.cup-temperature{fill:#405952;font:700 18px var(--hand)}
+.cup-temperature{fill:#523931}
+.cup-drop{animation:droplet-appear .34s var(--press) both;transform-box:fill-box;transform-origin:center}
+.cup-drop:nth-child(2){animation-delay:.12s}.cup-drop:nth-child(3){animation-delay:.21s}.cup-drop:nth-child(4){animation-delay:.29s}
+.flagship-show[data-second-try] .scene-frame{animation:result-unfold .24s var(--press) both}
+@keyframes result-unfold{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes droplet-appear{from{opacity:0;transform:scale(.55) translateY(-5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.flagship-show[data-second-try] .scene-frame,.second-result,.cup-drop{animation:none}}
