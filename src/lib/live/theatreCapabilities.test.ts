@@ -18,7 +18,7 @@ const wav=()=>new Blob([encodeWav([Float32Array.from({length:8000},(_,i)=>Math.s
 const turn=(token:string,extra:Record<string,string>={},signal?:AbortSignal)=>call({token,scene:"stall",voiceProtocol:"4",file:wav(),...extra},signal);
 
 beforeEach(()=>{
-  for(const name of ["SARVAM_API_KEY","LLM_API_KEY","LLM_PROVIDER","MOCK_LIVE","MAX_SESSIONS_PER_DAY","MITHU_ENABLE_MODEL_ROUTING","MITHU_ENABLE_MODEL_GRADING"])
+  for(const name of ["SARVAM_API_KEY","LLM_API_KEY","LLM_PROVIDER","MOCK_LIVE","MAX_SESSIONS_PER_DAY","MITHU_ENABLE_MODEL_ROUTING","MITHU_ENABLE_MODEL_GRADING","LLM_MODEL"])
     vi.stubEnv(name,undefined);
   resetLiveMemory();
 });
@@ -84,3 +84,44 @@ it("forwards an abort to speech processing and drops any late result",async()=>{
   }));
   expect((await turn(token,{},ctrl.signal)).status).toBe(410);
 });
+
+it("passes a temporary transcription rate limit through without relaying words",async()=>{
+  vi.stubEnv("SARVAM_API_KEY","fixture");
+  vi.stubGlobal("fetch",vi.fn(async()=>new Response(null,{status:429})));
+  expect((await turn(await start())).status).toBe(429);
+});
+
+it("returns a grade from the configured test adapter only",async()=>{
+  vi.stubEnv("SARVAM_API_KEY","fixture");vi.stubEnv("LLM_API_KEY","fixture");
+  vi.stubEnv("LLM_PROVIDER","openai");vi.stubEnv("LLM_MODEL","test-success");
+  vi.stubEnv("MITHU_ENABLE_MODEL_GRADING","1");
+  const fetcher=vi.fn(async(url:string)=>url.includes("sarvam")?
+    Response.json({transcript:"Keep thirteen and add seven to check the twenty"}):
+    Response.json({output:[{content:[{type:"output_text",text:JSON.stringify({
+      understandableAndOnTopic:true,firstPoint:true,secondPoint:true,misconception:null,
+    })}]}]}));
+  vi.stubGlobal("fetch",fetcher);
+  expect(await (await turn(await start(),{explain:"exact-change"})).json())
+    .toMatchObject({grade:{label:"said",mask:3}});
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
+
+it("bounds the model's queue and reply by an eight-second interactive budget",async()=>{
+  vi.stubEnv("SARVAM_API_KEY","fixture");vi.stubEnv("LLM_API_KEY","fixture");
+  vi.stubEnv("LLM_PROVIDER","openai");vi.stubEnv("LLM_MODEL","test-timeout");
+  vi.stubEnv("MITHU_ENABLE_MODEL_GRADING","1");
+  const fetcher=vi.fn(async(url:string,init:RequestInit)=>url.includes("sarvam")?
+    Response.json({transcript:"Keep thirteen and add seven to check the twenty"}):
+    new Promise<Response>((_,reject)=>{
+      const signal=init.signal!;
+      signal.addEventListener("abort",()=>reject(signal.reason),{once:true});
+    }));
+  vi.stubGlobal("fetch",fetcher);
+  const token=await start(),began=performance.now();
+  const result=await (await turn(token,{explain:"exact-change"})).json();
+  const elapsed=performance.now()-began;
+  expect(result).toMatchObject({grade:{label:"couldn't judge"}});
+  expect(elapsed).toBeGreaterThan(7_500);
+  expect(elapsed).toBeLessThan(9_500);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+},12_000);

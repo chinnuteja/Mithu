@@ -20,12 +20,12 @@ Each show has these modes: **Just watch**, **I’ll do it**, **Free play**, **He
 ## How voice works
 
 - **Without keys:** the shows, Help me, notebook history, parent voice notes and Home Show use bundled assets. Touch works throughout. The offline mic has a best-effort stop detector and can use an installed on-device language pack where supported.
-- **With keys:** live mic turns go to Sarvam speech-to-text. The local router handles recognised directions, and the configured model handles ambiguous directions and explanation checks. If the model cannot grade an explanation, the notebook records “couldn’t judge”. Explanation requests are paced per provider and model. A busy provider can be retried while the child is free to keep playing or stop.
+- **With a Sarvam key:** live mic turns go to Sarvam speech-to-text and the local router handles spoken directions. Some scenes also offer two-choice clarification. Model routing and explanation checks are separate opt-in features for reviewed providers. A submitted explanation has an eight-second budget. An unavailable check is recorded as “couldn’t judge” only when an explanation was submitted.
 
 ## Privacy
 
 - The child opts in with the mic button, and the **Mic on** sign stays visible during capture. Stop, leaving a page, the family timer and going into the background release the track. A chosen voice session can carry into a new stage with a fresh track. Entering Home Show ends capture before the family stage opens.
-- Child audio is never stored. In live mode each turn is sent to Sarvam to be transcribed, then discarded. Transcripts are not logged.
+- Mithu does not persist raw audio or transcripts. In live mode audio is sent to Sarvam for transcription. If optional model features are enabled, their configured provider can receive transcripts. Review the providers' terms and retention before collecting children's data.
 - Each notebook stores an optional nickname, a mark, choices and dated per-idea results in the browser. No account is required. Joining a class is optional and shares that notebook’s mark, nickname and recorded evidence with the teacher. Home Show records and uploads nothing.
 
 ## Run it
@@ -53,11 +53,12 @@ Copy `.env.example` to `.env` to turn on live voice.
 | --- | --- |
 | `SARVAM_API_KEY` | Speech-to-text (and `npm run voices`). |
 | `LLM_API_KEY`, `LLM_PROVIDER` | `gemini` (default), `anthropic` or `openai`. `LLM_MODEL` overrides the default model. |
-| `MAX_SESSIONS_PER_DAY` | Number of live starts allowed per day across the server process (default 50). Every live theatre scene start counts. |
-| `MOCK_LIVE=1` | Canned live replies for local testing without keys. |
+| `MAX_SESSIONS_PER_DAY` | Live scene starts allowed per UTC day across the server process (default 240). |
+| `MOCK_LIVE=1` | Canned replies for local development and tests. Production ignores this setting. |
+| `MITHU_ENABLE_MODEL_ROUTING` and `MITHU_ENABLE_MODEL_GRADING` | Separate optional features. Both are off by default. The theatre does not accept the Gemini Developer API. |
 | `STUDIO_ENABLED=1` | Enables `/studio` and its API in a production build. Set only on an internal deployment. |
 
-Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica.
+Real microphone access needs HTTPS or localhost. Rate limits are kept in memory, so run a single replica. See the [Phase 1 deployment guide](docs/deploy.md) for the container, SQLite volume and phone smoke test.
 
 ## Development
 
@@ -88,7 +89,7 @@ See the [engine and authoring guide](docs/engine.md) and the [NCERT chapter shor
 ## Known limitations
 
 - The four new chapter packs are drafts awaiting teacher review and child testing. Hindi and Kannada dialogue drafts need fluent review. Parent voice notes are available in English, Hindi and Kannada.
-- Explanation grading requires live credentials. The [evaluation report](docs/explain-eval.md) reports agreement on agent-written test explanations.
+- Explanation grading requires separate enablement for a reviewed provider. The [evaluation report](docs/explain-eval.md) reports agreement on agent-written test explanations.
 - The on-device “bas” detector compares sounds against a few recorded samples. It can miss real children’s voices, so the Stop button is always on screen. With live voice on, “bas” also goes through speech-to-text.
 - The voices are AI-generated (Sarvam Bulbul). Recognition of real children’s speech in noisy homes is still being validated.
 - The earlier water-cycle call is no longer linked from the app. Its samples remain at `/parent?sample=1` and `/teacher?sample=1`.

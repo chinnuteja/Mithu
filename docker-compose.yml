@@ -1,9 +1,9 @@
 services:
   mithu:
     build: .
-    image: mithu:latest
+    image: mithu:phase1-ok
     ports:
-      - "3000:3000"
+      - "${MITHU_BIND_IP:-127.0.0.1}:${MITHU_HOST_PORT:-3000}:3000"
     # Optional live voice configuration. The demo works without a .env file.
     env_file:
       - path: .env
