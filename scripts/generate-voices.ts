@@ -201,7 +201,7 @@ async function main() {
   if (!apiKey) throw new Error("Set SARVAM_API_KEY before running npm run voices.");
   const call = JSON.parse(await readFile(callPath, "utf8")) as DemoCall;
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string}[];
+  const lines = JSON.parse(await readFile("src/data/theatreLines.json", "utf8")) as {id:string;voice:keyof typeof VOICES;say:string;language?:"en-IN"}[];
   const packPaths = ["content/packs/guava-shop/pack.json", "content/packs/magic-spoon/pack.json"];
   const packs = await Promise.all(packPaths.map(async path => {
     const data = JSON.parse(await readFile(path,"utf8")) as {lines:Record<string,{
@@ -254,7 +254,8 @@ async function main() {
         const voice = VOICES[line.voice];
         const file = join(out, line.id + ".mp3");
         const raw = join(workspace, "raw.wav"), wet = join(workspace, "wet.wav");
-        await tts(line.say, voice, raw);
+        // English story lines keep the character voice but read as Indian English.
+        await tts(line.say, line.language ? { ...voice, language: line.language } : voice, raw);
         renderVoice(raw, wet, voice.semitones);
         normalise(wet, file);
         lengths[line.id] = Math.ceil(duration(file) * 1000) + 150;

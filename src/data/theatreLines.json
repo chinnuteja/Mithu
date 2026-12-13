@@ -238,5 +238,329 @@
     "voice": "chikki",
     "scene": "extra",
     "say": "छुट्टे चाहिए।"
+  },
+  {
+    "id": "flow-ask-shop",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "How much should I give back?",
+    "en": "",
+    "say": "How much should I give back?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-short",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Only this much? That's too little change!",
+    "en": "",
+    "say": "Only this much? That's too little change!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-short-13",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Only this much? I paid twenty rupees for a thirteen rupee guava!",
+    "en": "",
+    "say": "Only this much? I paid twenty rupees for a thirteen rupee guava!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-short-15",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Only this much? I paid twenty rupees for a fifteen rupee guava!",
+    "en": "",
+    "say": "Only this much? I paid twenty rupees for a fifteen rupee guava!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-short-17",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Only this much? I paid twenty rupees for a seventeen rupee guava!",
+    "en": "",
+    "say": "Only this much? I paid twenty rupees for a seventeen rupee guava!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-over",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Oh no! Too much! I lost money from my shop!",
+    "en": "",
+    "say": "Oh no! Too much! I lost money from my shop!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-fix",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Can you fix it? Give more, or take some back.",
+    "en": "",
+    "say": "Can you fix it? Give more, or take some back.",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-right",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Yes! That's exactly right. Thank you!",
+    "en": "",
+    "say": "Yes! That's exactly right. Thank you!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-teach-shop-7",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Wait... how did you know it was seven? Can you teach me?",
+    "en": "",
+    "say": "Wait... how did you know it was seven? Can you teach me?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-teach-shop",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Wait... how did you know how much to give back? Can you teach me?",
+    "en": "",
+    "say": "Wait... how did you know how much to give back? Can you teach me?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-again",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Hmm, I didn't get it. Can you say it again?",
+    "en": "",
+    "say": "Hmm, I didn't get it. Can you say it again?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-carry-on",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "That's okay! I'll watch you carefully. Let me try now!",
+    "en": "",
+    "say": "That's okay! I'll watch you carefully. Let me try now!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-both-13",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "You said twenty and thirteen... twenty minus thirteen is seven! I get it!",
+    "en": "",
+    "say": "You said twenty and thirteen... twenty minus thirteen is seven! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-both",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "What Chikki paid, and the price! Take the price away, and the rest is the change! I get it!",
+    "en": "",
+    "say": "What Chikki paid, and the price! Take the price away, and the rest is the change! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-minus",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Take the price away from what Chikki paid! I get it!",
+    "en": "",
+    "say": "Take the price away from what Chikki paid! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-countup",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Count up from the price to what Chikki paid! I get it!",
+    "en": "",
+    "say": "Count up from the price to what Chikki paid! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-keep",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "I keep the price, and give back the rest! I get it!",
+    "en": "",
+    "say": "I keep the price, and give back the rest! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-change-7",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "You said seven! That's the change. I'll remember!",
+    "en": "",
+    "say": "You said seven! That's the change. I'll remember!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-change",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "That's the change! I'll remember!",
+    "en": "",
+    "say": "That's the change! I'll remember!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-taught",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "I did it! You taught me that!",
+    "en": "",
+    "say": "I did it! You taught me that!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-slip",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "My turn again! I can do it all by myself. Here's your change!",
+    "en": "",
+    "say": "My turn again! I can do it all by myself. Here's your change!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-slip-ask",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Hmm... is that right?",
+    "en": "",
+    "say": "Hmm... is that right?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-oops",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Oops! Thank you, teacher!",
+    "en": "",
+    "say": "Oops! Thank you, teacher!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-bow-shop",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "You helped Mithu with three customers! Take a bow!",
+    "en": "",
+    "say": "You helped Mithu with three customers! Take a bow!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-spoon-first",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Which spoon shall we try first?",
+    "en": "",
+    "say": "Which spoon shall we try first?",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-spoon-other",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Now try the other spoon!",
+    "en": "",
+    "say": "Now try the other spoon!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-spoon-result",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Look! Drops only on the cold spoon!",
+    "en": "",
+    "say": "Look! Drops only on the cold spoon!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-teach-spoon",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Why did drops come only on the cold spoon? Teach me!",
+    "en": "",
+    "say": "Why did drops come only on the cold spoon? Teach me!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-air-cold",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "The cold spoon cools the air, and the water comes out of the air! I get it!",
+    "en": "",
+    "say": "The cold spoon cools the air, and the water comes out of the air! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-air",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "The water was hiding in the air! I get it!",
+    "en": "",
+    "say": "The water was hiding in the air! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-cold",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "The cold makes the drops! I get it!",
+    "en": "",
+    "say": "The cold makes the drops! I get it!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-got-drops",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Drops of water, only on the cold spoon! I'll remember!",
+    "en": "",
+    "say": "Drops of water, only on the cold spoon! I'll remember!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-lets-look",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "Let's look!",
+    "en": "",
+    "say": "Let's look!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-slip-cups",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "New cups! I know this one. The warm cup will get drops!",
+    "en": "",
+    "say": "New cups! I know this one. The warm cup will get drops!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-oops-cold",
+    "scene": "extra",
+    "voice": "mithu",
+    "hi": "Oh! It was the cold cup. I'll remember that!",
+    "en": "",
+    "say": "Oh! It was the cold cup. I'll remember that!",
+    "language": "en-IN"
+  },
+  {
+    "id": "flow-bow-spoon",
+    "scene": "extra",
+    "voice": "chikki",
+    "hi": "You helped Mithu find where the water came from! Take a bow!",
+    "en": "",
+    "say": "You helped Mithu find where the water came from! Take a bow!",
+    "language": "en-IN"
   }
 ]
